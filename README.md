@@ -1,18 +1,25 @@
 # VisualData
 
-An open visual data encoding protocol for high-capacity, printable, robust and offline digital information exchange.
+**Open research on visual information encoding and transmission**
 
 [中文文档](README.zh-CN.md)
 
-## Vision
-Encode complete digital payloads into images that can survive printing, photography, screenshots and copying without a central server. AI prompt sharing is the first application; arbitrary binary data is a longer-term goal.
+VisualData studies how complete digital payloads can be represented by visible patterns and recovered after printing, photography, screenshots or copying, without a central server. AI prompt sharing is the first application; arbitrary files and paper archives are longer-term applications.
+
+## Research question
+How much information can be recovered exactly per unit of physical area, under specified channel conditions and reliability constraints?
+
+## Research map
+- [Foundations](foundations/README.md): information theory, coding, optics, color and statistics.
+- [Models](models/README.md): capacity, physical channel and optimization.
+- [Methods](methods/README.md): candidate visual representations and fair comparisons.
+- [Algorithms](algorithms/README.md): language-neutral encoding and decoding, pseudocode and limitations.
+- [References](references/README.md): literature and standards to investigate.
+- [Research practice](research/README.md), [roadmap](ROADMAP.md), [draft protocol](specification/overview.md).
+
+Principles → models → methods → algorithms → experiments → specification → reference implementations → applications. Small experimental programs may be written at any stage. No programming language is normative.
 
 ## Status
-Experimental research, not a stable standard. Capacity and physical recovery targets are unverified. General multimodal AI cannot be assumed to decode arbitrary visual codes; a compatible decoder is required.
+Experimental research, not a stable standard. Capacity and recovery targets are unverified. General multimodal AI cannot be assumed to decode arbitrary visual codes; a compatible decoder may be required. Start with a standard tiled QR baseline, not an assumption that a new symbol is superior.
 
-## Approach
-Start with UTF-8, lossless compression, integrity checks and tiled standard QR codes. Measure exact recovery before developing custom monochrome or color symbols. Optional encryption will use established authenticated cryptography.
-
-See [roadmap](ROADMAP.md), [protocol overview](specification/overview.md), [research](research/README.md) and [contributing](CONTRIBUTING.md).
-
-License: Apache-2.0.
+License: Apache-2.0. See [contributing](CONTRIBUTING.md).
