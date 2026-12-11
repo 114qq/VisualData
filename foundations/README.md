@@ -12,3 +12,20 @@
 | Optimization | Constrained multiobjective search | How to trade density against reliability? |
 
 Entropy is an expectation under a source model, not a guaranteed compressed size for every message. Distance bounds assume the specified code and error model. See [references](../references/README.md). Each topic is a starting point, not a completed literature review.
+
+## T-series curriculum / 科学知识体系
+
+| ID | Topic / 主题 | Prerequisites | Status |
+|---|---|---|---|
+| T001 | [Information, bits and entropy / 信息、比特与信息熵](T001-information-bits-entropy.md) | Basic probability, logarithms | Tutorial drafted |
+| T002 | [Shannon information theory and channel capacity / 香农信息论与信道容量](T002-shannon-channel-capacity.md) | T001 | Tutorial drafted |
+| T003 | Lossless compression / 无损压缩数学原理 | T001 | Planned |
+| T004 | Spatial visual information representation / 视觉信息空间表达 | T001, T002 | Planned |
+| T005 | QR encoding and decoding / 二维码编解码原理 | T004, T006, T007 | Planned |
+| T006 | Finite fields and polynomials / 有限域与多项式 | Basic algebra | Planned |
+| T007 | Reed–Solomon error correction / RS纠错原理 | T002, T006 | Planned |
+| T008 | Image sampling and optical resolution / 图像采样与光学分辨率 | T004 | Planned |
+| T009 | Projective geometry and rectification / 透视投影与几何校正 | Linear algebra, T004 | Planned |
+| T010 | Capacity and reliability optimization / 容量与可靠性优化 | T002, T004, T007–T009 | Planned |
+
+IDs are stable, not a strict reading order. Suggested sequence: T001, T002, T003, T004, T006, T007, T005, T008, T009, T010. Each tutorial includes definitions, assumptions, derivations, worked examples, project relevance, research questions and references. Drafted does not mean peer reviewed or experimentally validated. No programming language is required.
