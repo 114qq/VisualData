@@ -22,3 +22,25 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Build and IDE
+**/target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+# Python experiments
+__pycache__/
+.venv/
+.pytest_cache/
+# Local outputs
+/experiments/output/
+/datasets/raw/
+/benchmarks/output/
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.p12
