@@ -25,3 +25,7 @@ These bibliographic pointers are not a completed source audit.
 ## T003–T004 source audit (2026-12-12)
 
 Opened and inspected: [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951), [RFC 8878](https://www.rfc-editor.org/rfc/rfc8878), [RFC 7932](https://www.rfc-editor.org/rfc/rfc7932), [DENSO WAVE QR capacity](https://www.qrcode.com/en/about/version.html), [JAB Code repository](https://github.com/jabcode/jabcode). RFC update notices recorded in T003; full ISO standards and original Huffman/Ziv–Lempel papers not inspected (DOI access failed). See [T003](../foundations/T003-lossless-compression.md) and [T004](../foundations/T004-spatial-visual-information.md) for scope and limitations.
+
+## T006–T007 source audit (2026-12-12)
+
+Opened [RFC 5510](https://www.rfc-editor.org/rfc/rfc5510) (RS erasure-channel scheme), [NIST FIPS 197 landing page](https://csrc.nist.gov/pubs/fips/197/final) (AES publication metadata, not full PDF), and [Reed and Solomon 1960 publisher record](https://doi.org/10.1137/0108018) (full text access restricted). Textbook and Massey references are bibliographic pointers only. See [T006](../foundations/T006-finite-fields-polynomials.md) and [T007](../foundations/T007-reed-solomon.md) for independent derivations and limitations.
