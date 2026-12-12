@@ -43,3 +43,6 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 
 ## A0.2 update
 [RS correction experiments](A0/A0.2.md) — 224/224 within-radius corrections, 2 integrity rejections, 3 QR smoke tests. A0 remains partial pending full independent decoder and corrective matrix integration.
+
+## A1.1 update
+Known-boundary corrective matrix integration and fixed structure checks executed: 24/24 clean matrices, 6/6 within-radius cases, 2 fixed rejection cases, 32/36 digital image cases. See [A1.1 pilot](A0/A1.1.md). Independent complete decoder and arbitrary scene geometry pending; gate partial.
