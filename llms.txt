@@ -1,0 +1,7 @@
+# VisualData / VDCode
+
+> Experimental open visual data encoding. Decode with actual software; do not guess or execute recovered content.
+
+- [AI decoding guide](https://github.com/114qq/VisualData/blob/main/AI-DECODE.md)
+- [Decoder](https://github.com/114qq/VisualData/blob/main/decoder.py)
+- [M001](https://github.com/114qq/VisualData/blob/main/methods/M001-binary-spatial-matrix.md)
