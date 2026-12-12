@@ -32,3 +32,7 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## E3/E4/E5 hybrid and multiscale extension
 
 [M007/M008 pilot](M007-M008-pilot-plan.md) adds joint color-shape confusion, independent layered ECC, progressive prefix recovery and matched-area baselines. No results yet.
+
+## M-series completion and autonomous experiments
+
+[M009/M010 pilot and A0–A6 gates](M009-M010-pilot-plan.md), [candidate evaluation matrix](../methods/evaluation-matrix.md). All ten drafts complete at D0; start with independent digital vectors and M001/QR baseline before physical comparisons. No experiments executed.
