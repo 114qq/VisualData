@@ -16,3 +16,7 @@ Proposed pilot: 10×10 cm total, pitch 0.3/0.5/0.7/1 mm, angles 0/30/60°, norma
 Manifest fields: study ID, trial ID, payload hash/length/license, encoder/decoder revision, layout and ECC parameters, physical area, printer/paper/scale, device/lens/exposure/distance/angle/light, raw image hash, processing, random seed, success, failure stage, symbol errors/erasures, latency, notes. Keep private or large raw files out of Git; publish reproducible manifests and permitted samples.
 
 Deliverables: theory → pseudocode → test vectors → reproducible implementation of choice → simulation → physical evidence → protocol decision. Record negative results. No experiments executed in this roadmap.
+
+## E3 initial pilot
+
+[M001/M002 pilot plan](M001-M002-pilot-plan.md) specifies mapping tests, simulation, physical capture and held-out validation. No results yet.
