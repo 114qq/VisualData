@@ -28,3 +28,7 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## E3 orientation and texture extension
 
 [M005/M006 pilot](M005-M006-pilot-plan.md) adds axial orientation and spatial frequency candidates, sampling and residual rotation sweeps. No results yet.
+
+## E3/E4/E5 hybrid and multiscale extension
+
+[M007/M008 pilot](M007-M008-pilot-plan.md) adds joint color-shape confusion, independent layered ECC, progressive prefix recovery and matched-area baselines. No results yet.
