@@ -37,3 +37,7 @@ Opened [DENSO WAVE capacity](https://www.qrcode.com/en/about/version.html), [Tho
 ## T009–T010 source audit (2026-12-12)
 
 Opened [OpenCV calibration documentation](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html), [Hartley–Zisserman book page](https://www.robots.ox.ac.uk/~vgg/hzbook/), [Boyd–Vandenberghe book page](https://web.stanford.edu/~boyd/cvxbook/) and [NIST confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm). RANSAC original DOI access failed; full textbook chapters and Deb book not inspected. See T009 and T010 for scope.
+
+## M001–M002 source audit (2026-12-12)
+
+Opened [DENSO QR capacity](https://www.qrcode.com/en/about/version.html), [PaperBack author page](https://www.ollydbg.de/Paperbak/) (scanner-oriented, author-reported performance, GPLv3; no code copied), [JAB Code repository](https://github.com/jabcode/jabcode) (color matrix and finder description). Retrieved [2006 multilevel barcode manuscript excerpt](https://cvml.unige.ch/publications/postscript/2006/TIFS-multilevel-2D-barcodes.pdf#page=10) showing print/scan example, and [2005 SPIE abstract mirror](https://www.academia.edu/112638456/Multilevel_2D_bar_codes_toward_high_capacity_storage_modules_for_multimedia_security_and_management), DOI 10.1117/12.586274. Full papers, standards, patents and implementation licenses beyond PaperBack author statement not audited. No novelty or freedom-to-operate claim.
