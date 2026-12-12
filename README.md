@@ -1,5 +1,9 @@
 # VisualData
 
+**VDCode (Visual Data Code) — Make images carry information.**
+
+VDCode is the name of our experimental visual encoding family. [Naming announcement](ANNOUNCEMENT.md).
+
 **Open research on visual information encoding and transmission**
 
 [中文文档](README.zh-CN.md)
