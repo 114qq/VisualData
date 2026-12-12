@@ -36,3 +36,7 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## M-series completion and autonomous experiments
 
 [M009/M010 pilot and A0–A6 gates](M009-M010-pilot-plan.md), [candidate evaluation matrix](../methods/evaluation-matrix.md). All ten drafts complete at D0; start with independent digital vectors and M001/QR baseline before physical comparisons. No experiments executed.
+
+## A0.1 actual digital computation
+
+[A0 specification](A0/README.md), [digest fixtures](A0/vectors.json), [run results](A0/results.md). 24 clean round trips and six negative tests passed; independent implementation, RS correction and QR baseline pending. A0 gate partial; earlier no-experiment statements describe prior stages. No physical tests.
