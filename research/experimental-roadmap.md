@@ -20,3 +20,7 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## E3 initial pilot
 
 [M001/M002 pilot plan](M001-M002-pilot-plan.md) specifies mapping tests, simulation, physical capture and held-out validation. No results yet.
+
+## E3 color and shape extension
+
+[M003/M004 pilot](M003-M004-pilot-plan.md) extends matched comparisons to C4/C8 and S4, with calibration and topology diagnostics. No results yet.
