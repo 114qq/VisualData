@@ -9,3 +9,7 @@ Preserve existing identifiers: R001 compression (#1); R002 QR capacity and R003 
 
 ## Metrics
 Original and compressed bytes separately, total physical area including quiet zones, net payload bytes/cm², exact byte recovery with sample count and confidence interval, symbol error rate, latency, device/software versions. Compare matched conditions and report failures. Separate theoretical upper bounds, simulated results and physical measurements.
+
+## Experimental roadmap
+
+See [staged experiments](experimental-roadmap.md) for gates and trial manifest; existing study IDs remain unchanged.
