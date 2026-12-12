@@ -25,7 +25,9 @@ Entropy is an expectation under a source model, not a guaranteed compressed size
 | T006 | [Finite fields and polynomials / 有限域与多项式](T006-finite-fields-polynomials.md) | Basic algebra | Tutorial drafted |
 | T007 | [Reed–Solomon error correction / RS纠错原理](T007-reed-solomon.md) | T002, T006 | Tutorial drafted |
 | T008 | [Image sampling and optical resolution / 图像采样与光学分辨率](T008-image-sampling-optical-resolution.md) | T004 | Tutorial drafted |
-| T009 | Projective geometry and rectification / 透视投影与几何校正 | Linear algebra, T004 | Planned |
-| T010 | Capacity and reliability optimization / 容量与可靠性优化 | T002, T004, T007–T009 | Planned |
+| T009 | [Projective geometry and rectification / 透视投影与几何校正](T009-projective-geometry-rectification.md) | Linear algebra, T004 | Tutorial drafted |
+| T010 | [Capacity and reliability optimization / 容量与可靠性优化](T010-capacity-reliability-optimization.md) | T002, T004, T007–T009 | Tutorial drafted |
 
 IDs are stable, not a strict reading order. Suggested sequence: T001, T002, T003, T004, T006, T007, T005, T008, T009, T010. Each tutorial includes definitions, assumptions, derivations, worked examples, project relevance, research questions and references. Drafted does not mean peer reviewed or experimentally validated. No programming language is required.
+
+All ten tutorial drafts are now present. Next: [integrated model](../models/end-to-end-visual-channel.md) and [experimental roadmap](../research/experimental-roadmap.md).
