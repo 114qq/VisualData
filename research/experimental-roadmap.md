@@ -24,3 +24,7 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## E3 color and shape extension
 
 [M003/M004 pilot](M003-M004-pilot-plan.md) extends matched comparisons to C4/C8 and S4, with calibration and topology diagnostics. No results yet.
+
+## E3 orientation and texture extension
+
+[M005/M006 pilot](M005-M006-pilot-plan.md) adds axial orientation and spatial frequency candidates, sampling and residual rotation sweeps. No results yet.
