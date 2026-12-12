@@ -1,5 +1,9 @@
 # VisualData
 
+**VD码（VDCode）——让图片成为信息的载体。**
+
+VD码是本项目实验性视觉编码体系的正式名称。[命名公告](ANNOUNCEMENT.md)。
+
 **视觉信息编码与传输开放研究项目**
 
 [English](README.md)
