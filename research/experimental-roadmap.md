@@ -49,3 +49,6 @@ Known-boundary corrective matrix integration and fixed structure checks executed
 
 ## A1.2 pilot
 [Scene geometry](A0/A1.2.md): 14/16 exact synthetic scene recoveries; blur failures retained. Partial gate; natural backgrounds, robust fitting and local calibration pending.
+
+## A1.3 pilot
+[Robust channel development](A0/A1.3.md): A12 6/8, revised A13 7/8, QR 7/8, initial A13 0/8. Partial; held-out, physical and matched-density experiments pending.
