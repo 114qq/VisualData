@@ -10,6 +10,10 @@ VDCode is the name of our experimental visual encoding family. [Naming announcem
 
 VisualData studies how complete digital payloads can be represented by visible patterns and recovered after printing, photography, screenshots or copying, without a central server. AI prompt sharing is the first application; arbitrary files and paper archives are longer-term applications.
 
+## Decode VDCode
+
+See the [AI decoding guide](AI-DECODE.md). Clone the repository, install `requirements-decoder.txt`, and run `python decoder.py image.png`. Generate a labeled card with `python make_vdcode.py prompt.txt card.png`. The new CLI and card generator are experimental; runtime acceptance tests are pending.
+
 ## Research question
 How much information can be recovered exactly per unit of physical area, under specified channel conditions and reliability constraints?
 
