@@ -33,3 +33,7 @@ Opened [RFC 5510](https://www.rfc-editor.org/rfc/rfc5510) (RS erasure-channel sc
 ## T005–T008 source audit (2026-12-12)
 
 Opened [DENSO WAVE capacity](https://www.qrcode.com/en/about/version.html), [Thonky tutorial index](https://www.thonky.com/qr-code-tutorial/), [Smith sampling theorem](https://www.dspguide.com/ch3/2.htm), and [Edmund Optics MTF](https://www.edmundoptics.com/knowledge-center/application-notes/optics/introduction-to-modulation-transfer-function/). Full ISO/IEC 18004 and ISO 12233 texts, individual Thonky subpages and Goodman textbook were not inspected. See [T005](../foundations/T005-qr-encoding-decoding.md) and [T008](../foundations/T008-image-sampling-optical-resolution.md). No conformance or physical measurement claim.
+
+## T009–T010 source audit (2026-12-12)
+
+Opened [OpenCV calibration documentation](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html), [Hartley–Zisserman book page](https://www.robots.ox.ac.uk/~vgg/hzbook/), [Boyd–Vandenberghe book page](https://web.stanford.edu/~boyd/cvxbook/) and [NIST confidence intervals](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm). RANSAC original DOI access failed; full textbook chapters and Deb book not inspected. See T009 and T010 for scope.
