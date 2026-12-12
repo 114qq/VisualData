@@ -11,3 +11,20 @@
 | Hybrid | Combined cues | Calibration and complexity |
 
 Baseline: standard tiled QR, with quiet zones and block identifiers. Compare candidates at equal total area, payload, device and channel conditions. Include locator and calibration overhead; report exact recovery and failures. Do not assume more states yield more usable capacity. Start with binary, then evaluate alternatives.
+
+## M-series / 候选方法体系
+
+| ID | Method | Status |
+|---|---|---|
+| M001 | [Binary spatial matrix / 二进制空间矩阵](M001-binary-spatial-matrix.md) | Candidate drafted |
+| M002 | [Multilevel grayscale / 多级灰度](M002-multilevel-grayscale.md) | Candidate drafted |
+| M003 | Multistate color / 多状态颜色 | Planned |
+| M004 | Geometric shape / 几何形状 | Planned |
+| M005 | Orientation / 方向旋转 | Planned |
+| M006 | Spatial texture / 空间纹理 | Planned |
+| M007 | Color-geometry hybrid / 颜色几何混合 | Planned |
+| M008 | Multiscale / 多尺度 | Planned |
+| M009 | Adaptive spatial ECC / 自适应纠错 | Planned |
+| M010 | Layered composite / 多层复合 | Planned |
+
+M009 and M010 can compose with other methods. IDs stable; no novelty or performance claim. [Shared pilot](../research/M001-M002-pilot-plan.md).
