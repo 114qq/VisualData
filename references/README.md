@@ -21,3 +21,7 @@ Record edition, source, access date, claims, limitations, license and patent que
 - Polyanskiy, Poor and Verdú, Channel Coding Rate in the Finite Blocklength Regime (2010), https://doi.org/10.1109/TIT.2010.2043769
 
 These bibliographic pointers are not a completed source audit.
+
+## T003–T004 source audit (2026-12-12)
+
+Opened and inspected: [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951), [RFC 8878](https://www.rfc-editor.org/rfc/rfc8878), [RFC 7932](https://www.rfc-editor.org/rfc/rfc7932), [DENSO WAVE QR capacity](https://www.qrcode.com/en/about/version.html), [JAB Code repository](https://github.com/jabcode/jabcode). RFC update notices recorded in T003; full ISO standards and original Huffman/Ziv–Lempel papers not inspected (DOI access failed). See [T003](../foundations/T003-lossless-compression.md) and [T004](../foundations/T004-spatial-visual-information.md) for scope and limitations.
