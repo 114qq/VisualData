@@ -46,3 +46,6 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 
 ## A1.1 update
 Known-boundary corrective matrix integration and fixed structure checks executed: 24/24 clean matrices, 6/6 within-radius cases, 2 fixed rejection cases, 32/36 digital image cases. See [A1.1 pilot](A0/A1.1.md). Independent complete decoder and arbitrary scene geometry pending; gate partial.
+
+## A1.2 pilot
+[Scene geometry](A0/A1.2.md): 14/16 exact synthetic scene recoveries; blur failures retained. Partial gate; natural backgrounds, robust fitting and local calibration pending.
