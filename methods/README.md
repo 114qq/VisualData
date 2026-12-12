@@ -18,8 +18,8 @@ Baseline: standard tiled QR, with quiet zones and block identifiers. Compare can
 |---|---|---|
 | M001 | [Binary spatial matrix / 二进制空间矩阵](M001-binary-spatial-matrix.md) | Candidate drafted |
 | M002 | [Multilevel grayscale / 多级灰度](M002-multilevel-grayscale.md) | Candidate drafted |
-| M003 | Multistate color / 多状态颜色 | Planned |
-| M004 | Geometric shape / 几何形状 | Planned |
+| M003 | [Multistate color / 多状态颜色](M003-multistate-color.md) | Candidate drafted |
+| M004 | [Geometric shape / 几何形状](M004-geometric-shape.md) | Candidate drafted |
 | M005 | Orientation / 方向旋转 | Planned |
 | M006 | Spatial texture / 空间纹理 | Planned |
 | M007 | Color-geometry hybrid / 颜色几何混合 | Planned |
@@ -28,3 +28,5 @@ Baseline: standard tiled QR, with quiet zones and block identifiers. Compare can
 | M010 | Layered composite / 多层复合 | Planned |
 
 M009 and M010 can compose with other methods. IDs stable; no novelty or performance claim. [Shared pilot](../research/M001-M002-pilot-plan.md).
+
+[Color and shape pilot](../research/M003-M004-pilot-plan.md). H0 method IDs 3/4 are proposed extensions; legacy readers reject unknown IDs.
