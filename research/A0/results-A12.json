@@ -1,0 +1,98 @@
+[
+  {
+    "profile": 1,
+    "case": "clean",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "rot17",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "rot43",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "rot117",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "perspective",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "light",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "blur",
+    "exact": false,
+    "candidates": 4
+  },
+  {
+    "profile": 1,
+    "case": "combined",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "clean",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "rot17",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "rot43",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "rot117",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "perspective",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "light",
+    "exact": true,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "blur",
+    "exact": false,
+    "candidates": 4
+  },
+  {
+    "profile": 3,
+    "case": "combined",
+    "exact": true,
+    "candidates": 4
+  }
+]
