@@ -1,0 +1,49 @@
+{
+  "utf8_bytes": 736,
+  "unicode_characters": 252,
+  "utf16_bytes": 504,
+  "sha256": "e3d7cbbc7493a805acaab505370fbeb9a428c29691bbc6b6420ebf32e63f9c77",
+  "dictionary_entries": 162,
+  "records": [
+    {
+      "method": "HEX4",
+      "characters": 1008,
+      "rows": 16,
+      "width": 1100,
+      "height": 712,
+      "pixels": 783200,
+      "exact": true,
+      "png_sha256": "6412df4fc7da752ffacf1dba5f32c6d86bb1c5d4886f85c09ef11edd68a4f0f9"
+    },
+    {
+      "method": "BASE32",
+      "characters": 808,
+      "rows": 13,
+      "width": 1100,
+      "height": 616,
+      "pixels": 677600,
+      "exact": true,
+      "png_sha256": "e84763b17de8f69d8a3617247f9627a5cee83672949498189b1e1a32da69b831"
+    },
+    {
+      "method": "BASE64",
+      "characters": 672,
+      "rows": 11,
+      "width": 1100,
+      "height": 552,
+      "pixels": 607200,
+      "exact": true,
+      "png_sha256": "0e8bf7c495f9395ad3a734d16856c594a23909af65e356c784950abd0e79e83a"
+    },
+    {
+      "method": "DICT",
+      "characters": 1153,
+      "rows": 19,
+      "width": 1100,
+      "height": 872,
+      "pixels": 959200,
+      "exact": true,
+      "png_sha256": "9d4fe084878eaf05b0cf379008942e5b4c882780f4d51c9b1ca32b4c20d582a2"
+    }
+  ]
+}
