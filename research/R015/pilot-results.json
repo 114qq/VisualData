@@ -1,0 +1,19 @@
+{
+  "status": "local binary-layer verification only",
+  "size": [
+    1360,
+    2400
+  ],
+  "binary_card_crop": [
+    0,
+    0,
+    1360,
+    1700
+  ],
+  "bytes": 736,
+  "sha256": "e3d7cbbc7493a805acaab505370fbeb9a428c29691bbc6b6420ebf32e63f9c77",
+  "exact": true,
+  "external_ai_tested": false,
+  "font": "NotoSansCJK-Regular.ttc index 2",
+  "limitations": "Visible text wraps; no OCR or layer consistency test. Full hybrid image not supported by existing CLI without crop. Local PNG not uploaded."
+}
