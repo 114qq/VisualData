@@ -40,3 +40,6 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 ## A0.1 actual digital computation
 
 [A0 specification](A0/README.md), [digest fixtures](A0/vectors.json), [run results](A0/results.md). 24 clean round trips and six negative tests passed; independent implementation, RS correction and QR baseline pending. A0 gate partial; earlier no-experiment statements describe prior stages. No physical tests.
+
+## A0.2 update
+[RS correction experiments](A0/A0.2.md) — 224/224 within-radius corrections, 2 integrity rejections, 3 QR smoke tests. A0 remains partial pending full independent decoder and corrective matrix integration.
