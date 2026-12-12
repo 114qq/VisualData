@@ -19,8 +19,8 @@ Entropy is an expectation under a source model, not a guaranteed compressed size
 |---|---|---|---|
 | T001 | [Information, bits and entropy / 信息、比特与信息熵](T001-information-bits-entropy.md) | Basic probability, logarithms | Tutorial drafted |
 | T002 | [Shannon information theory and channel capacity / 香农信息论与信道容量](T002-shannon-channel-capacity.md) | T001 | Tutorial drafted |
-| T003 | Lossless compression / 无损压缩数学原理 | T001 | Planned |
-| T004 | Spatial visual information representation / 视觉信息空间表达 | T001, T002 | Planned |
+| T003 | [Lossless compression / 无损压缩数学原理](T003-lossless-compression.md) | T001 | Tutorial drafted |
+| T004 | [Spatial visual information representation / 视觉信息空间表达](T004-spatial-visual-information.md) | T001, T002 | Tutorial drafted |
 | T005 | QR encoding and decoding / 二维码编解码原理 | T004, T006, T007 | Planned |
 | T006 | Finite fields and polynomials / 有限域与多项式 | Basic algebra | Planned |
 | T007 | Reed–Solomon error correction / RS纠错原理 | T002, T006 | Planned |
