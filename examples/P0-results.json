@@ -1,0 +1,16 @@
+{
+  "roundtrips": 12,
+  "blank_rejected": 1,
+  "payload_bytes": 736,
+  "payload_sha256": "e3d7cbbc7493a805acaab505370fbeb9a428c29691bbc6b6420ebf32e63f9c77",
+  "matrix_sha256": "d7e2f40cdff04b56cd3e7e5be39a083f736351337228fd1086eaa0eb88416e09",
+  "local_png_sha256": "f57386283655dfc645a8fd2d2e8b6632222792ea82f5742333998650f990d4b9",
+  "dimensions": [
+    1360,
+    1700
+  ],
+  "opencv": "4.13.0",
+  "numpy": "2.3.5",
+  "pillow": "12.3.0",
+  "provenance": "Local transcription of fetched CLI files using existing local A1.1 reference modules; not a fresh checkout or CI run."
+}
