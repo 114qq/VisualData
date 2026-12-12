@@ -10,3 +10,7 @@ A simplified planar model is y = Q(B(W_H(x)) + n), where W_H is projective warp,
 
 ## Optimization
 Maximize net payload bytes / total cm² subject to exact recovery probability ≥ p₀ under a declared channel distribution, plus cost and latency limits. Estimate recovery from repeated trials with confidence intervals; compare methods on matched conditions. Shannon capacity requires a specified channel model; the grid formula is not Shannon capacity.
+
+## Integrated model
+
+See [end-to-end visual channel](end-to-end-visual-channel.md) for the combined T001–T010 model.
