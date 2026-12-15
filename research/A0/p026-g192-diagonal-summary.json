@@ -1,0 +1,114 @@
+[
+  {
+    "y": 0,
+    "x": 0,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.542848866
+  },
+  {
+    "y": 1,
+    "x": 1,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.528027542
+  },
+  {
+    "y": 2,
+    "x": 2,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.536838656
+  },
+  {
+    "y": 3,
+    "x": 3,
+    "exact": false,
+    "attempts": 7,
+    "seconds": 0.774544723
+  },
+  {
+    "y": 4,
+    "x": 4,
+    "exact": false,
+    "attempts": 7,
+    "seconds": 0.726874015
+  },
+  {
+    "y": 5,
+    "x": 5,
+    "exact": false,
+    "attempts": 7,
+    "seconds": 0.942920919
+  },
+  {
+    "y": 6,
+    "x": 6,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.533648963
+  },
+  {
+    "y": 7,
+    "x": 7,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.523767373
+  },
+  {
+    "y": 8,
+    "x": 8,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.517105469
+  },
+  {
+    "y": 9,
+    "x": 9,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.548026167
+  },
+  {
+    "y": 10,
+    "x": 10,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.523204803
+  },
+  {
+    "y": 11,
+    "x": 11,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.550359134
+  },
+  {
+    "y": 12,
+    "x": 12,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.576443204
+  },
+  {
+    "y": 13,
+    "x": 13,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.541282222
+  },
+  {
+    "y": 14,
+    "x": 14,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.544664557
+  },
+  {
+    "y": 15,
+    "x": 15,
+    "exact": true,
+    "attempts": 1,
+    "seconds": 0.513561782
+  }
+]
