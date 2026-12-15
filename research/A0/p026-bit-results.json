@@ -1,0 +1,110 @@
+[
+  {
+    "g": 96,
+    "offset": 0,
+    "method": "symbol",
+    "errors": 0,
+    "hits": 0,
+    "feasible": 15,
+    "blocks": 15
+  },
+  {
+    "g": 96,
+    "offset": 0,
+    "method": "bit",
+    "errors": 0,
+    "hits": 0,
+    "feasible": 15,
+    "blocks": 15
+  },
+  {
+    "g": 96,
+    "offset": 3,
+    "method": "symbol",
+    "errors": 205,
+    "hits": 133,
+    "feasible": 13,
+    "blocks": 15
+  },
+  {
+    "g": 96,
+    "offset": 3,
+    "method": "bit",
+    "errors": 205,
+    "hits": 135,
+    "feasible": 14,
+    "blocks": 15
+  },
+  {
+    "g": 96,
+    "offset": 7,
+    "method": "symbol",
+    "errors": 38,
+    "hits": 38,
+    "feasible": 15,
+    "blocks": 15
+  },
+  {
+    "g": 96,
+    "offset": 7,
+    "method": "bit",
+    "errors": 38,
+    "hits": 38,
+    "feasible": 15,
+    "blocks": 15
+  },
+  {
+    "g": 192,
+    "offset": 0,
+    "method": "symbol",
+    "errors": 0,
+    "hits": 0,
+    "feasible": 75,
+    "blocks": 75
+  },
+  {
+    "g": 192,
+    "offset": 0,
+    "method": "bit",
+    "errors": 0,
+    "hits": 0,
+    "feasible": 75,
+    "blocks": 75
+  },
+  {
+    "g": 192,
+    "offset": 3,
+    "method": "symbol",
+    "errors": 893,
+    "hits": 521,
+    "feasible": 68,
+    "blocks": 75
+  },
+  {
+    "g": 192,
+    "offset": 3,
+    "method": "bit",
+    "errors": 893,
+    "hits": 571,
+    "feasible": 68,
+    "blocks": 75
+  },
+  {
+    "g": 192,
+    "offset": 7,
+    "method": "symbol",
+    "errors": 165,
+    "hits": 164,
+    "feasible": 75,
+    "blocks": 75
+  },
+  {
+    "g": 192,
+    "offset": 7,
+    "method": "bit",
+    "errors": 165,
+    "hits": 165,
+    "feasible": 75,
+    "blocks": 75
+  }
+]
