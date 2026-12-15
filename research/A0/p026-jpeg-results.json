@@ -1,0 +1,162 @@
+[
+  {
+    "palette": "RGB",
+    "seed": 33001,
+    "quality": 100,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33001,
+    "quality": 50,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33001,
+    "quality": 30,
+    "errors": 104,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33001,
+    "quality": 20,
+    "errors": 186,
+    "symbols": 6120,
+    "exact": false
+  },
+  {
+    "palette": "RGB",
+    "seed": 33001,
+    "quality": 10,
+    "errors": 178,
+    "symbols": 6120,
+    "exact": false
+  },
+  {
+    "palette": "RGB",
+    "seed": 33002,
+    "quality": 100,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33002,
+    "quality": 50,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33002,
+    "quality": 30,
+    "errors": 87,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "RGB",
+    "seed": 33002,
+    "quality": 20,
+    "errors": 200,
+    "symbols": 6120,
+    "exact": false
+  },
+  {
+    "palette": "RGB",
+    "seed": 33002,
+    "quality": 10,
+    "errors": 190,
+    "symbols": 6120,
+    "exact": false
+  },
+  {
+    "palette": "YCC",
+    "seed": 33001,
+    "quality": 100,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33001,
+    "quality": 50,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33001,
+    "quality": 30,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33001,
+    "quality": 20,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33001,
+    "quality": 10,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33002,
+    "quality": 100,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33002,
+    "quality": 50,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33002,
+    "quality": 30,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33002,
+    "quality": 20,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  },
+  {
+    "palette": "YCC",
+    "seed": 33002,
+    "quality": 10,
+    "errors": 0,
+    "symbols": 6120,
+    "exact": true
+  }
+]
