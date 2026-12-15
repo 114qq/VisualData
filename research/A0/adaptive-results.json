@@ -1,0 +1,82 @@
+[
+  {
+    "g": 96,
+    "sigma": 0,
+    "exact": true,
+    "chosen": [
+      0,
+      0
+    ],
+    "seconds": 0.083
+  },
+  {
+    "g": 96,
+    "sigma": 2.5,
+    "exact": true,
+    "chosen": [
+      2,
+      0.01
+    ],
+    "seconds": 0.202
+  },
+  {
+    "g": 96,
+    "sigma": 3.5,
+    "exact": true,
+    "chosen": [
+      3,
+      0.01
+    ],
+    "seconds": 0.095
+  },
+  {
+    "g": 96,
+    "sigma": 4,
+    "exact": true,
+    "chosen": [
+      4,
+      0.01
+    ],
+    "seconds": 0.209
+  },
+  {
+    "g": 192,
+    "sigma": 0,
+    "exact": true,
+    "chosen": [
+      0,
+      0
+    ],
+    "seconds": 0.162
+  },
+  {
+    "g": 192,
+    "sigma": 2.5,
+    "exact": true,
+    "chosen": [
+      2,
+      0.01
+    ],
+    "seconds": 1.583
+  },
+  {
+    "g": 192,
+    "sigma": 3.5,
+    "exact": true,
+    "chosen": [
+      3,
+      0.01
+    ],
+    "seconds": 0.566
+  },
+  {
+    "g": 192,
+    "sigma": 4,
+    "exact": true,
+    "chosen": [
+      4,
+      0.01
+    ],
+    "seconds": 1.297
+  }
+]
