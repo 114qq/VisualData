@@ -1,0 +1,100 @@
+[
+  {
+    "g": 96,
+    "case": "clean",
+    "accepted": true,
+    "exact": true,
+    "chosen": 0
+  },
+  {
+    "g": 96,
+    "case": "jpeg50",
+    "accepted": true,
+    "exact": true,
+    "chosen": 0
+  },
+  {
+    "g": 96,
+    "case": "jpeg20",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 96,
+    "case": "shift",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 96,
+    "case": "blur_noise",
+    "accepted": true,
+    "exact": true,
+    "chosen": 3
+  },
+  {
+    "g": 96,
+    "case": "combined",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 96,
+    "case": "blank",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "clean",
+    "accepted": true,
+    "exact": true,
+    "chosen": 0
+  },
+  {
+    "g": 192,
+    "case": "jpeg50",
+    "accepted": true,
+    "exact": true,
+    "chosen": 0
+  },
+  {
+    "g": 192,
+    "case": "jpeg20",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "shift",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "blur_noise",
+    "accepted": true,
+    "exact": true,
+    "chosen": 3
+  },
+  {
+    "g": 192,
+    "case": "combined",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "blank",
+    "accepted": false,
+    "exact": false,
+    "chosen": null
+  }
+]
