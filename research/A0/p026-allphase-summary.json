@@ -1,0 +1,42 @@
+{
+  "g": 96,
+  "seed": 46097,
+  "images": 256,
+  "baseline_exact": 230,
+  "auto_exact": 250,
+  "both_exact": 229,
+  "auto_only": 21,
+  "baseline_only": 1,
+  "both_failed": 5,
+  "auto_wrong_acceptance": 0,
+  "successful_attempts": {
+    "1": 249,
+    "6": 1
+  },
+  "auto_failed_phases": [
+    [
+      2,
+      15
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      15
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      11,
+      13
+    ]
+  ]
+}
