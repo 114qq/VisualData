@@ -1,0 +1,138 @@
+[
+  {
+    "g": 96,
+    "case": "clean",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      false
+    ]
+  },
+  {
+    "g": 96,
+    "case": "jpeg50",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      false
+    ]
+  },
+  {
+    "g": 96,
+    "case": "jpeg20",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  },
+  {
+    "g": 96,
+    "case": "shift",
+    "baseline": false,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      true
+    ]
+  },
+  {
+    "g": 96,
+    "case": "blur_noise",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      3,
+      false
+    ]
+  },
+  {
+    "g": 96,
+    "case": "combined",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  },
+  {
+    "g": 96,
+    "case": "blank",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "clean",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      false
+    ]
+  },
+  {
+    "g": 192,
+    "case": "jpeg50",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      false
+    ]
+  },
+  {
+    "g": 192,
+    "case": "jpeg20",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "shift",
+    "baseline": false,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      0,
+      true
+    ]
+  },
+  {
+    "g": 192,
+    "case": "blur_noise",
+    "baseline": true,
+    "exact": true,
+    "accepted": true,
+    "chosen": [
+      3,
+      false
+    ]
+  },
+  {
+    "g": 192,
+    "case": "combined",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  },
+  {
+    "g": 192,
+    "case": "blank",
+    "baseline": false,
+    "exact": false,
+    "accepted": false,
+    "chosen": null
+  }
+]
