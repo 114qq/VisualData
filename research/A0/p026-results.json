@@ -1,0 +1,90 @@
+[
+  {
+    "g": 96,
+    "bytes": 3313,
+    "sigma": 0,
+    "direct": true,
+    "exact": true,
+    "chosen": [
+      0,
+      0
+    ]
+  },
+  {
+    "g": 96,
+    "bytes": 3313,
+    "sigma": 2.5,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      2,
+      0.01
+    ]
+  },
+  {
+    "g": 96,
+    "bytes": 3313,
+    "sigma": 3.5,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      3,
+      0.01
+    ]
+  },
+  {
+    "g": 96,
+    "bytes": 3313,
+    "sigma": 4,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      4,
+      0.01
+    ]
+  },
+  {
+    "g": 192,
+    "bytes": 16693,
+    "sigma": 0,
+    "direct": true,
+    "exact": true,
+    "chosen": [
+      0,
+      0
+    ]
+  },
+  {
+    "g": 192,
+    "bytes": 16693,
+    "sigma": 2.5,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      2,
+      0.01
+    ]
+  },
+  {
+    "g": 192,
+    "bytes": 16693,
+    "sigma": 3.5,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      3,
+      0.01
+    ]
+  },
+  {
+    "g": 192,
+    "bytes": 16693,
+    "sigma": 4,
+    "direct": false,
+    "exact": true,
+    "chosen": [
+      4,
+      0.01
+    ]
+  }
+]
