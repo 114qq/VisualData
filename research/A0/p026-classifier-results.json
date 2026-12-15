@@ -1,0 +1,110 @@
+[
+  {
+    "g": 96,
+    "offset": 0,
+    "method": "euclidean",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  },
+  {
+    "g": 96,
+    "offset": 0,
+    "method": "mahalanobis",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  },
+  {
+    "g": 192,
+    "offset": 0,
+    "method": "euclidean",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  },
+  {
+    "g": 192,
+    "offset": 0,
+    "method": "mahalanobis",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  },
+  {
+    "g": 96,
+    "offset": 3,
+    "method": "euclidean",
+    "symbol_errors": 171,
+    "byte_errors": 172,
+    "max_block_errors": 24,
+    "payload_exact": false
+  },
+  {
+    "g": 96,
+    "offset": 3,
+    "method": "mahalanobis",
+    "symbol_errors": 129,
+    "byte_errors": 128,
+    "max_block_errors": 21,
+    "payload_exact": false
+  },
+  {
+    "g": 192,
+    "offset": 3,
+    "method": "euclidean",
+    "symbol_errors": 919,
+    "byte_errors": 921,
+    "max_block_errors": 19,
+    "payload_exact": false
+  },
+  {
+    "g": 192,
+    "offset": 3,
+    "method": "mahalanobis",
+    "symbol_errors": 654,
+    "byte_errors": 649,
+    "max_block_errors": 17,
+    "payload_exact": false
+  },
+  {
+    "g": 96,
+    "offset": 7,
+    "method": "euclidean",
+    "symbol_errors": 39,
+    "byte_errors": 40,
+    "max_block_errors": 5,
+    "payload_exact": true
+  },
+  {
+    "g": 96,
+    "offset": 7,
+    "method": "mahalanobis",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  },
+  {
+    "g": 192,
+    "offset": 7,
+    "method": "euclidean",
+    "symbol_errors": 181,
+    "byte_errors": 197,
+    "max_block_errors": 9,
+    "payload_exact": true
+  },
+  {
+    "g": 192,
+    "offset": 7,
+    "method": "mahalanobis",
+    "symbol_errors": 0,
+    "byte_errors": 0,
+    "max_block_errors": 0,
+    "payload_exact": true
+  }
+]
