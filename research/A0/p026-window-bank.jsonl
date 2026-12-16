@@ -1,0 +1,8 @@
+{"q": 14, "sub": 420, "y": 4, "x": 13, "base": false, "single": false, "multi": false, "wrong": false, "window": 8, "attempts": 9, "seconds": 1.947}
+{"q": 14, "sub": 420, "y": 10, "x": 7, "base": false, "single": false, "multi": false, "wrong": false, "window": 8, "attempts": 9, "seconds": 2.035}
+{"q": 14, "sub": 444, "y": 4, "x": 13, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.942}
+{"q": 14, "sub": 444, "y": 10, "x": 7, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.876}
+{"q": 30, "sub": 420, "y": 4, "x": 13, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.932}
+{"q": 30, "sub": 420, "y": 10, "x": 7, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.85}
+{"q": 30, "sub": 444, "y": 4, "x": 13, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.886}
+{"q": 30, "sub": 444, "y": 10, "x": 7, "base": true, "single": true, "multi": true, "wrong": false, "window": 4, "attempts": 1, "seconds": 0.816}
