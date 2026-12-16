@@ -1,0 +1,16 @@
+{"i":48,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.118189,0.405624,1.023096]}
+{"i":49,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.118898,0.386046,1.027099]}
+{"i":50,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.132355,0.411208,1.161927]}
+{"i":51,"base":false,"auto":false,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.053826,0.820804,1.151556]}
+{"i":52,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.150228,0.454235,1.097636]}
+{"i":53,"base":false,"auto":false,"adaptive":false,"wrong":false,"missing":1,"erasures":49,"chase":546,"stage":12,"hash_attempts":12,"seconds":[0.040625,0.472894,1.806008]}
+{"i":54,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.133008,0.418216,1.083546]}
+{"i":55,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.120844,0.392379,1.075533]}
+{"i":56,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.141453,0.462347,1.144693]}
+{"i":57,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.120778,0.396186,1.041158]}
+{"i":58,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.155882,0.436514,1.097165]}
+{"i":59,"base":false,"auto":false,"adaptive":true,"wrong":false,"missing":1,"erasures":49,"chase":70,"stage":4,"hash_attempts":11,"seconds":[0.034465,0.822156,1.317299]}
+{"i":60,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.131487,0.401709,1.072073]}
+{"i":61,"base":false,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.034739,0.425523,1.136039]}
+{"i":62,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.128109,0.398447,1.064908]}
+{"i":63,"base":true,"auto":true,"adaptive":true,"wrong":false,"missing":0,"erasures":0,"chase":0,"stage":0,"hash_attempts":1,"seconds":[0.114936,0.386808,1.025012]}
