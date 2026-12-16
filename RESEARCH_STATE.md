@@ -15,3 +15,6 @@ The original user-approved task numbering is canonical. P02.6.4.23.8 AdaptiveCha
 
 ## Canonical P02.6.4.23.9 — batch 16:32
 Actual local command OPENBLAS_NUM_THREADS=1 python sweep70193.py 16 32, exit 0. 16 cases: nominal12, AutoPhase15, AdaptiveChase16, wrong0. Index30 (1,14) recovered after 49 erasure attempts, no Chase flips. JSONL transcribed from observed output. Cumulative reported 32/256: nominal28, auto31, adaptive32. Next index32. Frozen parameters, known crop/grid, no clean-checkout reproduction. No new sibling task.
+
+## Canonical P02.6.4.23.9 — batch 32:48
+Executed local OPENBLAS_NUM_THREADS=1 python sweep70193.py 32 48, exit 0. 16 cases: nominal12, AutoPhase15, AdaptiveChase16, wrong0. Index47 (2,15) recovered with 98 erasure attempts, no Chase flips. JSONL transcribed from actual tool output. Cumulative reported 48/256: nominal40, auto46, adaptive48. Next index48. Frozen parameters, known crop/grid, no clean-checkout reproduction. No new sibling task.
