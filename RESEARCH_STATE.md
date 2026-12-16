@@ -24,3 +24,6 @@ Actual local command OPENBLAS_NUM_THREADS=1 python sweep70193.py 48 64, exit 0. 
 
 ## Canonical P02.6.4.23.9 — batch 64:80
 Actual local command OPENBLAS_NUM_THREADS=1 python sweep70193.py 64 80, exit 0. Nominal14/16, AutoPhase16/16, AdaptiveChase16/16, wrong0. Nominal failures indices68 and76. No extra erasures or Chase. JSONL transcribed from observed output. Local cumulative 80 records: nominal66, auto75, adaptive79, wrong0, erasures245, chase616. Next index80. Frozen parameters, known crop/grid, no independent checkout reproduction. No new sibling task.
+
+## Canonical P02.6.4.23.9 — batch 80:128
+Actual local OPENBLAS_NUM_THREADS=1 python sweep70193.py 80 128 timed out after 16 complete rows; resumed 96 112 and 112 128, both exit0. 48 unique rows: nominal36, auto40, adaptive47, wrong0, erasures441, chase1848. Index85 failed. Local raw SHA256 f5cb0da2be3506de920df2b75b188757b27d0d0eed11edc3925bc52d6e390d82. Repository JSONL transcribed from actual tool output; serialization may differ. Recounted all local 128 unique rows: nominal102, auto115, adaptive126, wrong0, erasures686, chase2464. Next index128. Frozen parameters, known crop/grid, no independent checkout reproduction. No new sibling task.
