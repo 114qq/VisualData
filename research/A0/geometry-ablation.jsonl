@@ -1,0 +1,12 @@
+{"width": 480, "mode": "A", "status": "VERIFIED", "exact": true, "contours": 246, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.4163}
+{"width": 480, "mode": "B", "status": "VERIFIED", "exact": true, "contours": 246, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.2631}
+{"width": 480, "mode": "C", "status": "VERIFIED", "exact": true, "contours": 246, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.172}
+{"width": 480, "mode": "D", "status": "VERIFIED", "exact": true, "contours": 246, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.1585}
+{"width": 360, "mode": "A", "status": "NOT_FOUND", "exact": false, "contours": 247, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 1, "edge_reject": 0, "warps": 0, "seconds": 0.003}
+{"width": 360, "mode": "B", "status": "NOT_FOUND", "exact": false, "contours": 247, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 1, "warps": 0, "seconds": 0.0026}
+{"width": 360, "mode": "C", "status": "NOT_FOUND", "exact": false, "contours": 247, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 1, "edge_reject": 0, "warps": 0, "seconds": 0.0025}
+{"width": 360, "mode": "D", "status": "VERIFIED", "exact": true, "contours": 247, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.1629}
+{"width": 240, "mode": "A", "status": "NOT_FOUND", "exact": false, "contours": 248, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 1, "edge_reject": 0, "warps": 0, "seconds": 0.0033}
+{"width": 240, "mode": "B", "status": "NOT_FOUND", "exact": false, "contours": 248, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 1, "warps": 0, "seconds": 0.0032}
+{"width": 240, "mode": "C", "status": "NOT_FOUND", "exact": false, "contours": 248, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 1, "edge_reject": 0, "warps": 0, "seconds": 0.0026}
+{"width": 240, "mode": "D", "status": "VERIFIED", "exact": true, "contours": 248, "markers": 4, "groups": 1, "convex_reject": 0, "area_reject": 0, "edge_reject": 0, "warps": 4, "seconds": 0.1667}
