@@ -58,3 +58,15 @@ Actual container execution OPENBLAS_NUM_THREADS=1 python window_bank.py > window
 ## P02.6.5 active
 # P02.6.5 Unified decoder — aligned prototype
 Executed locally: OPENBLAS_NUM_THREADS=1 python test_unified.py | tee unified-results.json. Actual tool output contains 13 passing assertions (10 exact recovery, 3 rejection). Binary profiles 1/3 G64, C32 RGB/YCC G96; empty, 10 and 3072-byte payloads, rotations 90/180, blank and two erased headers. H0 majority, CRC, version/method/grid/length validation, RS and SHA/padding. Enumerates four rotations and both experimental C32 palettes, rejects distinct verified payloads. Input uint8 RGB aligned square at exactly 8 pixels/module, <=1600px. No file ingestion, arbitrary localization, fixed marker verification, trained bank or strict time budget. Not a stable protocol. Source transcribed from actual local run, repository version not independently executed. c32 dependency not yet synchronized under that name; verify/check existing repository copies not audited for equivalence. Next: dependency bundle, clean execution, geometry and adversarial header tests. Historical execution provenance remains subject to audit.
+
+# P02.6.5 reproducibility checkpoint
+Current-turn observed execution: python test_unified.py in /mnt/data/resume, then copy unified.py, test_unified.py, c32.py, check.py, verify.py to separate /mnt/data/vd-repro and run python -I -c 'import sys;sys.path.insert(0,".");import test_unified' > results.json. Both runs returned 13 passing assertions. Existing installed NumPy 2.3.5, OpenCV 4.13.0; no fresh dependency installation or independent checkout.
+Local archive VDCode-unified-repro.zip contains five sources, requirements.txt and results.json. SHA256:
+df480a32c7dcb4126a346a5035b0dbd86731c2ecab409fba780ac9b5b4a7096e  c32.py
+708d6f07137c83d178f272b73e04b5344888cb647290bed4f1031bb9a169afe6  check.py
+d5cec1631e91d38880a74e1fed3ac1f5e1e3bc5e4750b9f9d7e6cd23cecd4481  test_unified.py
+18409fca2bff649c475dfa7a66ce65b042be08bea51b514d62d161b43776ebcd  unified.py
+4e067fbfd35e52aca9e2bb1e993413f6305c75a4c2d7b9999611506731c46a85  verify.py
+2f23046aca5c7918d4d247de97dcff6352836005af879fa0f94fd94f38ce372d  requirements.txt
+662462381dd3425cb2b316e161d90208168c7adba731dd7818cc1541224054bd  results.json
+This verifies local isolated-directory repeatability only. Archive is not uploaded to GitHub; repository source equivalence remains unaudited. Next: synchronize exact dependencies and geometry/marker tests. No new canonical task.
