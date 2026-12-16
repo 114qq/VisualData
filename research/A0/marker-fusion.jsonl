@@ -1,0 +1,6 @@
+{"case": "clean", "status": "exact", "expected": "exact"}
+{"case": "blank", "status": "reject", "expected": "reject"}
+{"case": "noise", "status": "reject", "expected": "reject"}
+{"case": "missing-marker", "status": "reject", "expected": "exact"}
+{"case": "large-distractor", "status": "exact", "expected": "exact"}
+{"case": "fake-markers", "status": "reject", "expected": "reject"}
