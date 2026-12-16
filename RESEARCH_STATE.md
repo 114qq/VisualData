@@ -9,3 +9,6 @@ Direct clone blocked by DNS (exit128). No new decoder runs. Added requirements-v
 
 ## Fresh sweep checkpoint
 P02.6.4.23.11 seed70193 indices0:16 executed locally, all three methods16/16, wrong0. See research/P02.6-sweep70193.md. Next indices16:256, frozen parameters. Repository runner adapted but not executed from checkout. AutoPhase uses six learned models only. No independent reproduction.
+
+## Canonical roadmap correction / 主路线编号恢复
+The original user-approved task numbering is canonical. P02.6.4.23.8 AdaptiveChase optimization is preliminary complete. P02.6.4.23.9 independent payload full-phase validation includes the 48-case pilot, repeatability audit (historical label .23.10), and seed70193 sweep (historical label .23.11, reported 16/256). Preserve historical reports and aliases; do not renumber their files. Next main tasks in order: P02.6.4.24 unknown JPEG channel adaptation; P02.6.5 unified automatic decoder; P02.7 C64; P02.8 C128/C256; P03 physical print/photo. Multi-AI collaboration and reproducibility are cross-cutting infrastructure, not replacement main tasks. Do not add sibling research tasks without owner approval; use subtasks and bounded experiments. Historical numerical claims remain subject to evidence audit. No new experiment in this correction.
