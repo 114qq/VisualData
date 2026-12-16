@@ -6,3 +6,6 @@ P02.6.4.23.10 local repeatability completed: 48/48 rerun, all non-timing fields 
 
 ## Checkout checkpoint
 Direct clone blocked by DNS (exit128). No new decoder runs. Added requirements-validation.txt and compare_validation.py; see research/P02.6-clean-checkout-plan.md. Next run clean checkout in network-enabled environment, then fresh seed70193 all256 phases with nominal/AutoPhase/AdaptiveChase paired comparison. Proposed, not measured. Do not change frozen parameters.
+
+## Fresh sweep checkpoint
+P02.6.4.23.11 seed70193 indices0:16 executed locally, all three methods16/16, wrong0. See research/P02.6-sweep70193.md. Next indices16:256, frozen parameters. Repository runner adapted but not executed from checkout. AutoPhase uses six learned models only. No independent reproduction.
