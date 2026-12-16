@@ -31,3 +31,6 @@ Principles → models → methods → algorithms → experiments → specificati
 Experimental research, not a stable standard. Capacity and recovery targets are unverified. General multimodal AI cannot be assumed to decode arbitrary visual codes; a compatible decoder may be required. Start with a standard tiled QR baseline, not an assumption that a new symbol is superior.
 
 License: Apache-2.0. See [contributing](CONTRIBUTING.md).
+
+## Multi-AI research collaboration
+Start with [AGENTS.md](AGENTS.md), [research state](RESEARCH_STATE.md) and [collaboration protocol](collaboration/PROTOCOL.md). Research is provider-neutral; use evidence-backed handoffs and independent reproduction.
