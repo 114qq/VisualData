@@ -1,0 +1,12 @@
+{"q": 10, "sub": 420, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [10, 420, 0], "seconds": 0.865}
+{"q": 10, "sub": 420, "y": 5, "base": false, "bank": false, "wrong": false, "attempts": 3, "selected": [10, 444, 5], "seconds": 0.694}
+{"q": 10, "sub": 444, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [10, 444, 0], "seconds": 0.862}
+{"q": 10, "sub": 444, "y": 5, "base": false, "bank": true, "wrong": false, "attempts": 2, "selected": [20, 420, 5], "seconds": 0.843}
+{"q": 20, "sub": 420, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [20, 420, 0], "seconds": 0.864}
+{"q": 20, "sub": 420, "y": 5, "base": false, "bank": false, "wrong": false, "attempts": 3, "selected": [10, 444, 5], "seconds": 0.835}
+{"q": 20, "sub": 444, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [20, 444, 0], "seconds": 0.834}
+{"q": 20, "sub": 444, "y": 5, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [20, 444, 5], "seconds": 0.819}
+{"q": 50, "sub": 420, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [50, 420, 0], "seconds": 0.818}
+{"q": 50, "sub": 420, "y": 5, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [50, 420, 5], "seconds": 0.836}
+{"q": 50, "sub": 444, "y": 0, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [50, 444, 0], "seconds": 0.859}
+{"q": 50, "sub": 444, "y": 5, "base": true, "bank": true, "wrong": false, "attempts": 1, "selected": [50, 444, 5], "seconds": 0.822}
