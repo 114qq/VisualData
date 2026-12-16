@@ -1,0 +1,5 @@
+{"distractors": 0, "base": "exact", "base_seconds": 0.215, "fusion": "exact", "fusion_seconds": 0.163}
+{"distractors": 1, "base": "reject", "base_seconds": 0.159, "fusion": "exact", "fusion_seconds": 0.301}
+{"distractors": 2, "base": "reject", "base_seconds": 0.144, "fusion": "exact", "fusion_seconds": 1.067}
+{"distractors": 3, "base": "reject", "base_seconds": 0.155, "fusion": "reject", "fusion_seconds": 1.331}
+{"case": "two-codes", "status": "accepted", "payload": "7365636f6e64207061796c6f6164"}
