@@ -30,3 +30,6 @@ VD码是本项目实验性视觉编码体系的正式名称。[命名公告](ANN
 当前为实验阶段，容量与恢复率尚未验证。通用 AI 不保证直接解码，必要时使用兼容解码器。先以标准二维码分块建立对照基准。
 
 许可证：Apache-2.0。
+
+## 多AI科研协作 / Multi-AI collaboration
+[AI统一入口](AGENTS.md) · [科研接力状态](RESEARCH_STATE.md) · [协作协议](collaboration/PROTOCOL.md)。研究不绑定AI供应商；实验必须保留可复现证据，历史报告不等于独立复现。
