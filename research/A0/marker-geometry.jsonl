@@ -1,0 +1,9 @@
+{"mode": "binary", "angle": 0, "warp": 0, "status": "exact"}
+{"mode": "binary", "angle": 17, "warp": 0, "status": "exact"}
+{"mode": "binary", "angle": 23, "warp": 25, "status": "exact"}
+{"mode": "rgb", "angle": 0, "warp": 0, "status": "exact"}
+{"mode": "rgb", "angle": 17, "warp": 0, "status": "exact"}
+{"mode": "rgb", "angle": 23, "warp": 25, "status": "exact"}
+{"mode": "ycc", "angle": 0, "warp": 0, "status": "exact"}
+{"mode": "ycc", "angle": 17, "warp": 0, "status": "exact"}
+{"mode": "ycc", "angle": 23, "warp": 25, "status": "exact"}
