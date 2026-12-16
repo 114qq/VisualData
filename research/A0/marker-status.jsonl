@@ -1,0 +1,7 @@
+{"case": "0", "status": "VERIFIED", "expected": "VERIFIED", "pass_": true}
+{"case": "1", "status": "VERIFIED", "expected": "VERIFIED", "pass_": true}
+{"case": "2", "status": "VERIFIED", "expected": "VERIFIED", "pass_": true}
+{"case": "3", "status": "SEARCH_INCOMPLETE", "expected": "SEARCH_INCOMPLETE", "pass_": true}
+{"case": "two-codes", "status": "SEARCH_INCOMPLETE", "expected": "SEARCH_INCOMPLETE", "pass_": true}
+{"case": "blank", "status": "NOT_FOUND", "expected": "NOT_FOUND", "pass_": true}
+{"case": "invalid", "status": "INVALID", "expected": "INVALID", "pass_": true}
