@@ -1,0 +1,9 @@
+{"case": "same-size-2", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 1.033, "groups": 7, "warps": 28, "first": 1}
+{"case": "same-size-4", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 4.252, "groups": 29, "warps": 116, "first": 5}
+{"case": "perspective-480", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 0.141, "groups": 1, "warps": 4, "first": 1}
+{"case": "perspective-360", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 0.143, "groups": 1, "warps": 4, "first": 1}
+{"case": "perspective-240", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 0.159, "groups": 1, "warps": 4, "first": 1}
+{"case": "mixed-size-two", "status": "AMBIGUOUS", "expected": "AMBIGUOUS", "exact": null, "seconds": 0.158, "groups": 54, "warps": 5, "first": 1}
+{"case": "budget", "budget": 0, "status": "SEARCH_INCOMPLETE", "output": false, "groups": 54, "warps": 0, "first": null}
+{"case": "budget", "budget": 1, "status": "SEARCH_INCOMPLETE", "output": false, "groups": 54, "warps": 1, "first": 1}
+{"case": "budget", "budget": 4, "status": "SEARCH_INCOMPLETE", "output": false, "groups": 54, "warps": 4, "first": 1}
