@@ -1,0 +1,15 @@
+# Handoff template
+- Task ID / issue:
+- Agent / model / version (or unknown):
+- Base commit / branch:
+- Goal and acceptance criteria:
+- Sources inspected:
+- Changes and commits:
+- Commands actually executed / exit status:
+- Environment / seeds / parameters:
+- Evidence paths / SHA256 / raw logs:
+- Results and negative results:
+- Evidence status:
+- Known defects / limitations:
+- Next smallest task:
+- Independent reviewer / status:
