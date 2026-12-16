@@ -1,0 +1,8 @@
+{"q": 12, "sub": 420, "y": 3, "x": 10, "windows": ["reject", "reject", "reject", "reject"]}
+{"q": 12, "sub": 420, "y": 12, "x": 5, "windows": ["reject", "reject", "reject", "reject"]}
+{"q": 12, "sub": 444, "y": 3, "x": 10, "windows": ["exact", "reject", "exact", "exact"]}
+{"q": 12, "sub": 444, "y": 12, "x": 5, "windows": ["reject", "reject", "exact", "exact"]}
+{"q": 25, "sub": 420, "y": 3, "x": 10, "windows": ["exact", "reject", "exact", "exact"]}
+{"q": 25, "sub": 420, "y": 12, "x": 5, "windows": ["exact", "reject", "exact", "exact"]}
+{"q": 25, "sub": 444, "y": 3, "x": 10, "windows": ["exact", "exact", "exact", "exact"]}
+{"q": 25, "sub": 444, "y": 12, "x": 5, "windows": ["exact", "exact", "exact", "exact"]}
