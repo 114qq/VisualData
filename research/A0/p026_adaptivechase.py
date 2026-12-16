@@ -34,7 +34,7 @@ def recover_adaptive(v,models):
    for parts in islice(product(*blocks),1024):
     tried+=1; f=b''.join(parts)
     if hashlib.sha256(f[:-32]).digest()==f[-32:]:return f[:-32]
- out=verify()
+ out=verify(); completed=0
  for K in (4,8,12):
   if out is not None:break
   for j in missing:
@@ -51,8 +51,8 @@ def recover_adaptive(v,models):
      try:w=c.dec(bytes(z),32)[:223]
      except ValueError:continue
      if w not in blocks[j]:blocks[j].append(w)
-  out=verify()
- return out,len(missing),attempts,tried,chase,K
+  completed=K; out=verify()
+ return out,len(missing),attempts,tried,chase,completed
 def main():
  p=np.array(list(product(range(44,213,24),(112,144),(112,144))),np.uint8); c.P=cv2.cvtColor(p.reshape(-1,1,3),cv2.COLOR_YCrCb2RGB).reshape(-1,3).astype(float)
  models=[]
