@@ -1,0 +1,6 @@
+{"case": "same-size-2", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 0.538}
+{"case": "same-size-4", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 1.743}
+{"case": "perspective-480", "status": "VERIFIED", "expected": "VERIFIED", "exact": true, "seconds": 0.145}
+{"case": "perspective-360", "status": "NOT_FOUND", "expected": "VERIFIED", "exact": null, "seconds": 0.003}
+{"case": "perspective-240", "status": "NOT_FOUND", "expected": "VERIFIED", "exact": null, "seconds": 0.002}
+{"case": "mixed-size-two", "status": "AMBIGUOUS", "expected": "AMBIGUOUS", "exact": null, "seconds": 0.589}
