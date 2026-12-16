@@ -1,0 +1,11 @@
+{"q": 10, "sub": 420, "y": 5, "x": 5, "base": false, "adaptive_status": "timeout", "missing": null, "erasures": null, "chase": null, "seconds": 5.001}
+{"q": 10, "sub": 444, "y": 0, "x": 0, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.088}
+{"q": 10, "sub": 444, "y": 5, "x": 5, "base": false, "adaptive_status": "exact", "missing": 1, "erasures": 49, "chase": 252, "seconds": 1.583}
+{"q": 20, "sub": 420, "y": 0, "x": 0, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.089}
+{"q": 20, "sub": 420, "y": 5, "x": 5, "base": false, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.205}
+{"q": 20, "sub": 444, "y": 0, "x": 0, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.151}
+{"q": 20, "sub": 444, "y": 5, "x": 5, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.052}
+{"q": 50, "sub": 420, "y": 0, "x": 0, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.011}
+{"q": 50, "sub": 420, "y": 5, "x": 5, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.138}
+{"q": 50, "sub": 444, "y": 0, "x": 0, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.122}
+{"q": 50, "sub": 444, "y": 5, "x": 5, "base": true, "adaptive_status": "exact", "missing": 0, "erasures": 0, "chase": 0, "seconds": 1.074}
