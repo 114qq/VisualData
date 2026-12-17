@@ -69,12 +69,12 @@
       "exit_code": 0
     },
     {
-      "command": "OPENBLAS_NUM_THREADS=1 python -I -c 'import sys; sys.path.insert(0, "."); import test_preflight_sensitivity' (same-container isolated semantic rerun; timing fields excluded from comparison)",
+      "command": "OPENBLAS_NUM_THREADS=1 python -I -c 'import sys; sys.path.insert(0, chr(46)); import test_preflight_sensitivity' (same-container isolated semantic rerun; timing fields excluded from comparison)",
       "exit_code": 0
     }
   ],
   "environment": {
-    "OPENDBLAS_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
     "OpenCV threads": "1",
     "numpy": "2.3.5",
     "opencv": "4.13.0",
