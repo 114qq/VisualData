@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/114qq/VisualData/blob/main/research/A0/real-capture-manifest.schema.json",
+  "title": "P02.6.6 real print-and-camera capture record",
+  "description": "One record per original camera exposure or explicitly linked derivative. This schema records provenance; it does not certify decode success.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "study_id", "capture_id", "trial_id",
+    "independent_unit_id", "split", "captured_at_utc", "order_index",
+    "target", "print", "capture", "image", "processing"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "study_id": {"const": "P02.6.6"},
+    "capture_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "trial_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "independent_unit_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "split": {"enum": ["pilot", "development", "holdout", "confirmatory"]},
+    "captured_at_utc": {"type": "string", "format": "date-time", "description": "Must include UTC timezone; use Z suffix."},
+    "order_index": {"type": "integer", "minimum": 0},
+    "operator_alias": {"type": "string", "minLength": 1, "maxLength": 40, "description": "Optional pseudonym only; never a legal name or account identifier."},
+    "notes": {"type": "string", "maxLength": 1000, "description": "No personal data, GPS coordinates, private prompts or secrets."},
+    "target": {
+      "type": "object", "additionalProperties": false,
+      "required": ["target_id", "payload_sha256", "payload_bytes", "encoder_commit", "grid", "method", "profile", "cell_pitch_mm", "symbol_width_mm", "symbol_height_mm"],
+      "properties": {
+        "target_id": {"type": "string", "minLength": 1},
+        "payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "payload_bytes": {"type": "integer", "minimum": 1},
+        "encoder_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "grid": {"enum": [64, 96, 128, 192]},
+        "method": {"const": 1},
+        "profile": {"enum": [1, 3]},
+        "cell_pitch_mm": {"type": "number", "exclusiveMinimum": 0},
+        "symbol_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "symbol_height_mm": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "print": {
+      "type": "object", "additionalProperties": false,
+      "required": ["print_instance_id", "printer_make_model", "technology", "resolution_dpi_x", "resolution_dpi_y", "media_description", "scale_mode", "measured_symbol_width_mm", "measured_symbol_height_mm"],
+      "properties": {
+        "print_instance_id": {"type": "string", "minLength": 1},
+        "printer_make_model": {"type": "string", "minLength": 1},
+        "technology": {"enum": ["laser", "inkjet", "thermal", "other", "unknown"]},
+        "resolution_dpi_x": {"type": "integer", "minimum": 1},
+        "resolution_dpi_y": {"type": "integer", "minimum": 1},
+        "media_description": {"type": "string", "minLength": 1},
+        "scale_mode": {"enum": ["actual_size", "fit_to_page", "unknown"]},
+        "measured_symbol_width_mm": {"type": "number", "exclusiveMinimum": 0},
+        "measured_symbol_height_mm": {"type": "number", "exclusiveMinimum": 0},
+        "paper_weight_gsm": {"type": "number", "exclusiveMinimum": 0},
+        "color_mode": {"type": "string", "minLength": 1},
+        "print_date": {"type": "string", "format": "date"}
+      }
+    },
+    "capture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["device_make", "device_model", "camera_module", "capture_app", "capture_app_version", "capture_session_id", "distance_mm", "yaw_deg", "pitch_deg", "roll_deg", "illumination_lux", "lux_meter_model", "focus_mode", "flash_mode"],
+      "properties": {
+        "device_make": {"type": "string", "minLength": 1},
+        "device_model": {"type": "string", "minLength": 1},
+        "camera_module": {"type": "string", "minLength": 1},
+        "capture_app": {"type": "string", "minLength": 1},
+        "capture_app_version": {"type": "string", "minLength": 1},
+        "capture_session_id": {"type": "string", "minLength": 1},
+        "distance_mm": {"type": "number", "exclusiveMinimum": 0},
+        "yaw_deg": {"type": "number", "minimum": -180, "maximum": 180},
+        "pitch_deg": {"type": "number", "minimum": -90, "maximum": 90},
+        "roll_deg": {"type": "number", "minimum": -180, "maximum": 180},
+        "illumination_lux": {"type": "number", "minimum": 0},
+        "lux_meter_model": {"type": "string", "minLength": 1},
+        "focus_mode": {"type": "string", "minLength": 1},
+        "flash_mode": {"type": "string", "minLength": 1},
+        "exposure_time_s": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "iso": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "focal_length_35mm_mm": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "white_balance": {"type": "string"},
+        "stabilization": {"enum": ["on", "off", "auto", "unknown"]},
+        "camera_hdr": {"enum": ["on", "off", "auto", "unknown"]},
+        "temperature_c": {"type": ["number", "null"], "minimum": -40, "maximum": 100}
+      }
+    },
+    "image": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "mime_type", "width_px", "height_px", "is_original"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?/)[^\\\\]+$", "description": "Relative POSIX path below the capture root; traversal and symlink escapes are rejected by the validator."},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "mime_type": {"enum": ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "image/tiff", "image/x-adobe-dng", "image/avif"]},
+        "width_px": {"type": "integer", "minimum": 1},
+        "height_px": {"type": "integer", "minimum": 1},
+        "is_original": {"type": "boolean"},
+        "source_capture_id": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {"if": {"properties": {"is_original": {"const": true}}}, "then": {"not": {"required": ["source_capture_id"]}}},
+        {"if": {"properties": {"is_original": {"const": false}}}, "then": {"required": ["source_capture_id"]}}
+      ]
+    },
+    "processing": {
+      "type": "object", "additionalProperties": false,
+      "required": ["applied", "operations"],
+      "properties": {
+        "applied": {"type": "boolean"},
+        "operations": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {"if": {"properties": {"applied": {"const": false}}, "required": ["applied"]}, "then": {"properties": {"operations": {"maxItems": 0}}}},
+        {"if": {"properties": {"applied": {"const": true}}, "required": ["applied"]}, "then": {"properties": {"operations": {"minItems": 1}}}}
+      ]
+    }
+  }
+}
+

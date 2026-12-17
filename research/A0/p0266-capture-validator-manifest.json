@@ -1,0 +1,46 @@
+{
+  "task": "P02.6.6 real print-and-camera capture protocol and manifest validator (software evidence only)",
+  "base_commit": "a0989437b9bba576e048edbedd66520c1db13bba",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI ChatGPT GPT-6.2",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Linux x86_64",
+    "validator_dependencies": "Python standard library only",
+    "schema_spot_check": "jsonschema 4.26.0; not a runtime dependency",
+    "execution_location": "isolated staging directory /tmp/p0266; not a Git clone or clean checkout"
+  },
+  "parameters": {
+    "validator_unit_tests_passed": 15,
+    "physical_capture_status": "implemented-unexecuted",
+    "physical_capture_count": 0,
+    "planned_pilot_conditions": 48,
+    "planned_matrix": {
+      "camera_modules": 2,
+      "physical_print_instances": 2,
+      "cell_pitch_mm": [0.5, 1.0],
+      "yaw_deg": [0, 30, 60],
+      "illumination_lux_bands": [[300, 500], [50, 100]],
+      "design_note": "Exploratory repeated measures, not 48 independent replicates"
+    }
+  },
+  "commands": [
+    {"command": "python -m py_compile validate_real_capture_manifest.py test_validate_real_capture_manifest.py", "exit_code": 0},
+    {"command": "python -m unittest -v test_validate_real_capture_manifest.py", "exit_code": 0},
+    {"command": "python -m json.tool real-capture-manifest.schema.json", "exit_code": 0},
+    {"command": "python -m json.tool real-capture-decode-results.schema.json", "exit_code": 0}
+  ],
+  "artifacts": [
+    {"path": "research/A0/validate_real_capture_manifest.py", "sha256": "7554b8809e0995dd23bf41481de5494d5729da44557134dc73c94e29d68b8526"},
+    {"path": "research/A0/test_validate_real_capture_manifest.py", "sha256": "e8879e5853ece1a50523a2c4a55f8d45ebb72f260762786589b572fbea5497ce"},
+    {"path": "research/A0/test_validate_real_capture_manifest.log", "sha256": "ae206662b098f9c3cfb2104a44eabe290286c509805bb0cdc35812306b684dbe"},
+    {"path": "research/A0/real-capture-manifest.template.jsonl", "sha256": "7de5b832780efd95f827287624778ad8a44c1b42d8acf5c0535684e6f5b7df17"}
+  ],
+  "limitations": [
+    "No physical printer, camera, lux meter, measured target or real photograph was used.",
+    "No physical decode outcomes, recovery rate, optical tolerance or speedup were measured.",
+    "Unit-test image fixture is a generated 1x1 PNG used only to exercise file validation.",
+    "Tests ran in an isolated staging directory, not a clean Git clone or independent machine.",
+    "No independent reviewer has reproduced the validator or physical experiment."
+  ]
+}

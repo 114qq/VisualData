@@ -13,3 +13,8 @@ Original and compressed bytes separately, total physical area including quiet zo
 ## Experimental roadmap
 
 See [staged experiments](experimental-roadmap.md) for gates and trial manifest; existing study IDs remain unchanged.
+
+
+## Current physical-capture gate
+
+[P02.6.6 real print-and-camera protocol](P02.6.6-real-capture-protocol.md) defines the exploratory acquisition matrix, provenance schema, paired decode comparison and privacy rules. The manifest validator is in [A0](A0/validate_real_capture_manifest.py). Software tests have run; the physical capture study has **not** been executed.
