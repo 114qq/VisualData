@@ -1,0 +1,20 @@
+test_cli_accepts_valid_manifest_and_verifies_file (test_validate_real_capture_manifest.CaptureManifestTests.test_cli_accepts_valid_manifest_and_verifies_file) ... ok
+test_cli_returns_nonzero_for_invalid_manifest (test_validate_real_capture_manifest.CaptureManifestTests.test_cli_returns_nonzero_for_invalid_manifest) ... ok
+test_derived_image_must_link_to_original (test_validate_real_capture_manifest.CaptureManifestTests.test_derived_image_must_link_to_original) ... ok
+test_dimension_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_dimension_mismatch_is_rejected) ... ok
+test_duplicate_capture_id_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_duplicate_capture_id_is_rejected) ... ok
+test_hash_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_hash_mismatch_is_rejected) ... ok
+test_malformed_types_do_not_crash_validator (test_validate_real_capture_manifest.CaptureManifestTests.test_malformed_types_do_not_crash_validator) ... ok
+test_metadata_only_is_explicit_and_warns (test_validate_real_capture_manifest.CaptureManifestTests.test_metadata_only_is_explicit_and_warns) ... ok
+test_metadata_only_still_rejects_unsafe_path (test_validate_real_capture_manifest.CaptureManifestTests.test_metadata_only_still_rejects_unsafe_path) ... ok
+test_missing_image_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_missing_image_is_rejected) ... ok
+test_path_traversal_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_path_traversal_is_rejected) ... ok
+test_print_instance_cannot_cross_splits (test_validate_real_capture_manifest.CaptureManifestTests.test_print_instance_cannot_cross_splits) ... ok
+test_symlink_escape_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_symlink_escape_is_rejected) ... ok
+test_target_size_must_match_grid_and_pitch (test_validate_real_capture_manifest.CaptureManifestTests.test_target_size_must_match_grid_and_pitch) ... ok
+test_valid_original_verifies_file_hash_and_dimensions (test_validate_real_capture_manifest.CaptureManifestTests.test_valid_original_verifies_file_hash_and_dimensions) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.706s
+
+OK

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/114qq/VisualData/blob/main/research/A0/real-capture-decode-results.schema.json",
+  "title": "P02.6.6 paired real-capture decoder result",
+  "description": "One row per decoder pipeline execution. A VERIFIED status is a success only when output_payload_sha256 equals the expected payload hash from the capture manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "study_id", "capture_id", "pipeline", "decoder_commit", "run_id", "repetition", "execution_order", "expected_payload_sha256", "status", "output_payload_sha256", "exact_match", "latency_ms", "full_warps", "candidate_count", "preflight_calls", "failure_stage", "environment_id"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "study_id": {"const": "P02.6.6"},
+    "capture_id": {"type": "string", "minLength": 1},
+    "pipeline": {"enum": ["baseline", "preflight"]},
+    "decoder_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "run_id": {"type": "string", "minLength": 1},
+    "repetition": {"type": "integer", "minimum": 1},
+    "execution_order": {"enum": ["baseline_first", "preflight_first"]},
+    "expected_payload_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "status": {"enum": ["VERIFIED", "NOT_FOUND", "AMBIGUOUS", "SEARCH_INCOMPLETE", "INVALID"]},
+    "output_payload_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "exact_match": {"type": "boolean"},
+    "latency_ms": {"type": "number", "exclusiveMinimum": 0},
+    "full_warps": {"type": "integer", "minimum": 0},
+    "candidate_count": {"type": "integer", "minimum": 0},
+    "preflight_calls": {"type": "integer", "minimum": 0},
+    "failure_stage": {"type": ["string", "null"]},
+    "stdout_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "environment_id": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"pipeline": {"const": "baseline"}}, "required": ["pipeline"]}, "then": {"properties": {"preflight_calls": {"const": 0}}}},
+    {"if": {"properties": {"exact_match": {"const": true}}, "required": ["exact_match"]}, "then": {"properties": {"status": {"const": "VERIFIED"}, "output_payload_sha256": {"type": "string"}}}},
+    {"if": {"properties": {"status": {"not": {"const": "VERIFIED"}}}, "required": ["status"]}, "then": {"properties": {"exact_match": {"const": false}}}}
+  ]
+}
+
