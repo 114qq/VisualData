@@ -314,3 +314,5 @@ P02.6.7 CI verification completed on clean GitHub-hosted Ubuntu/Python 3.12.16 a
 
 ## P02.6.8 — paired decoder result auditor (2026-12-18)
 Issue #16; branch `ai/chatgpt/p0268-paired-result-audit`; base `e81f5d9dcc33f955ca3f36315e58876e13151608`. Added fail-closed JSONL auditor to validate each result against Draft 2020-12 schema, recompute exact-match claims from status + SHA-256 equality, require baseline/preflight pair completeness and metadata consistency, preserve discordances and calculate paired latency ratios. Added 12 synthetic software-contract tests and extended CI. **Implemented-unexecuted pending CI.** No real capture/decode data. No decoder/default/main changes.
+
+P02.6.8 clean GitHub Actions run #50213243448 succeeded at `6ddd772e389eb3fed182e606420efaf543ae080a`: compile passed; manifest validator 15/15; schema contract 16/16; paired-result auditor 12/12. Pull-request run #50213257362 also succeeded. CI run summary retained at `research/A0/p0268-ci-run-summary.txt`; full logs remain available from the Actions run URL. All fixtures are synthetic software-contract cases; no real decode outputs or physical images.

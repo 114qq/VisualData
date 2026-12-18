@@ -1,0 +1,12 @@
+P02.6.8 GitHub Actions summary
+Commit: 6ddd772e389eb3fed182e606420efaf543ae080a
+Runner: ubuntu-latest
+Python: CPython 3.12.16
+jsonschema: 4.26.0
+py_compile: success
+manifest validator tests: 15/15 passed
+schema contract tests: 16/16 passed
+paired result auditor tests: 12/12 passed
+Push run: https://github.com/114qq/VisualData/actions/runs/50213243448 (success)
+Pull request run: https://github.com/114qq/VisualData/actions/runs/50213257362 (success)
+Evidence scope: synthetic software fixtures only; no physical image or decoder outcome.
