@@ -1,0 +1,41 @@
+name: Research validation
+
+on:
+  pull_request:
+    paths:
+      - "research/A0/real-capture-*.schema.json"
+      - "research/A0/validate_real_capture_manifest.py"
+      - "research/A0/test_validate_real_capture_manifest.py"
+      - "research/A0/test_real_capture_schemas.py"
+      - "requirements-research-validation.txt"
+      - ".github/workflows/research-validation.yml"
+  push:
+    branches:
+      - "ai/chatgpt/p0267-validator-audit"
+    paths:
+      - "research/A0/real-capture-*.schema.json"
+      - "research/A0/validate_real_capture_manifest.py"
+      - "research/A0/test_validate_real_capture_manifest.py"
+      - "research/A0/test_real_capture_schemas.py"
+      - "requirements-research-validation.txt"
+      - ".github/workflows/research-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned schema test dependency
+        run: python -m pip install -r requirements-research-validation.txt
+      - name: Compile validators and tests
+        run: python -m py_compile research/A0/validate_real_capture_manifest.py research/A0/test_validate_real_capture_manifest.py research/A0/test_real_capture_schemas.py
+      - name: Run manifest validator unit tests
+        run: python -m unittest discover -s research/A0 -p 'test_validate_real_capture_manifest.py' -v
+      - name: Validate JSON Schema contracts and adversarial fixtures
+        run: python -m unittest discover -s research/A0 -p 'test_real_capture_schemas.py' -v

@@ -17,7 +17,7 @@
     "trial_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
     "independent_unit_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
     "split": {"enum": ["pilot", "development", "holdout", "confirmatory"]},
-    "captured_at_utc": {"type": "string", "format": "date-time", "description": "Must include UTC timezone; use Z suffix."},
+    "captured_at_utc": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?Z$", "description": "Must be a valid ISO-8601 UTC date-time with bounded month/day/hour/minute/second fields and Z suffix."},
     "order_index": {"type": "integer", "minimum": 0},
     "operator_alias": {"type": "string", "minLength": 1, "maxLength": 40, "description": "Optional pseudonym only; never a legal name or account identifier."},
     "notes": {"type": "string", "maxLength": 1000, "description": "No personal data, GPS coordinates, private prompts or secrets."},
@@ -86,7 +86,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["path", "sha256", "bytes", "mime_type", "width_px", "height_px", "is_original"],
       "properties": {
-        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?/)[^\\\\]+$", "description": "Relative POSIX path below the capture root; traversal and symlink escapes are rejected by the validator."},
+        "path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\]+$", "description": "Relative POSIX path below the capture root; dot segments, traversal and symlink escapes are rejected by the validator."},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
         "bytes": {"type": "integer", "minimum": 1},
         "mime_type": {"enum": ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif", "image/tiff", "image/x-adobe-dng", "image/avif"]},
@@ -112,6 +112,33 @@
         {"if": {"properties": {"applied": {"const": true}}, "required": ["applied"]}, "then": {"properties": {"operations": {"minItems": 1}}}}
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"image": {"properties": {"is_original": {"const": true}}}},
+        "required": ["image"]
+      },
+      "then": {
+        "properties": {
+          "processing": {
+            "properties": {"applied": {"const": false}, "operations": {"maxItems": 0}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"image": {"properties": {"is_original": {"const": false}}}},
+        "required": ["image"]
+      },
+      "then": {
+        "properties": {
+          "processing": {
+            "properties": {"applied": {"const": true}, "operations": {"minItems": 1}}
+          }
+        }
+      }
+    }
+  ]
 }
-

@@ -1,0 +1,248 @@
+﻿2026-12-18T02:53:09.3802271Z Current runner version: '2.338.2'
+2026-12-18T02:53:09.3827466Z ##[group]Runner Image Provisioner
+2026-12-18T02:53:09.3828667Z Hosted Compute Agent
+2026-12-18T02:53:09.3829367Z Version: 20261111.635
+2026-12-18T02:53:09.3830005Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-18T02:53:09.3830737Z Build Date: 2026-11-11T01:49:01Z
+2026-12-18T02:53:09.3831466Z Worker ID: {25836fac-140c-4997-aa97-eab318afb55e}
+2026-12-18T02:53:09.3832211Z Region: centralus
+2026-12-18T02:53:09.3832783Z Cloud: Azure
+2026-12-18T02:53:09.3833442Z ##[endgroup]
+2026-12-18T02:53:09.3834862Z ##[group]Operating System
+2026-12-18T02:53:09.3835513Z Ubuntu
+2026-12-18T02:53:09.3836162Z 26.04.1
+2026-12-18T02:53:09.3836733Z LTS
+2026-12-18T02:53:09.3837277Z ##[endgroup]
+2026-12-18T02:53:09.3838021Z ##[group]Runner Image
+2026-12-18T02:53:09.3838699Z Image: ubuntu-26.04
+2026-12-18T02:53:09.3839304Z Version: 20261129.15.1
+2026-12-18T02:53:09.3840565Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T02:53:09.3842053Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-18T02:53:09.3843032Z ##[endgroup]
+2026-12-18T02:53:09.3844171Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T02:53:09.3847263Z Contents: read
+2026-12-18T02:53:09.3848063Z Metadata: read
+2026-12-18T02:53:09.3848631Z ##[endgroup]
+2026-12-18T02:53:09.3850806Z Secret source: Actions
+2026-12-18T02:53:09.3851743Z Cache mode: write
+2026-12-18T02:53:09.3852473Z Prepare workflow directory
+2026-12-18T02:53:09.4180967Z Prepare all required actions
+2026-12-18T02:53:09.4252505Z Getting action download info
+2026-12-18T02:53:09.7361875Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-18T02:53:09.8241600Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-18T02:53:09.9608874Z Complete job name: manifest-and-schema
+2026-12-18T02:53:10.0398205Z ##[group]Run actions/checkout@v4
+2026-12-18T02:53:10.0399223Z with:
+2026-12-18T02:53:10.0399780Z   repository: 114qq/VisualData
+2026-12-18T02:53:10.0403645Z   token: ***
+2026-12-18T02:53:10.0404218Z   ssh-strict: true
+2026-12-18T02:53:10.0404726Z   ssh-user: git
+2026-12-18T02:53:10.0405235Z   persist-credentials: true
+2026-12-18T02:53:10.0405791Z   clean: true
+2026-12-18T02:53:10.0406316Z   sparse-checkout-cone-mode: true
+2026-12-18T02:53:10.0406945Z   fetch-depth: 1
+2026-12-18T02:53:10.0407429Z   fetch-tags: false
+2026-12-18T02:53:10.0408296Z   show-progress: true
+2026-12-18T02:53:10.0408830Z   lfs: false
+2026-12-18T02:53:10.0409309Z   submodules: false
+2026-12-18T02:53:10.0409860Z   set-safe-directory: true
+2026-12-18T02:53:10.0410421Z   allow-unsafe-pr-checkout: false
+2026-12-18T02:53:10.0411185Z ##[endgroup]
+2026-12-18T02:53:10.3248867Z Syncing repository: 114qq/VisualData
+2026-12-18T02:53:10.3252345Z ##[group]Getting Git version info
+2026-12-18T02:53:10.3253948Z Working directory is '/home/runner/work/VisualData/VisualData'
+2026-12-18T02:53:10.3255601Z [command]/usr/bin/git version
+2026-12-18T02:53:10.3256327Z git version 2.56.1
+2026-12-18T02:53:10.3270939Z ##[endgroup]
+2026-12-18T02:53:10.3288209Z Temporarily overriding HOME='/home/runner/work/_temp/469a319f-6218-4a76-a16b-610f70fa8033' before making global git config changes
+2026-12-18T02:53:10.3291590Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T02:53:10.3296404Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VisualData/VisualData
+2026-12-18T02:53:10.3361871Z Deleting the contents of '/home/runner/work/VisualData/VisualData'
+2026-12-18T02:53:10.3367634Z ##[group]Initializing the repository
+2026-12-18T02:53:10.3372252Z [command]/usr/bin/git init /home/runner/work/VisualData/VisualData
+2026-12-18T02:53:10.3479843Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T02:53:10.3482785Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T02:53:10.3484911Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T02:53:10.3486470Z hint: call:
+2026-12-18T02:53:10.3487273Z hint:
+2026-12-18T02:53:10.3488555Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T02:53:10.3489553Z hint:
+2026-12-18T02:53:10.3490263Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T02:53:10.3491374Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T02:53:10.3492306Z hint:
+2026-12-18T02:53:10.3492845Z hint: 	git branch -m <name>
+2026-12-18T02:53:10.3493441Z hint:
+2026-12-18T02:53:10.3494193Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T02:53:10.3510146Z Initialized empty Git repository in /home/runner/work/VisualData/VisualData/.git/
+2026-12-18T02:53:10.3521575Z [command]/usr/bin/git remote add origin https://github.com/114qq/VisualData
+2026-12-18T02:53:10.3583718Z ##[endgroup]
+2026-12-18T02:53:10.3585731Z ##[group]Disabling automatic garbage collection
+2026-12-18T02:53:10.3590279Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T02:53:10.3637278Z ##[endgroup]
+2026-12-18T02:53:10.3643074Z ##[group]Setting up auth
+2026-12-18T02:53:10.3646128Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T02:53:10.3678133Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T02:53:10.4299992Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T02:53:10.4343427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T02:53:10.4606117Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T02:53:10.4630475Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T02:53:10.4853788Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T02:53:10.4894809Z ##[endgroup]
+2026-12-18T02:53:10.4896616Z ##[group]Fetching the repository
+2026-12-18T02:53:10.4904076Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e7fd38dce6bec44c631024e0e9fada1e45234243:refs/remotes/origin/ai/chatgpt/p0267-validator-audit
+2026-12-18T02:53:10.9430616Z From https://github.com/114qq/VisualData
+2026-12-18T02:53:10.9433254Z  * [new ref]         e7fd38dce6bec44c631024e0e9fada1e45234243 -> origin/ai/chatgpt/p0267-validator-audit
+2026-12-18T02:53:10.9437358Z ##[endgroup]
+2026-12-18T02:53:10.9439089Z ##[group]Determining the checkout info
+2026-12-18T02:53:10.9440890Z ##[endgroup]
+2026-12-18T02:53:10.9443937Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T02:53:10.9503592Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T02:53:10.9536061Z ##[group]Checking out the ref
+2026-12-18T02:53:10.9539995Z [command]/usr/bin/git checkout --progress --force -B ai/chatgpt/p0267-validator-audit refs/remotes/origin/ai/chatgpt/p0267-validator-audit
+2026-12-18T02:53:10.9829850Z Switched to a new branch 'ai/chatgpt/p0267-validator-audit'
+2026-12-18T02:53:10.9836170Z branch 'ai/chatgpt/p0267-validator-audit' set up to track 'origin/ai/chatgpt/p0267-validator-audit'.
+2026-12-18T02:53:10.9842266Z ##[endgroup]
+2026-12-18T02:53:10.9885797Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T02:53:10.9908542Z e7fd38dce6bec44c631024e0e9fada1e45234243
+2026-12-18T02:53:11.0298653Z ##[group]Run actions/setup-python@v5
+2026-12-18T02:53:11.0300151Z with:
+2026-12-18T02:53:11.0301090Z   python-version: 3.12
+2026-12-18T02:53:11.0302149Z   check-latest: false
+2026-12-18T02:53:11.0312400Z   token: ***
+2026-12-18T02:53:11.0313637Z   update-environment: true
+2026-12-18T02:53:11.0314738Z   allow-prereleases: false
+2026-12-18T02:53:11.0315782Z   freethreaded: false
+2026-12-18T02:53:11.0316800Z ##[endgroup]
+2026-12-18T02:53:11.1717074Z ##[group]Installed versions
+2026-12-18T02:53:11.1852714Z (node:2321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T02:53:11.1856610Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T02:53:11.1859225Z Successfully set up CPython (3.12.16)
+2026-12-18T02:53:11.1861986Z ##[endgroup]
+2026-12-18T02:53:11.2085950Z ##[group]Run python -m pip install -r requirements-research-validation.txt
+2026-12-18T02:53:11.2089609Z [36;1mpython -m pip install -r requirements-research-validation.txt[0m
+2026-12-18T02:53:11.2369781Z shell: /usr/bin/bash -e {0}
+2026-12-18T02:53:11.2371073Z env:
+2026-12-18T02:53:11.2372336Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:11.2374357Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T02:53:11.2376280Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:11.2378173Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:11.2380106Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:11.2381964Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T02:53:11.2383502Z ##[endgroup]
+2026-12-18T02:53:14.7123921Z Collecting jsonschema==4.26.0 (from -r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:14.7736544Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-12-18T02:53:14.8027914Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:14.8159831Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-18T02:53:14.8414579Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:14.8548575Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-12-18T02:53:14.8892758Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:14.9024332Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-12-18T02:53:15.1726330Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:15.1863360Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-12-18T02:53:15.2171135Z Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema==4.26.0->-r requirements-research-validation.txt (line 1))
+2026-12-18T02:53:15.2304015Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-18T02:53:15.2493514Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-12-18T02:53:15.2809317Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-18T02:53:15.2981599Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-12-18T02:53:15.3152307Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-12-18T02:53:15.3328760Z Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+2026-12-18T02:53:15.3656392Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-18T02:53:15.6231473Z Installing collected packages: typing-extensions, rpds-py, attrs, referencing, jsonschema-specifications, jsonschema
+2026-12-18T02:53:15.7867556Z 
+2026-12-18T02:53:15.7879765Z Successfully installed attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 referencing-0.37.0 rpds-py-2026.9.1 typing-extensions-4.16.0
+2026-12-18T02:53:15.7888503Z 
+2026-12-18T02:53:15.7889272Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-18T02:53:15.7890130Z [notice] To update, run: pip install --upgrade pip
+2026-12-18T02:53:15.8535488Z ##[group]Run python -m py_compile research/A0/validate_real_capture_manifest.py research/A0/test_validate_real_capture_manifest.py research/A0/test_real_capture_schemas.py
+2026-12-18T02:53:15.8536675Z [36;1mpython -m py_compile research/A0/validate_real_capture_manifest.py research/A0/test_validate_real_capture_manifest.py research/A0/test_real_capture_schemas.py[0m
+2026-12-18T02:53:15.8561863Z shell: /usr/bin/bash -e {0}
+2026-12-18T02:53:15.8562251Z env:
+2026-12-18T02:53:15.8562635Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.8563201Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T02:53:15.8563769Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.8564236Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.8564730Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.8565296Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T02:53:15.8565757Z ##[endgroup]
+2026-12-18T02:53:15.9052907Z ##[group]Run python -m unittest discover -s research/A0 -p 'test_validate_real_capture_manifest.py' -v
+2026-12-18T02:53:15.9053641Z [36;1mpython -m unittest discover -s research/A0 -p 'test_validate_real_capture_manifest.py' -v[0m
+2026-12-18T02:53:15.9076420Z shell: /usr/bin/bash -e {0}
+2026-12-18T02:53:15.9076854Z env:
+2026-12-18T02:53:15.9077279Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.9077984Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T02:53:15.9078562Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.9079036Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.9079508Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:15.9079986Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T02:53:15.9080443Z ##[endgroup]
+2026-12-18T02:53:16.1949788Z test_cli_accepts_valid_manifest_and_verifies_file (test_validate_real_capture_manifest.CaptureManifestTests.test_cli_accepts_valid_manifest_and_verifies_file) ... ok
+2026-12-18T02:53:16.2346535Z test_cli_returns_nonzero_for_invalid_manifest (test_validate_real_capture_manifest.CaptureManifestTests.test_cli_returns_nonzero_for_invalid_manifest) ... ok
+2026-12-18T02:53:16.2353115Z test_derived_image_must_link_to_original (test_validate_real_capture_manifest.CaptureManifestTests.test_derived_image_must_link_to_original) ... ok
+2026-12-18T02:53:16.2361117Z test_dimension_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_dimension_mismatch_is_rejected) ... ok
+2026-12-18T02:53:16.2365943Z test_duplicate_capture_id_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_duplicate_capture_id_is_rejected) ... ok
+2026-12-18T02:53:16.2372393Z test_hash_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_hash_mismatch_is_rejected) ... ok
+2026-12-18T02:53:16.2376854Z test_malformed_types_do_not_crash_validator (test_validate_real_capture_manifest.CaptureManifestTests.test_malformed_types_do_not_crash_validator) ... ok
+2026-12-18T02:53:16.2380845Z test_metadata_only_is_explicit_and_warns (test_validate_real_capture_manifest.CaptureManifestTests.test_metadata_only_is_explicit_and_warns) ... ok
+2026-12-18T02:53:16.2385225Z test_metadata_only_still_rejects_unsafe_path (test_validate_real_capture_manifest.CaptureManifestTests.test_metadata_only_still_rejects_unsafe_path) ... ok
+2026-12-18T02:53:16.2390134Z test_missing_image_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_missing_image_is_rejected) ... ok
+2026-12-18T02:53:16.2394715Z test_path_traversal_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_path_traversal_is_rejected) ... ok
+2026-12-18T02:53:16.2399986Z test_print_instance_cannot_cross_splits (test_validate_real_capture_manifest.CaptureManifestTests.test_print_instance_cannot_cross_splits) ... ok
+2026-12-18T02:53:16.2406295Z test_symlink_escape_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests.test_symlink_escape_is_rejected) ... ok
+2026-12-18T02:53:16.2411006Z test_target_size_must_match_grid_and_pitch (test_validate_real_capture_manifest.CaptureManifestTests.test_target_size_must_match_grid_and_pitch) ... ok
+2026-12-18T02:53:16.2415956Z test_valid_original_verifies_file_hash_and_dimensions (test_validate_real_capture_manifest.CaptureManifestTests.test_valid_original_verifies_file_hash_and_dimensions) ... ok
+2026-12-18T02:53:16.2418004Z 
+2026-12-18T02:53:16.2418421Z ----------------------------------------------------------------------
+2026-12-18T02:53:16.2419428Z Ran 15 tests in 0.086s
+2026-12-18T02:53:16.2419767Z 
+2026-12-18T02:53:16.2420026Z OK
+2026-12-18T02:53:16.2555928Z ##[group]Run python -m unittest discover -s research/A0 -p 'test_real_capture_schemas.py' -v
+2026-12-18T02:53:16.2556710Z [36;1mpython -m unittest discover -s research/A0 -p 'test_real_capture_schemas.py' -v[0m
+2026-12-18T02:53:16.2581086Z shell: /usr/bin/bash -e {0}
+2026-12-18T02:53:16.2581435Z env:
+2026-12-18T02:53:16.2581892Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:16.2582398Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T02:53:16.2582928Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:16.2583385Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:16.2583824Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T02:53:16.2584287Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T02:53:16.2584706Z ##[endgroup]
+2026-12-18T02:53:16.3647148Z test_baseline_must_not_call_preflight (test_real_capture_schemas.DecodeResultSchemaTests.test_baseline_must_not_call_preflight) ... ok
+2026-12-18T02:53:16.3650706Z test_exact_match_requires_verified_status (test_real_capture_schemas.DecodeResultSchemaTests.test_exact_match_requires_verified_status) ... ok
+2026-12-18T02:53:16.3653531Z test_hash_mismatch_is_a_cross_field_invariant_not_schema_feature (test_real_capture_schemas.DecodeResultSchemaTests.test_hash_mismatch_is_a_cross_field_invariant_not_schema_feature) ... ok
+2026-12-18T02:53:16.3656206Z test_nonverified_cannot_claim_exact_match (test_real_capture_schemas.DecodeResultSchemaTests.test_nonverified_cannot_claim_exact_match) ... ok
+2026-12-18T02:53:16.3658861Z test_preflight_must_be_explicit_pipeline (test_real_capture_schemas.DecodeResultSchemaTests.test_preflight_must_be_explicit_pipeline) ... ok
+2026-12-18T02:53:16.3661242Z test_valid_baseline_result (test_real_capture_schemas.DecodeResultSchemaTests.test_valid_baseline_result) ... ok
+2026-12-18T02:53:16.3952865Z test_absolute_path_is_rejected (test_real_capture_schemas.ManifestSchemaTests.test_absolute_path_is_rejected) ... ok
+2026-12-18T02:53:16.3958289Z test_derivative_requires_source_capture (test_real_capture_schemas.ManifestSchemaTests.test_derivative_requires_source_capture) ... ok
+2026-12-18T02:53:16.3964300Z test_dot_terminal_path_segment_is_rejected (test_real_capture_schemas.ManifestSchemaTests.test_dot_terminal_path_segment_is_rejected) ... ok
+2026-12-18T02:53:16.3970167Z test_dotdot_terminal_path_segment_is_rejected (test_real_capture_schemas.ManifestSchemaTests.test_dotdot_terminal_path_segment_is_rejected) ... ok
+2026-12-18T02:53:16.3975846Z test_non_utc_or_invalid_timestamp_rejected (test_real_capture_schemas.ManifestSchemaTests.test_non_utc_or_invalid_timestamp_rejected) ... ok
+2026-12-18T02:53:16.3982334Z test_original_cannot_claim_processing (test_real_capture_schemas.ManifestSchemaTests.test_original_cannot_claim_processing) ... ok
+2026-12-18T02:53:16.3987915Z test_original_cannot_reference_another_capture (test_real_capture_schemas.ManifestSchemaTests.test_original_cannot_reference_another_capture) ... ok
+2026-12-18T02:53:16.3993412Z test_unknown_top_level_field_is_rejected (test_real_capture_schemas.ManifestSchemaTests.test_unknown_top_level_field_is_rejected) ... ok
+2026-12-18T02:53:16.3999184Z test_utc_timestamp_requires_z_suffix (test_real_capture_schemas.ManifestSchemaTests.test_utc_timestamp_requires_z_suffix) ... ok
+2026-12-18T02:53:16.4004689Z test_valid_capture_record (test_real_capture_schemas.ManifestSchemaTests.test_valid_capture_record) ... ok
+2026-12-18T02:53:16.4005332Z 
+2026-12-18T02:53:16.4005637Z ----------------------------------------------------------------------
+2026-12-18T02:53:16.4006212Z Ran 16 tests in 0.046s
+2026-12-18T02:53:16.4006548Z 
+2026-12-18T02:53:16.4006694Z OK
+2026-12-18T02:53:16.4270821Z Post job cleanup.
+2026-12-18T02:53:16.5428615Z (node:2363) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T02:53:16.5429514Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T02:53:16.5651277Z Post job cleanup.
+2026-12-18T02:53:16.6576575Z [command]/usr/bin/git version
+2026-12-18T02:53:16.6623028Z git version 2.56.1
+2026-12-18T02:53:16.6665331Z Temporarily overriding HOME='/home/runner/work/_temp/e0fa3790-a98e-4b45-8fb1-4c4ca5218240' before making global git config changes
+2026-12-18T02:53:16.6666847Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T02:53:16.6669983Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/VisualData/VisualData
+2026-12-18T02:53:16.6708780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T02:53:16.6746117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T02:53:16.7023124Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T02:53:16.7075208Z http.https://github.com/.extraheader
+2026-12-18T02:53:16.7085586Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T02:53:16.7121650Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T02:53:16.7388719Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T02:53:16.7432169Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T02:53:16.7786782Z Cleaning up orphan processes
+2026-12-18T02:53:16.8117986Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
