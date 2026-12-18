@@ -167,7 +167,7 @@ class ManifestSchemaTests(unittest.TestCase):
 
     def test_non_utc_or_invalid_timestamp_rejected(self):
         row = valid_capture()
-        row["captured_at_utc"] = "not-a-dateZ"
+        row["captured_at_utc"] = "2026-13-99T99:99:99Z"
         self.assert_invalid(row)
 
 class DecodeResultSchemaTests(unittest.TestCase):

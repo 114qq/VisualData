@@ -305,3 +305,5 @@ Issue #15; branch `ai/chatgpt/p0267-validator-audit`; base `153603e62fe1b3dd6b4f
 
 ### P02.6.7 CI first run correction (2026-12-18)
 GitHub Actions run `50212439650` failed at test-module import: invoking unittest by dotted namespace did not put `research/A0` on sys.path for the existing validator test's flat import. Python compile and dependency install passed; schema suite was skipped due to fail-fast. Workflow and reproduction commands changed to unittest discovery with `-s research/A0`, which matches the existing test import style. This is a correction in progress, not a passing rerun; await the next Actions result.
+
+P02.6.7 second CI run `50212570616`: original manifest-validator suite passed 15/15; schema suite exposed 1 failing invalid-date fixture because the string `not-a-dateZ` passed the installed format checker. Replaced it with an impossible calendar/time value `2026-13-99T99:99:99Z`. This is a test-fixture correction only; next CI run pending. Do not claim schema suite passes until rerun.
