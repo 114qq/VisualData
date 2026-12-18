@@ -57,3 +57,7 @@ Known-boundary corrective matrix integration and fixed structure checks executed
 ## P02.6.6 real print-and-camera preregistration
 
 [Protocol and capture manifest](P02.6.6-real-capture-protocol.md) plus [handoff](P02.6.6-handoff.md). The 48-condition matrix is planned only; physical capture is not yet executed. Keep raw images outside Git and validate the real manifest before decoding.
+
+## P02.6.7 schema and validator audit
+
+[P02.6.7 audit report](P02.6.7-schema-validator-audit.md) records the schema/validator edge cases and adds a reproducible CI test path. Wait for actual Actions logs and independent clean-clone reproduction before promoting software-validation evidence. Physical capture remains unexecuted.
