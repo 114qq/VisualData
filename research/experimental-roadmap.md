@@ -61,3 +61,7 @@ Known-boundary corrective matrix integration and fixed structure checks executed
 ## P02.6.7 schema and validator audit
 
 [P02.6.7 audit report](P02.6.7-schema-validator-audit.md) records the schema/validator edge cases and adds a reproducible CI test path. Wait for actual Actions logs and independent clean-clone reproduction before promoting software-validation evidence. Physical capture remains unexecuted.
+
+## P02.6.8 paired result integrity gate
+
+[P02.6.8 paired-result audit](P02.6.8-paired-result-audit.md) requires exact expected/output digest equality, complete baseline/preflight pairs and fail-closed handling of discordances. Await CI and independent review before using real study outputs.
