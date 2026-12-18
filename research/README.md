@@ -22,3 +22,7 @@ See [staged experiments](experimental-roadmap.md) for gates and trial manifest; 
 ## P02.6.7 validation audit
 
 [P02.6.7 report](P02.6.7-schema-validator-audit.md) adds executable Draft 2020-12 schema contract tests and a GitHub Actions workflow. This is implemented-unexecuted until the workflow log is inspected. Schema structure alone does not prove equality of expected/output payload hashes.
+
+## P02.6.8 paired decode result audit
+
+[P02.6.8 report](P02.6.8-paired-result-audit.md) adds a fail-closed paired baseline/preflight result auditor. CI is pending; no real decoder result data is claimed.
