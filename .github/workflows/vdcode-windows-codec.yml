@@ -102,6 +102,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: vdcode-windows-packaging-size-study
-          path: dist/
+          path: |
+            dist/vdcode-codec-windows-x64.zip
+            dist/VDCodePrompt-Python-windows-x64.zip
+            dist/VDCode-Windows-Combined.zip
+            dist/BUILD-MANIFEST.json
+            dist/BUILD-PIP-FREEZE.txt
+            dist/PYTHON-VERSION.txt
           if-no-files-found: error
           retention-days: 14
