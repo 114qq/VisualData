@@ -175,3 +175,7 @@ Added Windows x64 PyInstaller one-folder build definitions for both standalone c
 
 
 Packaging size study follow-up: README now documents the Windows size manifest and distinguishes unpacked folder size from future combined Godot installer size (commit cd736a0dd686d0af7b9b0f12dbd27da0a15ab206). Latest Ubuntu regression run 50966910715 was queued when checked. The Windows packaging workflow has not yet surfaced a run for the latest packaging change; do not claim an artifact or size measurement.
+
+
+## Codex handoff — P03.4 Windows desktop acceptance — 2026-12-22
+Created GitHub issue #22: [Codex] P03.4 Windows packaging and clean-machine acceptance. Scope: build both PyInstaller one-folder distributions on Windows x64; exact-byte fixtures; refusal checks; clean VM/Sandbox only if genuinely available; measure EXE/folder/ZIP bytes and SHA-256; inspect Godot export layout; provide evidence report. Strict guardrails: no M001 algorithm/wire changes, no main merge, no fabricated tests, separate PASS/FAIL/NOT RUN. Added a handoff comment to PR #20. This creates a GitHub task for Codex/user to pick up; it does NOT establish that Codex has received, accepted, or started the task. User must open/assign/run it through their configured Codex workflow. CI remains complementary; GitHub Actions cannot replace interactive clean-Windows desktop validation.
