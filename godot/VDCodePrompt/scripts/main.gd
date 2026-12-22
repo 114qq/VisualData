@@ -98,26 +98,40 @@ func _update_count() -> void:
 		byte_count, "within" if fits else "over", MAX_PAYLOAD_BYTES
 	]
 
+func _bundled_codec_executable() -> String:
+	var executable_dir := OS.get_executable_path().get_base_dir()
+	if OS.get_name() == "Windows":
+		return executable_dir.path_join("codec").path_join("vdcode-codec.exe")
+	if OS.get_name() == "macOS":
+		return executable_dir.path_join("..").path_join("Resources").path_join("codec").path_join("vdcode-codec")
+	return executable_dir.path_join("codec").path_join("vdcode-codec")
+
 func _python_executable() -> String:
 	var configured := OS.get_environment("VDCODE_PYTHON")
 	if configured != "":
 		return configured
 	return "python" if OS.get_name() == "Windows" else "python3"
 
-func _bridge_script() -> String:
-	return ProjectSettings.globalize_path("res://../../vdcode_codec_bridge.py")
-
 func _run_bridge(arguments: PackedStringArray) -> Dictionary:
 	var output: Array = []
-	var exit_code := OS.execute(_python_executable(), arguments, output, true)
+	var codec_path := _bundled_codec_executable()
+	var executable := codec_path
+	var final_args := arguments
+	if not FileAccess.file_exists(codec_path):
+		if not OS.has_feature("editor"):
+			return {"status": "failure", "reason": "Bundled VDCode codec is missing. Please repair or reinstall VDCode."}
+		executable = _python_executable()
+		final_args = PackedStringArray([ProjectSettings.globalize_path("res://../../vdcode_codec_bridge.py")])
+		final_args.append_array(arguments)
+	var exit_code := OS.execute(executable, final_args, output, true)
 	if exit_code != 0:
 		var detail := "\n".join(output)
-		return {"status": "failure", "reason": detail if detail != "" else "Python bridge exited with code %d" % exit_code}
+		return {"status": "failure", "reason": detail if detail != "" else "Codec process exited with code %d" % exit_code}
 	if output.is_empty():
-		return {"status": "failure", "reason": "Python bridge returned no status"}
+		return {"status": "failure", "reason": "Codec process returned no status"}
 	var parsed = JSON.parse_string(str(output[0]))
 	if typeof(parsed) != TYPE_DICTIONARY:
-		return {"status": "failure", "reason": "Python bridge returned invalid JSON"}
+		return {"status": "failure", "reason": "Codec process returned invalid JSON"}
 	return parsed
 
 func _new_temp_path(suffix: String) -> String:
@@ -163,7 +177,7 @@ func _on_generate_pressed() -> void:
 		input_file.store_buffer(raw)
 		input_file.close()
 		var args := PackedStringArray([
-			_bridge_script(), "encode", "--input", input_path, "--output", path
+			"encode", "--input", input_path, "--output", path
 		])
 		var result := _run_bridge(args)
 		DirAccess.remove_absolute(input_path)
@@ -186,7 +200,7 @@ func _on_open_image_pressed() -> void:
 	dialog.file_selected.connect(func(path: String):
 		var output_path := _new_temp_path("decoded.bin")
 		var args := PackedStringArray([
-			_bridge_script(), "decode", "--image", path, "--output", output_path
+			"decode", "--image", path, "--output", output_path
 		])
 		var result := _run_bridge(args)
 		if result.get("status", "") != "verified":
