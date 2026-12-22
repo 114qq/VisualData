@@ -1,0 +1,22 @@
+Python 3.10.11
+compile exit=0
+python -B test_decoder.py
+12 round trips and one rejection passed
+exit=0
+python -B test_m001_prompt.py
+prompt byte-preservation tests passed, including UTF-8 BOM
+exit=0
+python -B test_codec_bridge.py
+--help: PASS
+fixture 0: 0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, exact roundtrip + both overwrite refusals PASS
+fixture 1: 18 bytes, sha256=4f0a285e347164525363b01d847abd57d6e86f765cc3227cc16885ea257b4826, exact roundtrip + both overwrite refusals PASS
+fixture 2: 14 bytes, sha256=cf2b70bd33e3007efe8ac0c66ab14a6adfd2e90a1335bc4bc336cfbe5066c3e5, exact roundtrip + both overwrite refusals PASS
+fixture 3: 15 bytes, sha256=8fcf8e5b1edaf2187de4fc704a2fed647a2d833a742ade16f2d74bf8cd92890a, exact roundtrip + both overwrite refusals PASS
+fixture 4: 6 bytes, sha256=406d008687852286e4c09baca4e9bda5b15dde205daf4261eae81d2f0ad98ca6, exact roundtrip + both overwrite refusals PASS
+fixture 5: 28 bytes, sha256=82d4638c4cd24ef3bac2ab001f93c1163d82bd880b50002e908cb6c06c674990, exact roundtrip + both overwrite refusals PASS
+3314-byte oversized input refusal: PASS
+codec bridge byte-exact and refusal tests passed
+exit=0
+python -B test_m001_capacity.py
+all four M001 profile-3 source boundaries round-trip and reject +1 byte
+exit=0
