@@ -187,3 +187,6 @@ Added `test_packaged_codec.py` to exercise the actual PyInstaller-built Windows 
 
 ## Windows packaging failure found and corrected — 2026-12-22
 Windows workflow run 50967996950 reached PyInstaller and failed because `SPECPATH` was treated as a directory; both spec files used `Path(SPECPATH).resolve().parent.parent`, resolving one level above the repository. Corrected both to `Path(SPECPATH).resolve().parent` (commits 304320383e920097fe84593f141d6a4b2d3de558 and 6cc3f9f2f7f64bcd9c3259db7c12931a60ca3fb7). Failure logs retained; no result hidden. Codex Issue #22 was updated with the root cause and asked to use the latest PR head. Re-run 50968176957 (Windows packaging) is in progress; outcome pending.
+
+
+Godot README correction: documented that editor mode uses the Python bridge, exported builds require the sibling bundled codec and do not search PATH, and that Godot EXE/PCK/installer export is not yet built (commit 3460594236bfdfb07a941ced5e4bf0f558d1f76f). Latest Windows packaging run 50968176957 passed dependency installation and toolchain capture and was in the codec PyInstaller build step at last inspection. The first failed run 50967996950 is preserved; the corrected run is not yet complete. Codex acknowledged Issue #22, but no independent Codex build report/PR is present yet.
