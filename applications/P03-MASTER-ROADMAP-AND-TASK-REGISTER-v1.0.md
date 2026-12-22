@@ -30,6 +30,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 ### P03.1 — Prompt / AI-workflow card MVP
 **Status: PLANNED / prototype foundations exist.**
+**UI/UX brief:** [P03.1 Desktop UI/UX Redesign Brief v0.1](P03.1-DESKTOP-UI-UX-REDESIGN-BRIEF-v0.1.md). Visual redesign is queued after P03.5.1 and integrated runtime acceptance; current UI remains a functional prototype.
 **Detailed PRD:** [P03.1 Prompt Sharing MVP PRD v0.1](P03.1-PROMPT-SHARING-MVP-PRD-v0.1.md).
 - [ ] Define versioned application envelope for prompt text, title, description, variables/examples and optional attribution/license.
 - [ ] Preserve exact original bytes and explicit text encoding; establish safe preview/copy behavior.
