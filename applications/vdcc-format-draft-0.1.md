@@ -114,3 +114,24 @@ The example is a documentation test vector, not proof that a validator implement
 6. Is a browser-local decoder feasible without weakening privacy or security?
 
 No implementation, runtime validation, security audit, or user validation is claimed in this draft.
+
+
+## 11. Conformance test plan (added 2026-12-22)
+
+See:
+- `applications/vdcc-0.1-test-vectors.json`
+- `applications/vdcc-0.1-conformance-test-plan.md`
+
+The test vector records the canonical UTF-8 bytes, byte length (361), and SHA-256 for the ASCII example. Negative cases cover wrong digest, unsupported version, unknown fields, duplicate keys, and the important fact that changing author/license metadata does not invalidate the current content-only digest.
+
+### Strict JCS requirement
+Implementations must use an RFC 8785-conformant JCS implementation, including UTF-16 code-unit ordering of property names, ECMAScript-compatible number serialization, and exact string code points. A generic JSON serializer with lexicographically sorted keys is not automatically JCS-compliant. The simple ASCII example is not sufficient to prove Unicode or number conformance.
+
+### Import result wording
+Avoid returning a generic `verified` result. After schema and digest checks, the most that 0.1 establishes is `STRUCTURALLY_VALID_CONTENT_INTEGRITY_CHECKED_UNAUTHENTICATED`. Author attribution and outer metadata remain unauthenticated. Duplicate JSON member names must be rejected before schema validation.
+
+### JSON Schema format checks
+The schema uses `format` annotations for date-time and URI. An implementation must enable the JSON Schema 2020-12 format-assertion behavior (or explicitly enforce those semantics separately); merely loading a schema validator may treat formats as annotations and accept invalid values.
+
+### Character versus byte limits
+Schema `maxLength` constraints count characters, not serialized UTF-8 bytes. They do not establish that an object fits a visual code. Measure raw input bytes, canonical content bytes, complete envelope bytes, and transport framing separately.
