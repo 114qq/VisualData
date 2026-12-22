@@ -1,4 +1,4 @@
-; VDCode Prompt Godot UI prototype. Codec bridge is not yet wired.
+; VDCode Prompt Godot UI. Uses bundled codec in exports and Python bridge fallback in editor.
 config_version=5
 [application]
 config/name="VDCode Prompt"
