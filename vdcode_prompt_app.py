@@ -6,6 +6,7 @@ kept separately so Save Exact Bytes does not depend on Tk's newline handling.
 """
 import hashlib
 import tkinter as tk
+import cv2
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
@@ -111,6 +112,8 @@ class VDCodePromptApp:
             target = filedialog.asksaveasfilename(defaultextension=".png", filetypes=[("PNG image", "*.png")])
             if not target:
                 return
+            if Path(target).exists():
+                raise FileExistsError(f"{target} already exists. Choose a new filename; existing files are never overwritten.")
             make_card(payload, target)
             self.create_status.set(f"Created {target} · {len(payload)} bytes · SHA-256 {hashlib.sha256(payload).hexdigest()}")
             messagebox.showinfo("VDCode created", "PNG generated locally. No prompt content was uploaded.")
@@ -123,7 +126,7 @@ class VDCodePromptApp:
             return
         try:
             raw = decode_image(name)
-        except (OSError, ValueError) as exc:
+        except (OSError, ValueError, cv2.error) as exc:
             messagebox.showerror("Decode failed", str(exc))
             return
         self.decoded_bytes = raw
