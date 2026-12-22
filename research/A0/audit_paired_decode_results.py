@@ -12,7 +12,10 @@ from jsonschema import Draft202012Validator
 
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 PIPELINES = ("baseline", "preflight")
-PAIR_FIELDS = ("expected_payload_sha256", "execution_order", "environment_id", "repetition")
+PAIR_FIELDS = (
+    "study_id", "decoder_commit", "expected_payload_sha256",
+    "execution_order", "environment_id", "repetition",
+)
 
 
 def load_jsonl(path: Path):
@@ -39,16 +42,16 @@ def audit_rows(rows, schema):
         if not isinstance(row, dict):
             errors.append(f"line {line_no}: record must be an object")
             continue
-        for error in validator.iter_errors(row):
-            errors.append(f"line {line_no}: schema: {error.message}")
 
-        required = ("capture_id", "run_id", "repetition", "pipeline")
-        if any(k not in row for k in required):
+        row_errors = list(validator.iter_errors(row))
+        for error in row_errors:
+            errors.append(f"line {line_no}: schema: {error.message}")
+        # Do not use malformed schema fields as grouping keys or evidence.
+        if row_errors:
             continue
+
         key = (row["capture_id"], row["run_id"], row["repetition"])
         pipeline = row["pipeline"]
-        if pipeline not in PIPELINES:
-            continue
         unique = key + (pipeline,)
         if unique in seen:
             errors.append(f"line {line_no}: duplicate {pipeline} row for pair {key}")
@@ -56,17 +59,17 @@ def audit_rows(rows, schema):
         seen.add(unique)
         grouped[key][pipeline] = (line_no, row)
 
-        expected = row.get("expected_payload_sha256")
-        output = row.get("output_payload_sha256")
-        status = row.get("status")
-        claimed = row.get("exact_match")
+        expected = row["expected_payload_sha256"]
+        output = row["output_payload_sha256"]
+        status = row["status"]
+        claimed = row["exact_match"]
         actual = (
             status == "VERIFIED"
             and isinstance(expected, str) and HEX64.fullmatch(expected) is not None
             and isinstance(output, str) and HEX64.fullmatch(output) is not None
             and output == expected
         )
-        if isinstance(claimed, bool) and claimed != actual:
+        if claimed != actual:
             errors.append(
                 f"line {line_no}: exact_match={claimed} disagrees with independently "
                 f"computed value {actual} from status and payload hashes"
@@ -84,30 +87,25 @@ def audit_rows(rows, schema):
             continue
         base_line, baseline = members["baseline"]
         pre_line, preflight = members["preflight"]
-        inconsistent = []
-        for field in PAIR_FIELDS:
-            if baseline.get(field) != preflight.get(field):
-                inconsistent.append(field)
+        inconsistent = [
+            field for field in PAIR_FIELDS
+            if baseline[field] != preflight[field]
+        ]
         if inconsistent:
             errors.append(
                 f"pair {key}: baseline/preflight metadata differs: "
                 + ", ".join(inconsistent)
             )
             continue
-        base_hash = baseline.get("expected_payload_sha256")
-        pre_hash = preflight.get("expected_payload_sha256")
-        base_out = baseline.get("output_payload_sha256")
-        pre_out = preflight.get("output_payload_sha256")
-        base_exact = (
-            baseline.get("status") == "VERIFIED"
-            and isinstance(base_hash, str) and base_out == base_hash
-        )
-        pre_exact = (
-            preflight.get("status") == "VERIFIED"
-            and isinstance(pre_hash, str) and pre_out == pre_hash
-        )
+
+        base_hash = baseline["expected_payload_sha256"]
+        pre_hash = preflight["expected_payload_sha256"]
+        base_out = baseline["output_payload_sha256"]
+        pre_out = preflight["output_payload_sha256"]
+        base_exact = baseline["status"] == "VERIFIED" and base_out == base_hash
+        pre_exact = preflight["status"] == "VERIFIED" and pre_out == pre_hash
         discordant = (
-            baseline.get("status") != preflight.get("status")
+            baseline["status"] != preflight["status"]
             or base_exact != pre_exact
             or base_out != pre_out
         )
@@ -116,10 +114,12 @@ def audit_rows(rows, schema):
                 f"pair {key}: baseline/preflight outcomes are discordant; "
                 "retain both rows and block equivalence claims"
             )
-        b_latency, p_latency = baseline.get("latency_ms"), preflight.get("latency_ms")
+
+        b_latency, p_latency = baseline["latency_ms"], preflight["latency_ms"]
         ratio = (
             p_latency / b_latency
-            if isinstance(p_latency, (int, float)) and not isinstance(p_latency, bool)
+            if not discordant
+            and isinstance(p_latency, (int, float)) and not isinstance(p_latency, bool)
             and isinstance(b_latency, (int, float)) and not isinstance(b_latency, bool)
             and math.isfinite(p_latency) and math.isfinite(b_latency)
             and p_latency > 0 and b_latency > 0
@@ -128,10 +128,11 @@ def audit_rows(rows, schema):
         pairs.append({
             "capture_id": key[0], "run_id": key[1], "repetition": key[2],
             "baseline_line": base_line, "preflight_line": pre_line,
-            "baseline_status": baseline.get("status"),
-            "preflight_status": preflight.get("status"),
+            "baseline_status": baseline["status"],
+            "preflight_status": preflight["status"],
             "baseline_exact_match": base_exact, "preflight_exact_match": pre_exact,
-            "discordant": discordant, "latency_ratio_preflight_over_baseline": ratio,
+            "discordant": discordant,
+            "latency_ratio_preflight_over_baseline": ratio,
         })
 
     return {

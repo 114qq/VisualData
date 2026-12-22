@@ -1,0 +1,36 @@
+{
+  "task_id": "P02.6.9",
+  "base_commit": "7a373504866fcecf8df0d61df96c05ddfa96014e",
+  "code_commit": "69a64a7591a89f46e9f8bc05d02399427cffd813",
+  "branch": "ai/chatgpt/p0269-multi-ai-review",
+  "status": "executed-with-artifacts",
+  "ci": {
+    "required": true,
+    "observed_for_code_commit": true,
+    "runner": "GitHub-hosted Ubuntu 26.04",
+    "python": "CPython 3.12.16",
+    "push_run_id": 50945658368,
+    "pull_request_run_id": 50945664827,
+    "tests": {
+      "manifest": 15,
+      "schema": 16,
+      "paired_result": 14,
+      "independent_review_set": 12
+    },
+    "compile": "passed"
+  },
+  "independent_reviews": {
+    "required_reviewers": 2,
+    "required_distinct_providers": 2,
+    "actual_reports": 0,
+    "status": "awaiting_review"
+  },
+  "physical_capture": {
+    "executed": false,
+    "real_decoder_rows": 0
+  },
+  "claims": {
+    "synthetic_test_fixtures_are_software_contracts_only": true,
+    "scientific_result_claimed": false
+  }
+}
