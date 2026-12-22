@@ -230,3 +230,16 @@ PR #20 current source head before this state-only update: `0702746dd87fe30ded3a1
 ### Final completion of latest PR #20 Windows CI
 
 Run `50988879772` for source head `0702746dd87fe30ded3a1ebeb0c476c345c9e110` is now COMPLETED / SUCCESS. Every step passed: dependency/toolchain capture, both PyInstaller one-folder builds, executable checks, codec CLI help, packaged byte-fidelity, packaged digest + Unicode-path + both overwrite-refusal contract, archive/manifest generation, and artifact upload. Artifact `vdcode-windows-packaging-size-study` ID `17518496148`, 342,202,276 bytes, SHA-256 `c087021b7992c7296f7174d8d1038bc8ecea442a2b1b68e11a0eb0a1a24d5d5b`, available until 2027-01-05 UTC. This artifact size is the CI artifact bundle and must not be represented as the standalone ZIP size. The report's previously measured local ZIP sizes remain the distinct package-size evidence. This is hosted Windows runner validation, not clean-machine or Godot exported-runtime acceptance.
+
+
+## P03 master roadmap established — 2026-12-22
+
+Canonical stage plan and detailed task register created at `applications/P03-MASTER-ROADMAP-AND-TASK-REGISTER-v1.0.md`. It defines P03.0–P03.10, outcomes, exit criteria, current status, task ordering, Codex authorization and evidence standards. Owner strategic direction is all application families over time, commercializable applications prioritized.
+
+Current implementation evidence:
+- PR #27 / Issue #25: stale decoded output and delayed-save race fix. Local Tkinter regression 5/5 and Godot 4.6.3 headless source regression 14/14 reported; GitHub Actions #50991596396 SUCCESS. Draft PR, not integrated.
+- PR #28 / Issue #26: actual Godot 4.6.3 Windows x64 EXE+PCK+sibling codec export and launch. Reported distribution directory 314,999,462 bytes; ZIP 115,024,696 bytes. Run #50992987933 SUCCESS. Ordinary non-elevated Windows host validation; clean VM and actual network disconnect NOT RUN. Production UI revealed valid UTF-8 BOM+CRLF import defect; therefore not release-ready.
+- New owner-authorized Issue #29 is the single active Codex task: fix BOM/CRLF import fidelity, preserve no-edit bytes, define edited-text behavior, reject malformed UTF-8, and re-run actual exported production UI. Other Codex work is queued until #29 completes.
+- PR #27 and #28 are separate drafts based on older common base `7b6b65da75836ee10fa9ba160592f2b557b8af43`; PR #20 current head is newer. Do not merge blindly. ChatGPT reviews and reconciles after #29.
+- Roadmap prioritizes Prompt/workflow-card MVP and user-value validation before broad encryption/multi-card implementation. Encryption remains design-only; no cryptographic feature or stable wire-format change is implemented.
+- GitHub issue creation/owner comments are dispatch instructions, not proof Codex accepted or began a task. Await observable acknowledgment/commit evidence on #29.
