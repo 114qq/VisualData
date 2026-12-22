@@ -279,3 +279,8 @@ Current implementation evidence:
 - Review blocker: PR #32 changes `.github/workflows/vdcode-prompt-ci.yml` to add a pull_request trigger filtered only to base branch `ai/chatgpt/p03-application-theory`, while PR #32 targets `codex/p035-godot-export`. Confirmed no push or pull_request workflow runs and no combined status checks exist for head `f12bb214707584cf379cc7485913be54d3c18772`. Comment 7943151520 on PR #32 requests a corrected owner-authorized trigger and an actual run. The current workflow also does not run the GDScript tests; they are local evidence only unless a Godot headless CI job is added.
 - First-pass code/evidence assessment is positive, but PR #32 remains draft and not independently accepted until CI trigger is fixed and actual run is visible. Issue #29 remains open. Issue #31 remains blocked; Codex must not start it.
 - Updated master roadmap in commit 97c87ce20cd7229342f6618d24edb54aad002f3f. No merge, no main change, no M001 changes, no UI redesign source changes, no physical experiment.
+## Follow-up status after PR #32 review request — 2026-12-22
+
+- ChatGPT posted review request comment 7943151520 on PR #32 and status comments on Issue #29/#31. At the latest check (08:24:17Z), PR #32 still had only the original Codex delivery comment and ChatGPT's review comment; no Codex response or new commit was visible.
+- The required CI correction is therefore **requested / awaiting Codex**, not fixed. No workflow run exists for push or pull_request on PR head `f12bb214707584cf379cc7485913be54d3c18772`; combined status list is empty.
+- PR #20 was updated with the current P03.5.1 handoff and blocker. #29 remains open, PR #32 remains draft, and #31 must remain blocked. Recheck GitHub before any next-stage authorization.
