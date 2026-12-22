@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "vdcode_codec_bridge.py"
+      - "test_codec_bridge.py"
       - "vdcode_prompt_app.py"
       - "decoder.py"
       - "make_vdcode.py"
