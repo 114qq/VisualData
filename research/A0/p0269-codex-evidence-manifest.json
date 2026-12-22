@@ -29,8 +29,9 @@
   "physical_capture_executed": false,
   "independent_review_threshold_met": false,
   "artifacts": {
-    "research/A0/p0269-codex-regression-failures.txt": "917c368e563045e37f68375902dec5e8755a27763565a11439f1525f44b50c3c",
-    "research/A0/p0269-codex-validation.txt": "900ebcb09f575e85826bdcebe5a65694e6fb77afb5e46b2223c97e1ea4f6dba7",
-    "research/P02.6.9-codex-independent-review.md": "ce3452712d09e4d201601c0a9c4a95a448a9cd16e616b1fa2591a8d943476819"
-  }
+    "research/A0/p0269-codex-regression-failures.txt": "5b9170e4a3ff0b6b6fda55e93fa13cfe0c39d321b6966b463d23e1ac5f167c8f",
+    "research/A0/p0269-codex-validation.txt": "ee08639466fa69d01181251aa7d07bca6e7c73da8871c2d20c488207e763dd31",
+    "research/P02.6.9-codex-independent-review.md": "642507836ca45018a4391478b9ba348af29617c133c1469e7128c1f24e7b971c"
+  },
+  "digest_scope": "SHA-256 of committed Git blob bytes (LF); Windows checkout may use CRLF."
 }
