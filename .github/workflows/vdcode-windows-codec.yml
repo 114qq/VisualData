@@ -1,0 +1,68 @@
+name: VDCode Windows codec bundle
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "make_vdcode.py"
+      - "research/A0/**"
+      - "packaging/**"
+      - ".github/workflows/vdcode-windows-codec.yml"
+    branches:
+      - ai/chatgpt/p03-application-theory
+
+permissions:
+  contents: read
+
+jobs:
+  build-codec:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install runtime dependencies and packager
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-decoder.txt
+          python -m pip install "pyinstaller>=6,<7"
+      - name: Build standalone codec folder
+        run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
+      - name: Smoke test bundled executable
+        shell: pwsh
+        run: |
+          $exe = "dist/vdcode-codec/vdcode-codec.exe"
+          if (!(Test-Path $exe)) { throw "Bundled codec executable missing: $exe" }
+          & $exe --help
+          if ($LASTEXITCODE -ne 0) { throw "Bundled codec --help failed" }
+      - name: Create artifact manifest
+        shell: pwsh
+        run: |
+          $root = Resolve-Path "dist/vdcode-codec"
+          $files = Get-ChildItem $root -Recurse -File | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            [PSCustomObject]@{
+              path = $_.FullName.Substring($root.Path.Length + 1).Replace("\\", "/")
+              bytes = $_.Length
+              sha256 = $hash
+            }
+          }
+          $manifest = [PSCustomObject]@{
+            commit = "${{ github.sha }}"
+            os = "windows"
+            architecture = "x86_64"
+            python = (python --version 2>&1 | Out-String).Trim()
+            files = @($files)
+            total_bytes = ($files | Measure-Object -Property bytes -Sum).Sum
+          }
+          $manifest | ConvertTo-Json -Depth 6 | Set-Content "dist/vdcode-codec/BUILD-MANIFEST.json" -Encoding utf8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vdcode-codec-windows-x64
+          path: dist/vdcode-codec/
+          if-no-files-found: error
+          retention-days: 14
