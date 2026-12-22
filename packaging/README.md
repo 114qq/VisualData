@@ -1,6 +1,6 @@
 # VDCode standalone codec packaging (Windows x64)
 
-This directory contains the first dependency-bundling build definition.
+This directory contains Windows one-folder build definitions for both the standalone codec helper and the Python/Tkinter desktop client.
 
 ## Build locally
 
