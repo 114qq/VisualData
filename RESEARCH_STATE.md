@@ -190,3 +190,7 @@ Windows workflow run 50967996950 reached PyInstaller and failed because `SPECPAT
 
 
 Godot README correction: documented that editor mode uses the Python bridge, exported builds require the sibling bundled codec and do not search PATH, and that Godot EXE/PCK/installer export is not yet built (commit 3460594236bfdfb07a941ced5e4bf0f558d1f76f). Latest Windows packaging run 50968176957 passed dependency installation and toolchain capture and was in the codec PyInstaller build step at last inspection. The first failed run 50967996950 is preserved; the corrected run is not yet complete. Codex acknowledged Issue #22, but no independent Codex build report/PR is present yet.
+
+
+## Windows packaging CI first successful build stages — 2026-12-22
+Corrected Windows run 50968176957 on the updated branch passed dependency installation, Python toolchain capture, PyInstaller one-folder build for the codec helper, PyInstaller one-folder build for the Tkinter client, executable presence checks, codec `--help`, packaged codec byte-fidelity regression (including Unicode/spaced paths, CRLF/BOM/emoji, overwrite and oversize refusal), and archive + size-manifest creation. Artifact upload was still in progress at the last check. Do not publish numerical size values until the artifact is uploaded and `BUILD-MANIFEST.json` is inspected. This is GitHub-hosted Windows runner evidence, not clean-machine acceptance and not Godot EXE/PCK export. Codex's local/clean-VM verification remains a separate task.
