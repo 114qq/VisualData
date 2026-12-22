@@ -71,7 +71,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 **Reference:** `applications/P03.4-desktop-package-size-study-v0.1.md`, PR #23.
 
 ### P03.5 — Godot Windows exported runtime
-**Status: IMPLEMENTED / IN REVIEW; one production UI defect found.**
+**Status: IMPLEMENTED / IN REVIEW; BOM/CRLF fix submitted in stacked draft PR #32, awaiting CI-trigger correction and independent acceptance.**
 - [x] Godot 4.6.3 stable Windows x64 official export templates.
 - [x] Reproducible export preset and PowerShell build/assembly script.
 - [x] Actual EXE + PCK + sibling codec export and Windows launch.
@@ -79,11 +79,13 @@ Commercialization is the ordering principle, not a license to skip reliability o
 - [x] QA exported runtime codec byte-fidelity 6/6, Unicode/spaced path and PATH isolation.
 - [x] Missing codec gives repair/reinstall guidance without Python fallback.
 - [x] Record full distribution size 314,999,462 bytes and ZIP 115,024,696 bytes, with SHA-256 manifest.
-- [ ] Fix the production UI UTF-8 BOM + CRLF import defect (Issue #29).
-- [ ] Re-run actual exported production UI acceptance after fix.
-- [ ] Reconcile PR #28 with PR #27 and latest parent; PR #28 is draft and not integrated.
-**Limitations:** actual OS network disconnection and clean VM not run; not required for this immediate stage. Production UI BOM/CRLF import currently FAILS. Do not call P03.5 release-ready.
-**Reference:** PR #28 and its evidence report.
+- [x] Codex submitted strict UTF-8/BOM/CRLF source fix and regression suite in PR #32; original 12-failure log preserved and source regression 16/16 PASS locally.
+- [x] Fresh exported production Windows UI imported the original 26-byte BOM+CRLF fixture, generated, decoded and saved byte-identically; source/recovered SHA-256 `926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0`.
+- [ ] Correct PR #32 GitHub Actions trigger: current PR base is `codex/p035-godot-export`, but workflow pull_request branch filter only targets `ai/chatgpt/p03-application-theory`; no Actions run/status exists for PR #32 head `f12bb214707584cf379cc7485913be54d3c18772`.
+- [ ] Independent acceptance of PR #32 after real CI run; keep draft.
+- [ ] Reconcile PR #27/#28/#32 onto current PR #20 head without blind merge/cherry-pick.
+**Limitations:** production GUI edited-import roundtrip, offline, clean VM and physical channel NOT RUN. No release acceptance until CI correction, independent review and integration.
+**Reference:** PR #28, PR #32 and their evidence reports.
 
 ### P03.6 — Security and encrypted payload
 **Status: PLANNED; theory only, no encryption implemented.**
@@ -133,7 +135,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
-| 1 | #29 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex, owner-authorized | ACTIVE | PR #28 finding |
+| 1 | #29 / PR #32 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex; ChatGPT review | SUBMITTED / CI FIX REQUIRED | PR #28 finding |
 | 2 | Review PR #27 — stale decoded output fix | ChatGPT | IN REVIEW | #29 may share Godot files; coordinate carefully |
 | 3 | Review PR #28 — Godot export/runtime and retest after #29 | ChatGPT + Codex only if new local run needed | IN REVIEW | #29 |
 | 4 | Reconcile #27/#28 onto current PR #20 head | ChatGPT | PLANNED | Reviews complete |
