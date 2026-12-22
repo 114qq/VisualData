@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualdata.example/schemas/vdcc-0.1.schema.json",
+  "title": "VDCode Context Capsule 0.1",
+  "description": "Portable, non-executable AI prompt/workflow package. Integrity digest is checked by application logic, not JSON Schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "id", "content", "integrity"],
+  "properties": {
+    "format": { "const": "vdcc" },
+    "version": { "const": "0.1" },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "maxLength": 40
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+    },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "display_name": { "type": "string", "maxLength": 120 },
+        "url": { "type": "string", "format": "uri", "maxLength": 2048 }
+      }
+    },
+    "license": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "title", "body"],
+      "properties": {
+        "kind": { "enum": ["prompt", "workflow"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 32768 },
+        "variables": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "required"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              },
+              "description": { "type": "string", "maxLength": 500 },
+              "required": { "type": "boolean" },
+              "default": { "type": "string", "maxLength": 4000 }
+            }
+          }
+        },
+        "instructions": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+        },
+        "examples": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input", "expected_output"],
+            "properties": {
+              "input": { "type": "string", "maxLength": 4000 },
+              "expected_output": { "type": "string", "maxLength": 4000 }
+            }
+          }
+        },
+        "compatibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "models": {
+              "type": "array",
+              "maxItems": 20,
+              "items": { "type": "string", "maxLength": 120 }
+            },
+            "tools": {
+              "type": "array",
+              "maxItems": 20,
+              "items": { "type": "string", "maxLength": 120 }
+            }
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "scope", "digest"],
+      "properties": {
+        "algorithm": { "const": "sha-256" },
+        "scope": { "const": "content-jcs" },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}
