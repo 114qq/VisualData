@@ -1,10 +1,11 @@
-name: VDCode Windows codec bundle
+name: VDCode Windows packaging size study
 
 on:
   workflow_dispatch:
   push:
     paths:
       - "vdcode_codec_bridge.py"
+      - "vdcode_prompt_app.py"
       - "decoder.py"
       - "make_vdcode.py"
       - "research/A0/**"
@@ -17,9 +18,9 @@ permissions:
   contents: read
 
 jobs:
-  build-codec:
+  build-windows-clients:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,21 +33,26 @@ jobs:
           python -m pip install "pyinstaller>=6,<7"
       - name: Build standalone codec folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
-      - name: Smoke test bundled executable
+      - name: Build standalone Python desktop folder
+        run: pyinstaller --noconfirm --clean packaging/vdcode-prompt-python.spec
+      - name: Check packaged executables exist
         shell: pwsh
         run: |
-          $exe = "dist/vdcode-codec/vdcode-codec.exe"
-          if (!(Test-Path $exe)) { throw "Bundled codec executable missing: $exe" }
-          & $exe --help
+          if (!(Test-Path "dist/vdcode-codec/vdcode-codec.exe")) { throw "Codec executable missing" }
+          if (!(Test-Path "dist/VDCodePrompt-Python/VDCodePrompt-Python.exe")) { throw "Python desktop executable missing" }
+      - name: Smoke test codec executable
+        shell: pwsh
+        run: |
+          & "dist/vdcode-codec/vdcode-codec.exe" --help
           if ($LASTEXITCODE -ne 0) { throw "Bundled codec --help failed" }
       - name: Create artifact manifest
         shell: pwsh
         run: |
-          $root = Resolve-Path "dist/vdcode-codec"
+          $root = Resolve-Path "dist"
           $files = Get-ChildItem $root -Recurse -File | ForEach-Object {
             $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
             [PSCustomObject]@{
-              path = $_.FullName.Substring($root.Path.Length + 1).Replace("\\", "/")
+              path = $_.FullName.Substring($root.Path.Length + 1).Replace("\", "/")
               bytes = $_.Length
               sha256 = $hash
             }
@@ -59,10 +65,10 @@ jobs:
             files = @($files)
             total_bytes = ($files | Measure-Object -Property bytes -Sum).Sum
           }
-          $manifest | ConvertTo-Json -Depth 6 | Set-Content "dist/vdcode-codec/BUILD-MANIFEST.json" -Encoding utf8
+          $manifest | ConvertTo-Json -Depth 6 | Set-Content "dist/BUILD-MANIFEST.json" -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
-          name: vdcode-codec-windows-x64
-          path: dist/vdcode-codec/
+          name: vdcode-windows-packaging-size-study
+          path: dist/
           if-no-files-found: error
           retention-days: 14
