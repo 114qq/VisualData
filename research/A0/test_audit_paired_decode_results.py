@@ -117,6 +117,18 @@ class PairedDecodeAuditTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertTrue(any("schema:" in e for e in result["errors"]))
 
+    def test_nonfinite_or_unrepresentable_latency_is_rejected(self):
+        for latency in (float("nan"), float("inf"), 10**400):
+            with self.subTest(latency=latency):
+                result = self.audit([row("baseline", latency=latency), row("preflight")])
+                self.assertFalse(result["ok"])
+                self.assertTrue(result["errors"])
+
+    def test_overflowing_latency_ratio_is_rejected(self):
+        result = self.audit([row("baseline", latency=1e-308), row("preflight", latency=1e308)])
+        self.assertFalse(result["ok"])
+        self.assertIsNone(result["pairs"][0]["latency_ratio_preflight_over_baseline"])
+
     def test_malformed_jsonl_reports_line_number(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.jsonl"

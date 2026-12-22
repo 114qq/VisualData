@@ -50,6 +50,14 @@ def audit_rows(rows, schema):
         if row_errors:
             continue
 
+        try:
+            finite_latency = math.isfinite(row["latency_ms"])
+        except OverflowError:
+            finite_latency = False
+        if not finite_latency:
+            errors.append(f"line {line_no}: latency_ms must be finite and representable")
+            continue
+
         key = (row["capture_id"], row["run_id"], row["repetition"])
         pipeline = row["pipeline"]
         unique = key + (pipeline,)
@@ -116,15 +124,10 @@ def audit_rows(rows, schema):
             )
 
         b_latency, p_latency = baseline["latency_ms"], preflight["latency_ms"]
-        ratio = (
-            p_latency / b_latency
-            if not discordant
-            and isinstance(p_latency, (int, float)) and not isinstance(p_latency, bool)
-            and isinstance(b_latency, (int, float)) and not isinstance(b_latency, bool)
-            and math.isfinite(p_latency) and math.isfinite(b_latency)
-            and p_latency > 0 and b_latency > 0
-            else None
-        )
+        ratio = p_latency / b_latency if not discordant else None
+        if ratio is not None and (not math.isfinite(ratio) or ratio <= 0):
+            errors.append(f"pair {key}: latency ratio is not finite and positive")
+            ratio = None
         pairs.append({
             "capture_id": key[0], "run_id": key[1], "repetition": key[2],
             "baseline_line": base_line, "preflight_line": pre_line,
@@ -158,7 +161,7 @@ def main(argv=None):
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         result = {"ok": False, "rows": 0, "complete_pairs": 0, "discordant_pairs": 0,
                   "pairs": [], "warnings": [], "errors": [str(exc)]}
-    print(json.dumps(result, indent=2, sort_keys=True))
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
     return 0 if result["ok"] else 1
 
 

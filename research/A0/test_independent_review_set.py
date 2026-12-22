@@ -1,5 +1,7 @@
 import copy
 import hashlib
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -94,6 +96,32 @@ class IndependentReviewSetTests(unittest.TestCase):
         ]
         self.assertTrue(any("two providers" in e for e in self.validate(p)["errors"]))
 
+    def test_abstaining_provider_does_not_satisfy_review_threshold(self):
+        p = package()
+        p["status"] = "reviewed"
+        for i, provider, verdict in [(1, "p1", "approve"), (2, "p1", "approve"), (3, "p2", "abstain")]:
+            path, digest = self.add_report(f"{i}.md", str(i))
+            p["reviews"].append(review(str(i), provider, str(i), path, digest, verdict=verdict))
+        self.assertFalse(self.validate(p)["ok"])
+
+    def test_duplicate_session_is_rejected(self):
+        p = package()
+        a, ah = self.add_report("a.md", "a")
+        b, bh = self.add_report("b.md", "b")
+        p["reviews"] = [review("a", "p1", "same", a, ah), review("b", "p2", "same", b, bh)]
+        self.assertFalse(self.validate(p)["ok"])
+
+    def test_invalid_report_path_fails_closed(self):
+        p = package()
+        p["reviews"] = [review("a", "p1", "s1", "bad\x00path", "0" * 64)]
+        self.assertFalse(self.validate(p)["ok"])
+
+    def test_unknown_review_field_is_rejected(self):
+        p = package()
+        path, digest = self.add_report("a.md", "a")
+        p["reviews"] = [review("a", "p1", "s1", path, digest, unknown=True)]
+        self.assertFalse(self.validate(p)["ok"])
+
     def test_duplicate_reviewer_is_rejected(self):
         p = package()
         a, ah = self.add_report("a.md", "a")
@@ -128,16 +156,29 @@ class IndependentReviewSetTests(unittest.TestCase):
         self.assertTrue(any("unsafe report_path" in e for e in self.validate(p)["errors"]))
 
     def test_symlink_escape_is_rejected(self):
-        outside = self.root.parent / "outside-review.md"
-        outside.write_text("outside", encoding="utf-8")
-        link = self.root / "research" / "reviews" / "escape.md"
-        link.symlink_to(outside)
-        p = package()
-        p["reviews"] = [review(
-            "agent-a", "p1", "s1", "research/reviews/escape.md",
-            hashlib.sha256(outside.read_bytes()).hexdigest()
-        )]
-        self.assertTrue(any("resolves outside" in e for e in self.validate(p)["errors"]))
+        with tempfile.TemporaryDirectory() as outside_dir:
+            outside = Path(outside_dir) / "outside-review.md"
+            outside.write_text("outside", encoding="utf-8")
+            link = self.root / "research" / "reviews" / "escape"
+            try:
+                link.symlink_to(outside.parent, target_is_directory=True)
+            except OSError as exc:
+                if os.name != "nt" or exc.winerror != 1314:
+                    raise
+                # Windows directory junctions exercise real path resolution without symlink privilege.
+                subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(outside.parent)], check=True, capture_output=True)
+            p = package()
+            p["reviews"] = [review(
+                "agent-a", "p1", "s1", "research/reviews/escape/outside-review.md",
+                hashlib.sha256(outside.read_bytes()).hexdigest()
+            )]
+            try:
+                self.assertTrue(any("resolves outside" in e for e in self.validate(p)["errors"]))
+            finally:
+                if link.is_symlink():
+                    link.unlink()
+                else:
+                    link.rmdir()
 
     def test_shared_context_is_not_independent(self):
         p = package()
