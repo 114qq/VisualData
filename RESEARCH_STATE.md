@@ -262,3 +262,12 @@ Current implementation evidence:
 - Added design specification applications/P03.1-DESKTOP-UI-UX-REDESIGN-BRIEF-v0.1.md, commit 2d693535e181e689b114df441f3a114a3125f282. Linked from master roadmap commit 5ace162756da0110be7c5fcd4021d1dd73d0b4cd.
 - Created Issue #30, P03.1.1: Desktop UI/UX redesign for VDCode Prompt (queued after P03.5.1). It is explicitly marked QUEUED / NOT AUTHORIZED FOR CODEX CLAIM. ChatGPT owns product UX and planned implementation; Codex is reserved for actual Windows/Godot runtime visual checks and screenshots that cannot be performed here. Issue #29 remains the only active Codex engineering task.
 - No UI source code was changed in this checkpoint. Do not represent the brief/issue as a completed visual redesign. Next implementation must follow #29 and integrated regression acceptance, then deliver actual exported-app screenshots at 100/125/150% scaling.
+
+## Codex UI baseline task authorization — 2026-12-22
+
+- Created Issue #31 — Codex Windows desktop UI visual baseline audit, authored by repository owner 114qq; posted an explicit owner authorization comment (GitHub comment ID 7942132486).
+- Scope is deliberately limited to actual exported Windows production UI inspection, DPI/layout/keyboard checks and hashed evidence. Codex is not asked to design or implement the new UI; ChatGPT owns that work under Issue #30.
+- #31 is authorized but **blocked until Issue #29 is completed and independently reviewed**. #29 remains the only active Codex task. No parallel execution is authorized.
+- #31 explicitly requires a freshly built production EXE from the reviewed post-#29 source head; the stale #26 executable is not acceptable. No code changes or merges are allowed in the baseline task.
+- Codex has not yet acknowledged or claimed #31. Opening and authorizing a GitHub issue is task dispatch, not proof of Codex acceptance or execution.
+- Roadmap update commit: 35c0dce0d2c711a85da0325e904ff4e043b99df4.
