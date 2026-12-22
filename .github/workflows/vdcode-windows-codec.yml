@@ -6,6 +6,7 @@ on:
     paths:
       - "vdcode_codec_bridge.py"
       - "test_codec_bridge.py"
+      - "test_packaged_codec.py"
       - "vdcode_prompt_app.py"
       - "decoder.py"
       - "make_vdcode.py"
@@ -21,7 +22,7 @@ permissions:
 jobs:
   build-windows-clients:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,6 +33,13 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-decoder.txt
           python -m pip install "pyinstaller>=6,<7"
+      - name: Record resolved Python toolchain
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          python --version 2>&1 | Set-Content dist/PYTHON-VERSION.txt
+          python -m pip --version 2>&1 | Add-Content dist/PYTHON-VERSION.txt
+          python -m pip freeze | Set-Content dist/BUILD-PIP-FREEZE.txt
       - name: Build standalone codec folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
       - name: Build standalone Python desktop folder
@@ -41,32 +49,56 @@ jobs:
         run: |
           if (!(Test-Path "dist/vdcode-codec/vdcode-codec.exe")) { throw "Codec executable missing" }
           if (!(Test-Path "dist/VDCodePrompt-Python/VDCodePrompt-Python.exe")) { throw "Python desktop executable missing" }
-      - name: Smoke test codec executable
+      - name: Smoke test packaged codec executable
         shell: pwsh
         run: |
           & "dist/vdcode-codec/vdcode-codec.exe" --help
           if ($LASTEXITCODE -ne 0) { throw "Bundled codec --help failed" }
-      - name: Create artifact manifest
+      - name: Test packaged codec byte fidelity
+        run: python test_packaged_codec.py --exe dist/vdcode-codec/vdcode-codec.exe
+      - name: Create archives and measured size manifest
         shell: pwsh
         run: |
-          $root = Resolve-Path "dist"
-          $files = Get-ChildItem $root -Recurse -File | ForEach-Object {
-            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
-            [PSCustomObject]@{
-              path = $_.FullName.Substring($root.Path.Length + 1).Replace("\", "/")
-              bytes = $_.Length
-              sha256 = $hash
+          Compress-Archive -Path "dist/vdcode-codec" -DestinationPath "dist/vdcode-codec-windows-x64.zip" -Force
+          Compress-Archive -Path "dist/VDCodePrompt-Python" -DestinationPath "dist/VDCodePrompt-Python-windows-x64.zip" -Force
+          Compress-Archive -Path "dist/vdcode-codec","dist/VDCodePrompt-Python" -DestinationPath "dist/VDCode-Windows-Combined.zip" -Force
+
+          $variants = @()
+          foreach ($folder in @("vdcode-codec", "VDCodePrompt-Python")) {
+            $root = Resolve-Path ("dist/" + $folder)
+            $files = @(Get-ChildItem $root -Recurse -File | ForEach-Object {
+              [PSCustomObject]@{
+                path = $_.FullName.Substring($root.Path.Length + 1).Replace("\", "/")
+                bytes = $_.Length
+                sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+              }
+            })
+            $variants += [PSCustomObject]@{
+              name = $folder
+              unpacked_bytes = [long](($files | Measure-Object -Property bytes -Sum).Sum)
+              files = $files
             }
           }
+
+          $archives = @()
+          foreach ($archive in @("vdcode-codec-windows-x64.zip", "VDCodePrompt-Python-windows-x64.zip", "VDCode-Windows-Combined.zip")) {
+            $item = Get-Item ("dist/" + $archive)
+            $archives += [PSCustomObject]@{
+              path = $archive
+              bytes = $item.Length
+              sha256 = (Get-FileHash $item.FullName -Algorithm SHA256).Hash.ToLower()
+            }
+          }
+
           $manifest = [PSCustomObject]@{
             commit = "${{ github.sha }}"
             os = "windows"
             architecture = "x86_64"
             python = (python --version 2>&1 | Out-String).Trim()
-            files = @($files)
-            total_bytes = ($files | Measure-Object -Property bytes -Sum).Sum
+            variants = $variants
+            archives = $archives
           }
-          $manifest | ConvertTo-Json -Depth 6 | Set-Content "dist/BUILD-MANIFEST.json" -Encoding utf8
+          $manifest | ConvertTo-Json -Depth 8 | Set-Content "dist/BUILD-MANIFEST.json" -Encoding utf8
       - uses: actions/upload-artifact@v4
         with:
           name: vdcode-windows-packaging-size-study
