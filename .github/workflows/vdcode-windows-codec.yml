@@ -2,6 +2,12 @@ name: VDCode Windows packaging size study
 
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "packaging/**"
+      - "test_codec_bridge.py"
+      - "test_packaged_codec.py"
+      - ".github/workflows/vdcode-windows-codec.yml"
   push:
     paths:
       - "vdcode_codec_bridge.py"
@@ -56,6 +62,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Bundled codec --help failed" }
       - name: Test packaged codec byte fidelity
         run: python test_packaged_codec.py --exe dist/vdcode-codec/vdcode-codec.exe
+      - name: Test packaged codec digest, Unicode paths and both overwrite refusals
+        run: python test_codec_bridge.py --codec-exe dist/vdcode-codec/vdcode-codec.exe
       - name: Create archives and measured size manifest
         shell: pwsh
         run: |
