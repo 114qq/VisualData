@@ -1,3 +1,5 @@
+> **Scope status update (2026-12-22): DEFERRED.** The project owner has decided that the first Prompt MVP will encode the original prompt text bytes directly, without a VDCC JSON envelope, metadata, schema validation, or canonicalization. This document and its schema/test vectors are retained as exploratory future research only. They are not requirements for VDCode Prompt v0.1.
+
 # VDCode Context Capsule (VDCC) — format draft 0.1
 
 **Status:** proposed application-level data format; not frozen, not implemented, not independently validated.  
