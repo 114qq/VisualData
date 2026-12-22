@@ -9,10 +9,6 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-HEX40 = re.compile(r"^[0-9a-f]{40}$")
-HEX64 = re.compile(r"^[0-9a-f]{64}$")
-
-
 def validate_review_set(package, schema, root: Path):
     Draft202012Validator.check_schema(schema)
     errors = [
@@ -55,7 +51,13 @@ def validate_review_set(package, schema, root: Path):
         if relative.is_absolute() or ".." in relative.parts:
             errors.append(f"{prefix}: unsafe report_path")
             continue
-        report = root / relative
+        root_resolved = root.resolve()
+        report = (root_resolved / relative).resolve()
+        try:
+            report.relative_to(root_resolved)
+        except ValueError:
+            errors.append(f"{prefix}: report_path resolves outside the review root")
+            continue
         try:
             digest = hashlib.sha256(report.read_bytes()).hexdigest()
         except OSError:

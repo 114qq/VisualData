@@ -127,6 +127,18 @@ class IndependentReviewSetTests(unittest.TestCase):
         p["reviews"] = [review("agent-a", "p1", "s1", "../outside.md", "0" * 64)]
         self.assertTrue(any("unsafe report_path" in e for e in self.validate(p)["errors"]))
 
+    def test_symlink_escape_is_rejected(self):
+        outside = self.root.parent / "outside-review.md"
+        outside.write_text("outside", encoding="utf-8")
+        link = self.root / "research" / "reviews" / "escape.md"
+        link.symlink_to(outside)
+        p = package()
+        p["reviews"] = [review(
+            "agent-a", "p1", "s1", "research/reviews/escape.md",
+            hashlib.sha256(outside.read_bytes()).hexdigest()
+        )]
+        self.assertTrue(any("resolves outside" in e for e in self.validate(p)["errors"]))
+
     def test_shared_context_is_not_independent(self):
         p = package()
         path, digest = self.add_report("a.md", "a")
