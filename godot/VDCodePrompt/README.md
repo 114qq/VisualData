@@ -1,17 +1,30 @@
-# VDCode Prompt — Godot UI scaffold
-This is a parallel Godot desktop UI project. It now has a local file-based Python codec bridge for plain-mode generation and decoding, but the Godot project still requires a Godot 4.x editor/runtime check:
-- prompt editor and UTF-8 byte counter;
-- file picker for text input;
-- create/decode tabs;
-- image file picker placeholder.
+# VDCode Prompt — Godot desktop client
 
-The UI invokes `vdcode_codec_bridge.py` through the local Python interpreter. Set `VDCODE_PYTHON` if the interpreter is not named `python` (Windows) or `python3` (macOS/Linux). Install the repository's `requirements-decoder.txt` first. This development bridge is not yet a self-contained packaged app; end-user packaging must bundle a compatible Python runtime/dependencies or replace the bridge with a native shared codec library.
+Godot 4.x UI client for the shared M001 implementation. The UI has Create and Decode workflows connected to the file-based codec bridge.
 
-## Planned integration
-The first bridge will call the repository's existing Python entry points locally, using temporary files and argument-safe process execution. The existing M001 encoder/decoder remains the source of truth; do not reimplement or alter M001 in GDScript.
+## Development mode
 
-## Run
-Open this folder in Godot 4.x and run the project. Windows EXE export requires matching Godot export templates. No EXE has been built or measured yet.
+When run from the Godot editor, the project falls back to the repository's Python bridge:
+- Python interpreter: `VDCODE_PYTHON` if set, otherwise `python` on Windows or `python3` on macOS/Linux.
+- Repository dependencies: install `requirements-decoder.txt`.
+- The bridge calls the existing `make_card` and `decode_image` functions; M001 is not reimplemented in GDScript.
 
-## Fidelity/security notes
-The current UI text widget does not guarantee byte-exact preservation of BOM, invalid UTF-8, or original newline bytes. Exact-byte import/export must be implemented in the bridge before claiming byte preservation. No encryption, cloud upload, telemetry, or automatic prompt execution is implemented.
+## Exported application mode
+
+An exported build does **not** search PATH for Python. It expects the standalone codec beside the application:
+- Windows: `codec/vdcode-codec.exe`
+- macOS: `../Resources/codec/vdcode-codec` relative to the executable directory
+- Linux: `codec/vdcode-codec`
+
+If the bundled codec is missing, the exported application reports that VDCode must be repaired or reinstalled. The packaging workflow currently builds the codec and Python/Tkinter distributions, but it does not yet export or assemble the Godot EXE/PCK/installer.
+
+## Run and export
+
+Open this folder with Godot 4.x and run the project. A Godot export requires the matching Godot export templates. No Godot EXE/PCK or combined installer is claimed as built until a Windows export and runtime test are recorded.
+
+## Fidelity and security notes
+
+- Prompt text in the Godot editor is UTF-8 encoded before being passed through a temporary file. The text widget may normalize BOM or newline details; use the Python client for strict source-byte preservation.
+- Decoded bytes can be saved exactly.
+- Processing is local. No encryption, cloud upload, telemetry, or automatic prompt execution is implemented.
+- Do not treat visual encoding as encryption or sender authentication.
