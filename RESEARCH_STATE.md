@@ -243,3 +243,13 @@ Current implementation evidence:
 - PR #27 and #28 are separate drafts based on older common base `7b6b65da75836ee10fa9ba160592f2b557b8af43`; PR #20 current head is newer. Do not merge blindly. ChatGPT reviews and reconciles after #29.
 - Roadmap prioritizes Prompt/workflow-card MVP and user-value validation before broad encryption/multi-card implementation. Encryption remains design-only; no cryptographic feature or stable wire-format change is implemented.
 - GitHub issue creation/owner comments are dispatch instructions, not proof Codex accepted or began a task. Await observable acknowledgment/commit evidence on #29.
+
+
+## P03 coordination checkpoint — 2026-12-22 (ChatGPT review)
+
+- Codex task #29 is the sole active engineering handoff. Owner-authored authorization and detailed byte-preservation guidance are posted. At the latest check (07:35:22Z), Issue #29 had only owner-authored comments; no Codex acknowledgment, branch, commit or test evidence was visible. Status is therefore **dispatched / awaiting acknowledgment**, not claimed/started/completed. Recheck before reporting any progress.
+- ChatGPT reviewed PR #27 code diff: stale-output clearing, copy/save disabling, decode-generation save guard and cancel behavior align with H4; local red/green evidence and Windows workflow run 50991596396 are present. It remains draft and not integrated. Initial review feedback posted on PR #27; integration and combined exported-runtime regression remain required.
+- ChatGPT reviewed PR #28 export script, Godot 4.6.3 template evidence, distribution manifest and runtime logs. The actual production GUI BOM+CRLF failure is a release blocker, and the QA bridge fixtures do not cover that UI import path. Feedback posted on PR #28; Issue #29 is the authorized fix. PR #28 remains draft.
+- PR #27 and #28 now report mergeable=true individually but share an older base SHA `7b6b65da75836ee10fa9ba160592f2b557b8af43`, while PR #20 has a newer head. Do not merge blindly; reconcile and test on one integrated head.
+- Added detailed P03.1 PRD: `applications/P03.1-PROMPT-SHARING-MVP-PRD-v0.1.md`, commit `e12b3b1d3209d923c09ac5fe5aeea03fc559947f`. Linked it from the master roadmap. The PRD defines the create/decode/edit flows, byte-fidelity semantics, safety/non-goals, technical acceptance matrix and low-cost commercialization validation. Encryption/password/custom-method features are explicitly deferred to P03.6; arbitrary user-supplied code must not be executed as an encryption plugin.
+- Roadmap latest commit `a083479ef64648a81ff6bc3ff51c4c8b536e4ba8`. Parent PR #20 remains draft/open. No main merge, no M001 changes, no encryption implementation, no physical experiment.
