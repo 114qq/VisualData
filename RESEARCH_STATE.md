@@ -211,3 +211,6 @@ Hosted Windows CI run 50968847340 and prompt regression 50968847380 both complet
 
 
 P03.4 test follow-up: reviewed PR #23's code delta and ported its stronger `test_codec_bridge.py` contract to PR #20. It can test source or packaged EXE, verifies output SHA-256, Unicode/space temp path, both encode and decode overwrite refusals without mutation, and oversize rejection. Windows workflow now invokes this packaged contract and triggers on pull_request for packaging/tests/workflow changes. Commits `dcca78ee34fcba5801f56b103ca4c5e45a7a4cdc`, `13f9e492758b696d9ae26b9107a3c7cbd34877aa`. No run for this exact latest head was visible yet; wait for fresh CI before calling the added step PASS.
+
+
+Latest CI for PR #20 head `eefcaaf1438e560853efa04d087066988a408bd4`: prompt/M001 regression run `50988675712` completed SUCCESS, including compile, decoder regression, prompt byte-preservation, shared codec bridge contract, and M001 capacity boundary tests. Windows packaging run `50988680509` is in progress; codec one-folder build passed, Python GUI one-folder build was still running at last check. New packaged CLI digest/Unicode/both-overwrite test has not yet run in this workflow, so its CI result remains pending. Do not mark latest Windows run PASS until all steps and artifact upload finish.
