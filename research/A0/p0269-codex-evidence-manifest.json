@@ -1,0 +1,37 @@
+{
+  "task_id": "P02.6.9",
+  "reviewed_commit": "8768cb5fd458060d10bbe727ed8c7abccee02e40",
+  "tested_code_commit": "dcda1df3bf39bc05cac019f2462505387af609ba",
+  "branch": "codex/p0269-independent-audit",
+  "review_verdict": "request_changes",
+  "status": "executed-with-artifacts",
+  "environment": {
+    "os": "Windows 10 x64 19045",
+    "python": "3.10.11",
+    "jsonschema": "4.26.0"
+  },
+  "tests": {
+    "compile": "passed",
+    "manifest": {
+      "passed": 14,
+      "skipped": 1
+    },
+    "schema": {
+      "passed": 16
+    },
+    "paired": {
+      "passed": 16
+    },
+    "review": {
+      "passed": 16
+    }
+  },
+  "physical_capture_executed": false,
+  "independent_review_threshold_met": false,
+  "artifacts": {
+    "research/A0/p0269-codex-regression-failures.txt": "5b9170e4a3ff0b6b6fda55e93fa13cfe0c39d321b6966b463d23e1ac5f167c8f",
+    "research/A0/p0269-codex-validation.txt": "ee08639466fa69d01181251aa7d07bca6e7c73da8871c2d20c488207e763dd31",
+    "research/P02.6.9-codex-independent-review.md": "642507836ca45018a4391478b9ba348af29617c133c1469e7128c1f24e7b971c"
+  },
+  "digest_scope": "SHA-256 of committed Git blob bytes (LF); Windows checkout may use CRLF."
+}

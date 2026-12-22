@@ -1,0 +1,96 @@
+dcda1df3bf39bc05cac019f2462505387af609ba
+Python 3.10.11
+Windows-10-10.0.19045-SP0
+jsonschema 4.26.0
+compile exit=0
+python -m unittest discover -s research/A0 -p test_validate_real_capture_manifest.py -v
+test_cli_accepts_valid_manifest_and_verifies_file (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_cli_returns_nonzero_for_invalid_manifest (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_derived_image_must_link_to_original (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_dimension_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_duplicate_capture_id_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_hash_mismatch_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_malformed_types_do_not_crash_validator (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_metadata_only_is_explicit_and_warns (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_metadata_only_still_rejects_unsafe_path (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_missing_image_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_path_traversal_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_print_instance_cannot_cross_splits (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_symlink_escape_is_rejected (test_validate_real_capture_manifest.CaptureManifestTests) ... skipped 'symlinks unavailable in this environment'
+test_target_size_must_match_grid_and_pitch (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+test_valid_original_verifies_file_hash_and_dimensions (test_validate_real_capture_manifest.CaptureManifestTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.234s
+
+OK (skipped=1)
+test_validate_real_capture_manifest.py exit=0
+python -m unittest discover -s research/A0 -p test_real_capture_schemas.py -v
+test_baseline_must_not_call_preflight (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_exact_match_requires_verified_status (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_hash_mismatch_is_a_cross_field_invariant_not_schema_feature (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_nonverified_cannot_claim_exact_match (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_preflight_must_be_explicit_pipeline (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_valid_baseline_result (test_real_capture_schemas.DecodeResultSchemaTests) ... ok
+test_absolute_path_is_rejected (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_derivative_requires_source_capture (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_dot_terminal_path_segment_is_rejected (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_dotdot_terminal_path_segment_is_rejected (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_non_utc_or_invalid_timestamp_rejected (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_original_cannot_claim_processing (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_original_cannot_reference_another_capture (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_unknown_top_level_field_is_rejected (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_utc_timestamp_requires_z_suffix (test_real_capture_schemas.ManifestSchemaTests) ... ok
+test_valid_capture_record (test_real_capture_schemas.ManifestSchemaTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.071s
+
+OK
+test_real_capture_schemas.py exit=0
+python -m unittest discover -s research/A0 -p test_audit_paired_decode_results.py -v
+test_decoder_commit_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_duplicate_pipeline_row_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_environment_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_exact_match_claim_cannot_disagree_with_hashes (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_execution_order_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_expected_hash_mismatch_between_pair_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_failed_status_with_matching_hash_is_not_exact_success (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_malformed_jsonl_reports_line_number (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_missing_partner_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_nonfinite_or_unrepresentable_latency_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_overflowing_latency_ratio_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_repetition_is_part_of_pair_key (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_schema_invalid_unhashable_pair_key_does_not_crash (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_status_discordance_is_preserved_and_latency_ratio_suppressed (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_valid_pair_exact_hash_and_latency_ratio (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_verified_with_wrong_output_hash_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.249s
+
+OK
+test_audit_paired_decode_results.py exit=0
+python -m unittest discover -s research/A0 -p test_independent_review_set.py -v
+test_abstaining_provider_does_not_satisfy_review_threshold (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_author_cannot_review_own_work (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_commit_mismatch_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_duplicate_reviewer_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_duplicate_session_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_empty_package_is_valid_but_awaiting_review (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_invalid_report_path_fails_closed (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_report_hash_mismatch_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_report_must_be_from_clean_checkout_and_fresh_context (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_reviewed_requires_two_providers (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_reviewed_requires_two_reviewers (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_shared_context_is_not_independent (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_symlink_escape_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_two_distinct_providers_and_reviewers_complete_set (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_unknown_review_field_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_unsafe_report_path_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.253s
+
+OK
+test_independent_review_set.py exit=0

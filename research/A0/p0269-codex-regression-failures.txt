@@ -1,0 +1,94 @@
+test_decoder_commit_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_duplicate_pipeline_row_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_environment_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_exact_match_claim_cannot_disagree_with_hashes (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_execution_order_mismatch_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_expected_hash_mismatch_between_pair_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_failed_status_with_matching_hash_is_not_exact_success (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_malformed_jsonl_reports_line_number (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_missing_partner_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_nonfinite_or_unrepresentable_latency_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... test_overflowing_latency_ratio_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... FAIL
+test_repetition_is_part_of_pair_key (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_schema_invalid_unhashable_pair_key_does_not_crash (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_status_discordance_is_preserved_and_latency_ratio_suppressed (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_valid_pair_exact_hash_and_latency_ratio (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+test_verified_with_wrong_output_hash_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) ... ok
+
+======================================================================
+ERROR: test_nonfinite_or_unrepresentable_latency_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) (latency=10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_audit_paired_decode_results.py", line 123, in test_nonfinite_or_unrepresentable_latency_is_rejected
+    result = self.audit([row("baseline", latency=latency), row("preflight")])
+  File "<checkout>\research\A0\test_audit_paired_decode_results.py", line 35, in audit
+    return audit_rows([(i + 1, r) for i, r in enumerate(records)], self.schema)
+  File "<checkout>\research\A0\audit_paired_decode_results.py", line 124, in audit_rows
+    and math.isfinite(p_latency) and math.isfinite(b_latency)
+OverflowError: int too large to convert to float
+
+======================================================================
+FAIL: test_nonfinite_or_unrepresentable_latency_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) (latency=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_audit_paired_decode_results.py", line 124, in test_nonfinite_or_unrepresentable_latency_is_rejected
+    self.assertFalse(result["ok"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_or_unrepresentable_latency_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests) (latency=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_audit_paired_decode_results.py", line 124, in test_nonfinite_or_unrepresentable_latency_is_rejected
+    self.assertFalse(result["ok"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_overflowing_latency_ratio_is_rejected (test_audit_paired_decode_results.PairedDecodeAuditTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_audit_paired_decode_results.py", line 129, in test_overflowing_latency_ratio_is_rejected
+    self.assertFalse(result["ok"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.269s
+
+FAILED (failures=3, errors=1)
+test_abstaining_provider_does_not_satisfy_review_threshold (test_independent_review_set.IndependentReviewSetTests) ... FAIL
+test_author_cannot_review_own_work (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_commit_mismatch_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_duplicate_reviewer_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_duplicate_session_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_empty_package_is_valid_but_awaiting_review (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_report_hash_mismatch_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_report_must_be_from_clean_checkout_and_fresh_context (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_reviewed_requires_two_providers (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_reviewed_requires_two_reviewers (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_shared_context_is_not_independent (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_symlink_escape_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ERROR
+test_two_distinct_providers_and_reviewers_complete_set (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_unknown_review_field_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+test_unsafe_report_path_is_rejected (test_independent_review_set.IndependentReviewSetTests) ... ok
+
+======================================================================
+ERROR: test_symlink_escape_is_rejected (test_independent_review_set.IndependentReviewSetTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_independent_review_set.py", line 155, in test_symlink_escape_is_rejected
+    link.symlink_to(outside)
+  File "D:\Program Files\lib\pathlib.py", line 1255, in symlink_to
+    self._accessor.symlink(target, self, target_is_directory)
+OSError: [WinError 1314] �ͻ���û���������Ȩ��: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\outside-review.md' -> 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\tmpp0__5b54\\research\\reviews\\escape.md'
+
+======================================================================
+FAIL: test_abstaining_provider_does_not_satisfy_review_threshold (test_independent_review_set.IndependentReviewSetTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\research\A0\test_independent_review_set.py", line 103, in test_abstaining_provider_does_not_satisfy_review_threshold
+    self.assertFalse(self.validate(p)["ok"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.206s
+
+FAILED (failures=1, errors=1)

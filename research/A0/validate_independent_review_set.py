@@ -34,7 +34,6 @@ def validate_review_set(package, schema, root: Path):
             errors.append(f"{prefix}: duplicate session_id {review['session_id']}")
         seen_reviewers.add(reviewer)
         seen_sessions.add(review["session_id"])
-        providers.add(review["provider"])
 
         if review["reviewed_commit"] != target:
             errors.append(f"{prefix}: reviewed_commit does not match target_commit")
@@ -46,19 +45,26 @@ def validate_review_set(package, schema, root: Path):
             errors.append(f"{prefix}: reviewers must not share conclusions before review")
         if review["verdict"] != "abstain":
             independent += 1
+            providers.add(review["provider"])
 
         relative = Path(review["report_path"])
         if relative.is_absolute() or ".." in relative.parts:
             errors.append(f"{prefix}: unsafe report_path")
             continue
-        root_resolved = root.resolve()
-        report = (root_resolved / relative).resolve()
+        try:
+            root_resolved = root.resolve(strict=True)
+            report = (root_resolved / relative).resolve(strict=True)
+        except (OSError, RuntimeError, ValueError):
+            errors.append(f"{prefix}: report artifact is missing or unreadable")
+            continue
         try:
             report.relative_to(root_resolved)
         except ValueError:
             errors.append(f"{prefix}: report_path resolves outside the review root")
             continue
         try:
+            if not report.is_file():
+                raise OSError("report must be a regular file")
             digest = hashlib.sha256(report.read_bytes()).hexdigest()
         except OSError:
             errors.append(f"{prefix}: report artifact is missing or unreadable")
