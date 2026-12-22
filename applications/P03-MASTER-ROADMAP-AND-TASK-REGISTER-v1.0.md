@@ -30,6 +30,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 ### P03.1 — Prompt / AI-workflow card MVP
 **Status: PLANNED / prototype foundations exist.**
+**Detailed PRD:** [P03.1 Prompt Sharing MVP PRD v0.1](P03.1-PROMPT-SHARING-MVP-PRD-v0.1.md).
 - [ ] Define versioned application envelope for prompt text, title, description, variables/examples and optional attribution/license.
 - [ ] Preserve exact original bytes and explicit text encoding; establish safe preview/copy behavior.
 - [ ] Never auto-execute decoded prompts, URLs, tools or code.
