@@ -26,3 +26,5 @@ jobs:
         run: python test_decoder.py
       - name: Run prompt byte-preservation regression
         run: python test_m001_prompt.py
+      - name: Run M001 capacity boundary regression
+        run: python test_m001_capacity.py
