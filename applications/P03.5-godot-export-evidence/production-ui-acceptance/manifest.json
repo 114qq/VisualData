@@ -1,0 +1,19 @@
+{
+  "issue": 26,
+  "production_code_commit": "a7fc5d688f3d073339106ee5fea2a74e449ee310",
+  "distribution_commit": "8dd6d0c03f6d8ff8b1dea7f0644c4400ea4c06e0",
+  "artifact_hash_scope": "SHA-256 committed Git blob bytes",
+  "tests": {
+    "production_gui_plain_roundtrip": "PASS",
+    "production_gui_utf8_bom_import": "FAIL",
+    "bom_probe": "PASS (reproduces normalization cause)",
+    "distribution_reverification": "PASS (1277 files)"
+  },
+  "artifacts": {
+    "applications/P03.5-godot-export-evidence/production-ui-acceptance/bom-probe.txt": "39bd98acad8f16b29bcc1a493ce0d7f2fa5f513261e740dd21f7e7eea0d2e52c",
+    "applications/P03.5-godot-export-evidence/production-ui-acceptance/codex-ui-bom-crlf-0730.txt": "24530603513869088fbe026e9c1b9a9a9c62ba3829fdc3c6dcb787b39ebcf70a",
+    "applications/P03.5-godot-export-evidence/production-ui-acceptance/codex-ui-check-20261222-0730.bin": "c54d3a2699a33902d71c717d62517c4d7765e2fbb62623aaf0671dafbe464be7",
+    "applications/P03.5-godot-export-evidence/production-ui-acceptance/codex-ui-check-20261222-0730.png": "54fdc62b8a974204fa6bd53ee108af308fa12dda8863ac0813102150b6efa9b3",
+    "applications/P03.5-godot-export-evidence/production-ui-acceptance/README.md": "7ec2ae7a0a4028dbb541fb7eaff181fed88ba8f62799459b173041c0b42d7fdc"
+  }
+}
