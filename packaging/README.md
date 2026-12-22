@@ -25,3 +25,7 @@ Workflow `.github/workflows/vdcode-windows-codec.yml` builds on a Windows x64 ru
 - The workflow builds only the codec helper, not the Godot EXE/PCK or combined installer.
 - No code signing, antivirus reputation validation, Windows clean-VM install/uninstall test, or measured end-user startup/memory test is claimed.
 - Build artifact size is measured by CI output manifest; no size estimate should be described as an actual measurement.
+
+## Size study
+
+The Windows workflow builds both `vdcode-codec` and `VDCodePrompt-Python` in one run. It writes `dist/BUILD-MANIFEST.json` with per-file byte sizes and SHA-256 values, plus total unpacked directory size. This is not a Godot build and does not yet measure a combined Godot installer.
