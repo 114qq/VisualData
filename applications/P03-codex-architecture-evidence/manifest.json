@@ -1,0 +1,45 @@
+{
+  "task": "P03 / Issue #21",
+  "reviewed_commit": "0702746dd87fe30ded3a1ebeb0c476c345c9e110",
+  "verdict": "approve experimental plain MVP direction; request changes before encrypted or multi-card implementation",
+  "evidence_state": "executed-with-artifacts for existing software tests and limited synthetic probes; proposed security design",
+  "environment": {
+    "os": "Windows 10 x64",
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "opencv-python-headless": "5.1.0.95",
+    "Pillow": "12.3.0",
+    "checkout": "clean worktree; existing isolated venv reused"
+  },
+  "tests": {
+    "test_decoder.py": {
+      "exit": 0,
+      "roundtrips": 12,
+      "rejections": 1
+    },
+    "test_m001_prompt.py": {
+      "exit": 0,
+      "result": "passed"
+    },
+    "test_m001_capacity.py": {
+      "exit": 0,
+      "boundaries": 4,
+      "result": "passed"
+    },
+    "synthetic_plain_transport_probes": {
+      "exit": 0,
+      "cards": 3,
+      "result": "passed"
+    }
+  },
+  "cryptographic_implementation_or_testing": false,
+  "physical_capture": false,
+  "commercial_validation": false,
+  "hash_scope": "SHA-256 of committed Git blob bytes (LF)",
+  "artifacts": {
+    "applications/P03-application-theory-v0.1.md": "340a419d6b9ce473a807f819b25ac6931a77d95c731d2f97e41860d20dd33236",
+    "applications/P03-codex-architecture-review-v0.1.md": "583bbd1e08281962fd19585a427b3b7f63ab09ed053d2c91ffc7e4cb0f661f25",
+    "applications/P03-codex-architecture-evidence/regressions.txt": "8e0393327f4ee3e4f5e49c9dfdf4cd6c6b9e60dfcd9df203422e09a5cb6e1f2d",
+    "applications/P03-codex-architecture-evidence/probes.txt": "81ee17f644ba72f1df2cb987340c0d55124c997ae32804f6f96a8a3385a725bf"
+  }
+}

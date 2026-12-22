@@ -59,7 +59,7 @@ VDCode 的应用价值是：把有明确类型、长度、完整性与可选安�
 Object envelope：类型、版本、编码、长度、payload digest。
 Security envelope：算法标识、nonce、KDF 参数/盐或接收者密钥封装、认证标签/签名。
 Fragment manifest：object_id、index/count、长度、顺序、每块完整性。
-状态：UNVERIFIED / INCOMPLETE / INTEGRITY_FAILED / AUTH_FAILED / VERIFIED；仅 VERIFIED 交付完整对象。
+状态：上述容器为未来研究。M001 字节完整性通过与密码认证是不同的状态；明文模式明确标记为未认证来源，预期加密模式必须在认证成功、全部长度与资源约束通过后才能交付；认证失败不得降级为明文。多块缺失、冲突或资源超限均不得交付对象。具体状态机仍待版本化审查。
 资源限制：最大像素、块数、输入/输出字节、解压比、KDF 资源和处理时间。
 先用现有 M001 承载小型 envelope 验证体验；若容量/多块不足，再独立提案新视觉方法，完成版本化、测试向量和互操作验证后再考虑冻结。
 
@@ -71,7 +71,7 @@ P03.3 多块文件：丢块、重复块、乱序、混入其他对象和损坏�
 P03.4 用户与物理验证：屏幕/截图/压缩先行，再预注册打印拍摄；跨设备测恢复率、时间、面积和错误输出。
 
 ## 10. 当前结论与未知
-已知：项目存在实验性 M001 编解码路径、解码 CLI 和卡片生成脚本；仓库说明 CLI/卡片生成仍待运行验收，协议仍为 pre-v0.1。未知：用户可用容量、打印/拍照成功率、相对二维码优势、加密应用端到端安全、用户采用意愿。本文是理论初稿，不是产品规格、密码学审计或性能承诺。
+已知：截至独立审查提交 0702746dd87fe30ded3a1ebeb0c476c345c9e110，M001 Profile 3 的四个软件载荷边界（191、637、1306、3313 字节）及超出一字节的拒绝已在生成的数字图像测试中复现，Prompt 原始字节回归也已通过。Windows 打包与同机运行证据见 #22 / PR #23；干净 Windows、实际 Godot 导出、打印/拍照、其他信道、用户采用及相对 QR 优势仍需分别验证。协议仍为 pre-v0.1，密码模式是设计提案。本文是理论初稿，不是产品规格、密码学审计或性能承诺。
 
 ## 11. 本轮建议决策
 1. Prompt 分享卡作为首个应用闭环。
@@ -148,8 +148,10 @@ P03.4 用户与物理验证：屏幕/截图/压缩先行，再预注册打印拍
 
 
 ## 13. First product scope decision — VDCode Prompt v0.1
-The project owner has narrowed the first application MVP to direct, exact prompt-text conversion. Input is the original prompt text; encoder payload is its UTF-8 bytes; decoder output is the recovered original bytes/text. Do not introduce VDCC JSON wrapping, metadata, Schema/JCS validation, author fields, signatures, encryption, or multi-image chunking in this MVP. Preserve whitespace, line endings, punctuation, Markdown, code, emoji and Unicode code points exactly; never normalize or silently truncate. Oversize input must be rejected with a clear measured-size message. Decoded content is inert text and must never auto-execute. The prior VDCC work is deferred future research. See `applications/VDCode-Prompt-v0.1-scope-decision.md`.
+The project owner has narrowed the first application MVP to direct, exact prompt-text conversion. Input is the original prompt text; encoder payload is its UTF-8 bytes; decoder output is the recovered original bytes/text. Do not introduce VDCC JSON wrapping, metadata, Schema/JCS validation, author fields, signatures, encryption, or multi-image chunking in the first executable plain-mode MVP. The later owner-approved optional password milestone in §14 is independent of plain byte fidelity and requires its own reviewed envelope and security gates. Preserve whitespace, line endings, punctuation, Markdown, code, emoji and Unicode code points exactly; never normalize or silently truncate. Oversize input must be rejected with a clear measured-size message. Decoded content is inert text and must never auto-execute. The prior VDCC work is deferred future research. See `applications/VDCode-Prompt-v0.1-scope-decision.md`.
 
 
 ## 14. Optional password-protected prompt sharing
 The owner added optional encryption to VDCode Prompt: plain mode encodes exact prompt UTF-8 bytes; password mode encrypts the original bytes first, then encodes the encrypted binary envelope using existing M001. Password is shared out-of-band and never stored in the code. Use only reviewed standard KDF/AEAD implementations and a versioned bounded envelope; candidate choices (Argon2id/scrypt and XChaCha20-Poly1305/AES-256-GCM) require platform/library review and are not frozen. Arbitrary user-supplied cipher code is not accepted. Imported declarative profiles may be considered later under a strict allowlist. Encryption overhead reduces capacity. Wrong password/tampering must fail closed; decoded plaintext remains inert. No implementation or security validation is claimed. See `applications/VDCode-Prompt-v0.1-scope-decision.md`.
+
+The independent architecture review proposes explicit expected-mode selection before a protected decode. Plain UTF-8 can contain the proposed ASCII magic marker; authentication or parsing failure in encrypted mode must never fall back to plain output. Authenticated-under-key status is separate from sender identity, and the existing M001 digest is a transport integrity check. Profile selection, bounded parsing, key/nonce management, resource limits, stale-output handling and multi-card authentication remain review gates. See [Codex independent review #21](P03-codex-architecture-review-v0.1.md).

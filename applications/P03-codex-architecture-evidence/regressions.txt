@@ -1,0 +1,20 @@
+0702746dd87fe30ded3a1ebeb0c476c345c9e110
+Python 3.10.11
+altgraph==0.17.5
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+packaging==26.4
+pefile==2024.8.26
+pillow==12.3.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+pywin32-ctypes==0.2.3
+python -B test_decoder.py
+12 round trips and one rejection passed
+exit=0
+python -B test_m001_prompt.py
+prompt byte-preservation tests passed, including UTF-8 BOM
+exit=0
+python -B test_m001_capacity.py
+all four M001 profile-3 source boundaries round-trip and reject +1 byte
+exit=0

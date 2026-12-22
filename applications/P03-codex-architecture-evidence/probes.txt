@@ -1,0 +1,9 @@
+source-derived capacities:
+64 1 191 116
+96 3 637 562
+128 6 1306 1231
+192 15 3313 3238
+ordinary accepted bytes 26 sha256 c390df8423bcae2d438487c032a4f2a17032a924bac8c9b5283886eaba68f743
+replacement accepted bytes 27 sha256 6708c7b3bb58307381586e14b4b2b2523f058f50f791bc6cc659b245df00ec85
+marker accepted bytes 34 sha256 6005c9f6fa2f62cc200e1e951f758effd34f0f5f685aa8a90e48e577d2302c15
+All fixtures are synthetic, no sender authentication or encryption was invoked.
