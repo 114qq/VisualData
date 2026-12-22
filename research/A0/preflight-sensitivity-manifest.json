@@ -1,0 +1,126 @@
+{
+  "agent": "ChatGPT GPT-6.2",
+  "artifacts": [
+    {
+      "bytes": 1427,
+      "path": "preflight-sensitivity.jsonl.gz",
+      "sha256": "dcbf41d3f0df974752417708f51bb7bcfb0613ce65983e427b10f3b28949e4eb",
+      "source_bytes": 18672,
+      "source_sha256": "3341b0d14dfaec4a1bd080920457755393eeb298df3c79d1402543a57ec928a2"
+    },
+    {
+      "bytes": 1923,
+      "path": "preflight-sensitivity-summary.json.gz",
+      "sha256": "73becc9de43a67c7b69d3e792cfc2d870604a705f42a8111ad35592c54e94cf1",
+      "source_bytes": 28957,
+      "source_sha256": "62126169fc119a3fcb20c778e2ad5161855c40235dce63f50781cee2b3a4d4f0"
+    },
+    {
+      "bytes": 1428,
+      "path": "preflight-sensitivity-isolated.jsonl.gz",
+      "sha256": "b2a362c02344b87245db6966d1d9c172994f69000e9fef7c62577fb7724149e0",
+      "source_bytes": 18668,
+      "source_sha256": "e59fbbe7ec3dcf7e63e9208758e8e531bb11dd2d10383009cd815263b689a763"
+    },
+    {
+      "bytes": 1923,
+      "path": "preflight-sensitivity-isolated-summary.json.gz",
+      "sha256": "ed7d747d02cc7c025929458d2a4c16048118aa866182db66438de568210f6671",
+      "source_bytes": 28954,
+      "source_sha256": "dca502dce6d04a140d0e6ab37ee901dc6e228248cfc0f247bb86bf711fdf16f8"
+    },
+    {
+      "bytes": 953,
+      "path": "preflight-sensitivity-normalized.jsonl.gz",
+      "sha256": "aac5847a0b1f4e2b7b46af132bcccabdc2ebef67295c94830c284e782148ce43",
+      "source_bytes": 15560,
+      "source_sha256": "6a4a7e54e6d6d7b388c02aa45cf17ba4cc5faedcb4c2ceb797e0d11e7ad074e2"
+    },
+    {
+      "bytes": 5697,
+      "path": "P02.6.5-preflight-sensitivity.md",
+      "sha256": "b97abdc58dfbc071655d16f37370e79f1340a809d678ea87d376f0c3111a97b9"
+    },
+    {
+      "bytes": 2608,
+      "path": "P02.6.5-preflight-sensitivity-handoff.md",
+      "sha256": "bbc6fd50b479663f2aeae109f93f594f7bc2e412a3889272f972fc72404467ac"
+    },
+    {
+      "bytes": 4251,
+      "path": "test_preflight_sensitivity.py.gz",
+      "sha256": "09d160d340ef4d351e5baa5de21a9bc9488509f330987c5a73d6ab48e893756e",
+      "source_bytes": 13620,
+      "source_sha256": "caf791ab43b4c62506e2d23b7d04e0eb8bc0f03769dd9197d0c600818b01391a"
+    }
+  ],
+  "base_commit": "dd93e2f08eb483fdbcbddb8f1ced10d96c7a9532",
+  "commands": [
+    {
+      "command": "gzip -dc test_preflight_sensitivity.py.gz > test_preflight_sensitivity.py",
+      "exit_code": 0
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python test_preflight_sensitivity.py",
+      "exit_code": 0
+    },
+     {
+      "command": "python -m py_compile test_preflight_sensitivity.py header_hint.py marker_rank_preflight.py fixed_preflight.py header_preflight.py marker_rank.py unified_candidates.py verify.py check.py",
+      "exit_code": 0
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python -I -c 'import sys; sys.path.insert(0, chr(46)); import test_preflight_sensitivity' (same-container isolated semantic rerun; timing fields excluded from comparison)",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OpenCV threads": "1",
+    "numpy": "2.3.5",
+    "opencv": "4.13.0",
+    "python": "3.13.5"
+  },
+  "limitations": [
+    "Synthetic binary G64/profile3 only; no C32 or real camera photos.",
+    "Corner perturbation changes estimated homography, not physical marker placement.",
+    "Crop offsets retain the code and quiet zone; severe clipping/occlusion not tested.",
+    "JPEG images are generated from synthetic scenes.",
+    "Same-container isolated rerun, not independent clone or reviewer reproduction.",
+    "Zero false-negative hints in this finite matrix is not a general guarantee.",
+    "Preflight is not payload verification; full SHA-256/RS decoder remains mandatory."
+  ],
+  "parameters": {
+    "direct_cases": 48,
+    "end_to_end_scenes": 48,
+    "grid": 64,
+    "payload_bytes": 54,
+    "preflight_policy": "VALID is positive ordering hint only; all other states retain full-warp fallback",
+    "profile": 3,
+    "seed": 20261217,
+    "timing_note": "Single run, descriptive only, not a benchmark."
+  },
+  "results": {
+    "direct_full_unique": 43,
+    "direct_preflight": {
+      "UNCERTAIN": 5,
+      "VALID": 43
+    },
+    "end_to_end_equal": true,
+    "end_to_end_payload_equal": true,
+    "end_to_end_verified": 48,
+    "false_negative_hint_count": 0,
+    "full_warps_baseline": 192,
+    "full_warps_preflight": 192,
+    "median_ratio": 1.2477399128175397,
+    "median_seconds_baseline": 0.232845,
+    "median_seconds_preflight": 0.29053,
+    "valid_hint_but_full_not_unique_count": 0
+  },
+  "source_file": {
+    "decompress_command": "gzip -dc test_preflight_sensitivity.py.gz > test_preflight_sensitivity.py",
+    "path": "test_preflight_sensitivity.py.gz",
+    "uncompressed_sha256": "caf791ab43b4c62506e2d23b7d04e0eb8bc0f03769dd9197d0c600818b01391a"
+  },
+  "status": "executed-with-artifacts",
+  "task": "P02.6.5 fixed-point H0 preflight sensitivity matrix"
+}

@@ -1,0 +1,76 @@
+{
+  "task": "P02.6.5 conservative fixed-point header preflight integration pilot",
+  "base_commit": "c348b4c462c07520f97f6c540556412bff04f00a",
+  "status": "executed-with-artifacts",
+  "agent": "ChatGPT GPT-6.2",
+  "environment": {
+    "python": "3.13.5",
+    "opencv": "4.13.0",
+    "numpy": "2.3.5",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OpenCV threads": "1"
+  },
+  "parameters": {
+    "warp_budget_default": 840,
+    "preflight_budget_default": 16,
+    "effective_preflight_budget": "min(preflight_budget, max(1, warp_budget*4))",
+    "preflight_policy": "VALID is a positive ordering hint; every other result is UNCERTAIN and full-warp fallback remains mandatory",
+    "scenes": "synthetic binary G64/profile3, C32 G96, distractors, perspective widths 480/360/240, two-payload ambiguity, corrupt header, blank, JPEG Q90/Q75"
+  },
+  "commands": [
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python test_preflight_integration.py > preflight-integration.json",
+      "exit_code": 0
+    },
+    {
+      "command": "OPENBLAS_NUM_THREADS=1 python -I -c 'import sys; sys.path.insert(0, \".\"); import test_preflight_integration' > isolated-results.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m py_compile header_hint.py marker_rank_preflight.py test_preflight_integration.py",
+      "exit_code": 0
+    },
+    {
+      "command": "compare normalized primary and isolated 34-row summaries",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/A0/header_hint.py",
+      "sha256": "ad3bc04bc4357cf15ce759ef9981ecb86acfa43937626fcbf3320df75470d7a6"
+    },
+    {
+      "path": "research/A0/marker_rank_preflight.py",
+      "sha256": "2506072cbba9ad63576793af28e04dbb5e9475c260879e124132aada4823d0c8"
+    },
+    {
+      "path": "research/A0/test_preflight_integration.py",
+      "sha256": "6c7d68b43cc355591671e9544c7bb665156b3b5d5e90dded19db2be4d00b134e"
+    },
+    {
+      "path": "research/A0/preflight-integration.json.gz",
+      "sha256": "4c8b3e4259c9b47ae683a288a99c4b25cbb000edad9ba90094abac87cda857b4"
+    },
+    {
+      "path": "research/A0/preflight-integration-summary.json.gz",
+      "sha256": "52ef87ac7e3b49e00ebe5fbbba4031a38d78260b9081f8c8798669953878d2b9"
+    },
+    {
+      "path": "research/P02.6.5-preflight-integration.md",
+      "sha256": "fa384daf89c0c5ea5b6ab63e91606e71ed84f01deefb0a92f9af54a95d4de957"
+    },
+    {
+      "path": "research/P02.6.5-preflight-handoff.md",
+      "sha256": "0a2b30a544642e0b6a77b9d584f5aaf286cbae790182357cafecb9b62b747b20"
+    }
+  ],
+  "limitations": [
+    "Same-container isolated-directory rerun only; not a clean Git clone or independent reproduction.",
+    "Synthetic scenes only; no real camera capture, severe occlusion, unknown crop/scale/phase, or broad blur/lighting study.",
+    "JPEG tests were generated from synthetic scenes.",
+    "Single-run timings are descriptive, not a benchmark; preflight overhead erased wall-clock gains in tested scenes.",
+    "Preflight is positive-only candidate ordering; no hard rejection and no production/default-path integration.",
+    "Unique-payload verification still requires full candidate search; warp-budget exhaustion returns SEARCH_INCOMPLETE."
+  ]
+}
