@@ -22,11 +22,13 @@ jobs:
           cache-dependency-path: requirements-decoder.txt
       - name: Install decoder dependencies
         run: python -m pip install -r requirements-decoder.txt
-      - name: Compile desktop MVP
-        run: python -m py_compile vdcode_prompt_app.py
+      - name: Compile desktop clients and bridge
+        run: python -m py_compile vdcode_prompt_app.py vdcode_codec_bridge.py
       - name: Run existing decoder regression
         run: python test_decoder.py
       - name: Run prompt byte-preservation regression
         run: python test_m001_prompt.py
+      - name: Run shared codec bridge regression
+        run: python test_codec_bridge.py
       - name: Run M001 capacity boundary regression
         run: python test_m001_capacity.py
