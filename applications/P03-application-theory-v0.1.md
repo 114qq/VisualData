@@ -145,3 +145,7 @@ P03.4 用户与物理验证：屏幕/截图/压缩先行，再预注册打印拍
 - 现有技术和安全边界是否允许作出该项产品承诺？
 
 若 VDCode 没有带来可测量的用户价值，应调整产品形态，而不是靠增加编码复杂度制造进展。
+
+
+## 13. First product scope decision — VDCode Prompt v0.1
+The project owner has narrowed the first application MVP to direct, exact prompt-text conversion. Input is the original prompt text; encoder payload is its UTF-8 bytes; decoder output is the recovered original bytes/text. Do not introduce VDCC JSON wrapping, metadata, Schema/JCS validation, author fields, signatures, encryption, or multi-image chunking in this MVP. Preserve whitespace, line endings, punctuation, Markdown, code, emoji and Unicode code points exactly; never normalize or silently truncate. Oversize input must be rejected with a clear measured-size message. Decoded content is inert text and must never auto-execute. The prior VDCC work is deferred future research. See `applications/VDCode-Prompt-v0.1-scope-decision.md`.
