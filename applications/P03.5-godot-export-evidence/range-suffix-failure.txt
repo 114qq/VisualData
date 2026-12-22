@@ -1,0 +1,5 @@
+HTTP/1.1 302 Found
+Content-Length: 0
+HTTP/1.1 501 Unsupported client range
+Content-Length: 469
+Accept-Ranges: bytes
