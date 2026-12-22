@@ -214,3 +214,14 @@ P03.4 test follow-up: reviewed PR #23's code delta and ported its stronger `test
 
 
 Latest CI for PR #20 head `eefcaaf1438e560853efa04d087066988a408bd4`: prompt/M001 regression run `50988675712` completed SUCCESS, including compile, decoder regression, prompt byte-preservation, shared codec bridge contract, and M001 capacity boundary tests. Windows packaging run `50988680509` is in progress; codec one-folder build passed, Python GUI one-folder build was still running at last check. New packaged CLI digest/Unicode/both-overwrite test has not yet run in this workflow, so its CI result remains pending. Do not mark latest Windows run PASS until all steps and artifact upload finish.
+
+
+## P03.4 latest CI verification — 2026-12-22
+
+PR #20 current source head before this state-only update: `0702746dd87fe30ded3a1ebeb0c476c345c9e110`.
+
+- Prompt/M001 regression run `50988869822`: SUCCESS. Compile, decoder regression, prompt byte-preservation, shared codec bridge contract, and M001 capacity boundary all passed.
+- Windows packaging run `50988879772` for the same PR head: both PyInstaller one-folder builds passed; executable presence checks passed; codec `--help` passed; packaged byte-fidelity test passed; packaged digest/Unicode path/both overwrite refusal test passed. At last inspection, archive + measured manifest creation was still in progress; artifact upload had not started. Therefore the newest run is NOT YET COMPLETE and no final archive/manifest result is claimed.
+- Previous Windows run `50988680509` on prior source head `eefcaaf1438e560853efa04d087066988a408bd4` completed SUCCESS through artifact upload. Artifact ID `17518086395`, 342,200,519 bytes, SHA-256 `2dc444207ac6b26d6e75314b2af54c8336a27db59ba328059118d6ab539ec171`, expires 2027-01-05. This validates the same packaging workflow and tests on that earlier head; it does not replace completion of run `50988879772`.
+- No source algorithm, M001 format, decoder defaults, or main branch changed. PR #20 and PR #23 remain separate drafts. PR #23 still needs careful reconciliation because its branch diverged; do not merge/cherry-pick blindly.
+- Remaining external acceptance gates: clean Windows VM/Sandbox and actual Godot Windows export (EXE + PCK + sibling codec) remain NOT RUN. Existing Codex local evidence is not a substitute for either.
