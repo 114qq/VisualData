@@ -1,0 +1,25 @@
+{
+  "task_id": "P02.6.9",
+  "base_commit": "7a373504866fcecf8df0d61df96c05ddfa96014e",
+  "branch": "ai/chatgpt/p0269-multi-ai-review",
+  "status": "implemented-unexecuted",
+  "ci": {
+    "required": true,
+    "observed_for_this_commit": false,
+    "run_ids": []
+  },
+  "independent_reviews": {
+    "required_reviewers": 2,
+    "required_distinct_providers": 2,
+    "actual_reports": 0,
+    "status": "awaiting_review"
+  },
+  "physical_capture": {
+    "executed": false,
+    "real_decoder_rows": 0
+  },
+  "claims": {
+    "synthetic_test_fixtures_are_software_contracts_only": true,
+    "scientific_result_claimed": false
+  }
+}

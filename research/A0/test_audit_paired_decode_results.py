@@ -7,7 +7,6 @@ from pathlib import Path
 from audit_paired_decode_results import audit_rows, load_jsonl
 from test_real_capture_schemas import load_schema, valid_decode_result
 
-
 SCHEMA_PATH = Path(__file__).with_name("real-capture-decode-results.schema.json")
 
 
@@ -42,18 +41,12 @@ class PairedDecodeAuditTests(unittest.TestCase):
         self.assertEqual(result["pairs"][0]["latency_ratio_preflight_over_baseline"], 0.8)
 
     def test_verified_with_wrong_output_hash_is_rejected(self):
-        result = self.audit([
-            row("baseline", output="f" * 64, exact=True),
-            row("preflight"),
-        ])
+        result = self.audit([row("baseline", output="f" * 64), row("preflight")])
         self.assertFalse(result["ok"])
         self.assertTrue(any("not exact recovery" in e for e in result["errors"]))
 
     def test_exact_match_claim_cannot_disagree_with_hashes(self):
-        result = self.audit([
-            row("baseline", output="f" * 64, exact=True),
-            row("preflight"),
-        ])
+        result = self.audit([row("baseline", output="f" * 64), row("preflight")])
         self.assertTrue(any("disagrees with independently computed" in e for e in result["errors"]))
 
     def test_missing_partner_is_rejected(self):
@@ -87,13 +80,13 @@ class PairedDecodeAuditTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertTrue(any("execution_order" in e for e in result["errors"]))
 
-    def test_status_discordance_is_preserved_and_fails_closed(self):
-        pre = row("preflight", status="NOT_FOUND", output=None, exact=False)
-        result = self.audit([row("baseline"), pre])
+    def test_status_discordance_is_preserved_and_latency_ratio_suppressed(self):
+        pre = row("preflight", status="NOT_FOUND", output=None, exact=False, latency=8)
+        result = self.audit([row("baseline", latency=10), pre])
         self.assertFalse(result["ok"])
         self.assertEqual(result["discordant_pairs"], 1)
         self.assertTrue(result["pairs"][0]["discordant"])
-        self.assertEqual(len(result["pairs"]), 1)
+        self.assertIsNone(result["pairs"][0]["latency_ratio_preflight_over_baseline"])
 
     def test_failed_status_with_matching_hash_is_not_exact_success(self):
         base = row("baseline", status="NOT_FOUND", output="a" * 64, exact=False)
@@ -109,6 +102,20 @@ class PairedDecodeAuditTests(unittest.TestCase):
         result = self.audit([b1, p1, b2, p2])
         self.assertTrue(result["ok"], result["errors"])
         self.assertEqual(result["complete_pairs"], 2)
+
+    def test_decoder_commit_mismatch_is_rejected(self):
+        pre = row("preflight")
+        pre["decoder_commit"] = "f" * 40
+        result = self.audit([row("baseline"), pre])
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("decoder_commit" in e for e in result["errors"]))
+
+    def test_schema_invalid_unhashable_pair_key_does_not_crash(self):
+        bad = row("baseline")
+        bad["capture_id"] = ["not", "hashable"]
+        result = self.audit([bad, row("preflight")])
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("schema:" in e for e in result["errors"]))
 
     def test_malformed_jsonl_reports_line_number(self):
         with tempfile.TemporaryDirectory() as tmp:
