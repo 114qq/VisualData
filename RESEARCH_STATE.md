@@ -302,3 +302,10 @@ Current implementation evidence:
 
 - Issue #31 is open, authorized and unblocked. At the latest GitHub check after posting the unblocking comment, no Codex claim/response or `codex/p031*` branch was visible yet. This is awaiting Codex pickup, not evidence of execution.
 - PR #32 remains ready for review, open/unmerged, with Actions #85 success. GitHub self-approval is unavailable for the connected PR-author identity. No merge or main change.
+## Codex task dispatch and queue — 2026-12-23
+
+- Issue #31 is the only active Codex task. Its title now says UNBLOCKED; the owner posted an explicit dispatch comment asking Codex to claim it and use reviewed PR #32 head `716217004c7b9e71828326573db88598eb3b58c7`. The task remains unassigned because GitHub rejected `codex` as an assignable username; the owner comment is the dispatch record. No Codex claim or `codex/p031*` branch had been observed at dispatch time.
+- Created Issue #33: integrated Windows clean-machine/offline acceptance. It is QUEUED, not authorized to claim; dependencies are #31 completion, PR #32 approval/integration, exact integrated commit, and a separate owner authorization.
+- Created Issue #34: post-redesign Windows production UI acceptance. It is QUEUED, not authorized to claim; dependencies are #31 baseline, ChatGPT completion of #30 redesign, exact post-redesign commit, and separate owner authorization.
+- Issue #30 remains ChatGPT-owned; no Codex design or source implementation is authorized. One active Codex task at a time. No parallel execution, no PR merges, no main changes.
+- Updated the master roadmap queue to reflect #31 active, #33 and #34 queued, and #30 ChatGPT-owned.
