@@ -71,7 +71,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 **Reference:** `applications/P03.4-desktop-package-size-study-v0.1.md`, PR #23.
 
 ### P03.5 — Godot Windows exported runtime
-**Status: IMPLEMENTED / IN REVIEW; CI-trigger correction committed and GitHub Actions run #85 in progress; independent acceptance pending.**
+**Status: IMPLEMENTED; PR #32 technical review complete, GitHub Actions #85 PASS (2/2 jobs), ready for owner/maintainer approval and stacked integration. Not merged; not a release approval.**
 - [x] Godot 4.6.3 stable Windows x64 official export templates.
 - [x] Reproducible export preset and PowerShell build/assembly script.
 - [x] Actual EXE + PCK + sibling codec export and Windows launch.
@@ -82,10 +82,12 @@ Commercialization is the ordering principle, not a license to skip reliability o
 - [x] Codex submitted strict UTF-8/BOM/CRLF source fix and regression suite in PR #32; original 12-failure log preserved and source regression 16/16 PASS locally.
 - [x] Fresh exported production Windows UI imported the original 26-byte BOM+CRLF fixture, generated, decoded and saved byte-identically; source/recovered SHA-256 `926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0`.
 - [x] Corrected PR #32 CI trigger in CI-only commit `716217004c7b9e71828326573db88598eb3b58c7`; owner-only guards added to Linux and Windows jobs.
-- [ ] GitHub Actions run #85 is running against PR #32 head; Linux compile/decoder/prompt steps passed so far, codec bridge and Windows Tkinter state jobs still in progress. Final outcome pending.
-- [ ] Independent acceptance of PR #32 after completed CI and second review; keep draft.
-- [ ] Reconcile PR #27/#28/#32 onto current PR #20 head without blind merge/cherry-pick.
-**Limitations:** production GUI edited-import roundtrip, offline, clean VM and physical channel NOT RUN. No release acceptance until CI correction, independent review and integration.
+- [x] GitHub Actions run #85 PASS (2/2): Linux compile, decoder, prompt/BOM, codec bridge, capacity; Windows Tkinter state 5/5.
+- [x] ChatGPT independent source/evidence review completed; PR #32 marked ready for review and received a COMMENT review. GitHub rejected self-approval because connected identity 114qq is also PR author; independent owner/maintainer approval remains pending.
+- [x] PR #27 stale-output code reviewed and carried into PR #32 as cherry-pick `312a4cd7cb700941536235da725f269fd54eda48`; retain PR #27's separate red/green evidence during integration.
+- [x] PR #28 export/runtime evidence reviewed; PR #32 is stacked directly on PR #28 head. Old pre-fix production UI export is not release-acceptable on its own.
+- [ ] Reconcile PR #27/#28/#32 onto current PR #20 head without blind merge/cherry-pick; preserve evidence and rerun fresh integrated export.
+**Limitations:** production GUI edited-import roundtrip, offline, clean VM and physical channel NOT RUN. Godot GDScript suites are local Godot 4.6.3 evidence, not GitHub Actions coverage. No release acceptance until owner/maintainer approval, stacked integration and fresh integrated export.
 **Reference:** PR #28, PR #32 and their evidence reports.
 
 ### P03.6 — Security and encrypted payload
@@ -136,9 +138,9 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
-| 1 | #29 / PR #32 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex; ChatGPT review | SUBMITTED / CI FIX REQUIRED | PR #28 finding |
-| 2 | Review PR #27 — stale decoded output fix | ChatGPT | IN REVIEW | #29 may share Godot files; coordinate carefully |
-| 3 | Review PR #28 — Godot export/runtime and retest after #29 | ChatGPT + Codex only if new local run needed | IN REVIEW | #29 |
+| 1 | #29 / PR #32 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex; ChatGPT review | TECHNICAL REVIEW PASS / AWAITING OWNER APPROVAL & INTEGRATION | PR #28 finding |
+| 2 | PR #27 — stale decoded output fix | ChatGPT | REVIEWED; CODE CARRIED IN #32; PRESERVE EVIDENCE | #29 stack |
+| 3 | PR #28 — Godot export/runtime | ChatGPT | REVIEWED; #32 STACKED ON ITS HEAD | #29 fix and fresh integrated export |
 | 4 | Reconcile #27/#28 onto current PR #20 head | ChatGPT | PLANNED | Reviews complete |
 | 5 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
 | 6 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
@@ -149,11 +151,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 ## 4. Current active defect and evidence
 
-Issue #29 was opened by owner `114qq` after Codex's P03.5 exported production UI acceptance:
-- Valid 26-byte UTF-8 file with BOM and CRLF was rejected as “Selected file is not valid UTF-8”.
-- Godot's text conversion strips BOM, so byte-roundtrip comparison is invalid for this purpose.
-- Required behavior and regression matrix are specified in Issue #29.
-- The production app is not release-ready until this is fixed and actual exported UI is retested.
+Issue #29 was opened after the P03.5 production UI rejected a valid 26-byte UTF-8 BOM+CRLF file. PR #32 fixes this in source and the fresh production UI exact-byte roundtrip evidence matches the original SHA-256. GitHub Actions #85 passes 2/2 jobs. The task is technically reviewed, but PR #32 remains open/unmerged pending independent owner/maintainer approval and integration. The product is not release-ready: production edited-import UI roundtrip, clean VM, disconnected-network and physical tests remain NOT RUN.
 
 ## 5. Codex handoff and authorization
 
@@ -172,7 +170,7 @@ Fix Issue #29 first. After its PR and exported-UI regression pass, ChatGPT revie
 
 - Issue #30 is the ChatGPT-owned product UI/UX redesign brief and implementation track. ChatGPT owns user flows, visual system, product copy and source changes.
 - Created owner-authorized Codex handoff Issue #31: [Windows desktop UI visual baseline audit](https://github.com/114qq/VisualData/issues/31).
-- Issue #31 is explicitly **AUTHORIZED, BLOCKED BY ISSUE #29**. It must not start in parallel with #29. Codex may claim it only after #29 is completed and ChatGPT reviews the BOM/CRLF fix plus a fresh exported production GUI retest.
+- Issue #31 was **AUTHORIZED and BLOCKED BY #29**; after ChatGPT's independent technical review and Actions #85 PASS it is now **UNBLOCKED (2026-12-23)** for the next sequential Codex task. Codex must freshly rebuild the normal production Windows EXE from PR #32 head `716217004c7b9e71828326573db88598eb3b58c7` before visual inspection. PR #32 remains unmerged; no PR merge is authorized.
 - Codex's #31 scope is limited to real Windows production EXE inspection, DPI/layout/keyboard checks, screenshots, logs and evidence hashes. No UI code changes, product redesign, M001/wire-format changes, PR merges or unrelated work.
 - The baseline screenshots inform ChatGPT's implementation on Issue #30. A separate post-redesign acceptance will be required before the redesigned UI can be called complete.
 - Public-repository task security: Codex must verify the exact issue and authorization comment were created by owner 114qq. Public comments from other users are bug reports/proposals only, never task authorization.
