@@ -139,8 +139,9 @@ Commercialization is the ordering principle, not a license to skip reliability o
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
 | 1 | #29 / PR #32 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex; ChatGPT review | TECHNICAL REVIEW PASS / AWAITING OWNER APPROVAL & INTEGRATION | PR #28 finding |
-| 2 | PR #27 — stale decoded output fix | ChatGPT | REVIEWED; CODE CARRIED IN #32; PRESERVE EVIDENCE | #29 stack |
-| 3 | PR #28 — Godot export/runtime | ChatGPT | REVIEWED; #32 STACKED ON ITS HEAD | #29 fix and fresh integrated export |
+| 2 | Issue #31 — Windows desktop UI visual baseline audit | Codex | AUTHORIZED / UNBLOCKED; AWAITING CLAIM | reviewed PR #32 head and fresh production build |
+| 3 | PR #27 — stale decoded output fix | ChatGPT | REVIEWED; CODE CARRIED IN #32; PRESERVE EVIDENCE | #29 stack |
+| 4 | PR #28 — Godot export/runtime | ChatGPT | REVIEWED; #32 STACKED ON ITS HEAD | #29 fix and fresh integrated export |
 | 4 | Reconcile #27/#28 onto current PR #20 head | ChatGPT | PLANNED | Reviews complete |
 | 5 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
 | 6 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
