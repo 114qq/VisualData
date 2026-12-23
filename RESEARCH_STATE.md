@@ -298,3 +298,7 @@ Current implementation evidence:
 - PR #32 remains open and unmerged pending owner/maintainer approval and later integration. Issue #29 remains open until integration. No main branch changes or merges.
 - Issue #31 was updated from blocked to unblocked after the source/evidence review and Actions #85 pass. Codex is authorized to claim it as the next sequential task. It must freshly rebuild the normal production Windows EXE from PR #32 head `716217004c7b9e71828326573db88598eb3b58c7` with official Godot 4.6.3 templates, then perform only the authorized Windows UI baseline audit (screenshots, 100/125/150% scaling, keyboard/focus, layout, logs and hashes). No source changes or merges.
 - Remaining release gaps: production GUI edited-import roundtrip, clean VM, disconnected network, physical channel. No commercial UI redesign yet; #31 baseline is not the redesign.
+## Issue #31 claim check — 2026-12-23 03:57Z
+
+- Issue #31 is open, authorized and unblocked. At the latest GitHub check after posting the unblocking comment, no Codex claim/response or `codex/p031*` branch was visible yet. This is awaiting Codex pickup, not evidence of execution.
+- PR #32 remains ready for review, open/unmerged, with Actions #85 success. GitHub self-approval is unavailable for the connected PR-author identity. No merge or main change.
