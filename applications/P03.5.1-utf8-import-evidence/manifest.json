@@ -1,0 +1,24 @@
+{
+  "issue": 29,
+  "tested_code": "1dd37154a1edc0c332e48685eb1d57eae7ae2fc8",
+  "status": "executed-with-artifacts",
+  "artifacts": {
+    "applications/P03.5.1-godot-utf8-import-fidelity.md": "d4a8b534ae7af9383024382304ff6c1c759561a0d6ef8b630a976f9b2c79c4c0",
+    "applications/P03.5.1-utf8-import-evidence/existing.txt": "cc896f0233346487ca4d10586dda41f0db05e13646155ba3b908e23ea394343d",
+    "applications/P03.5.1-utf8-import-evidence/export.txt": "4f30d78aa8804d25780c72fc3faff711e0c4e1ebd5294bad031a663e80df2391",
+    "applications/P03.5.1-utf8-import-evidence/fixture-invalid.bin": "caf573f0daa6960ecb26f8eddbc4e2059277ad5afc6f72ffd59a0ecead602a22",
+    "applications/P03.5.1-utf8-import-evidence/fixture-original.bin": "926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0",
+    "applications/P03.5.1-utf8-import-evidence/fixture-recovered.bin": "926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0",
+    "applications/P03.5.1-utf8-import-evidence/fixture-roundtrip.png": "980485d72fb3560b2224f63005e72c933818e546b2bd3cd0199c5f7f4d565bd3",
+    "applications/P03.5.1-utf8-import-evidence/green.txt": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96",
+    "applications/P03.5.1-utf8-import-evidence/packaged.txt": "1bfa5b6693aa4b8a89286e8fda2cd527c0455d1e4a99b193853c26e2515a3bb0",
+    "applications/P03.5.1-utf8-import-evidence/production-ui-result.json": "42065903209bdd932a0d61be4c9d44821fa135811fb1557b9825edf6d4c45eb0",
+    "applications/P03.5.1-utf8-import-evidence/qa-export.txt": "6661438cfd36d119a2322e08e37ca0283df081a82be394008b0ab09224315267",
+    "applications/P03.5.1-utf8-import-evidence/qa-runtime.txt": "35c6f45a3d5c6c8d9a0c970a00ecc7ac251c04ea126654a302c9344880f7a8af",
+    "applications/P03.5.1-utf8-import-evidence/red.txt": "a00c51430aec52856d3ccb308fece2eb37ab4c0877451b609ebfce41cf490597",
+    "applications/P03.5.1-utf8-import-evidence/state.txt": "0a9b1196e7d0ab06fbf1bb3d22759f1f1ffeed1964d6f93b00b863c731e7efa5",
+    "applications/P03.5.1-utf8-import-evidence/.gitattributes": "89dddfc52a6d1b734a50dacfb9ba5ae46fbdd74c9e619fef3567a0301950b9f1"
+  },
+  "hash_scope": "SHA-256 committed Git blob bytes",
+  "physical_experiment": false
+}

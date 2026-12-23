@@ -1,0 +1,29 @@
+{
+  "tested_code": "1dd37154a1edc0c332e48685eb1d57eae7ae2fc8",
+  "source_base": "5a6de164470ad7a537fd948f369e4c51a3c29718",
+  "engine": "4.6.3.stable.official.7d41c59c4",
+  "fresh_production_export": {
+    "VDCodePrompt.exe": {
+      "bytes": 104659456,
+      "sha256": "91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6"
+    },
+    "VDCodePrompt.pck": {
+      "bytes": 13184,
+      "sha256": "7a5c049ea065c38ecb0b06a2ada2e594028d05bfb299306f63d1151c813b23b4"
+    },
+    "VDCodePrompt.console.exe": {
+      "bytes": 188928,
+      "sha256": "8c0d228f34db4d6a191b9a2247ec8cb595ac33357ac20c985484f21dc845f69c"
+    },
+    "codec/vdcode-codec.exe": {
+      "bytes": 5072158,
+      "sha256": "8edfe84680a0182eaa4aa89a3d8b6c1ef377547c0476b033d11f6e0f210376cb"
+    }
+  },
+  "original_fixture_sha256": "926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0",
+  "recovered_fixture_sha256": "926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0",
+  "source_fixture_bytes": 26,
+  "actual_ui_malformed_rejection": true,
+  "network_disconnected_test": false,
+  "clean_vm": false
+}

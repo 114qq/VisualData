@@ -1,0 +1,31 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL: bom-only source import -> Generate -> actual codec decode exact bytes
+FAIL: original-26-byte source import -> Generate -> actual codec decode exact bytes
+FAIL: crlf source import -> Generate -> actual codec decode exact bytes
+PASS: lf source import -> Generate -> actual codec decode exact bytes
+FAIL: mixed source import -> Generate -> actual codec decode exact bytes
+PASS: empty source import -> Generate -> actual codec decode exact bytes
+PASS: unicode source import -> Generate -> actual codec decode exact bytes
+FAIL: embedded-nul source import -> Generate -> actual codec decode exact bytes
+PASS: editing uses visible UTF-8 bytes without restoring original BOM/line endings
+FAIL: cancel preserves original imported bytes
+Unicode parsing error: Overlong encoding (c0 af)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (af)
+FAIL: overlong malformed import cannot generate stale prompt
+Unicode parsing error: Byte a0 is not a correct continuation byte after ed
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a0)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+FAIL: surrogate malformed import cannot generate stale prompt
+Unicode parsing error, some characters were replaced with � (U+FFFD): Missing e2 82 UTF-8 continuation byte
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (82)
+FAIL: truncated malformed import cannot generate stale prompt
+Unicode parsing error: Byte 90 is not a correct continuation byte after f4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (90)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+FAIL: too-high malformed import cannot generate stale prompt
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+FAIL: stray malformed import cannot generate stale prompt
+FAIL: new edit recovers from blocked import
+UTF-8 import failures: 12

@@ -4,6 +4,16 @@ on:
   push:
     branches:
       - ai/chatgpt/p03-application-theory
+      - codex/p0351-utf8-import
+  pull_request:
+    branches:
+      - codex/p035-godot-export
+      - ai/chatgpt/p03-application-theory
+    paths:
+      - "vdcode_prompt_app.py"
+      - "test_desktop_decode_state.py"
+      - "godot/VDCodePrompt/**"
+      - ".github/workflows/vdcode-prompt-ci.yml"
   workflow_dispatch:
 
 permissions:
@@ -11,6 +21,9 @@ permissions:
 
 jobs:
   m001-regression:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,3 +45,21 @@ jobs:
         run: python test_codec_bridge.py
       - name: Run M001 capacity boundary regression
         run: python test_m001_capacity.py
+
+  windows-desktop-state-regression:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - name: Install decoder dependencies
+        run: python -m pip install -r requirements-decoder.txt
+      - name: Test Tkinter decoded output state
+        run: python -B test_desktop_decode_state.py

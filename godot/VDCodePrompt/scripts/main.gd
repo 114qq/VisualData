@@ -2,9 +2,16 @@ extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
 var prompt_edit: TextEdit
+var generate_button: Button
+var imported_bytes := PackedByteArray()
+var imported_display := ""
+var has_import_snapshot := false
+var import_failed := false
 var status_label: Label
 var decoded_preview: TextEdit
 var decode_status: Label
+var save_button: Button
+var decode_generation := 0
 var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
@@ -49,7 +56,7 @@ func _build_ui() -> void:
 	import_button.pressed.connect(_on_import_pressed)
 	create_actions.add_child(import_button)
 
-	var generate_button := Button.new()
+	generate_button = Button.new()
 	generate_button.text = "Generate VDCode PNG…"
 	generate_button.pressed.connect(_on_generate_pressed)
 	create_actions.add_child(generate_button)
@@ -74,7 +81,8 @@ func _build_ui() -> void:
 	open_button.pressed.connect(_on_open_image_pressed)
 	decode_actions.add_child(open_button)
 
-	var save_button := Button.new()
+	save_button = Button.new()
+	save_button.disabled = true
 	save_button.text = "Save exact recovered bytes…"
 	save_button.pressed.connect(_on_save_exact_pressed)
 	decode_actions.add_child(save_button)
@@ -92,11 +100,77 @@ func _build_ui() -> void:
 func _update_count() -> void:
 	if prompt_edit == null or status_label == null:
 		return
-	var byte_count := prompt_edit.text.to_utf8_buffer().size()
+	# TextEdit may emit text_changed after programmatic assignment; compare the
+	# actual displayed snapshot so an untouched import keeps its original bytes.
+	if has_import_snapshot and prompt_edit.text != imported_display:
+		has_import_snapshot = false
+		imported_bytes = PackedByteArray()
+	if import_failed and not prompt_edit.text.is_empty():
+		import_failed = false
+	generate_button.disabled = import_failed
+	if import_failed:
+		status_label.text = "Import failed. No current prompt to generate. Import a valid file or enter new text."
+		return
+	var byte_count := _prompt_bytes().size()
 	var fits := byte_count <= MAX_PAYLOAD_BYTES
-	status_label.text = "%d UTF-8 bytes · %s single-image source limit (%d bytes)" % [
-		byte_count, "within" if fits else "over", MAX_PAYLOAD_BYTES
+	var mode := "Original imported bytes (BOM/line endings preserved)" if has_import_snapshot else "Editor UTF-8 bytes (no BOM added)"
+	status_label.text = "%d UTF-8 bytes · %s single-image source limit (%d bytes) · %s" % [
+		byte_count, "within" if fits else "over", MAX_PAYLOAD_BYTES, mode
 	]
+
+func _prompt_bytes() -> PackedByteArray:
+	if has_import_snapshot and prompt_edit.text == imported_display:
+		return imported_bytes
+	return prompt_edit.text.to_utf8_buffer()
+
+# Validate Unicode scalar values directly. The engine's display conversion may
+# remove a leading BOM or replace malformed input, so equality is not validation.
+func _is_valid_utf8(raw: PackedByteArray) -> bool:
+	var index := 0
+	while index < raw.size():
+		var first := raw[index]
+		var length := 1
+		var lower := 0x80
+		var upper := 0xbf
+		if first < 0x80:
+			index += 1
+			continue
+		elif first >= 0xc2 and first <= 0xdf:
+			length = 2
+		elif first >= 0xe0 and first <= 0xef:
+			length = 3
+			if first == 0xe0:
+				lower = 0xa0 # No overlong sequences.
+			elif first == 0xed:
+				upper = 0x9f # No surrogate code points.
+		elif first >= 0xf0 and first <= 0xf4:
+			length = 4
+			if first == 0xf0:
+				lower = 0x90 # No overlong sequences.
+			elif first == 0xf4:
+				upper = 0x8f # At most U+10FFFF.
+		else:
+			return false
+		if index + length > raw.size():
+			return false
+		if raw[index + 1] < lower or raw[index + 1] > upper:
+			return false
+		for continuation in range(index + 2, index + length):
+			if raw[continuation] < 0x80 or raw[continuation] > 0xbf:
+				return false
+		index += length
+	return true
+
+func _reject_import(reason: String) -> void:
+	has_import_snapshot = false
+	imported_bytes = PackedByteArray()
+	imported_display = ""
+	import_failed = true
+	prompt_edit.text = ""
+	_clear_decoded_result()
+	decode_status.text = "Import failed. No current payload to save."
+	_update_count()
+	_show_message("Import failed", reason)
 
 func _bundled_codec_executable() -> String:
 	var executable_dir := OS.get_executable_path().get_base_dir()
@@ -146,20 +220,31 @@ func _on_import_pressed() -> void:
 	dialog.file_selected.connect(func(path: String):
 		var file := FileAccess.open(path, FileAccess.READ)
 		if file == null:
-			_show_message("Import failed", "Could not read selected file.")
+			_reject_import("Could not read selected file.")
 			return
-		var raw := file.get_buffer(file.get_length())
-		var decoded := raw.get_string_from_utf8()
-		if decoded.to_utf8_buffer() != raw:
-			_show_message("Import failed", "Selected file is not valid UTF-8. The Python client supports exact-byte workflows.")
+		var length := file.get_length()
+		var raw := file.get_buffer(length)
+		file.close()
+		if raw.size() != length or not _is_valid_utf8(raw):
+			_reject_import("Selected file could not be read completely or is not valid UTF-8.")
 			return
-		prompt_edit.text = decoded
-		_show_message("Import note", "The Godot text editor may normalize line endings or BOM. Use the Python client when exact source-byte preservation is required.")
+		has_import_snapshot = false
+		import_failed = false
+		prompt_edit.text = raw.get_string_from_utf8()
+		imported_display = prompt_edit.text
+		imported_bytes = raw
+		has_import_snapshot = true
+		_update_count()
+		_show_message("Import note", "Unedited imports generate the exact original bytes, including BOM and line endings. Editing switches to the editor's UTF-8 text and line endings; no BOM is added.")
 	)
 	dialog.popup_centered_ratio()
 
 func _on_generate_pressed() -> void:
-	var raw := prompt_edit.text.to_utf8_buffer()
+	_update_count()
+	if import_failed:
+		_show_message("Generation unavailable", "Import a valid UTF-8 file or enter new text first.")
+		return
+	var raw := _prompt_bytes()
 	if raw.size() > MAX_PAYLOAD_BYTES:
 		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
 		return
@@ -191,6 +276,14 @@ func _on_generate_pressed() -> void:
 	)
 	dialog.popup_centered_ratio()
 
+func _clear_decoded_result() -> void:
+	decode_generation += 1
+	has_decoded_payload = false
+	decoded_bytes = PackedByteArray()
+	decoded_preview.text = ""
+	save_button.disabled = true
+	decode_status.text = "Decoding image…"
+
 func _on_open_image_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -198,25 +291,28 @@ func _on_open_image_pressed() -> void:
 	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", "Images")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
+		_clear_decoded_result()
 		var output_path := _new_temp_path("decoded.bin")
 		var args := PackedStringArray([
 			"decode", "--image", path, "--output", output_path
 		])
 		var result := _run_bridge(args)
 		if result.get("status", "") != "verified":
+			decode_status.text = "Decode failed. No current payload to save."
 			_show_message("Decode failed", str(result.get("reason", "Unknown bridge error")))
 			return
 		var file := FileAccess.open(output_path, FileAccess.READ)
 		if file == null:
+			decode_status.text = "Decode failed. No current payload to save."
 			_show_message("Decode failed", "Could not read bridge output.")
 			return
 		decoded_bytes = file.get_buffer(file.get_length())
 		file.close()
 		DirAccess.remove_absolute(output_path)
 		has_decoded_payload = true
-		var decoded_text := decoded_bytes.get_string_from_utf8()
-		if decoded_text.to_utf8_buffer() == decoded_bytes:
-			decoded_preview.text = decoded_text
+		save_button.disabled = false
+		if _is_valid_utf8(decoded_bytes):
+			decoded_preview.text = decoded_bytes.get_string_from_utf8()
 			decode_status.text = "Verified · %d bytes · SHA-256 %s" % [
 				decoded_bytes.size(), str(result.get("output_sha256", ""))
 			]
@@ -232,12 +328,16 @@ func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
 		_show_message("Nothing to save", "Decode an image first.")
 		return
+	var generation := decode_generation
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.*", "All files")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
+		if generation != decode_generation or not has_decoded_payload:
+			_show_message("Save canceled", "The decoded result changed. Start a new save for the current result.")
+			return
 		if FileAccess.file_exists(path):
 			_show_message("Save refused", "The selected file already exists. Choose a new filename.")
 			return
