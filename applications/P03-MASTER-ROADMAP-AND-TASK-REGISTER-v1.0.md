@@ -134,21 +134,22 @@ Commercialization is the ordering principle, not a license to skip reliability o
 - [ ] Test print aging, camera/device variation, compression/cropping and multi-card assembly.
 **Exit evidence:** raw physical data, provenance, reproducible analysis and independent review. No synthetic fixture may be described as physical evidence.
 
-## 3. Current task queue (ordered; one Codex task at a time)
+## 3. Current task queue (ordered; one active Codex task at a time)
 
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
-| 1 | #29 / PR #32 — Godot valid UTF-8 BOM/CRLF import and byte fidelity | Codex; ChatGPT review | TECHNICAL REVIEW PASS / AWAITING OWNER APPROVAL & INTEGRATION | PR #28 finding |
-| 2 | Issue #31 — Windows desktop UI visual baseline audit | Codex | AUTHORIZED / UNBLOCKED; AWAITING CLAIM | reviewed PR #32 head and fresh production build |
-| 3 | PR #27 — stale decoded output fix | ChatGPT | REVIEWED; CODE CARRIED IN #32; PRESERVE EVIDENCE | #29 stack |
-| 4 | PR #28 — Godot export/runtime | ChatGPT | REVIEWED; #32 STACKED ON ITS HEAD | #29 fix and fresh integrated export |
-| 4 | Reconcile #27/#28 onto current PR #20 head | ChatGPT | PLANNED | Reviews complete |
-| 5 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
-| 6 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
-| 7 | User discovery and willingness-to-pay validation | ChatGPT + owner | PLANNED | demoable Prompt MVP |
-| 8 | Encryption design review | ChatGPT, then independent reviewer if justified | PLANNED | user requirements |
-| 9 | Multi-card transfer design and experiments | ChatGPT | PLANNED | capacity/user need evidence |
-| 10 | Physical print/camera validation | ChatGPT plans; owner provides physical access | PLANNED | preregistration and sample access |
+| 1 | Issue #31 — Windows desktop UI visual baseline audit | Codex | ACTIVE / OWNER-AUTHORIZED; awaiting Codex claim | reviewed PR #32 head; fresh production build |
+| 2 | PR #32 / Issue #29 — UTF-8 BOM/CRLF fix | ChatGPT + owner/maintainer | TECHNICAL REVIEW PASS; awaiting independent approval and integration | PR #28 |
+| 3 | Reconcile PR #27/#28/#32 onto current PR #20 head; preserve all evidence | ChatGPT | PLANNED after PR #32 approval | #31 baseline and owner approval |
+| 4 | Issue #33 — integrated Windows clean-machine/offline acceptance | Codex | QUEUED / NOT AUTHORIZED; do not claim | #31 reviewed; #32 integrated; exact commit + owner authorization |
+| 5 | Issue #30 — Prompt desktop UI/UX redesign | ChatGPT | QUEUED after baseline and integration | #31 evidence; integrated code line |
+| 6 | Issue #34 — post-redesign Windows production UI acceptance | Codex | QUEUED / NOT AUTHORIZED; do not claim | #30 implementation; exact commit + owner authorization |
+| 7 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
+| 8 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
+| 9 | User discovery and willingness-to-pay validation | ChatGPT + owner | PLANNED | demoable Prompt MVP |
+| 10 | Encryption design review | ChatGPT, then independent reviewer if justified | PLANNED | user requirements |
+| 11 | Multi-card transfer design and experiments | ChatGPT | PLANNED | capacity/user need evidence |
+| 12 | Physical print/camera validation | ChatGPT plans; owner provides physical access | PLANNED | preregistration and sample access |
 
 ## 4. Current active defect and evidence
 
@@ -165,7 +166,7 @@ Issue #29 was opened after the P03.5 production UI rejected a valid 26-byte UTF-
 
 ## 6. Immediate next decision
 
-Fix Issue #29 first. After its PR and exported-UI regression pass, ChatGPT reviews #27 and #28, reconciles their code/evidence into the current PR #20 line without blind merge/cherry-pick, then starts the Prompt MVP product-validation track. Encryption and multi-card transfer remain in the roadmap but do not interrupt the first commercializable workflow.
+Codex's only active task is Issue #31: freshly build the normal production Windows EXE from reviewed PR #32 head and complete the visual baseline audit. In parallel, wait for owner/maintainer approval of PR #32; no merge is authorized. ChatGPT then reconciles the #27/#28/#32 stack into the current PR #20 line and supplies an exact integrated commit. Issue #33 is queued for clean-machine/offline Windows acceptance after #31 and integration; Issue #30 is the ChatGPT-owned UI redesign after the baseline; Issue #34 is queued for Codex's post-redesign production acceptance. Do not start #33 or #34 until the owner posts explicit authorization. Encryption and multi-card transfer remain behind the first commercializable Prompt workflow.
 
 ## 7. Desktop UI visual baseline — Codex sequential handoff
 
