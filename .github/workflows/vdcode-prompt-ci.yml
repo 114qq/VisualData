@@ -4,8 +4,10 @@ on:
   push:
     branches:
       - ai/chatgpt/p03-application-theory
+      - codex/p0351-utf8-import
   pull_request:
     branches:
+      - codex/p035-godot-export
       - ai/chatgpt/p03-application-theory
     paths:
       - "vdcode_prompt_app.py"
@@ -19,6 +21,9 @@ permissions:
 
 jobs:
   m001-regression:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -42,6 +47,9 @@ jobs:
         run: python test_m001_capacity.py
 
   windows-desktop-state-regression:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
