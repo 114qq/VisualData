@@ -71,7 +71,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 **Reference:** `applications/P03.4-desktop-package-size-study-v0.1.md`, PR #23.
 
 ### P03.5 — Godot Windows exported runtime
-**Status: IMPLEMENTED / IN REVIEW; BOM/CRLF fix submitted in stacked draft PR #32, awaiting CI-trigger correction and independent acceptance.**
+**Status: IMPLEMENTED / IN REVIEW; CI-trigger correction committed and GitHub Actions run #85 in progress; independent acceptance pending.**
 - [x] Godot 4.6.3 stable Windows x64 official export templates.
 - [x] Reproducible export preset and PowerShell build/assembly script.
 - [x] Actual EXE + PCK + sibling codec export and Windows launch.
@@ -81,8 +81,9 @@ Commercialization is the ordering principle, not a license to skip reliability o
 - [x] Record full distribution size 314,999,462 bytes and ZIP 115,024,696 bytes, with SHA-256 manifest.
 - [x] Codex submitted strict UTF-8/BOM/CRLF source fix and regression suite in PR #32; original 12-failure log preserved and source regression 16/16 PASS locally.
 - [x] Fresh exported production Windows UI imported the original 26-byte BOM+CRLF fixture, generated, decoded and saved byte-identically; source/recovered SHA-256 `926acc6d287c2446e525ad56516e1e5ba2c700f4669c813f5e3f79858806dbd0`.
-- [ ] Correct PR #32 GitHub Actions trigger: current PR base is `codex/p035-godot-export`, but workflow pull_request branch filter only targets `ai/chatgpt/p03-application-theory`; no Actions run/status exists for PR #32 head `f12bb214707584cf379cc7485913be54d3c18772`.
-- [ ] Independent acceptance of PR #32 after real CI run; keep draft.
+- [x] Corrected PR #32 CI trigger in CI-only commit `716217004c7b9e71828326573db88598eb3b58c7`; owner-only guards added to Linux and Windows jobs.
+- [ ] GitHub Actions run #85 is running against PR #32 head; Linux compile/decoder/prompt steps passed so far, codec bridge and Windows Tkinter state jobs still in progress. Final outcome pending.
+- [ ] Independent acceptance of PR #32 after completed CI and second review; keep draft.
 - [ ] Reconcile PR #27/#28/#32 onto current PR #20 head without blind merge/cherry-pick.
 **Limitations:** production GUI edited-import roundtrip, offline, clean VM and physical channel NOT RUN. No release acceptance until CI correction, independent review and integration.
 **Reference:** PR #28, PR #32 and their evidence reports.
