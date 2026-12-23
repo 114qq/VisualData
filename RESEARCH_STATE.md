@@ -284,3 +284,9 @@ Current implementation evidence:
 - ChatGPT posted review request comment 7943151520 on PR #32 and status comments on Issue #29/#31. At the latest check (08:24:17Z), PR #32 still had only the original Codex delivery comment and ChatGPT's review comment; no Codex response or new commit was visible.
 - The required CI correction is therefore **requested / awaiting Codex**, not fixed. No workflow run exists for push or pull_request on PR head `f12bb214707584cf379cc7485913be54d3c18772`; combined status list is empty.
 - PR #20 was updated with the current P03.5.1 handoff and blocker. #29 remains open, PR #32 remains draft, and #31 must remain blocked. Recheck GitHub before any next-stage authorization.
+## PR #32 CI correction and run #85 — 2026-12-23
+
+- No Codex response/new commit was visible when checked. ChatGPT applied a CI-only workflow correction directly on PR head branch `codex/p0351-utf8-import`: commit `716217004c7b9e71828326573db88598eb3b58c7`. It adds the stacked PR branch to push triggers, corrects PR base branch filters, and adds job-level owner-only execution guards (PR author must be `114qq`; non-PR actor must be `114qq`). No product source code was changed.
+- Real GitHub Actions run #85 was created for PR #32, head SHA `716217004c7b9e71828326573db88598eb3b58c7`: https://github.com/114qq/VisualData/actions/runs/51241675246. At the time of this record it was `in_progress`. Linux compile, decoder and prompt-byte-preservation steps had passed; codec bridge regression was running. Windows Tkinter state regression was running after dependencies installed.
+- GitHub Actions does not run the Godot GDScript suites `test_utf8_import.gd` and `test_decode_state.gd`; these remain local-only evidence under Godot 4.6.3 and are not claimed as CI coverage.
+- PR #32 remains draft pending run completion and independent second review. Issue #29 remains open; #31 remains blocked. No merge and no main branch modification.
