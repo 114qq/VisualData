@@ -123,3 +123,8 @@ VDCC schema, example, digest vectors and conformance plan remain deferred future
 ## 9. Change control
 
 This scope does not change M001 wire format or decoder defaults. Encryption adds an application-level binary payload envelope inside the existing M001 payload. Any change to M001, multi-image fragmentation, new cipher/profile support, or production security claims requires a separate proposal and approval.
+
+
+## 10. Password-mode design reference
+
+The detailed research proposal for profile selection/import, safe password handling, KDF/AEAD candidates, protected-envelope dispatch, failure states, resource limits and acceptance gates is maintained in [P03.6 Password-Protected Prompt Design v0.1](P03.6-PASSWORD-PROTECTED-PROMPT-DESIGN-v0.1.md). This does not freeze a cryptographic suite or authorize implementation. Profile import means declarative configuration selecting an allowlisted built-in implementation; it does not permit uploaded executable cipher code.
