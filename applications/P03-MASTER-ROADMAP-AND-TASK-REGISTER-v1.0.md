@@ -91,14 +91,17 @@ Commercialization is the ordering principle, not a license to skip reliability o
 **Reference:** PR #28, PR #32 and their evidence reports.
 
 ### P03.6 — Security and encrypted payload
-**Status: PLANNED; theory only, no encryption implemented.**
-- [ ] Threat model for prompt, conversation export, image and file payloads.
-- [ ] Define explicit mode selection and fail-closed behavior; never silently fall back between plaintext/encrypted modes.
-- [ ] Select standard AEAD, KDF and key-delivery model; specify nonce uniqueness, AAD, limits and key lifecycle.
-- [ ] Distinguish confidentiality, integrity, sender authentication and recoverability.
-- [ ] Independent cryptographic/security review before implementation or security marketing.
-- [ ] Implement a small encrypted-file prototype only after design approval.
-**Exit evidence:** reviewed design, vectors, negative tests, resource limits, key-loss/recovery behavior and independent audit. No claim of secure chat merely because an image carries ciphertext.
+**Status: DESIGN DRAFT COMPLETE / NOT IMPLEMENTED; focused independent review queued as Issue #35.**
+- [x] Draft threat model, mode separation and fail-closed requirements in `applications/P03.6-PASSWORD-PROTECTED-PROMPT-DESIGN-v0.1.md`.
+- [x] Define safe meaning of user-selectable/imported encryption methods: declarative profile data selecting allowlisted built-in implementations only; arbitrary uploaded code is out of scope.
+- [x] Record candidate KDF/AEAD families, envelope/AAD requirements, password handling, capacity implications and negative-test gates.
+- [ ] Owner confirms profile-import interpretation and the simple/advanced profile UX.
+- [ ] Select and pin one maintained crypto library shared by Python/Tkinter and Godot; verify platform support and licenses.
+- [ ] Select one reviewed suite/profile and benchmark bounded KDF parameters on minimum supported hardware.
+- [ ] Complete focused independent security/design review (Issue #35) before implementation.
+- [ ] Implement a small password-protected single-card prompt prototype only after design approval.
+- [ ] Complete cross-client vectors, fail-closed negative tests, secret-handling review and independent implementation review before security claims.
+**Exit evidence:** reviewed design, interoperable vectors, negative tests, resource limits, key-loss behavior and independent review. No claim of secure chat merely because an image carries ciphertext.
 
 ### P03.7 — Multi-card and general file/image transfer
 **Status: PLANNED.**
@@ -138,16 +141,16 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
-| 1 | Issue #31 — Windows desktop UI visual baseline audit | Codex | ACTIVE / OWNER-AUTHORIZED; awaiting Codex claim | reviewed PR #32 head; fresh production build |
+| 1 | Issue #31 — Windows desktop UI visual baseline audit | Codex | ACTIVE / OWNER-AUTHORIZED; owner check-in posted 2026-12-24; awaiting claim or blocker | reviewed PR #32 head; fresh production build |
 | 2 | PR #32 / Issue #29 — UTF-8 BOM/CRLF fix | ChatGPT + owner/maintainer | TECHNICAL REVIEW PASS; awaiting independent approval and integration | PR #28 |
 | 3 | Reconcile PR #27/#28/#32 onto current PR #20 head; preserve all evidence | ChatGPT | PLANNED after PR #32 approval | #31 baseline and owner approval |
 | 4 | Issue #33 — integrated Windows clean-machine/offline acceptance | Codex | QUEUED / NOT AUTHORIZED; do not claim | #31 reviewed; #32 integrated; exact commit + owner authorization |
 | 5 | Issue #30 — Prompt desktop UI/UX redesign | ChatGPT | QUEUED after baseline and integration | #31 evidence; integrated code line |
 | 6 | Issue #34 — post-redesign Windows production UI acceptance | Codex | QUEUED / NOT AUTHORIZED; do not claim | #30 implementation; exact commit + owner authorization |
-| 7 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
-| 8 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
-| 9 | User discovery and willingness-to-pay validation | ChatGPT + owner | PLANNED | demoable Prompt MVP |
-| 10 | Encryption design review | ChatGPT, then independent reviewer if justified | PLANNED | user requirements |
+| 7 | Issue #35 — P03.6 password-mode design security review | Codex | QUEUED / NOT AUTHORIZED; quota-protected | #31 resolved; ChatGPT design reconciliation; exact commit + owner authorization |
+| 8 | Pin dependency/toolchain and reproducible package builds | ChatGPT first; Codex only if local runner required | PLANNED | integrated package baseline |
+| 9 | Prompt MVP user workflow and comparison prototype | ChatGPT | PLANNED | desktop import/export correctness |
+| 10 | User discovery and willingness-to-pay validation | ChatGPT + owner | PLANNED | demoable Prompt MVP |
 | 11 | Multi-card transfer design and experiments | ChatGPT | PLANNED | capacity/user need evidence |
 | 12 | Physical print/camera validation | ChatGPT plans; owner provides physical access | PLANNED | preregistration and sample access |
 
@@ -166,7 +169,7 @@ Issue #29 was opened after the P03.5 production UI rejected a valid 26-byte UTF-
 
 ## 6. Immediate next decision
 
-Codex's only active task is Issue #31: freshly build the normal production Windows EXE from reviewed PR #32 head and complete the visual baseline audit. In parallel, wait for owner/maintainer approval of PR #32; no merge is authorized. ChatGPT then reconciles the #27/#28/#32 stack into the current PR #20 line and supplies an exact integrated commit. Issue #33 is queued for clean-machine/offline Windows acceptance after #31 and integration; Issue #30 is the ChatGPT-owned UI redesign after the baseline; Issue #34 is queued for Codex's post-redesign production acceptance. Do not start #33 or #34 until the owner posts explicit authorization. Encryption and multi-card transfer remain behind the first commercializable Prompt workflow.
+Codex's only active task remains Issue #31: freshly build the normal production Windows EXE from reviewed PR #32 head and complete the visual baseline audit, or report a concrete blocker. Owner check-in was posted 2026-12-24; no additional Codex research is requested. In parallel, ChatGPT has drafted P03.6 password-protected Prompt design v0.1 and reconciled the PRD/scope/theory references. Issue #35 is a quota-protected independent security review queued after #31 and ChatGPT design reconciliation; it is not authorized to start. No encryption implementation, profile freeze, PR merge or M001 change is authorized.
 
 ## 7. Desktop UI visual baseline — Codex sequential handoff
 
