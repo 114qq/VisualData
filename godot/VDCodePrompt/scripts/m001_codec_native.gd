@@ -1,0 +1,303 @@
+extends RefCounted
+class_name VDCodeM001Native
+
+# Pure GDScript M001 revision-0 encoder prototype.
+# The implementation deliberately follows research/A0/verify.py byte-for-byte.
+# It does not yet implement image sampling or RS correction/decoding.
+
+const GRID_SIZES := [64, 96, 128, 192]
+const RS_DATA_BYTES := 223
+const RS_PARITY_BYTES := 32
+const RS_CODEWORD_BYTES := 255
+const HASH_BYTES := 32
+
+static func payload_capacity(grid: int, profile: int = 3) -> int:
+	var params := _params(grid, profile)
+	if not params.get("ok", false):
+		return -1
+	return RS_DATA_BYTES * int(params["blocks"]) - HASH_BYTES
+
+static func encode(payload: PackedByteArray, grid: int = 0, profile: int = 3) -> Dictionary:
+	if profile != 1 and profile != 3:
+		return {"ok": false, "error": "unsupported profile"}
+	var selected_grid := grid
+	if selected_grid == 0:
+		selected_grid = -1
+		for candidate in GRID_SIZES:
+			if payload.size() <= payload_capacity(candidate, profile):
+				selected_grid = candidate
+				break
+		if selected_grid < 0:
+			return {"ok": false, "error": "payload exceeds 3313 bytes"}
+	if not GRID_SIZES.has(selected_grid):
+		return {"ok": false, "error": "unsupported grid"}
+	var params := _params(selected_grid, profile)
+	var blocks := int(params["blocks"])
+	var stream_size := int(params["stream_size"])
+	var multiplier := int(params["multiplier"])
+	var capacity := RS_DATA_BYTES * blocks - HASH_BYTES
+	if payload.size() > capacity:
+		return {"ok": false, "error": "payload exceeds selected grid capacity"}
+
+	var header := _make_header(selected_grid, profile, payload.size())
+	var frame := payload.duplicate()
+	frame.append_array(_sha256(payload))
+	frame.resize(blocks * RS_DATA_BYTES)
+
+	var generator := _rs_generator(RS_PARITY_BYTES)
+	var codewords: Array = []
+	for block_index in range(blocks):
+		var start := block_index * RS_DATA_BYTES
+		var data_block := frame.slice(start, start + RS_DATA_BYTES)
+		codewords.append(_rs_encode(data_block, generator))
+
+	var interleaved := PackedByteArray()
+	interleaved.resize(stream_size)
+	var cursor := 0
+	for byte_index in range(RS_CODEWORD_BYTES):
+		for block_index in range(blocks):
+			interleaved[cursor] = codewords[block_index][byte_index]
+			cursor += 1
+
+	var placed := PackedByteArray()
+	placed.resize(stream_size)
+	for index in range(stream_size):
+		placed[(multiplier * index) % stream_size] = interleaved[index]
+
+	var layout := _make_layout(selected_grid)
+	var base: Array = layout["base"]
+	var header_slots: Array = layout["header_slots"]
+	var data_cells: Array = layout["data_cells"]
+	if header_slots.size() < 336 or data_cells.size() < stream_size * 8:
+		return {"ok": false, "error": "layout capacity invariant failed"}
+
+	var header_bits := _bits(header)
+	for copy_index in range(3):
+		for bit_index in range(112):
+			var position: Vector2i = header_slots[copy_index * 112 + bit_index]
+			base[position.y][position.x] = header_bits[bit_index]
+
+	var data_bits := _bits(placed)
+	for bit_index in range(data_bits.size()):
+		var position: Vector2i = data_cells[bit_index]
+		base[position.y][position.x] = data_bits[bit_index]
+
+	var matrix_rows: Array[String] = []
+	var full_width := selected_grid + 8
+	var quiet_row := _repeat("1", full_width)
+	for index in range(4):
+		matrix_rows.append(quiet_row)
+	for row_index in range(selected_grid):
+		var row := "1111"
+		for column_index in range(selected_grid):
+			row += str(int(base[row_index][column_index]))
+		row += "1111"
+		matrix_rows.append(row)
+	for index in range(4):
+		matrix_rows.append(quiet_row)
+
+	return {
+		"ok": true,
+		"grid": selected_grid,
+		"profile": profile,
+		"payload": payload.duplicate(),
+		"header": header,
+		"frame": frame,
+		"codewords": codewords,
+		"interleaved": interleaved,
+		"placed": placed,
+		"matrix": matrix_rows,
+		"matrix_sha256": _matrix_sha256(matrix_rows),
+		"payload_capacity": capacity,
+		"blocks": blocks,
+		"permutation_multiplier": multiplier
+	}
+
+static func _params(grid: int, profile: int) -> Dictionary:
+	if not GRID_SIZES.has(grid) or (profile != 1 and profile != 3):
+		return {"ok": false}
+	var block_count := int((grid - 16) * (grid - 16) / 2040)
+	var stream_size := RS_CODEWORD_BYTES * block_count
+	var multiplier := 1
+	if profile == 3:
+		multiplier = int(ceil(sqrt(float(stream_size))))
+		while _gcd(multiplier, stream_size) != 1:
+			multiplier += 1
+	return {
+		"ok": true,
+		"blocks": block_count,
+		"stream_size": stream_size,
+		"multiplier": multiplier
+	}
+
+static func _gcd(a: int, b: int) -> int:
+	var left := a
+	var right := b
+	while right != 0:
+		var remainder := left % right
+		left = right
+		right = remainder
+	return left
+
+static func _gf_mul(a: int, b: int) -> int:
+	var left := a
+	var right := b
+	var result := 0
+	while right > 0:
+		if (right & 1) != 0:
+			result = result ^ left
+		left = left << 1
+		if (left & 0x100) != 0:
+			left = left ^ 0x11d
+		right = right >> 1
+	return result
+
+static func _gf_pow(value: int, exponent: int) -> int:
+	var result := 1
+	for index in range(exponent):
+		result = _gf_mul(result, value)
+	return result
+
+static func _poly_mul(left: PackedInt32Array, right: PackedInt32Array) -> PackedInt32Array:
+	var product := PackedInt32Array()
+	product.resize(left.size() + right.size() - 1)
+	for left_index in range(left.size()):
+		for right_index in range(right.size()):
+			product[left_index + right_index] = product[left_index + right_index] ^ _gf_mul(left[left_index], right[right_index])
+	return product
+
+static func _rs_generator(parity_bytes: int) -> PackedInt32Array:
+	var generator := PackedInt32Array([1])
+	for root_index in range(parity_bytes):
+		generator = _poly_mul(generator, PackedInt32Array([1, _gf_pow(2, root_index)]))
+	return generator
+
+static func _rs_encode(data: PackedByteArray, generator: PackedInt32Array) -> PackedByteArray:
+	var work := PackedInt32Array()
+	work.resize(data.size() + RS_PARITY_BYTES)
+	for index in range(data.size()):
+		work[index] = data[index]
+	for index in range(data.size()):
+		var factor := work[index]
+		if factor == 0:
+			continue
+		for generator_index in range(generator.size()):
+			work[index + generator_index] = work[index + generator_index] ^ _gf_mul(factor, generator[generator_index])
+	var codeword := data.duplicate()
+	for index in range(RS_PARITY_BYTES):
+		codeword.append(work[data.size() + index])
+	return codeword
+
+static func _crc16(data: PackedByteArray) -> int:
+	var checksum := 0xffff
+	for value in data:
+		checksum = checksum ^ (int(value) << 8)
+		for bit_index in range(8):
+			if (checksum & 0x8000) != 0:
+				checksum = ((checksum << 1) ^ 0x1021) & 0xffff
+			else:
+				checksum = (checksum << 1) & 0xffff
+	return checksum
+
+static func _append_u16(target: PackedByteArray, value: int) -> void:
+	target.append((value >> 8) & 0xff)
+	target.append(value & 0xff)
+
+static func _append_u32(target: PackedByteArray, value: int) -> void:
+	target.append((value >> 24) & 0xff)
+	target.append((value >> 16) & 0xff)
+	target.append((value >> 8) & 0xff)
+	target.append(value & 0xff)
+
+static func _make_header(grid: int, profile: int, payload_length: int) -> PackedByteArray:
+	var header := PackedByteArray()
+	_append_u16(header, 0x5644)
+	header.append(0) # revision
+	header.append(1) # method
+	_append_u16(header, grid)
+	header.append(1) # one bit per module
+	header.append(profile)
+	_append_u32(header, payload_length)
+	_append_u16(header, _crc16(header))
+	return header
+
+static func _sha256(data: PackedByteArray) -> PackedByteArray:
+	var context := HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(data)
+	return context.finish()
+
+static func _bits(data: PackedByteArray) -> Array[int]:
+	var result: Array[int] = []
+	for value in data:
+		for shift in range(7, -1, -1):
+			result.append((int(value) >> shift) & 1)
+	return result
+
+static func _make_layout(grid: int) -> Dictionary:
+	var base: Array = []
+	for row_index in range(grid):
+		var row := PackedInt32Array()
+		row.resize(grid)
+		row.fill(1)
+		base.append(row)
+
+	var reserved: Dictionary = {}
+	var marker_origins := [
+		Vector2i(0, 0),
+		Vector2i(grid - 7, 0),
+		Vector2i(0, grid - 7),
+		Vector2i(grid - 7, grid - 7)
+	]
+	for origin in marker_origins:
+		for row_index in range(maxi(0, origin.y - 1), mini(grid, origin.y + 8)):
+			for column_index in range(maxi(0, origin.x - 1), mini(grid, origin.x + 8)):
+				reserved[Vector2i(column_index, row_index)] = true
+		for marker_y in range(7):
+			for marker_x in range(7):
+				var dark := marker_y == 0 or marker_y == 6 or marker_x == 0 or marker_x == 6
+				dark = dark or (marker_y >= 2 and marker_y <= 4 and marker_x >= 2 and marker_x <= 4)
+				base[origin.y + marker_y][origin.x + marker_x] = 0 if dark else 1
+	if grid >= 7:
+		base[grid - 4][grid - 4] = 1
+
+	for index in range(8, grid - 8):
+		var timing_bit := (index - 8) % 2
+		base[7][index] = timing_bit
+		base[index][7] = timing_bit
+		base[grid - 8][index] = timing_bit
+		reserved[Vector2i(index, 7)] = true
+		reserved[Vector2i(7, index)] = true
+		reserved[Vector2i(index, grid - 8)] = true
+
+	var header_slots: Array[Vector2i] = []
+	for row_index in range(grid):
+		for column_index in range(grid):
+			var in_ring := row_index < 8 or row_index >= grid - 8 or column_index < 8 or column_index >= grid - 8
+			var position := Vector2i(column_index, row_index)
+			if in_ring and not reserved.has(position):
+				header_slots.append(position)
+
+	var data_cells: Array[Vector2i] = []
+	for row_index in range(8, grid - 8):
+		for column_index in range(8, grid - 8):
+			data_cells.append(Vector2i(column_index, row_index))
+
+	return {
+		"base": base,
+		"header_slots": header_slots,
+		"data_cells": data_cells
+	}
+
+static func _repeat(value: String, count: int) -> String:
+	var result := ""
+	for index in range(count):
+		result += value
+	return result
+
+static func _matrix_sha256(rows: Array[String]) -> String:
+	var canonical := PackedByteArray()
+	for row in rows:
+		canonical.append_array(row.to_utf8_buffer())
+		canonical.append(10)
+	return _sha256(canonical).hex_encode()
