@@ -17,7 +17,7 @@ A separate, experimental native M001 revision-0 implementation is available in:
 - `scripts/m001_image_native.gd` — grayscale matrix rendering/sampling, four-orientation search, portrait-card crop and PNG load/save.
 - `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, and `tests/test_m001_parity_native.gd` — deterministic native and cross-language regression suites.
 
-**Latest Godot 4.6.3 + Python reference CI passed:** [run #51737797896](https://github.com/114qq/VisualData/actions/runs/51737797896). The run decoded 33 Python-generated PNG/JPEG fixtures in GDScript (all four grids, both profiles, empty/short/maximum-capacity payloads, plus scale/blur/JPEG/illumination/noise cases) and decoded eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. Existing codec/image regressions also passed, with no Godot or script errors.
+**Latest Godot 4.6.3 + Python reference CI passed:** [run #51737797896](https://github.com/114qq/VisualData/actions/runs/51737797896). The Linux job decoded 33 Python-generated PNG/JPEG fixtures in GDScript (all four grids, both profiles, empty/short/maximum-capacity payloads, plus scale/blur/JPEG/illumination/noise cases) and decoded eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The same workflow's Windows job also passed the native codec and image adapter regression suites on Godot 4.6.3. No Godot or script errors were reported.
 
 Run the native suites with Godot 4.6.3:
 
