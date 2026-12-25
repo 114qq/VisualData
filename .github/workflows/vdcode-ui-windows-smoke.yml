@@ -1,0 +1,60 @@
+name: VDCode Godot UI Windows smoke
+
+on:
+  push:
+    branches:
+      - chatgpt/p03-godot-ui-export-keyboard-fixes
+  pull_request:
+    branches:
+      - chatgpt/p03-godot-ui-visual-variants-v2
+    paths:
+      - "godot/VDCodePrompt/**"
+      - ".github/workflows/vdcode-ui-windows-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-ui-windows:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Verify Godot version
+        shell: pwsh
+        run: |
+          godot --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Import project and parse scripts
+        shell: pwsh
+        run: |
+          godot --headless --path godot/VDCodePrompt --editor --import --quit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Launch configured UI scene
+        shell: pwsh
+        run: |
+          godot --headless --path godot/VDCodePrompt --quit-after 3
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Tab and Shift-Tab focus traversal
+        shell: pwsh
+        run: |
+          godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd *> focus-text-edit-test.log
+          $code = $LASTEXITCODE
+          Get-Content focus-text-edit-test.log
+          if ($code -ne 0) { exit $code }
+      - name: Upload Windows UI smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vdcode-ui-windows-godot-4.6.3-logs
+          path: focus-text-edit-test.log
+          if-no-files-found: ignore

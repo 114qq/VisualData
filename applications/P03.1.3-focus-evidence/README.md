@@ -17,3 +17,11 @@ Commands from the isolated worktree, with `GODOT` denoting the installed Godot c
 - `packaging/export-godot-windows.ps1 -GodotExe <GODOT> -CodecDirectory <existing codec folder> -OutputDirectory dist-focus-fixed`
 - `dist-focus-fixed/VDCodePrompt.console.exe --headless --quit-after 3`
 - The #38 workflow harness used a disposable fixture directory and a copy of Godot beside the bundled codec, with `--headless --path godot/VDCodePrompt --script <harness>`.
+
+## Retest after upstream updated PR #40
+
+PR #40 advanced to `c39f29073a919c05094c47b20c845645561dd06c` while the first patch was being tested. The integrated branch keeps upstream's focus handler and CI, and adds the Windows export include pattern and the two-layout regression test. The earlier screenshot and first-attempt logs document the initial independent patch at `00e4da09f2bf792e7187aa48746473cb22fea8f6`.
+
+- Re-ran the [18 focus assertions](integrated-focus.txt) and the [26 bundled-codec workflow assertions](integrated-workflow.txt) on the combined source. Both suites exited 0.
+- Re-exported the combined tree into `dist-focus-integrated` and launched its console wrapper using `--headless --quit-after 3`. [Both exit codes were 0](integrated-exit-codes.txt) and startup reported no script errors. The [export log](integrated-export.txt) lists the compiled focus script and its resource remap. See [final EXE/PCK hashes](integrated-sha256.txt) and [startup log](integrated-startup.txt).
+- Full interactive startup/keyboard/DPI matrix on the final integrated package was not run. The retained UI screenshot applies to the earlier export as noted above.
