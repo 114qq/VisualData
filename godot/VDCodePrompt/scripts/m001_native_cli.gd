@@ -41,7 +41,7 @@ func _resolve_cli_path(path: String) -> String:
 		return path.simplify_path()
 	# Match the Python bridge: relative paths are resolved from the caller's CWD,
 	# not from the Godot project resource root.
-	return OS.get_current_dir().path_join(path).simplify_path()
+	return DirAccess.get_current_dir().path_join(path).simplify_path()
 
 func _failure(reason: String, operation: String = "") -> Dictionary:
 	var result := {"status": "failure", "reason": reason}
