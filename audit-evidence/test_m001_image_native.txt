@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: G96/P3 image fixture encode
+PASS: render square grayscale symbol image
+PASS: symbol image dimensions
+PASS: sample rendered image back to exact payload
+PASS: decode rendered symbol image
+PASS: decode minimum-size one-pixel modules
+PASS: decode rotated image 1
+PASS: decode rotated image 2
+PASS: decode rotated image 3
+PASS: image sampling marks 32 uncertain bytes as erasures
+PASS: render self-describing portrait card
+PASS: decode card via reference crop geometry
+PASS: save native PNG
+PASS: load PNG and decode exact payload
+PASS: save native portrait card PNG
+PASS: reject image too small for a matrix
+M001 native GDScript image adapter: PASS

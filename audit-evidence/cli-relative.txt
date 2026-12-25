@@ -1,0 +1,1 @@
+{"case": "native encode", "exit": 1, "stdout_json": [{"reason": "input file not found", "status": "failure"}], "stderr_json": [], "stdout_non_json": 2, "stderr_non_json": 0}

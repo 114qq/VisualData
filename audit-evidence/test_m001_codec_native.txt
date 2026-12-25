@@ -1,0 +1,79 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Starting native M001 GDScript test suite
+PASS: GF(256) multiplication vector
+PASS: GF(256) primitive element order
+PASS: CRC-16/CCITT-FALSE check vector
+PASS: SHA-256 empty payload vector
+PASS: RS(255,223) generator vector
+PASS: RS clean codeword decode
+PASS: RS correct 16 unknown errors
+PASS: RS correct 8 errors plus 16 erasures
+PASS: RS correct 32 erasures
+PASS: RS rejects duplicate erasure positions
+PASS: RS rejects out-of-range erasure positions
+PASS: G64/P1 empty encode
+PASS: G64/P1 empty header
+PASS: G64/P1 empty matrix digest
+PASS: G64/P1 ASCII encode
+PASS: G64/P1 ASCII header
+PASS: G64/P1 ASCII matrix digest
+PASS: G64/P1 ASCII RS parity
+PASS: G96/P3 ASCII encode
+PASS: G96/P3 ASCII header
+PASS: G96/P3 ASCII matrix digest
+PASS: G64/P3 capacity
+PASS: G96/P3 capacity
+PASS: G128/P3 capacity
+PASS: G192/P3 capacity
+PASS: G64/P1 encode smoke
+PASS: G64/P1 matrix height
+PASS: G64/P1 header slot count
+PASS: G64/P1 data cell count
+PASS: G64/P1 matrix decode roundtrip
+PASS: G64/P3 encode smoke
+PASS: G64/P3 matrix height
+PASS: G64/P3 header slot count
+PASS: G64/P3 data cell count
+PASS: G64/P3 matrix decode roundtrip
+PASS: G96/P1 encode smoke
+PASS: G96/P1 matrix height
+PASS: G96/P1 header slot count
+PASS: G96/P1 data cell count
+PASS: G96/P1 matrix decode roundtrip
+PASS: G96/P3 encode smoke
+PASS: G96/P3 matrix height
+PASS: G96/P3 header slot count
+PASS: G96/P3 data cell count
+PASS: G96/P3 matrix decode roundtrip
+PASS: G128/P1 encode smoke
+PASS: G128/P1 matrix height
+PASS: G128/P1 header slot count
+PASS: G128/P1 data cell count
+PASS: G128/P1 matrix decode roundtrip
+PASS: G128/P3 encode smoke
+PASS: G128/P3 matrix height
+PASS: G128/P3 header slot count
+PASS: G128/P3 data cell count
+PASS: G128/P3 matrix decode roundtrip
+PASS: G192/P1 encode smoke
+PASS: G192/P1 matrix height
+PASS: G192/P1 header slot count
+PASS: G192/P1 data cell count
+PASS: G192/P1 matrix decode roundtrip
+PASS: G192/P3 encode smoke
+PASS: G192/P3 matrix height
+PASS: G192/P3 header slot count
+PASS: G192/P3 data cell count
+PASS: G192/P3 matrix decode roundtrip
+PASS: G96/P3 known-grid matrix decode
+PASS: matrix decode corrects 16 RS byte errors
+PASS: matrix decode corrects 8 errors plus 16 erasures
+PASS: matrix decode corrects 32 byte erasures
+PASS: matrix header majority tolerates one damaged copy
+PASS: matrix rejects a two-copy header majority corruption
+PASS: matrix rejects fixed-pattern corruption
+PASS: automatic grid selection
+PASS: 3313-byte maximum
+PASS: 3314-byte rejection
+M001 native GDScript encoder vectors: PASS
