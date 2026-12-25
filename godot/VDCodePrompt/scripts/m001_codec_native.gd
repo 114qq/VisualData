@@ -395,13 +395,13 @@ static func rs_decode(codeword: PackedByteArray, erasures: Array = [], parity_by
 			var temporary: Array[int] = equations[column]
 			equations[column] = equations[pivot]
 			equations[pivot] = temporary
-		var scale := _gf_inv_fast(equations[column][column], exp, log)
+		var scale: int = _gf_inv_fast(int(equations[column][column]), exp, log)
 		for cell in range(count + 1):
 			equations[column][cell] = _gf_mul_fast(equations[column][cell], scale, exp, log)
 		for row_index in range(count):
 			if row_index == column:
 				continue
-			var factor := equations[row_index][column]
+			var factor: int = int(equations[row_index][column])
 			if factor == 0:
 				continue
 			for cell in range(count + 1):
