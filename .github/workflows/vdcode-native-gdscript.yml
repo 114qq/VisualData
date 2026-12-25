@@ -474,13 +474,19 @@ jobs:
                   timeout=30000,
               )
               # Dismiss the import note, switch to Decode, and exercise the real Save button.
-              page.mouse.click(485, 338)
-              page.mouse.click(118, 100)
+              canvas = page.locator("canvas")
+              canvas_box = canvas.bounding_box()
+              assert canvas_box is not None
+              print("Godot canvas bounds:", canvas_box)
+              canvas.click(position={"x": 475, "y": 328})
+              page.keyboard.press("Enter")
+              page.wait_for_timeout(300)
+              canvas.click(position={"x": 108, "y": 90})
               page.wait_for_timeout(500)
               page.screenshot(path="web-before-download.png", full_page=True)
               downloads = []
               page.on("download", lambda item: downloads.append(item))
-              page.mouse.click(245, 126)
+              canvas.click(position={"x": 235, "y": 116})
               page.wait_for_function(
                   "size => window.__vdcodeLastDownloadStatus === 'called' && window.__vdcodeLastDownloadBytes === size",
                   arg=len(decoded_expected),
