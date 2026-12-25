@@ -71,7 +71,7 @@ jobs:
           status=$?
           cat godot-native-backend-test.log
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          grep -F "M001 native file backend: PASS (17 assertions)" godot-native-backend-test.log
+          grep -F "M001 native file backend: PASS (18 assertions)" godot-native-backend-test.log
           if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" godot-native-backend-test.log; then exit 1; fi
       - name: Generate multi-grid Python parity fixtures
         run: |
@@ -251,7 +251,7 @@ jobs:
           $code = $LASTEXITCODE
           if ($code -ne 0) { exit $code }
           $log = Get-Content -Raw godot-native-backend-test.log
-          if (-not $log.Contains("M001 native file backend: PASS (17 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
+          if (-not $log.Contains("M001 native file backend: PASS (18 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
           if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native file backend log contains an error" }
       - name: Upload Windows native M001 test logs
         if: always()
