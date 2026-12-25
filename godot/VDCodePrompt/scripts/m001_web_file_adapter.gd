@@ -8,15 +8,20 @@ signal file_cancelled(purpose: String)
 
 var _window: JavaScriptObject
 var _callback_ref: JavaScriptObject
+var _request_callback_ref: JavaScriptObject
 var _pending_purpose := ""
 var _pending_max_bytes := 0
+const MAX_BROWSER_FILE_BYTES := 16000000
 
 func _ready() -> void:
 	if not OS.has_feature("web"):
 		return
 	_window = JavaScriptBridge.get_interface("window")
 	_callback_ref = JavaScriptBridge.create_callback(_on_browser_file_result)
+	_request_callback_ref = JavaScriptBridge.create_callback(_on_browser_pick_request)
 	_window.__vdcodeFileCallback = _callback_ref
+	# Host-page entry point; only the two supported file purposes are accepted.
+	_window.__vdcodeRequestFile = _request_callback_ref
 	_window.__vdcodeFileAdapterStatus = "ready"
 	_window.__vdcodeFileAdapterBytes = 0
 	_window.__vdcodeFileAdapterPurpose = ""
@@ -84,6 +89,15 @@ func download_buffer(bytes: PackedByteArray, file_name: String, mime_type: Strin
 	JavaScriptBridge.download_buffer(bytes, file_name, mime_type)
 	return true
 
+func _on_browser_pick_request(args: Array) -> void:
+	if args.is_empty():
+		return
+	match str(args[0]):
+		"import_text":
+			pick_file("import_text", ".txt,text/plain", MAX_BROWSER_FILE_BYTES)
+		"decode_image":
+			pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_BROWSER_FILE_BYTES)
+
 func _on_browser_file_result(args: Array) -> void:
 	if args.size() < 5:
 		return
@@ -129,4 +143,5 @@ func _on_browser_file_result(args: Array) -> void:
 func _exit_tree() -> void:
 	if OS.has_feature("web") and _window != null:
 		_window.__vdcodeFileCallback = null
+		_window.__vdcodeRequestFile = null
 		_window.__vdcodeOpenFile = null
