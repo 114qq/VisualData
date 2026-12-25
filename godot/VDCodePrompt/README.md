@@ -19,7 +19,7 @@ A separate, experimental native M001 revision-0 implementation is available in:
 - `scripts/m001_native_cli.gd` — headless JSON CLI with encode/decode arguments matching the existing file bridge.
 - `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, `tests/test_m001_parity_native.gd`, and `tests/test_m001_native_backend.gd` — deterministic native, file API and cross-language regression suites.
 
-**Latest Godot 4.6.3 Linux + Windows CI passed:** [run #51743244383](https://github.com/114qq/VisualData/actions/runs/51743244383). Both platforms passed the 18-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal, case-insensitive Windows path alias rejection and exact byte recovery) and a native JSON CLI encode/decode smoke test. Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter, file API and CLI suites.
+**Latest Godot 4.6.3 Linux + Windows CI passed:** [run #51743724594](https://github.com/114qq/VisualData/actions/runs/51743724594). Both platforms passed the 18-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal, case-insensitive Windows path alias rejection and exact byte recovery) and a native JSON CLI encode/decode smoke test. Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter, file API and CLI suites.
 
 Run the native suites with Godot 4.6.3:
 
