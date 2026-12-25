@@ -1,0 +1,10 @@
+test_failed_new_decode_invalidates_old_result (__main__.DesktopDecodeStateTests) ... ok
+test_picker_cancel_preserves_result (__main__.DesktopDecodeStateTests) ... ok
+test_save_dialog_cannot_export_failed_result (__main__.DesktopDecodeStateTests) ... ok
+test_save_dialog_cannot_export_newer_result (__main__.DesktopDecodeStateTests) ... ok
+test_success_after_failure_preserves_empty_and_binary (__main__.DesktopDecodeStateTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 30.802s
+
+OK

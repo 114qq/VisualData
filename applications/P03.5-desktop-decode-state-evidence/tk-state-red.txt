@@ -1,0 +1,51 @@
+test_failed_new_decode_invalidates_old_result (__main__.DesktopDecodeStateTests) ... FAIL
+test_picker_cancel_preserves_result (__main__.DesktopDecodeStateTests) ... ok
+test_save_dialog_cannot_export_newer_result (__main__.DesktopDecodeStateTests) ... FAIL
+test_success_after_failure_preserves_empty_and_binary (__main__.DesktopDecodeStateTests) ... 
+======================================================================
+ERROR: test_success_after_failure_preserves_empty_and_binary (__main__.DesktopDecodeStateTests) (name='empty')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\test_desktop_decode_state.py", line 65, in test_success_after_failure_preserves_empty_and_binary
+    self.assertFalse(self.app.save_button.instate(["disabled"]))
+AttributeError: 'VDCodePromptApp' object has no attribute 'save_button'
+
+======================================================================
+ERROR: test_success_after_failure_preserves_empty_and_binary (__main__.DesktopDecodeStateTests) (name='binary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\test_desktop_decode_state.py", line 65, in test_success_after_failure_preserves_empty_and_binary
+    self.assertFalse(self.app.save_button.instate(["disabled"]))
+AttributeError: 'VDCodePromptApp' object has no attribute 'save_button'
+
+======================================================================
+ERROR: test_success_after_failure_preserves_empty_and_binary (__main__.DesktopDecodeStateTests) (name='second')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\test_desktop_decode_state.py", line 65, in test_success_after_failure_preserves_empty_and_binary
+    self.assertFalse(self.app.save_button.instate(["disabled"]))
+AttributeError: 'VDCodePromptApp' object has no attribute 'save_button'
+
+======================================================================
+FAIL: test_failed_new_decode_invalidates_old_result (__main__.DesktopDecodeStateTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\test_desktop_decode_state.py", line 41, in test_failed_new_decode_invalidates_old_result
+    self.assertEqual(self.app.preview.get("1.0", "end-1c"), "")
+AssertionError: 'old synthetic prompt' != ''
+- old synthetic prompt
++ 
+
+
+======================================================================
+FAIL: test_save_dialog_cannot_export_newer_result (__main__.DesktopDecodeStateTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>\test_desktop_decode_state.py", line 82, in test_save_dialog_cannot_export_newer_result
+    self.assertFalse(target.exists())
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 24.161s
+
+FAILED (failures=2, errors=3)

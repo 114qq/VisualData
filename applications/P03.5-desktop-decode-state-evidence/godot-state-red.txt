@@ -1,0 +1,34 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: initial source UI decode
+PASS: cancel retains previous success
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/VDCodePrompt/@AcceptDialog@457, parent window: /root, current exclusive child window: /root/VDCodePrompt/@FileDialog@450
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1090)
+   GDScript backtrace (most recent call first):
+       [0] _show_message (res://scripts/main.gd:259)
+       [1] <anonymous lambda> (res://scripts/main.gd:207)
+       [2] select (res://tests/test_decode_state.gd:36)
+       [3] _run (res://tests/test_decode_state.gd:72)
+FAIL: failed decode invalidates payload
+FAIL: failed decode clears preview and success status
+FAIL: save disabled after failed decode
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/VDCodePrompt/@FileDialog@598, parent window: /root, current exclusive child window: /root/VDCodePrompt/@AcceptDialog@457
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1090)
+   GDScript backtrace (most recent call first):
+       [0] _on_open_image_pressed (res://scripts/main.gd:229)
+       [1] select (res://tests/test_decode_state.gd:34)
+       [2] _run (res://tests/test_decode_state.gd:78)
+PASS: empty payload is successful
+PASS: empty exact save
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+PASS: binary recovered exactly
+PASS: binary exact save
+ERROR: Attempting to make child window exclusive, but the parent window already has another exclusive child. This window: /root/VDCodePrompt/@FileDialog@1444, parent window: /root, current exclusive child window: /root/VDCodePrompt/@FileDialog@1303
+   at: _set_transient_exclusive_child (scene/main/window.cpp:1090)
+   GDScript backtrace (most recent call first):
+       [0] _on_open_image_pressed (res://scripts/main.gd:229)
+       [1] select (res://tests/test_decode_state.gd:34)
+       [2] _run (res://tests/test_decode_state.gd:101)
+PASS: newer result remains usable
+FAIL: stale save dialog cannot export newer object
+Godot decode state failures: 4
