@@ -1,0 +1,114 @@
+extends Node
+
+# Browser-only file picker and download adapter. File bytes stay in memory;
+# no browser file path is exposed to the GDScript application.
+signal file_selected(purpose: String, file_name: String, bytes: PackedByteArray)
+signal file_failed(purpose: String, reason: String)
+signal file_cancelled(purpose: String)
+
+var _window: JavaScriptObject
+var _callback_ref: JavaScriptObject
+var _pending_purpose := ""
+var _pending_max_bytes := 0
+
+func _ready() -> void:
+	if not OS.has_feature("web"):
+		return
+	_window = JavaScriptBridge.get_interface("window")
+	_callback_ref = JavaScriptBridge.create_callback(_on_browser_file_result)
+	_window.__vdcodeFileCallback = _callback_ref
+	JavaScriptBridge.eval("""
+window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
+	const input = document.createElement("input");
+	input.type = "file";
+	input.accept = accept;
+	input.style.position = "fixed";
+	input.style.left = "-10000px";
+	input.style.top = "0";
+	let completed = false;
+	const finish = function(state, fileName, reason, buffer) {
+		if (completed) return;
+		completed = true;
+		try {
+			if (typeof window.__vdcodeFileCallback === "function") {
+				window.__vdcodeFileCallback(state, purpose, fileName || "", reason || "", buffer || null);
+			}
+		} finally {
+			input.remove();
+		}
+	};
+	input.addEventListener("change", function() {
+		const file = input.files && input.files.length ? input.files[0] : null;
+		if (!file) {
+			finish("cancelled", "", "", null);
+			return;
+		}
+		if (file.size <= 0 || file.size > maxBytes) {
+			finish("failed", file.name, "Selected file is empty or exceeds the size limit.", null);
+			return;
+		}
+		const reader = new FileReader();
+		reader.onload = function() {
+			finish("selected", file.name, "", reader.result);
+		};
+		reader.onerror = function() {
+			finish("failed", file.name, "The browser could not read the selected file.", null);
+		};
+		reader.readAsArrayBuffer(file);
+	}, { once: true });
+	input.addEventListener("cancel", function() {
+		finish("cancelled", "", "", null);
+	}, { once: true });
+	document.body.appendChild(input);
+	input.click();
+};
+""", true)
+
+func pick_file(purpose: String, accept: String, max_bytes: int) -> bool:
+	if not OS.has_feature("web") or _window == null or purpose.is_empty() or max_bytes <= 0:
+		return false
+	_pending_purpose = purpose
+	_pending_max_bytes = max_bytes
+	# This call must remain synchronous with the button press so the browser
+	# considers input.click() to be part of the user's activation.
+	_window.__vdcodeOpenFile(purpose, accept, max_bytes)
+	return true
+
+func download_buffer(bytes: PackedByteArray, file_name: String, mime_type: String) -> bool:
+	if not OS.has_feature("web") or bytes.is_empty() or file_name.is_empty():
+		return false
+	# Call from a button press; browsers may block downloads without user activation.
+	JavaScriptBridge.download_buffer(bytes, file_name, mime_type)
+	return true
+
+func _on_browser_file_result(args: Array) -> void:
+	if args.size() < 5:
+		return
+	var state := str(args[0])
+	var purpose := str(args[1])
+	var file_name := str(args[2])
+	var reason := str(args[3])
+	if purpose != _pending_purpose:
+		return
+	_pending_purpose = ""
+	match state:
+		"cancelled":
+			file_cancelled.emit(purpose)
+		"failed":
+			file_failed.emit(purpose, reason if not reason.is_empty() else "Selected file could not be read.")
+		"selected":
+			if args[4] == null or not JavaScriptBridge.is_js_buffer(args[4]):
+				file_failed.emit(purpose, "Browser returned an invalid file buffer.")
+				return
+			var bytes := JavaScriptBridge.js_buffer_to_packed_byte_array(args[4])
+			if bytes.is_empty() or bytes.size() > _pending_max_bytes:
+				file_failed.emit(purpose, "Selected file is empty or exceeds the size limit.")
+				return
+			file_selected.emit(purpose, file_name, bytes)
+		_:
+			file_failed.emit(purpose, "Browser file selection failed.")
+
+func _exit_tree() -> void:
+	if OS.has_feature("web") and _window != null:
+		_window.__vdcodeFileCallback = null
+		_window.__vdcodeOpenFile = null
