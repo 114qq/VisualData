@@ -84,6 +84,50 @@ func _initialize() -> void:
 				failures += _check(case_result["matrix"].size() == grid + 8, "G%d/P%d matrix height" % [grid, profile])
 				failures += _check(case_result["header_slots_count"] == 29 * grid - 464, "G%d/P%d header slot count" % [grid, profile])
 				failures += _check(case_result["data_cells_count"] == (grid - 16) * (grid - 16), "G%d/P%d data cell count" % [grid, profile])
+				var decoded_case := Codec.decode_matrix(_matrix_as_ints(case_result["matrix"]))
+				failures += _check(decoded_case.get("ok", false) and decoded_case.get("payload", PackedByteArray()) == ascii, "G%d/P%d matrix decode roundtrip" % [grid, profile])
+
+	var clean_matrix := _matrix_as_ints(profile_three["matrix"])
+	var clean_matrix_decode := Codec.decode_matrix(clean_matrix)
+	failures += _check(clean_matrix_decode.get("ok", false) and clean_matrix_decode.get("payload", PackedByteArray()) == ascii, "G96/P3 known-grid matrix decode")
+
+	var error_matrix := _matrix_as_ints(profile_three["matrix"])
+	for index in range(16):
+		_damage_data_byte(error_matrix, 96, 3, 0, index, false)
+	var corrected_errors := Codec.decode_matrix(error_matrix)
+	failures += _check(corrected_errors.get("ok", false) and corrected_errors.get("payload", PackedByteArray()) == ascii, "matrix decode corrects 16 RS byte errors")
+
+	var mixed_matrix := _matrix_as_ints(profile_three["matrix"])
+	for index in range(16):
+		_damage_data_byte(mixed_matrix, 96, 3, 0, index, true)
+	for index in range(8):
+		_damage_data_byte(mixed_matrix, 96, 3, 0, 16 + index, false)
+	var corrected_mixed := Codec.decode_matrix(mixed_matrix)
+	failures += _check(corrected_mixed.get("ok", false) and corrected_mixed.get("payload", PackedByteArray()) == ascii, "matrix decode corrects 8 errors plus 16 erasures")
+
+	var erased_matrix := _matrix_as_ints(profile_three["matrix"])
+	for index in range(32):
+		_damage_data_byte(erased_matrix, 96, 3, 0, index, true)
+	var corrected_erasures := Codec.decode_matrix(erased_matrix)
+	failures += _check(corrected_erasures.get("ok", false) and corrected_erasures.get("payload", PackedByteArray()) == ascii, "matrix decode corrects 32 byte erasures")
+
+	var one_header_copy := _matrix_as_ints(profile_three["matrix"])
+	var header_slots: Array = Codec._make_layout(96)["header_slots"]
+	var header_position: Vector2i = header_slots[0]
+	one_header_copy[header_position.y + 4][header_position.x + 4] = 1 - one_header_copy[header_position.y + 4][header_position.x + 4]
+	var majority_result := Codec.decode_matrix(one_header_copy)
+	failures += _check(majority_result.get("ok", false) and majority_result.get("payload", PackedByteArray()) == ascii, "matrix header majority tolerates one damaged copy")
+
+	var two_header_copies := _matrix_as_ints(profile_three["matrix"])
+	for copy_index in [0, 112]:
+		var position: Vector2i = header_slots[copy_index]
+		two_header_copies[position.y + 4][position.x + 4] = 1 - two_header_copies[position.y + 4][position.x + 4]
+	var bad_header_result := Codec.decode_matrix(two_header_copies)
+	failures += _check(not bad_header_result.get("ok", false), "matrix rejects a two-copy header majority corruption")
+
+	var bad_fixed_pattern := _matrix_as_ints(profile_three["matrix"])
+	bad_fixed_pattern[0][0] = 0
+	failures += _check(not Codec.decode_matrix(bad_fixed_pattern).get("ok", false), "matrix rejects fixed-pattern corruption")
 
 	var automatic := Codec.encode(_filled_bytes(192))
 	failures += _check(automatic.get("ok", false) and automatic.get("grid", -1) == 96, "automatic grid selection")
@@ -111,3 +155,25 @@ func _filled_bytes(length: int) -> PackedByteArray:
 	result.resize(length)
 	result.fill(0)
 	return result
+
+func _matrix_as_ints(rows: Array[String]) -> Array:
+	var result: Array = []
+	for row in rows:
+		var cells: Array[int] = []
+		for column_index in range(row.length()):
+			cells.append(int(row.substr(column_index, 1)))
+		result.append(cells)
+	return result
+
+func _damage_data_byte(matrix: Array, grid: int, profile: int, block_index: int, byte_index: int, mark_erasure: bool) -> void:
+	var params: Dictionary = Codec._params(grid, profile)
+	var stream_index := byte_index * int(params["blocks"]) + block_index
+	var placed_index := (int(params["multiplier"]) * stream_index) % int(params["stream_size"])
+	var data_cells: Array = Codec._make_layout(grid)["data_cells"]
+	var position: Vector2i = data_cells[placed_index * 8]
+	var matrix_x := position.x + 4
+	var matrix_y := position.y + 4
+	if mark_erasure:
+		matrix[matrix_y][matrix_x] = -1
+	else:
+		matrix[matrix_y][matrix_x] = 1 - matrix[matrix_y][matrix_x]
