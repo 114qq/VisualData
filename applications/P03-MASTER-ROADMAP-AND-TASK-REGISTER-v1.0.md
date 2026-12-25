@@ -187,3 +187,12 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - It deliberately does not implement or claim M001 encode/decode. It does not generate a fake VDCode pattern, add password UI, or modify Python/Godot production clients.
 - Browser automation, accessibility tests, Windows runtime checks and actual codec integration are NOT RUN. This is a UX concept only.
 - Production redesign remains gated by BOM/CRLF, decode-state, Godot export integration and the Windows baseline on Issue #31. No merge or main-branch change.
+
+
+## Codex-assisted desktop UI improvement — owner direction 2026-12-25
+
+- Owner wants Codex to participate in local Windows/Godot UI polish and scoped maintainability/code-quality work; Codex's local runtime is valuable for real visual and interaction verification.
+- **Immediate active Codex task remains Issue #31 only:** fresh production-Windows visual baseline audit. Owner direction was reaffirmed in Issue #31 on 2026-12-25. No source redesign is permitted under #31.
+- **Issue #30 remains queued, not authorized to start.** Owner direction was recorded there on 2026-12-25: after #31 evidence is reviewed and P03.5.1 / decode-state / export integration is accepted, prepare a separate explicit Codex handoff for approved production UI implementation and scoped code-quality work.
+- ChatGPT remains product/architecture/design owner and performs integration review. Codex can implement the approved local UI changes, run actual Windows/Godot acceptance and provide screenshots/logs/hashes.
+- No parallel Codex task, M001/wire-format changes, weakening of exact-byte/BOM/CRLF/stale-result protections, merge, or release action is authorized by this direction.
