@@ -31,11 +31,11 @@ func _initialize() -> void:
 	failures += _check(Codec.payload_capacity(128, 3) == 1306, "G128/P3 capacity")
 	failures += _check(Codec.payload_capacity(192, 3) == 3313, "G192/P3 capacity")
 
-	var automatic := Codec.encode(PackedByteArray().repeat(192))
+	var automatic := Codec.encode(_filled_bytes(192))
 	failures += _check(automatic.get("ok", false) and automatic.get("grid", -1) == 96, "automatic grid selection")
-	var maximum := Codec.encode(PackedByteArray().repeat(3313))
+	var maximum := Codec.encode(_filled_bytes(3313))
 	failures += _check(maximum.get("ok", false) and maximum.get("grid", -1) == 192, "3313-byte maximum")
-	var oversized := Codec.encode(PackedByteArray().repeat(3314))
+	var oversized := Codec.encode(_filled_bytes(3314))
 	failures += _check(not oversized.get("ok", false), "3314-byte rejection")
 
 	if failures == 0:
@@ -51,3 +51,9 @@ func _check(condition: bool, label: String) -> int:
 		return 0
 	push_error("FAIL: " + label)
 	return 1
+
+func _filled_bytes(length: int) -> PackedByteArray:
+	var result := PackedByteArray()
+	result.resize(length)
+	result.fill(0)
+	return result
