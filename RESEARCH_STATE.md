@@ -395,3 +395,12 @@ Current implementation evidence:
 - The existing M001 implementation depends on Python, NumPy, OpenCV and Pillow. A browser-only offline version requires a TypeScript or Rust/WASM codec implementation; preserve Python as reference and use golden-vector parity tests before replacing anything.
 - Tauri may temporarily package the existing Python codec as a native sidecar, but this does not solve browser PWA execution. Browser file permissions, secure-origin service-worker setup, worker execution and resource caps need explicit tests.
 - This is a recommendation only. No source-code migration, M001 change, or new Codex task authorization has occurred.
+
+
+## Platform direction clarification — 2026-12-25
+
+- Owner does not approve the earlier web-first/Tauri proposal yet. Godot remains the leading candidate because the current desktop project exists and Codex has practical Godot experience.
+- Evaluate one Godot project across Windows desktop, browser/offline website and WeChat distribution; distinguish WeChat Mini Game from ordinary WeChat Mini Program.
+- Current Python/NumPy/OpenCV/Pillow codec bridge is not directly reusable as a local process in browser/WeChat runtimes. Preserve M001 exactly; assess a compatible core/adapter before choosing.
+- A bounded Codex feasibility opinion was authorized by owner 114qq as an addendum to existing sequential Issue #31 only. No implementation, new branch, export/build, install, benchmark or parallel Codex task is authorized.
+- Platform choice remains open pending verified evidence and owner review. Preserve Godot baseline and M001 unchanged.
