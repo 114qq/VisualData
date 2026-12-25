@@ -365,3 +365,15 @@ Current implementation evidence:
 - MAX-0 trades away payload correction; any damaged/unreadable data must fail closed. No new profile ID is allocated. Existing M001 profiles and Prompt decoder defaults remain unchanged.
 - The current `decoder.py` emits recovered `text` and `payload_hex`; a verification-only product must use a separate status-only output path, with internal byte decoding followed by digest/tag verification and buffer discard.
 - The capacity accounting note was briefly written to `main` because one contents-API call omitted the branch argument; it was immediately removed from the current main tree and copied to `ai/chatgpt/p03-application-theory`. The add/remove commits remain in main history. No code or M001 file was modified.
+
+
+## Codex #31 Windows UI baseline evidence — reviewed 2026-12-25
+
+- Codex posted owner-authorized claim and delivered evidence commit `824c742bc0695fdde9739a2526a0ec090a58afe6` on `codex/p031-windows-ui-baseline`. Report says Windows 10 Pro x64 build 19045, 1920×1080; official Godot 4.6.3 Windows template; fresh production export exit 0.
+- Reported artifacts: 18 screenshots, sanitized build log, SHA256SUMS manifest (20 files). EXE SHA-256 `91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6`; PCK SHA-256 `876488e211235496053476d5e664781820e4c9591bf4c1b74c55833449f27cc3`.
+- PASS as reported: Create empty/populated/generate; Decode empty/valid/invalid with stale result cleared; over-limit guard; forward Tab focus; overwrite cancellation; 100/125/150% empty-state layout at requested 960×640.
+- One explicit FAIL: long path clips in overwrite confirmation at 125% / 960×640.
+- Additional UX observation (not a second table FAIL): invalid image dialog displays raw JSON. Other observations include status-line digest competition, subdued read-only preview, and long unbroken Create lines.
+- NOT RUN: application-level Save refused callback; full keyboard-only completion/reverse traversal/assistive technology; absolute minimum usable window.
+- ChatGPT reviewed the report/build log/manifest/file inventory and posted a targeted follow-up in #31; design findings were recorded in #30. The requested follow-up does not authorize source changes under #31. #31 remains PARTIAL/open until owner accepts remaining NOT RUN items or further evidence is supplied.
+- No PR merge, M001 change, main production-code change or redesign implementation.
