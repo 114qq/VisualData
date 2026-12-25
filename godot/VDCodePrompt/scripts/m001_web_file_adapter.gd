@@ -72,6 +72,18 @@ window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
 	document.body.appendChild(input);
 	input.click();
 };
+window.__vdcodeDownloadEmpty = function(fileName, mimeType) {
+	const blob = new Blob([], { type: mimeType || "application/octet-stream" });
+	const url = URL.createObjectURL(blob);
+	const anchor = document.createElement("a");
+	anchor.href = url;
+	anchor.download = fileName;
+	anchor.style.display = "none";
+	document.body.appendChild(anchor);
+	anchor.click();
+	anchor.remove();
+	window.setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+};
 """, true)
 
 func pick_file(purpose: String, accept: String, max_bytes: int) -> bool:
@@ -85,13 +97,16 @@ func pick_file(purpose: String, accept: String, max_bytes: int) -> bool:
 	return true
 
 func download_buffer(bytes: PackedByteArray, file_name: String, mime_type: String) -> bool:
-	if not OS.has_feature("web") or bytes.is_empty() or file_name.is_empty():
+	if not OS.has_feature("web") or file_name.is_empty() or _window == null:
 		return false
 	# Call from a button press; browsers may block downloads without user activation.
-	JavaScriptBridge.download_buffer(bytes, file_name, mime_type)
-	if _window != null:
-		_window.__vdcodeLastDownloadStatus = "called"
-		_window.__vdcodeLastDownloadBytes = bytes.size()
+	# JavaScriptBridge.download_buffer rejects empty buffers, so use a zero-byte Blob.
+	if bytes.is_empty():
+		_window.__vdcodeDownloadEmpty(file_name, mime_type)
+	else:
+		JavaScriptBridge.download_buffer(bytes, file_name, mime_type)
+	_window.__vdcodeLastDownloadStatus = "called"
+	_window.__vdcodeLastDownloadBytes = bytes.size()
 	return true
 
 func _on_browser_pick_request(args: Array) -> void:
