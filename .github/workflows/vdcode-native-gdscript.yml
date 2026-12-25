@@ -71,7 +71,7 @@ jobs:
           status=$?
           cat godot-native-backend-test.log
           if [ "$status" -ne 0 ]; then exit "$status"; fi
-          grep -F "M001 native file backend: PASS (30 assertions)" godot-native-backend-test.log
+          grep -F "M001 native file backend: PASS (31 assertions)" godot-native-backend-test.log
           if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" godot-native-backend-test.log; then exit 1; fi
       - name: Run native M001 CLI encode/decode byte-exact smoke
         shell: bash
@@ -300,7 +300,7 @@ jobs:
           $code = $LASTEXITCODE
           if ($code -ne 0) { exit $code }
           $log = Get-Content -Raw godot-native-backend-test.log
-          if (-not $log.Contains("M001 native file backend: PASS (30 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
+          if (-not $log.Contains("M001 native file backend: PASS (31 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
           if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native file backend log contains an error" }
       - name: Run native M001 CLI encode/decode byte-exact smoke
         shell: pwsh
