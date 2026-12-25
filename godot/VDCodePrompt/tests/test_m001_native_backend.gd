@@ -38,6 +38,10 @@ func _run() -> void:
 	var text_decoded := Backend.decode_file(text_png, text_output)
 	failures += _check(text_decoded.get("status") == "verified" and _read_bytes(text_output) == text_payload, "native file backend round-trips exact UTF-8 bytes")
 	failures += _check(bool(text_decoded.get("utf8", false)), "native file backend reports BOM-prefixed UTF-8 payload metadata")
+	var binary_payload := _make_payload(97)
+	var binary_encoded := Backend.encode_bytes(binary_payload)
+	var binary_decoded := Backend.decode_image_bytes(binary_encoded.get("png", PackedByteArray()))
+	failures += _check(binary_decoded.get("status") == "verified" and not bool(binary_decoded.get("utf8", true)), "native backend reports arbitrary binary payload as non-UTF-8")
 
 	var memory_encoded := Backend.encode_bytes(text_payload)
 	var memory_png: PackedByteArray = memory_encoded.get("png", PackedByteArray())
@@ -174,7 +178,7 @@ func _cleanup() -> void:
 
 func _finish() -> void:
 	if failures == 0:
-		print("M001 native file backend: PASS (30 assertions)")
+		print("M001 native file backend: PASS (31 assertions)")
 		quit(0)
 	else:
 		push_error("M001 native file backend: %d failure(s)" % failures)
