@@ -4,6 +4,8 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd. This file changes presentation only.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
+const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
+
 var visual_style = VisualStyle.PROFESSIONAL
 var current_page := "create"
 var cached_prompt_text := ""
@@ -236,7 +238,7 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String, professi
 	import_button.pressed.connect(_on_import_pressed)
 	editor_header.add_child(import_button)
 
-	prompt_edit = TextEdit.new()
+	prompt_edit = FocusTextEdit.new()
 	prompt_edit.placeholder_text = "Paste or type your prompt here…"
 	prompt_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prompt_edit.custom_minimum_size = Vector2(0, 220 if professional else 190)
@@ -324,7 +326,7 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 	save_button.pressed.connect(_on_save_exact_pressed)
 	result_header.add_child(save_button)
 
-	decoded_preview = TextEdit.new()
+	decoded_preview = FocusTextEdit.new()
 	decoded_preview.editable = false
 	decoded_preview.placeholder_text = "Verified content will appear here."
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -472,7 +474,8 @@ func _style_text_edit(edit: TextEdit) -> void:
 	focus_style.set_border_width_all(2)
 	edit.add_theme_stylebox_override("focus", focus_style)
 	edit.add_theme_color_override("font_color", COLOR_INK)
-	edit.add_theme_color_override("font_placeholder_color", Color("#91A0A8"))
+	edit.add_theme_color_override("font_placeholder_color", COLOR_MUTED)
+	edit.add_theme_color_override("font_readonly_color", COLOR_INK)
 	edit.add_theme_color_override("caret_color", COLOR_ACCENT)
 	edit.add_theme_font_size_override("font_size", 14)
 	edit.focus_mode = Control.FOCUS_ALL

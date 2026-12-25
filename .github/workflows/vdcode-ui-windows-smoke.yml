@@ -1,0 +1,110 @@
+name: VDCode Godot UI Windows smoke
+
+on:
+  push:
+    branches:
+      - chatgpt/p03-godot-ui-export-keyboard-fixes
+  pull_request:
+    branches:
+      - chatgpt/p03-godot-ui-visual-variants-v2
+      - chatgpt/p03-godot-ui-export-keyboard-fixes
+    paths:
+      - "godot/VDCodePrompt/**"
+      - "applications/P03.1.3-focus-evidence/**"
+      - ".github/workflows/vdcode-ui-windows-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-ui-windows:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Install Godot console binary
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-console.zip"
+          $directory = Join-Path $env:RUNNER_TEMP "godot-console"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_win64.exe.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+          $godot = Join-Path $directory "Godot_v4.6.3-stable_win64_console.exe"
+          if (-not (Test-Path $godot)) { throw "Godot 4.6.3 console binary was not found" }
+          "VDCODE_GODOT_CONSOLE=$godot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Verify Godot version
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Import project and parse scripts
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --editor --import --quit *> godot-import.log
+          $code = $LASTEXITCODE
+          Get-Content godot-import.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-import.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot import reported an error" }
+      - name: Launch configured UI scene
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --quit-after 3 *> godot-launch.log
+          $code = $LASTEXITCODE
+          Get-Content godot-launch.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-launch.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot scene launch reported an error" }
+      - name: Verify Tab and Shift-Tab focus traversal
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd 2>&1 | Tee-Object -FilePath focus-text-edit-test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw focus-text-edit-test.log
+          foreach ($required in @(
+            "PASS: editor can receive keyboard focus",
+            "PASS: Tab moves focus from editor to Generate",
+            "PASS: Tab does not insert indentation",
+            "PASS: Shift+Tab moves focus from editor to Import",
+            "PASS: Shift+Tab does not insert indentation",
+            "FocusTextEdit keyboard traversal: PASS"
+          )) {
+            if (-not $log.Contains($required)) { throw "Missing focus test result: $required" }
+          }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Focus test log contains an error" }
+      - name: Verify real app focus traversal in both visual styles
+        shell: pwsh
+        run: |
+          if (Test-Path "godot/VDCodePrompt/tests/test_focus_traversal.gd") {
+            $presets = Get-Content -Raw godot/VDCodePrompt/export_presets.cfg
+            if ($presets -notmatch 'include_filter="scripts/focus_text_edit\.gd"') { throw "Windows export preset does not explicitly include FocusTextEdit" }
+            & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_focus_traversal.gd 2>&1 | Tee-Object -FilePath focus-traversal-test.log
+            $code = $LASTEXITCODE
+            if ($code -ne 0) { exit $code }
+            $log = Get-Content -Raw focus-traversal-test.log
+            $passCount = [regex]::Matches($log, "PASS:").Count
+            if ($passCount -ne 18) { throw "Expected 18 focus assertions, found $passCount" }
+            if (-not $log.Contains("Focus traversal regression: PASS (18 assertions)")) { throw "Focus traversal summary sentinel is missing" }
+            if ($log -match "FAIL:|ERROR:|SCRIPT ERROR:") { throw "Focus traversal test log contains an error" }
+          } else {
+            Write-Output "PR #41 two-style focus test is not present on this branch; skipping."
+          }
+      - name: Upload Windows UI smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vdcode-ui-windows-godot-4.6.3-logs
+          path: |
+            godot-import.log
+            godot-launch.log
+            focus-text-edit-test.log
+            focus-traversal-test.log
+          if-no-files-found: ignore
