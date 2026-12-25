@@ -16,9 +16,10 @@ A separate, experimental native M001 revision-0 implementation is available in:
 - `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.
 - `scripts/m001_image_native.gd` — grayscale matrix rendering/sampling, four-orientation search, portrait-card crop and PNG load/save.
 - `scripts/m001_native_backend.gd` — isolated native file API for byte-exact PNG creation and image-to-file recovery, with overwrite/path guards.
+- `scripts/m001_native_cli.gd` — headless JSON CLI with encode/decode arguments matching the existing file bridge.
 - `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, `tests/test_m001_parity_native.gd`, and `tests/test_m001_native_backend.gd` — deterministic native, file API and cross-language regression suites.
 
-**Latest Godot 4.6.3 Linux + Windows CI passed:** [run #51743244383](https://github.com/114qq/VisualData/actions/runs/51743244383). Both platforms passed the new 18-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal, case-insensitive Windows path alias rejection and exact byte recovery). Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter and file API suites.
+**Latest Godot 4.6.3 Linux + Windows CI passed:** [run #51743244383](https://github.com/114qq/VisualData/actions/runs/51743244383). Both platforms passed the 18-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal, case-insensitive Windows path alias rejection and exact byte recovery) and a native JSON CLI encode/decode smoke test. Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter, file API and CLI suites.
 
 Run the native suites with Godot 4.6.3:
 
@@ -29,7 +30,14 @@ godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd
 ```
 
-This prototype is **not the production codec backend**. The isolated `m001_native_backend.gd` now provides tested file-facing `encode_file` / `decode_file` operations, but it is not wired into the app. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web export builds. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
+Native headless CLI examples (the script returns one JSON result line):
+
+```sh
+godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input prompt.bin --output prompt.png
+godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image prompt.png --output recovered.bin
+```
+
+This prototype is **not the production codec backend**. The isolated `m001_native_backend.gd` now provides tested file-facing `encode_file` / `decode_file` operations, and `m001_native_cli.gd` exposes a matching headless JSON CLI. Neither is wired into the app. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web export builds. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
 
 ## Exported application mode
 
