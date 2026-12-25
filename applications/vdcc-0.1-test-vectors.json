@@ -1,0 +1,72 @@
+{
+  "format": "vdcc-test-vectors",
+  "version": "0.1",
+  "canonicalization": "RFC 8785 JSON Canonicalization Scheme",
+  "hash": "SHA-256",
+  "vectors": [
+    {
+      "id": "valid-ascii-content",
+      "kind": "positive",
+      "content": {
+        "kind": "prompt",
+        "title": "Example workflow",
+        "description": "A minimal portable prompt package",
+        "body": "Summarize the supplied text in three bullet points.",
+        "variables": [
+          {
+            "name": "source_text",
+            "description": "Text to summarize",
+            "required": true
+          }
+        ],
+        "instructions": [
+          "Replace the source_text variable before use."
+        ],
+        "examples": [],
+        "compatibility": {
+          "models": [],
+          "tools": []
+        }
+      },
+      "canonical_utf8": "{\"body\":\"Summarize the supplied text in three bullet points.\",\"compatibility\":{\"models\":[],\"tools\":[]},\"description\":\"A minimal portable prompt package\",\"examples\":[],\"instructions\":[\"Replace the source_text variable before use.\"],\"kind\":\"prompt\",\"title\":\"Example workflow\",\"variables\":[{\"description\":\"Text to summarize\",\"name\":\"source_text\",\"required\":true}]}",
+      "canonical_byte_length": 361,
+      "sha256": "b8887f192bc0382beaacaf4d9e090b0250d538e5fab6b4716fa148deceb24e63"
+    },
+    {
+      "id": "wrong-digest",
+      "kind": "negative",
+      "mutations": ["Replace the final digest nibble with a different hexadecimal character."],
+      "expected": "DIGEST_MISMATCH"
+    },
+    {
+      "id": "unsupported-version",
+      "kind": "negative",
+      "mutations": ["Set version to 0.2 while validating with the 0.1 schema."],
+      "expected": "UNSUPPORTED_VERSION"
+    },
+    {
+      "id": "unknown-top-level-field",
+      "kind": "negative",
+      "mutations": ["Add an unrecognized top-level property."],
+      "expected": "SCHEMA_INVALID"
+    },
+    {
+      "id": "duplicate-json-key",
+      "kind": "negative",
+      "raw_json": "{\"format\":\"vdcc\",\"format\":\"vdcc\",\"version\":\"0.1\"}",
+      "expected": "DUPLICATE_KEY"
+    },
+    {
+      "id": "digest-does-not-authenticate-envelope",
+      "kind": "security-boundary",
+      "mutations": ["Change author.display_name or license without changing content or digest."],
+      "expected": "CONTENT_DIGEST_STILL_VALID_BUT_ENVELOPE_METADATA_UNAUTHENTICATED"
+    },
+    {
+      "id": "unicode-content",
+      "kind": "implementation-required",
+      "content_note": "Implementations must use RFC 8785 UTF-16 property-name ordering and exact Unicode code points; do not use a generic JSON serializer as a substitute unless proven JCS-conformant.",
+      "expected": "Independent RFC 8785 test vectors required"
+    }
+  ]
+}

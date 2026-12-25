@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>VDCode Prompt — clickable product model v0.1</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172b36;background:#f3f7f7;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172b36;--muted:#61747c;--line:#dce6e6;--surface:#fff;--canvas:#f3f7f7;--accent:#087f83;--accent-dark:#06666a;--soft:#e5f4f2;--warn:#98641b;--warn-bg:#fff5df;--danger:#a33e36;--danger-bg:#fff0ee;--shadow:0 14px 40px rgba(20,55,63,.07)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--canvas)}button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:232px 1fr}.sidebar{background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--accent);display:grid;grid-template-columns:repeat(2,7px);grid-template-rows:repeat(2,7px);gap:4px;place-content:center}.brand-mark i{display:block;background:#fff;border-radius:2px}.brand-name{font-weight:750;letter-spacing:-.4px}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}.nav-label{font-size:10px;font-weight:750;color:#8a9a9e;letter-spacing:1.2px;padding:0 11px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#52676f;text-align:left;padding:12px 13px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:14px}.nav button:hover{background:#f3f8f7}.nav button.active{background:var(--soft);color:var(--accent-dark)}.nav-ico{width:19px;text-align:center;font-size:16px}.sidebar-note{margin-top:auto;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--muted);font-size:12px;line-height:1.5}.sidebar-note strong{display:block;color:var(--ink);font-size:12px;margin-bottom:4px}.main{min-width:0;padding:28px clamp(20px,4vw,58px) 42px}.topbar{max-width:1160px;margin:0 auto 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.crumb{font-size:12px;color:var(--muted)}.local-pill{border:1px solid #c7e5df;background:#f2fbf8;color:#176e63;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:750;letter-spacing:.35px;white-space:nowrap}.content{max-width:1160px;margin:auto}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:23px}.eyebrow{font-size:11px;font-weight:750;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;margin-bottom:9px}.page-head h1{font-size:clamp(25px,3vw,33px);letter-spacing:-1.1px;line-height:1.12;margin:0 0 9px}.page-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:650px}.prototype-tag{border:1px solid #e4d8b9;background:#fffaf0;color:#8b641f;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:700;white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:stretch}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);min-width:0}.panel-head{padding:19px 21px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:15px;margin:0;letter-spacing:-.2px}.panel-head span{font-size:11px;color:var(--muted)}.editor-wrap{padding:0 21px 20px}.editor{width:100%;min-height:270px;resize:vertical;border:1px solid #d9e4e4;border-radius:11px;padding:15px 16px;color:var(--ink);background:#fcfefe;line-height:1.65;font-size:14px;outline:none}.editor:focus{border-color:#66b8b2;box-shadow:0 0 0 3px rgba(8,127,131,.1)}.editor::placeholder{color:#9aa9ad}.editor-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.subtle-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#38515a;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:650}.btn:hover{background:#f6faf9;border-color:#c7d8d7}.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;padding:11px 17px;font-size:13px}.btn-primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.btn-primary:disabled{opacity:.45;cursor:not-allowed}.byte-info{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.meter{height:6px;background:#eaf0ef;border-radius:99px;overflow:hidden;flex:1;min-width:60px}.meter-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .15s}.byte-info.over{color:var(--danger)}.byte-info.over .meter-fill{background:var(--danger)}.helper{font-size:11px;color:#839397;line-height:1.5;margin-top:9px}.preview-panel{display:flex;flex-direction:column}.preview-body{padding:8px 21px 21px;display:flex;flex:1;flex-direction:column}.preview-placeholder{flex:1;min-height:270px;border:1px dashed #cbdad9;border-radius:12px;background:linear-gradient(145deg,#fbfefe,#f5f9f8);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.placeholder-icon{width:55px;height:55px;border-radius:16px;background:#e9f4f2;display:grid;place-items:center;color:var(--accent);font-size:24px;margin-bottom:14px}.preview-placeholder strong{font-size:13px;margin-bottom:6px}.preview-placeholder p{font-size:11px;color:var(--muted);line-height:1.55;max-width:240px;margin:0}.preview-footer{margin-top:13px;border-top:1px solid #edf1f1;padding-top:13px;display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}.status{display:none;margin-top:14px;padding:12px 13px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:12px;line-height:1.5}.status.show{display:block}.status.error{background:var(--danger-bg);color:var(--danger)}.privacy-line{margin-top:17px;display:flex;align-items:flex-start;gap:9px;color:#61777b;font-size:11px;line-height:1.5}.privacy-line b{color:#31565a}.decode-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.dropzone{border:1px dashed #bfcfce;background:#fbfefe;border-radius:13px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.dropzone .placeholder-icon{margin-bottom:12px}.dropzone h3{margin:0 0 6px;font-size:14px}.dropzone p{font-size:12px;color:var(--muted);line-height:1.5;max-width:290px;margin:0 0 14px}.file-meta{margin-top:13px;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:12px;color:var(--muted);display:none;word-break:break-word}.file-meta.show{display:block}.inert-preview{min-height:250px;background:#fbfefe;border:1px solid var(--line);border-radius:13px;padding:18px;color:#819196;font-size:12px;line-height:1.6;display:flex;align-items:center;justify-content:center;text-align:center}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.about-card{padding:20px}.about-card .placeholder-icon{width:43px;height:43px;font-size:18px;border-radius:12px}.about-card h3{font-size:14px;margin:0 0 8px}.about-card p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.notice{margin-top:17px;padding:14px 16px;border-radius:11px;background:#fff8e8;border:1px solid #f0e2bd;color:#805d1c;font-size:12px;line-height:1.55}.footnote{margin-top:20px;text-align:center;color:#8a9a9e;font-size:10px}.hidden{display:none!important}.file-input{display:none}@media(max-width:900px){.app{grid-template-columns:190px 1fr}.workspace{grid-template-columns:1fr}.preview-placeholder{min-height:210px}.decode-layout{grid-template-columns:1fr}}@media(max-width:650px){.app{display:block}.sidebar{padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:13px}.brand{padding:0}.nav-label,.sidebar-note{display:none}.nav{display:flex;gap:4px}.nav button{flex:1;justify-content:center;padding:9px 7px;font-size:12px}.nav-ico{display:none}.main{padding:20px 14px 30px}.topbar{margin-bottom:19px}.page-head{display:block}.prototype-tag{display:inline-block;margin-top:13px}.about-grid{grid-template-columns:1fr}.panel-head{padding:16px 16px 12px}.editor-wrap,.preview-body{padding-left:16px;padding-right:16px}.editor{min-height:220px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><div class="brand-name">VDCode</div><div class="brand-sub">Prompt Studio</div></div>
+    </div>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="create"><span class="nav-ico">✳</span>Create</button>
+        <button data-view="decode"><span class="nav-ico">▧</span>Decode</button>
+        <button data-view="about"><span class="nav-ico">ⓘ</span>About</button>
+      </nav>
+    </div>
+    <div class="sidebar-note"><strong>Local-first by design</strong>This concept model runs in your browser tab. It does not upload prompt text or send requests to a server.</div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div class="crumb">Workspace / <span id="crumb-current">Create</span></div><div class="local-pill">● LOCAL DEMO · NO UPLOAD</div></div>
+    <div class="content">
+      <section id="view-create">
+        <div class="page-head">
+          <div><div class="eyebrow">PROMPT SHARING</div><h1>Create a prompt card</h1><p>Turn reusable instructions into a visual card that another person can open with a compatible VDCode reader.</p></div>
+          <div class="prototype-tag">Clickable concept · v0.1</div>
+        </div>
+        <div class="workspace">
+          <section class="panel">
+            <div class="panel-head"><h2>Your prompt</h2><span>Plain text · UTF-8</span></div>
+            <div class="editor-wrap">
+              <textarea id="prompt" class="editor" spellcheck="false" aria-label="Prompt text" placeholder="Paste or write a prompt here…
+
+Example:
+You are a careful research assistant. Compare the options, cite evidence, and clearly separate facts from assumptions."></textarea>
+              <div class="editor-tools">
+                <div class="subtle-actions">
+                  <label class="btn" for="text-file">Import .txt</label>
+                  <input id="text-file" class="file-input" type="file" accept=".txt,text/plain">
+                  <button class="btn" id="sample-btn" type="button">Use example</button>
+                  <button class="btn" id="clear-btn" type="button">Clear</button>
+                </div>
+                <button class="btn btn-primary" id="generate-btn" type="button" disabled>Generate card <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="byte-info" id="byte-info"><span id="byte-count">0 bytes</span><div class="meter"><div class="meter-fill" id="meter-fill"></div></div><span id="byte-limit">of 3,313 bytes</span></div>
+              <div class="helper">Experimental single-card source ceiling: 3,313 bytes. This is a current software boundary, not a guaranteed product capacity. Oversize text is rejected, never shortened.</div>
+              <div class="status" id="create-status" role="status" aria-live="polite"></div>
+              <div class="privacy-line"><span aria-hidden="true">◈</span><span><b>Plain mode is not encrypted.</b> Anyone who obtains the image may recover its contents. Decoded prompts are treated as text and are never executed by the app.</span></div>
+            </div>
+          </section>
+          <section class="panel preview-panel">
+            <div class="panel-head"><h2>Card preview</h2><span>Before export</span></div>
+            <div class="preview-body">
+              <div class="preview-placeholder">
+                <div class="placeholder-icon" aria-hidden="true">▦</div>
+                <strong>VDCode preview appears here</strong>
+                <p>This concept model does not include the M001 encoder. It deliberately shows no fake code pattern or generated card.</p>
+              </div>
+              <div class="preview-footer"><span>Output format</span><strong>PNG · local file</strong></div>
+            </div>
+          </section>
+        </div>
+        <div class="footnote">Design prototype only — Generate card explains the integration boundary; it does not create an encoded image.</div>
+      </section>
+      <section id="view-decode" class="hidden">
+        <div class="page-head"><div><div class="eyebrow">RECEIVE A CARD</div><h1>Open a VDCode card</h1><p>Select an image to begin. A real decode result must be verified before text can be copied or saved.</p></div><div class="prototype-tag">Decoder integration pending</div></div>
+        <div class="decode-layout">
+          <section class="panel">
+            <div class="panel-head"><h2>Select an image</h2><span>PNG · JPG · JPEG</span></div>
+            <div class="preview-body">
+              <div class="dropzone"><div class="placeholder-icon" aria-hidden="true">↥</div><h3>Choose a VDCode image</h3><p>In the finished app, you will open a local image and the compatible decoder will verify its contents.</p><label class="btn" for="image-file">Choose image</label><input id="image-file" class="file-input" type="file" accept="image/png,image/jpeg"></div>
+              <div class="file-meta" id="file-meta" aria-live="polite"></div>
+              <div class="status show" id="decode-status">This concept model can select a file but does not run the M001 decoder. No decoded content is fabricated.</div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Recovered text</h2><span>Inert preview</span></div>
+            <div class="preview-body"><div class="inert-preview">Verified text will appear here only after a real decoder succeeds. Copy and Save stay unavailable until then.</div></div>
+          </section>
+        </div>
+        <div class="footnote">A selected image is only inspected for its local filename and file size in this concept model.</div>
+      </section>
+      <section id="view-about" class="hidden">
+        <div class="page-head"><div><div class="eyebrow">ABOUT VDCODE</div><h1>Make images carry information.</h1><p>VDCode is an experimental visual encoding family. The pattern is a carrier, not encryption or identity verification.</p></div><div class="prototype-tag">Experimental research</div></div>
+        <div class="about-grid">
+          <article class="panel about-card"><div class="placeholder-icon">✳</div><h3>Create locally</h3><p>Turn prompt text into a visual card using a compatible local encoder. The first product focuses on exact text preservation.</p></article>
+          <article class="panel about-card"><div class="placeholder-icon">▧</div><h3>Decode safely</h3><p>Recover text with a compatible reader. The app shows content for review and never executes prompt instructions, commands or links.</p></article>
+          <article class="panel about-card"><div class="placeholder-icon">◈</div><h3>Understand privacy</h3><p>Plain cards are not encrypted. Anyone with the image may read the content. Password protection is a separately gated future feature.</p></article>
+        </div>
+        <div class="notice"><strong>Current limitations.</strong> Capacity and recovery targets are experimental. A compatible VDCode decoder is required. Print, camera, social-platform compression and QR superiority have not been established by this concept model.</div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  'use strict';
+  var LIMIT=3313;
+  var prompt=document.getElementById('prompt');
+  var count=document.getElementById('byte-count');
+  var meter=document.getElementById('meter-fill');
+  var info=document.getElementById('byte-info');
+  var generate=document.getElementById('generate-btn');
+  var status=document.getElementById('create-status');
+  var importedBytes=null;
+  var importedUntouched=false;
+  function currentBytes(){
+    if(importedUntouched && importedBytes!==null) return importedBytes;
+    return new TextEncoder().encode(prompt.value);
+  }
+  function updateCount(){
+    var bytes=currentBytes().length;
+    count.textContent=bytes.toLocaleString()+' bytes';
+    meter.style.width=Math.min(100,bytes/LIMIT*100)+'%';
+    info.classList.toggle('over',bytes>LIMIT);
+    generate.disabled=bytes===0 || bytes>LIMIT;
+    document.getElementById('byte-limit').textContent=bytes>LIMIT?'over 3,313-byte limit':'of 3,313 bytes';
+    if(bytes>LIMIT){
+      status.textContent='This prompt is '+bytes.toLocaleString()+' bytes, above the current 3,313-byte source boundary. Nothing will be truncated.';
+      status.className='status show error';
+    }else if(status.classList.contains('error')){
+      status.className='status';
+      status.textContent='';
+    }
+  }
+  prompt.addEventListener('input',function(){importedUntouched=false;importedBytes=null;updateCount();});
+  document.getElementById('sample-btn').addEventListener('click',function(){
+    prompt.value='You are a careful research assistant. Compare the available options, cite reliable evidence, and clearly separate verified facts from assumptions. Keep the answer concise and actionable.';
+    importedUntouched=false;importedBytes=null;updateCount();
+  });
+  document.getElementById('clear-btn').addEventListener('click',function(){
+    prompt.value='';importedUntouched=false;importedBytes=null;status.className='status';status.textContent='';updateCount();prompt.focus();
+  });
+  document.getElementById('text-file').addEventListener('change',async function(event){
+    var file=event.target.files && event.target.files[0];if(!file)return;
+    try{
+      var raw=new Uint8Array(await file.arrayBuffer());
+      var text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
+      prompt.value=text;importedBytes=raw;importedUntouched=true;
+      status.textContent='Imported '+file.name+'. Original UTF-8 bytes are retained while this text remains untouched.';
+      status.className='status show';updateCount();
+    }catch(e){
+      status.textContent='Import failed: this file is not valid UTF-8. The editor was not changed.';
+      status.className='status show error';
+    }
+    event.target.value='';
+  });
+  generate.addEventListener('click',function(){
+    var bytes=currentBytes().length;
+    status.textContent='Model boundary: '+bytes+' UTF-8 bytes are within the current source limit, but this clickable concept does not include the M001 encoder. No VDCode image was generated. Use the experimental desktop client for a real card.';
+    status.className='status show';
+  });
+  document.getElementById('image-file').addEventListener('change',function(event){
+    var file=event.target.files && event.target.files[0];if(!file)return;
+    var meta=document.getElementById('file-meta');
+    meta.textContent='Selected locally: '+file.name+' · '+file.size.toLocaleString()+' bytes. This prototype does not decode the image or upload it.';
+    meta.className='file-meta show';event.target.value='';
+  });
+  var buttons=document.querySelectorAll('[data-view]');
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      var view=button.getAttribute('data-view');
+      buttons.forEach(function(b){b.classList.toggle('active',b===button);});
+      ['create','decode','about'].forEach(function(name){document.getElementById('view-'+name).classList.toggle('hidden',name!==view);});
+      document.getElementById('crumb-current').textContent=button.textContent.trim();
+    });
+  });
+  updateCount();
+})();
+</script>
+</body>
+</html>

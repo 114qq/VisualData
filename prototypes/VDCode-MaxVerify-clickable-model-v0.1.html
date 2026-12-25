@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>VDCode MaxVerify — high-capacity integrity concept v0.1</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172b36;background:#f2f6f6;--ink:#172b36;--muted:#63767c;--line:#dbe5e5;--paper:#fff;--accent:#176e83;--accent2:#e7f2f5;--green:#18745a;--greenbg:#eaf7f0;--red:#a23e38;--redbg:#fff0ee;--amber:#8b621b;--amberbg:#fff7e5;--shadow:0 12px 36px rgba(24,55,63,.06)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#fff;border-right:1px solid var(--line);padding:24px 17px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:10px;padding:0 7px}.mark{width:34px;height:34px;border-radius:10px;background:#176e83;color:white;display:grid;place-items:center;font-weight:800}.brand b{font-size:15px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.navlabel{font-size:10px;letter-spacing:1.1px;color:#8b999d;font-weight:800;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;color:#53676e;padding:11px 12px;border-radius:9px;font-weight:650;font-size:13px}.nav button.active{background:var(--accent2);color:#155c70}.side-note{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--muted);font-size:11px;line-height:1.55}.side-note strong{display:block;color:var(--ink);margin-bottom:5px}.main{padding:27px clamp(16px,4vw,55px) 42px;min-width:0}.top,.content{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;color:var(--muted);font-size:12px}.pill{border:1px solid #c8dfe5;background:#f0f8fa;color:#155c70;border-radius:99px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.45px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.2px;font-weight:800;color:var(--accent);margin-bottom:9px}.head h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:0 0 8px;line-height:1.1}.head p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:680px}.tag{font-size:10px;font-weight:800;border:1px solid #eadbb8;background:#fffaf0;color:#8b621b;padding:8px 10px;border-radius:8px;white-space:nowrap}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);min-width:0}.ph{padding:17px 19px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.ph h2{font-size:14px;margin:0}.ph span{font-size:10px;color:var(--muted)}.pb{padding:4px 19px 19px}.drop{border:1px dashed #b8cbcf;border-radius:12px;background:#fbfdfd;padding:22px;text-align:center;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center}.dropicon{width:42px;height:42px;border-radius:12px;background:var(--accent2);display:grid;place-items:center;color:var(--accent);font-size:20px;margin-bottom:10px}.drop b{font-size:13px}.drop p{font-size:11px;color:var(--muted);line-height:1.5;max-width:320px;margin:6px 0 12px}.btn{border:1px solid var(--line);background:#fff;color:#38515a;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:700}.btn:hover{background:#f6f9f9}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#11596c}.btn:disabled{opacity:.45;cursor:not-allowed}.file{display:none}.meta{display:none;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.meta.show{display:block}.meta strong{color:var(--ink)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.finger{display:none;margin-top:13px;padding:13px;border-radius:10px;background:#f5f9fa;border:1px solid #e0eaeb}.finger.show{display:block}.finger label{font-size:10px;color:var(--muted);font-weight:750;display:block;margin-bottom:6px}.hash{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;line-height:1.6;overflow-wrap:anywhere;color:#214d5a}.status{display:none;margin-top:13px;padding:12px 13px;border-radius:10px;font-size:11px;line-height:1.55}.status.show{display:block}.status.info{background:#eef6f8;color:#245a68}.status.good{background:var(--greenbg);color:var(--green)}.status.bad{background:var(--redbg);color:var(--red)}.status.warn{background:var(--amberbg);color:var(--amber)}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.stat{border:1px solid var(--line);border-radius:10px;padding:12px}.stat small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.stat b{font-size:16px;letter-spacing:-.3px}.stat em{font-size:10px;font-style:normal;color:var(--muted);font-weight:500}.choice{border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:10px}.choice strong{display:block;font-size:12px;margin-bottom:5px}.choice p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}.choice.active{border-color:#a9cbd3;background:#f4fafb}.warning{padding:13px 14px;border:1px solid #eadcb8;background:#fffaf0;border-radius:11px;color:#785a25;font-size:11px;line-height:1.6;margin-top:14px}.verifygrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.receipt-input{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px}.receipt-input label{font-size:11px;font-weight:700;display:block;margin-bottom:8px}.receipt-input input{font-size:11px;max-width:100%}.receipt-help{font-size:10px;color:var(--muted);line-height:1.5;margin-top:7px}.result{margin-top:14px;border:1px dashed #cbd9db;border-radius:11px;min-height:100px;display:grid;place-items:center;text-align:center;padding:16px;color:#77888d;font-size:11px;line-height:1.55}.result strong{font-size:14px;display:block;margin-bottom:4px}.result.good{border-style:solid;border-color:#b7dfcb;background:#f2fbf6;color:var(--green)}.result.bad{border-style:solid;border-color:#edc2bd;background:#fff6f5;color:var(--red)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.mini{padding:17px}.mini .dropicon{width:39px;height:39px}.mini h3{font-size:12px;margin:0 0 7px}.mini p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}.hidden{display:none!important}.foot{max-width:1120px;margin:22px auto 0;text-align:center;color:#89989c;font-size:10px;line-height:1.5}@media(max-width:850px){.shell{grid-template-columns:185px 1fr}.grid,.verifygrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}@media(max-width:620px){.shell{display:block}.side{padding:13px 14px;border:0;border-bottom:1px solid var(--line);gap:12px}.navlabel,.side-note{display:none}.nav{display:flex}.nav button{flex:1;text-align:center;padding:9px 5px}.main{padding:18px 13px 30px}.top{margin-bottom:18px}.head{display:block}.tag{display:inline-block;margin-top:12px}.pb{padding-left:14px;padding-right:14px}.ph{padding-left:14px;padding-right:14px}.statgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><div class="mark">V</div><div><b>VDCode MaxVerify</b><small>High-capacity integrity mode</small></div></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="prepare">Prepare</button><button data-view="verify">Verify</button><button data-view="about">About</button></nav></div>
+  <div class="side-note"><strong>No content recovery</strong>This product direction verifies integrity only. It does not display, restore, copy or export the stored payload.</div>
+</aside>
+<main class="main">
+  <div class="top"><span>Workspace / <span id="crumb">Prepare</span></span><span class="pill">LOCAL DEMO · NO UPLOAD</span></div>
+  <div class="content">
+    <section id="view-prepare">
+      <div class="head"><div><div class="eyebrow">MAXIMUM PAYLOAD · INTEGRITY ONLY</div><h1>Prepare a high-capacity payload</h1><p>Select a file to inspect its exact byte length and calculate a SHA-256 fingerprint. The future MaxVerify carrier will store the bytes and verify them internally without exposing the content.</p></div><span class="tag">Concept model · v0.1</span></div>
+      <div class="grid">
+        <section class="panel">
+          <div class="ph"><h2>Source data</h2><span>Any file · binary-safe</span></div>
+          <div class="pb">
+            <div class="drop"><div class="dropicon">↥</div><b>Select a source file</b><p>The file is read locally in this browser demo. Its content is not uploaded or displayed.</p><label class="btn" for="source-file">Choose file</label><input class="file" id="source-file" type="file"></div>
+            <div class="meta" id="source-meta"></div>
+            <div class="row"><button class="btn primary" id="fingerprint" disabled>Calculate fingerprint</button><button class="btn" id="reset-source">Clear</button></div>
+            <div class="finger" id="finger-box"><label>SHA-256 SOURCE FINGERPRINT</label><div class="hash" id="finger-value"></div></div>
+            <div class="status" id="source-status" role="status" aria-live="polite"></div>
+            <div class="row"><button class="btn" id="receipt" disabled>Export integrity receipt (.json)</button></div>
+            <div class="receipt-help">The receipt contains only filename, byte length and digest — not the file content. It is a sidecar demo, not a VDCode image.</div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="ph"><h2>Max-capacity profile</h2><span>Design target</span></div>
+          <div class="pb">
+            <div class="statgrid">
+              <div class="stat"><small>Payload priority</small><b>Maximum</b><em> bytes first</em></div>
+              <div class="stat"><small>Recovery feature</small><b>Off</b><em> verify only</em></div>
+              <div class="stat"><small>Content preview</small><b>Off</b><em> no plaintext UI</em></div>
+              <div class="stat"><small>Integrity check</small><b>SHA-256</b><em> candidate</em></div>
+            </div>
+            <div class="choice active"><strong>Maximum payload / minimum redundancy</strong><p>Candidate profile: minimize nonessential metadata and disable error-correction overhead only if the M001 architecture supports a separately versioned profile. Any unreadable or altered payload fails verification; it is never repaired.</p></div>
+            <div class="choice"><strong>Current M001 capacity accounting · G=192</strong><p>Existing Profile 3: 3,313 bytes. MAX-0 no-payload-RS candidate: 3,840 bytes after a 32-byte SHA-256 digest. Theoretical increase: +527 bytes (+15.9%). This is calculated from the existing data-region geometry, not yet implemented or measured in an image test.</p></div>
+            <div class="choice"><strong>Optional password encryption</strong><p>Planned separately. An AEAD tag can verify ciphertext and authenticated header. Salt, nonce, KDF parameters and tag consume payload capacity. No cryptography is implemented in this concept.</p></div>
+            <div class="warning"><strong>Capacity honesty:</strong> removing the restore screen does not increase encoded capacity. A real capacity gain requires a new, measured wire-format/profile trade-off. Current M001 limits are not a MaxVerify capacity claim.</div>
+          </div>
+        </section>
+      </div>
+      <div class="foot">Fingerprint calculation works locally. Visual carrier generation is not connected to M001; no fake VDCode image or success state is shown.</div>
+    </section>
+    <section id="view-verify" class="hidden">
+      <div class="head"><div><div class="eyebrow">INTEGRITY CHECK · NO RECOVERY</div><h1>Verify that data is intact</h1><p>The final carrier reader will inspect the image, recover bytes internally in memory, and compare the integrity proof. It will report a status only — never display or export the payload.</p></div><span class="tag">Decoder integration pending</span></div>
+      <div class="verifygrid">
+        <section class="panel">
+          <div class="ph"><h2>Working integrity receipt demo</h2><span>Sidecar workflow</span></div>
+          <div class="pb">
+            <div class="receipt-input"><label for="verify-source">1. Select the source file to check</label><input id="verify-source" type="file"><div class="receipt-help">This is a local file comparison demonstration, not an image decoder.</div></div>
+            <div class="receipt-input"><label for="verify-receipt">2. Select its saved .json integrity receipt</label><input id="verify-receipt" type="file" accept=".json,application/json"></div>
+            <div class="row"><button class="btn primary" id="verify-btn" disabled>Verify source integrity</button></div>
+            <div class="result" id="verify-result">Select both files to run a real SHA-256 comparison. No content is recovered or shown.</div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="ph"><h2>Future VDCode image verification</h2><span>M001 integration required</span></div>
+          <div class="pb">
+            <div class="drop"><div class="dropicon">▧</div><b>Select a MaxVerify image</b><p>The production reader will parse the versioned carrier and validate its payload internally, without showing the stored bytes.</p><label class="btn" for="carrier-file">Choose image</label><input class="file" id="carrier-file" type="file" accept="image/png,image/jpeg"></div>
+            <div class="meta" id="carrier-meta"></div>
+            <div class="status show info" id="carrier-status">Image parsing and M001 integrity verification are not implemented in this concept. Selecting an image will not be reported as a successful verification.</div>
+          </div>
+        </section>
+      </div>
+      <div class="foot">A successful sidecar comparison proves only that the selected source bytes match the saved digest. It does not authenticate who created the receipt.</div>
+    </section>
+    <section id="view-about" class="hidden">
+      <div class="head"><div><div class="eyebrow">PRODUCT DIRECTION</div><h1>Store more. Reveal nothing. Verify only.</h1><p>MaxVerify is a separate product profile for data carriage and integrity checks, not a prompt-sharing reader.</p></div><span class="tag">Research proposal</span></div>
+      <div class="cards">
+        <article class="panel mini"><div class="dropicon">▦</div><h3>Maximum payload</h3><p>Prioritize net payload bytes per carrier area. Reduce optional metadata and, if technically safe, error-correction overhead in a separately versioned profile.</p></article>
+        <article class="panel mini"><div class="dropicon">✓</div><h3>Integrity only</h3><p>Read the payload internally, verify its digest or AEAD tag, discard the bytes, and report intact, damaged, unsupported or unreadable.</p></article>
+        <article class="panel mini"><div class="dropicon">◈</div><h3>Optional encryption</h3><p>Password-protected AEAD can provide confidentiality and tamper detection. It does not identify the sender or prevent a recipient from copying data after decryption.</p></article>
+      </div>
+      <div class="warning"><strong>Important distinction.</strong> Verification still requires an internal read/decode pass. “No recovery” means no user-facing plaintext restoration, preview, copy or export — not that the reader does zero decoding.</div>
+      <div class="panel" style="margin-top:15px"><div class="ph"><h2>Verification states</h2><span>Target product behavior</span></div><div class="pb">
+        <div class="choice active"><strong>INTACT</strong><p>All bytes were read and the digest or AEAD authentication check succeeded.</p></div>
+        <div class="choice"><strong>DAMAGED / UNREADABLE</strong><p>Read errors, length mismatch, digest mismatch or authentication failure. No repair and no content output.</p></div>
+        <div class="choice"><strong>UNSUPPORTED / RESOURCE LIMIT</strong><p>Unknown profile, invalid structure, or bounded file/KDF/resource limit. Fail closed.</p></div>
+      </div></div>
+      <div class="foot">No M001 changes, capacity claims, encryption implementation or physical robustness claims are included in this concept.</div>
+    </section>
+  </div>
+</main>
+</div>
+<script>
+(function(){
+'use strict';
+var MAX_DEMO=64*1024*1024,sourceFile=null,sourceDigest=null,verifySource=null,verifyReceipt=null;
+var $=function(id){return document.getElementById(id);};
+function status(el,msg,kind){el.textContent=msg;el.className='status show '+kind;}
+function fmt(n){return n.toLocaleString()+' bytes';}
+$('source-file').addEventListener('change',function(e){
+ sourceFile=e.target.files&&e.target.files[0]||null;sourceDigest=null;$('fingerprint').disabled=!sourceFile;$('receipt').disabled=true;$('finger-box').classList.remove('show');$('source-status').className='status';
+ $('source-meta').className='meta';
+ if(sourceFile){$('source-meta').innerHTML='<strong>'+escapeHtml(sourceFile.name)+'</strong><br>'+fmt(sourceFile.size)+' · '+escapeHtml(sourceFile.type||'unknown file type');$('source-meta').classList.add('show');}
+});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+$('fingerprint').addEventListener('click',async function(){
+ if(!sourceFile)return;
+ if(typeof crypto==='undefined'||!crypto.subtle){status($('source-status'),'Web Crypto is unavailable in this browser context. Open this local file in a modern secure browser.','bad');return;}
+ if(sourceFile.size>MAX_DEMO){status($('source-status'),'This browser concept is limited to 64 MiB per file because Web Crypto reads the file into memory. The production design must use streaming hashing; this demo limit is not the MaxVerify product limit.','warn');return;}
+ var btn=$('fingerprint');btn.disabled=true;btn.textContent='Calculating…';
+ try{
+  var buf=await sourceFile.arrayBuffer();var hash=await crypto.subtle.digest('SHA-256',buf);
+  sourceDigest=Array.from(new Uint8Array(hash)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  $('finger-value').textContent=sourceDigest;$('finger-box').classList.add('show');$('receipt').disabled=false;
+  status($('source-status'),'SHA-256 fingerprint calculated locally. No source content was uploaded or displayed.','good');
+ }catch(err){status($('source-status'),'Fingerprint calculation failed: '+String(err&&err.message||err),'bad');}
+ finally{btn.disabled=!sourceFile;btn.textContent='Calculate fingerprint';}
+});
+$('receipt').addEventListener('click',function(){
+ if(!sourceFile||!sourceDigest)return;
+ var receipt={schema:'vdcode-maxverify-receipt-v0.1',purpose:'source-integrity-demo-only',hash_algorithm:'SHA-256',file_name:sourceFile.name,byte_length:sourceFile.size,sha256:sourceDigest,created_utc:new Date().toISOString(),note:'This sidecar receipt is not a VDCode carrier and does not contain the source file.'};
+ var blob=new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=sourceFile.name+'.vdv-check.json';a.click();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+ status($('source-status'),'Integrity receipt exported. It contains only metadata and SHA-256, not the source content.','info');
+});
+$('reset-source').addEventListener('click',function(){sourceFile=null;sourceDigest=null;$('source-file').value='';$('source-meta').className='meta';$('finger-box').classList.remove('show');$('source-status').className='status';$('fingerprint').disabled=true;$('receipt').disabled=true;});
+function checkVerifyReady(){$('verify-btn').disabled=!(verifySource&&verifyReceipt);}
+$('verify-source').addEventListener('change',function(e){verifySource=e.target.files&&e.target.files[0]||null;checkVerifyReady();});
+$('verify-receipt').addEventListener('change',function(e){verifyReceipt=e.target.files&&e.target.files[0]||null;checkVerifyReady();});
+$('verify-btn').addEventListener('click',async function(){
+ var out=$('verify-result');out.className='result';out.textContent='Checking…';
+ try{
+  if(!crypto||!crypto.subtle)throw new Error('Web Crypto unavailable');
+  if(verifySource.size>MAX_DEMO)throw new Error('Demo limit is 64 MiB; production requires streaming hashing.');
+  var receipt=JSON.parse(await verifyReceipt.text());
+  if(receipt.schema!=='vdcode-maxverify-receipt-v0.1'||receipt.hash_algorithm!=='SHA-256'||typeof receipt.sha256!=='string')throw new Error('Unsupported or malformed receipt');
+  var buf=await verifySource.arrayBuffer();var hash=await crypto.subtle.digest('SHA-256',buf);
+  var actual=Array.from(new Uint8Array(hash)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+  var same=verifySource.size===receipt.byte_length&&actual===receipt.sha256;
+  out.className='result '+(same?'good':'bad');
+  out.innerHTML='<div><strong>'+(same?'✓ SOURCE MATCHES RECEIPT':'! CONTENT DOES NOT MATCH')+'</strong>'+(same?'The file length and SHA-256 digest match the saved receipt.':'The selected file differs from the recorded byte length or digest. The content is not restored or displayed.')+'</div>';
+ }catch(err){out.className='result bad';out.innerHTML='<div><strong>VERIFICATION COULD NOT COMPLETE</strong>'+escapeHtml(String(err&&err.message||err))+'</div>';}
+});
+$('carrier-file').addEventListener('change',function(e){
+ var f=e.target.files&&e.target.files[0];if(!f)return;
+ $('carrier-meta').innerHTML='<strong>'+escapeHtml(f.name)+'</strong><br>'+fmt(f.size)+' · image selected locally';$('carrier-meta').className='meta show';
+ status($('carrier-status'),'Image selected. No M001 parser is connected, so no integrity result can be reported.','info');
+ e.target.value='';
+});
+document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+ var v=b.getAttribute('data-view');document.querySelectorAll('[data-view]').forEach(function(x){x.classList.toggle('active',x===b);});
+ ['prepare','verify','about'].forEach(function(n){$('view-'+n).classList.toggle('hidden',n!==v);});$('crumb').textContent=b.textContent;
+});});
+})();
+</script>
+</body>
+</html>

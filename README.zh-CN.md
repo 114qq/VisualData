@@ -10,6 +10,10 @@ VD码是本项目实验性视觉编码体系的正式名称。[命名公告](ANN
 
 研究如何将完整数字信息转换为可见图形，经打印、拍照、截图或复印后无损恢复，不依赖中心服务器。以 AI 提示词分享为首个应用，长期扩展至通用文件与纸质档案。
 
+## VDCode Prompt 桌面原型
+
+本地运行的普通模式桌面原型（实验性）：安装 `requirements-decoder.txt` 后运行 `python vdcode_prompt_app.py`。可导入 UTF-8 文本、生成 PNG、解码 VDCode 图片并导出精确恢复字节。当前没有密码加密、多图分块或云端功能；请勿将其视为已完成的跨平台正式发行版。
+
 ## VD码解码入口
 
 参阅 [AI 解码指南](AI-DECODE.md)。克隆仓库，安装 `requirements-decoder.txt`，运行 `python decoder.py image.png`。使用 `python make_vdcode.py prompt.txt card.png` 生成自描述卡片。新增程序处于实验阶段，运行验收尚待完成。
