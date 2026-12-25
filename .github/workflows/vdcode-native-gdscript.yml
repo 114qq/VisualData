@@ -112,6 +112,7 @@ jobs:
                   raise SystemExit(f"{operation} CLI did not verify: {data}")
               return data
 
+          os.environ["VDCODE_CALLER_CWD"] = str(Path.cwd())
           encoded = invoke("encode", "--input", source_arg, image_arg)
           assert encoded["input_sha256"] == hashlib.sha256(payload).hexdigest()
           decoded = invoke("decode", "--image", image_arg, recovered_arg)
@@ -310,6 +311,7 @@ jobs:
           $source = Join-Path $cliRoot "native-cli-input.bin"
           $image = Join-Path $cliRoot "native-cli-output.png"
           $recovered = Join-Path $cliRoot "native-cli-recovered.bin"
+          $env:VDCODE_CALLER_CWD = (Get-Location).Path
           $sourceArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $source)
           $imageArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $image)
           $recoveredArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $recovered)
