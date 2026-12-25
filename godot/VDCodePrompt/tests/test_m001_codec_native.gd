@@ -38,6 +38,15 @@ func _initialize() -> void:
 	failures += _check(Codec.payload_capacity(128, 3) == 1306, "G128/P3 capacity")
 	failures += _check(Codec.payload_capacity(192, 3) == 3313, "G192/P3 capacity")
 
+	for grid in [64, 96, 128, 192]:
+		for profile in [1, 3]:
+			var case_result := Codec.encode(ascii, grid, profile)
+			failures += _check(case_result.get("ok", false), "G%d/P%d encode smoke" % [grid, profile])
+			if case_result.get("ok", false):
+				failures += _check(case_result["matrix"].size() == grid + 8, "G%d/P%d matrix height" % [grid, profile])
+				failures += _check(case_result["header_slots_count"] == 29 * grid - 464, "G%d/P%d header slot count" % [grid, profile])
+				failures += _check(case_result["data_cells_count"] == (grid - 16) * (grid - 16), "G%d/P%d data cell count" % [grid, profile])
+
 	var automatic := Codec.encode(_filled_bytes(192))
 	failures += _check(automatic.get("ok", false) and automatic.get("grid", -1) == 96, "automatic grid selection")
 	var maximum := Codec.encode(_filled_bytes(3313))
