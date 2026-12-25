@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/focus_text_edit.gd" does not exist.
+   at: GDScript::reload (res://scripts/main_redesign.gd:7)
+ERROR: Failed to load script "res://scripts/main_redesign.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
