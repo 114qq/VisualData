@@ -128,7 +128,13 @@ static func decode_file(image_path: String, output_path: String) -> Dictionary:
 	}
 
 static func _same_path(left: String, right: String) -> bool:
-	return ProjectSettings.globalize_path(left).simplify_path() == ProjectSettings.globalize_path(right).simplify_path()
+	var normalized_left := ProjectSettings.globalize_path(left).simplify_path()
+	var normalized_right := ProjectSettings.globalize_path(right).simplify_path()
+	# Windows paths are case-insensitive; reject aliases that differ only by case.
+	if OS.get_name() == "Windows":
+		normalized_left = normalized_left.to_lower()
+		normalized_right = normalized_right.to_lower()
+	return normalized_left == normalized_right
 
 static func _failure(reason: String) -> Dictionary:
 	return {"status": "failure", "reason": reason}
