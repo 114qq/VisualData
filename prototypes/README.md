@@ -44,3 +44,13 @@ Open `VDCode-MaxVerify-clickable-model-v0.1.html` in a modern browser.
 This is a functional sidecar integrity demo, **not a VDCode visual carrier**. It does not run M001 encoding or image verification. The browser demo is limited to 64 MiB per file because Web Crypto reads an ArrayBuffer; production should use streaming hashing and bounded resource management.
 
 See `applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md` for product requirements, capacity trade-offs, internal verification semantics, optional encryption and acceptance gates.
+
+
+## Unified application direction (owner decision, 2026-12-25)
+
+VDCode Prompt and MaxVerify are not separate apps. They will be two selectable modes in one VDCode desktop application:
+- Prompt / Share: text creation, carrier decode, preview and exact-byte save.
+- MaxVerify / Integrity: opaque file carrier and integrity status only, without user-facing payload recovery.
+- Optional password encryption is a separate checkbox/setting, independent of mode.
+
+The existing Godot baseline remains Prompt-only (Create and Decode tabs); it does not yet implement the unified selector or MaxVerify. See applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md for the updated direction.
