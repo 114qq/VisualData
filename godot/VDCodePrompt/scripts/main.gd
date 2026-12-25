@@ -19,7 +19,8 @@ var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
 var web_file_adapter: Node
-var web_save_smoke_callback: JavaScriptObject\nvar web_empty_save_smoke_callback: JavaScriptObject
+var web_save_smoke_callback: JavaScriptObject
+var web_empty_save_smoke_callback: JavaScriptObject
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
