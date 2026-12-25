@@ -1,0 +1,18 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: English is the default with no saved preference
+PASS: Language menu lists the catalog's languages
+PASS: Simplified Chinese updates the editor and formatted byte count
+PASS: Language changes preserve the editor and original imported bytes
+PASS: Card preview uses the selected language
+PASS: Actual codec created an image fixture
+PASS: Read page verifies in Simplified Chinese
+PASS: Japanese re-renders the existing Read page and verification status
+PASS: Language change preserves verified text and exact bytes
+PASS: Simple layout also reflects the selected language
+PASS: Decode failure is localized
+PASS: A new scene restores the saved language preference
+PASS: Can switch back to English
+PASS: Unknown saved locale falls back to English
+Interface language failures: 0
+Exit code: 0

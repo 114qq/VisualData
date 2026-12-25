@@ -1,0 +1,2 @@
+{"status": "verified", "operation": "decode", "output_bytes": 27, "output_sha256": "9d27c2ed6566525d332b142eaf71835e72b047ab953a474f26bc0349e46f2562", "utf8": true}
+PASS: PNG saved through the Japanese Simple UI decoded to the exact 27 synthetic UTF-8 bytes.

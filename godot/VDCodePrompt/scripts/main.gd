@@ -10,6 +10,8 @@ var import_failed := false
 var status_label: Label
 var decoded_preview: TextEdit
 var decode_status: Label
+var decode_status_source := "Ready. All processing stays on this device."
+var decode_status_args: Array = []
 var save_button: Button
 var decode_generation := 0
 var decoded_bytes := PackedByteArray()
@@ -95,7 +97,7 @@ func _build_ui() -> void:
 
 	decode_status = Label.new()
 	decode_page.add_child(decode_status)
-	decode_status.text = "Ready. All processing stays on this device."
+	_refresh_decode_status()
 
 func _update_count() -> void:
 	if prompt_edit == null or status_label == null:
@@ -109,14 +111,15 @@ func _update_count() -> void:
 		import_failed = false
 	generate_button.disabled = import_failed
 	if import_failed:
-		status_label.text = "Import failed. No current prompt to generate. Import a valid file or enter new text."
+		status_label.text = tr("Import failed. No current prompt to generate. Import a valid file or enter new text.")
 		return
 	var byte_count := _prompt_bytes().size()
 	var fits := byte_count <= MAX_PAYLOAD_BYTES
-	var mode := "Original imported bytes (BOM/line endings preserved)" if has_import_snapshot else "Editor UTF-8 bytes (no BOM added)"
-	status_label.text = "%d UTF-8 bytes · %s single-image source limit (%d bytes) · %s" % [
-		byte_count, "within" if fits else "over", MAX_PAYLOAD_BYTES, mode
-	]
+	var mode := tr("Original imported bytes (BOM/line endings preserved)") if has_import_snapshot else tr("Editor UTF-8 bytes (no BOM added)")
+	var count_template := "%d UTF-8 bytes · within single-image source limit (%d bytes) · %s"
+	if not fits:
+		count_template = "%d UTF-8 bytes · over single-image source limit (%d bytes) · %s"
+	status_label.text = tr(count_template) % [byte_count, MAX_PAYLOAD_BYTES, mode]
 
 func _prompt_bytes() -> PackedByteArray:
 	if has_import_snapshot and prompt_edit.text == imported_display:
@@ -168,7 +171,7 @@ func _reject_import(reason: String) -> void:
 	import_failed = true
 	prompt_edit.text = ""
 	_clear_decoded_result()
-	decode_status.text = "Import failed. No current payload to save."
+	_set_decode_status("Import failed. No current payload to save.")
 	_update_count()
 	_show_message("Import failed", reason)
 
@@ -215,7 +218,8 @@ func _on_import_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.add_filter("*.txt", "UTF-8 text")
+	dialog.add_filter("*.txt", tr("UTF-8 text"))
+	_localize_file_dialog(dialog, "Import text file")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
 		var file := FileAccess.open(path, FileAccess.READ)
@@ -244,7 +248,7 @@ func _can_generate(raw: PackedByteArray) -> bool:
 		_show_message("Generation unavailable", "Import a valid UTF-8 file or enter new text first.")
 		return false
 	if raw.size() > MAX_PAYLOAD_BYTES:
-		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
+		_show_message("Prompt too large", tr("This single-image source limit is %d bytes. Nothing was truncated.") % MAX_PAYLOAD_BYTES)
 		return false
 	return true
 
@@ -269,7 +273,8 @@ func _on_generate_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.add_filter("*.png", "PNG image")
+	dialog.add_filter("*.png", tr("PNG image"))
+	_localize_file_dialog(dialog, "Save PNG…")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
 		var result := _encode_card(raw, path)
@@ -289,7 +294,7 @@ func _clear_decoded_result() -> void:
 	decoded_bytes = PackedByteArray()
 	decoded_preview.text = ""
 	save_button.disabled = true
-	decode_status.text = "Decoding image…"
+	_set_decode_status("Decoding image…")
 
 func _decode_failure_message(reason: String) -> String:
 	# The bridge reports expected failures as JSON on stderr and exits nonzero.
@@ -311,7 +316,8 @@ func _on_open_image_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", "Images")
+	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", tr("Images"))
+	_localize_file_dialog(dialog, "Open image")
 	add_child(dialog)
 	dialog.file_selected.connect(_decode_image_path)
 	dialog.popup_centered_ratio()
@@ -339,17 +345,17 @@ func _decode_image_path(path: String) -> void:
 	save_button.disabled = false
 	if _is_valid_utf8(decoded_bytes):
 		decoded_preview.text = decoded_bytes.get_string_from_utf8()
-		decode_status.text = "Verified · %d bytes · SHA-256 %s" % [
+		_set_decode_status("Verified · %d bytes · SHA-256 %s", [
 			decoded_bytes.size(), str(result.get("output_sha256", ""))
-		]
+		])
 	else:
-		decoded_preview.text = "[Payload is not valid UTF-8. Use Save exact recovered bytes.]"
-		decode_status.text = "Verified binary payload · %d bytes · SHA-256 %s" % [
+		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
+		_set_decode_status("Verified binary payload · %d bytes · SHA-256 %s", [
 			decoded_bytes.size(), str(result.get("output_sha256", ""))
-		]
+		])
 
 func _show_decode_failure(message: String) -> void:
-	decode_status.text = "Decode failed. No current payload to save."
+	_set_decode_status("Decode failed. No current payload to save.")
 	_show_message("Decode failed", message)
 
 func _on_save_exact_pressed() -> void:
@@ -360,7 +366,8 @@ func _on_save_exact_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.add_filter("*.*", "All files")
+	dialog.add_filter("*.*", tr("All files"))
+	_localize_file_dialog(dialog, "Save exact bytes")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
 		if generation != decode_generation or not has_decoded_payload:
@@ -375,13 +382,31 @@ func _on_save_exact_pressed() -> void:
 			return
 		file.store_buffer(decoded_bytes)
 		file.close()
-		decode_status.text = "Exact recovered bytes saved · %d bytes" % decoded_bytes.size()
+		_set_decode_status("Exact recovered bytes saved · %d bytes", [decoded_bytes.size()])
 	)
 	dialog.popup_centered_ratio()
 
+func _set_decode_status(source: String, args: Array = []) -> void:
+	decode_status_source = source
+	decode_status_args = args
+	_refresh_decode_status()
+
+func _refresh_decode_status() -> void:
+	var caption := tr(decode_status_source)
+	if not decode_status_args.is_empty():
+		caption = caption % decode_status_args
+	decode_status.text = caption
+
+func _localize_file_dialog(dialog: FileDialog, caption: String) -> void:
+	dialog.mode_overrides_title = false
+	dialog.title = tr(caption)
+	dialog.ok_button_text = tr("Save") if dialog.file_mode == FileDialog.FILE_MODE_SAVE_FILE else tr("Open")
+	dialog.cancel_button_text = tr("Cancel")
+
 func _show_message(caption: String, message: String) -> void:
 	var dialog := AcceptDialog.new()
-	dialog.title = caption
-	dialog.dialog_text = message
+	dialog.title = tr(caption)
+	dialog.dialog_text = tr(message)
+	dialog.ok_button_text = tr("OK")
 	add_child(dialog)
 	dialog.popup_centered()
