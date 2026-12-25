@@ -12,6 +12,44 @@ func _initialize() -> void:
 		generator_bytes.append(coefficient)
 	failures += _check(generator_bytes.hex_encode() == "01744034ae367e10c2a221219db0c5e10c3b37fde4942fb3b9188afd148e37ac58", "RS(255,223) generator vector")
 
+	var source_block := PackedByteArray()
+	for index in range(223):
+		source_block.append((index * 37 + 11) & 0xff)
+	var original_codeword := Codec._rs_encode(source_block, Codec._rs_generator(32))
+	var clean_decode := Codec.rs_decode(original_codeword)
+	failures += _check(clean_decode.get("ok", false) and clean_decode.get("codeword", PackedByteArray()) == original_codeword, "RS clean codeword decode")
+
+	var error_damaged := original_codeword.duplicate()
+	for index in range(16):
+		var position := (index * 13 + 7) % 255
+		error_damaged[position] = error_damaged[position] ^ (index + 1)
+	var error_decode := Codec.rs_decode(error_damaged)
+	failures += _check(error_decode.get("ok", false) and error_decode.get("codeword", PackedByteArray()) == original_codeword, "RS correct 16 unknown errors")
+
+	var mixed_damaged := original_codeword.duplicate()
+	var erasure_positions: Array[int] = []
+	for index in range(16):
+		erasure_positions.append(index)
+		mixed_damaged[index] = mixed_damaged[index] ^ (0x31 + index)
+	for index in range(8):
+		var position := 16 + index
+		mixed_damaged[position] = mixed_damaged[position] ^ (0x71 + index)
+	var mixed_decode := Codec.rs_decode(mixed_damaged, erasure_positions)
+	failures += _check(mixed_decode.get("ok", false) and mixed_decode.get("codeword", PackedByteArray()) == original_codeword, "RS correct 8 errors plus 16 erasures")
+
+	var erased_damaged := original_codeword.duplicate()
+	var all_erasures: Array[int] = []
+	for index in range(32):
+		all_erasures.append(index)
+		erased_damaged[index] = erased_damaged[index] ^ (index + 1)
+	var erasure_decode := Codec.rs_decode(erased_damaged, all_erasures)
+	failures += _check(erasure_decode.get("ok", false) and erasure_decode.get("codeword", PackedByteArray()) == original_codeword, "RS correct 32 erasures")
+
+	var duplicate_erasures: Array[int] = [1, 1]
+	failures += _check(not Codec.rs_decode(original_codeword, duplicate_erasures).get("ok", false), "RS rejects duplicate erasure positions")
+	var out_of_range_erasures: Array[int] = [255]
+	failures += _check(not Codec.rs_decode(original_codeword, out_of_range_erasures).get("ok", false), "RS rejects out-of-range erasure positions")
+
 	var empty := Codec.encode(PackedByteArray(), 64, 1)
 	failures += _check(empty.get("ok", false), "G64/P1 empty encode")
 	if empty.get("ok", false):
