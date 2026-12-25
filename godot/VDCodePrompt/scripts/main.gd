@@ -29,6 +29,9 @@ func _ready() -> void:
 		web_file_adapter.file_selected.connect(_on_web_file_selected)
 		web_file_adapter.file_failed.connect(_on_web_file_failed)
 		web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
+		var browser_window := JavaScriptBridge.get_interface("window")
+		browser_window.__vdcodeWebDecodeStatus = "idle"
+		browser_window.__vdcodeWebDecodedBytes = 0
 	_build_ui()
 	_update_count()
 
@@ -282,7 +285,10 @@ func _on_web_file_cancelled(purpose: String) -> void:
 
 func _decode_web_image_bytes(raw: PackedByteArray) -> void:
 	var result := NativeBackend.decode_image_bytes(raw)
+	var browser_window := JavaScriptBridge.get_interface("window")
 	if result.get("status", "") != "verified":
+		browser_window.__vdcodeWebDecodeStatus = "failed"
+		browser_window.__vdcodeWebDecodedBytes = 0
 		has_decoded_payload = false
 		decoded_bytes = PackedByteArray()
 		save_button.disabled = true
@@ -290,6 +296,8 @@ func _decode_web_image_bytes(raw: PackedByteArray) -> void:
 		_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
 		return
 	decoded_bytes = result["payload"]
+	browser_window.__vdcodeWebDecodeStatus = "verified"
+	browser_window.__vdcodeWebDecodedBytes = decoded_bytes.size()
 	has_decoded_payload = true
 	save_button.disabled = false
 	if _is_valid_utf8(decoded_bytes):
