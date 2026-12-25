@@ -80,7 +80,8 @@ jobs:
           import hashlib, json, os, subprocess
           from pathlib import Path
 
-          root = Path(os.environ["RUNNER_TEMP"])
+          root = Path(os.environ["RUNNER_TEMP"]) / "native cli path"
+          root.mkdir(parents=True, exist_ok=True)
           source = root / "native-cli-input.bin"
           image = root / "native-cli-output.png"
           recovered = root / "native-cli-recovered.bin"
@@ -300,9 +301,11 @@ jobs:
       - name: Run native M001 CLI encode/decode byte-exact smoke
         shell: pwsh
         run: |
-          $source = Join-Path $env:RUNNER_TEMP "native-cli-input.bin"
-          $image = Join-Path $env:RUNNER_TEMP "native-cli-output.png"
-          $recovered = Join-Path $env:RUNNER_TEMP "native-cli-recovered.bin"
+          $cliRoot = Join-Path $env:RUNNER_TEMP "native cli path"
+          New-Item -ItemType Directory -Force -Path $cliRoot | Out-Null
+          $source = Join-Path $cliRoot "native-cli-input.bin"
+          $image = Join-Path $cliRoot "native-cli-output.png"
+          $recovered = Join-Path $cliRoot "native-cli-recovered.bin"
           $payload = [byte[]](0xEF, 0xBB, 0xBF) + [System.Text.Encoding]::UTF8.GetBytes("Native CLI / UTF-8 ✓" + [char]13 + [char]10 + "second line" + [char]10)
           [System.IO.File]::WriteAllBytes($source, $payload)
           & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input $source --output $image 2>&1 | Tee-Object -FilePath native-cli-encode.log
