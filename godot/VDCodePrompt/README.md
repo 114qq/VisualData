@@ -9,6 +9,20 @@ When run from the Godot editor, the project falls back to the repository's Pytho
 - Repository dependencies: install `requirements-decoder.txt`.
 - The bridge calls the existing `make_card` and `decode_image` functions; M001 is not reimplemented in GDScript.
 
+## Experimental native GDScript codec core
+
+A separate, not-yet-integrated encoder prototype is available at `scripts/m001_codec_native.gd`. It implements deterministic M001 revision-0 matrix encoding (GF(256), RS parity generation, header CRC, frame/hash, interleave, permutation and matrix layout) in GDScript.
+
+This prototype is **not** the production codec backend. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype currently does not implement RS correction/decoding, matrix decoding, image sampling, image rendering or host-specific file/camera adapters.
+
+Run its fixed golden-vector checks with Godot 4.6.3:
+
+```sh
+godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd
+```
+
+The expected headers, parity bytes and matrix digests are fixed reference values from the repository's A0 vectors. Do not switch the production UI to this prototype until the headless tests run, all grids/profiles and boundary cases are covered, and an independent cross-language review confirms exact Python/GDScript parity.
+
 ## Exported application mode
 
 An exported build does **not** search PATH for Python. It expects the standalone codec beside the application:
