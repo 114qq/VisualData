@@ -1,0 +1,29 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS Professional Create empty
+PASS Professional UTF-8 byte count
+PASS Professional 3313 bytes within limit
+PASS Professional 3314 bytes blocked
+PASS Professional untouched BOM+CRLF import
+PASS Professional four switches preserve text, raw snapshot and byte count
+PASS Professional generated through bundled codec
+PASS Professional Read empty
+PASS Professional decode exact bytes and enable save
+PASS Professional four switches preserve recovered data and status
+PASS Professional save exact recovered bytes
+PASS Professional existing file refused and preserved
+PASS Professional invalid image clears previous recovery
+PASS Simple Create empty
+PASS Simple UTF-8 byte count
+PASS Simple 3313 bytes within limit
+PASS Simple 3314 bytes blocked
+PASS Simple untouched BOM+CRLF import
+PASS Simple four switches preserve text, raw snapshot and byte count
+PASS Simple generated through bundled codec
+PASS Simple Read empty
+PASS Simple decode exact bytes and enable save
+PASS Simple four switches preserve recovered data and status
+PASS Simple save exact recovered bytes
+PASS Simple existing file refused and preserved
+PASS Simple invalid image clears previous recovery
+TOTAL_FAILURES=0

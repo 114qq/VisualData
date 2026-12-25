@@ -1,0 +1,91 @@
+extends SceneTree
+
+var app
+var fails := 0
+var fixture_dir: String
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok: bool, label: String) -> void:
+	print("PASS " if ok else "FAIL ", label)
+	if not ok:
+		fails += 1
+
+func choose(path: String) -> void:
+	var picker = app.get_child(app.get_child_count() - 1)
+	picker.hide()
+	picker.file_selected.emit(path)
+
+func message(title: String) -> bool:
+	var popup = app.get_child(app.get_child_count() - 1)
+	var matched: bool = popup is AcceptDialog and not popup is FileDialog and popup.title == title
+	if matched:
+		popup.hide()
+	return matched
+
+func run() -> void:
+	fixture_dir = OS.get_environment("VD_DUAL_FIXTURES")
+	var bom := PackedByteArray([239, 187, 191])
+	bom.append_array("Dual UI café\r\nsecond line\r\n".to_utf8_buffer())
+	var fixture := fixture_dir.path_join("bom-crlf.txt")
+	var file := FileAccess.open(fixture, FileAccess.WRITE)
+	file.store_buffer(bom)
+	file.close()
+	var invalid_path := fixture_dir.path_join("invalid.png")
+	file = FileAccess.open(invalid_path, FileAccess.WRITE)
+	file.store_string("synthetic invalid image")
+	file.close()
+	for variant in [0, 1]:
+		app = load("res://scenes/main_redesign.tscn").instantiate()
+		root.add_child(app)
+		if variant == 1:
+			app._toggle_visual_style()
+		var tag := "Professional " if variant == 0 else "Simple "
+		var card := fixture_dir.path_join("card-%d.png" % variant)
+		var recovered := fixture_dir.path_join("recovered-%d.bin" % variant)
+		await process_frame
+		check(app.prompt_edit.text.is_empty() and app.status_label.text.begins_with("0 UTF-8 bytes"), tag + "Create empty")
+		app.prompt_edit.text = "é"
+		app._update_count()
+		check(app.status_label.text.begins_with("2 UTF-8 bytes"), tag + "UTF-8 byte count")
+		app.prompt_edit.text = "x".repeat(3313)
+		app._update_count()
+		check(app.status_label.text.contains("within single-image source limit"), tag + "3313 bytes within limit")
+		app.prompt_edit.text += "x"
+		app._on_generate_pressed()
+		check(app.status_label.text.begins_with("3314 UTF-8 bytes") and message("Prompt too large"), tag + "3314 bytes blocked")
+		app._on_import_pressed()
+		choose(fixture)
+		check(app.has_import_snapshot and app._prompt_bytes() == bom, tag + "untouched BOM+CRLF import")
+		var imported_display: String = app.prompt_edit.text
+		for repeat_index in range(4):
+			app._toggle_visual_style()
+		check(app.visual_style == variant and app.prompt_edit.text == imported_display and app.has_import_snapshot and app._prompt_bytes() == bom and app.status_label.text.begins_with("%d UTF-8 bytes" % bom.size()), tag + "four switches preserve text, raw snapshot and byte count")
+		app._on_generate_pressed()
+		choose(card)
+		check(FileAccess.file_exists(card) and message("VDCode created"), tag + "generated through bundled codec")
+		app._set_page("decode")
+		check(app.decoded_preview.text.is_empty() and app.save_button.disabled, tag + "Read empty")
+		app._on_open_image_pressed()
+		choose(card)
+		check(app.has_decoded_payload and app.decoded_bytes == bom and not app.save_button.disabled, tag + "decode exact bytes and enable save")
+		var display: String = app.decoded_preview.text
+		var status: String = app.decode_status.text
+		for repeat_index in range(4):
+			app._toggle_visual_style()
+		check(app.visual_style == variant and app.decoded_preview.text == display and app.decode_status.text == status and app.decoded_bytes == bom and not app.save_button.disabled, tag + "four switches preserve recovered data and status")
+		app._on_save_exact_pressed()
+		choose(recovered)
+		check(FileAccess.get_file_as_bytes(recovered) == bom, tag + "save exact recovered bytes")
+		app._on_save_exact_pressed()
+		choose(invalid_path)
+		check(message("Save refused") and FileAccess.get_file_as_string(invalid_path) == "synthetic invalid image", tag + "existing file refused and preserved")
+		app._on_open_image_pressed()
+		choose(invalid_path)
+		check(message("Decode failed") and app.decoded_preview.text.is_empty() and app.save_button.disabled and not app.has_decoded_payload, tag + "invalid image clears previous recovery")
+		root.remove_child(app)
+		app.queue_free()
+		await process_frame
+	print("TOTAL_FAILURES=", fails)
+	quit(0 if fails == 0 else 1)

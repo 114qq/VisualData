@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Cannot open file 'res://scenes/main_redesign.tscn'.
+   at: load (scene/resources/resource_format_text.cpp:1430)
+ERROR: Failed loading resource: res://scenes/main_redesign.tscn.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading scene: res://scenes/main_redesign.tscn.
+   at: start (main/main.cpp:4668)
