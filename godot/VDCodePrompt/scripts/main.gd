@@ -19,7 +19,7 @@ var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
 var web_file_adapter: Node
-var web_save_smoke_callback: JavaScriptObject
+var web_save_smoke_callback: JavaScriptObject\nvar web_empty_save_smoke_callback: JavaScriptObject
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
@@ -35,7 +35,9 @@ func _ready() -> void:
 		browser_window.__vdcodeWebDecodedBytes = 0
 		if OS.has_feature("native-m001-smoke"):
 			web_save_smoke_callback = JavaScriptBridge.create_callback(_on_web_save_smoke_request)
+			web_empty_save_smoke_callback = JavaScriptBridge.create_callback(_on_web_empty_save_smoke_request)
 			browser_window.__vdcodeRequestSaveForSmoke = web_save_smoke_callback
+			browser_window.__vdcodeRequestEmptySaveForSmoke = web_empty_save_smoke_callback
 	_build_ui()
 	_update_count()
 
@@ -436,6 +438,11 @@ func _on_open_image_pressed() -> void:
 func _on_web_save_smoke_request(_args: Array) -> void:
 	# Test-preset-only DOM click bridge; it exercises the same save handler as the UI button.
 	_on_save_exact_pressed()
+
+func _on_web_empty_save_smoke_request(_args: Array) -> void:
+	# Test-preset-only zero-byte path through the production browser download adapter.
+	if web_file_adapter != null:
+		web_file_adapter.download_buffer(PackedByteArray(), "vdcode-empty.bin", "application/octet-stream")
 
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
