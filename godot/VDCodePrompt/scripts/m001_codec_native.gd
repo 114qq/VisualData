@@ -538,7 +538,8 @@ static func _make_header(grid: int, profile: int, payload_length: int) -> Packed
 static func _sha256(data: PackedByteArray) -> PackedByteArray:
 	var context := HashingContext.new()
 	context.start(HashingContext.HASH_SHA256)
-	context.update(data)
+	if data.size() > 0:
+		context.update(data)
 	return context.finish()
 
 static func _bits(data: PackedByteArray) -> Array[int]:
