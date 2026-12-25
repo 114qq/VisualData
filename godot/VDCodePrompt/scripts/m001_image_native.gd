@@ -3,7 +3,7 @@ extends RefCounted
 const Codec = preload("res://scripts/m001_codec_native.gd")
 const GRID_SIZES := [64, 96, 128, 192]
 const MAX_IMAGE_PIXELS := 16000000
-const MAX_FILE_BYTES := 16 * 1024 * 1024
+const MAX_FILE_BYTES := 16000000
 
 static func render_matrix(matrix_rows: Array[String], scale: int = 8) -> Image:
 	if matrix_rows.is_empty() or scale < 1 or scale > 64:
@@ -57,12 +57,9 @@ static func sample_matrix(image: Image, grid: int) -> Array:
 		var row: Array[int] = []
 		for column_index in range(module_count):
 			var x0 := int((float(column_index) + 0.25) * float(width) / float(module_count))
-			var x1 := int((float(column_index) + 0.75) * float(width) / float(module_count))
+			var x1 := maxi(int((float(column_index) + 0.75) * float(width) / float(module_count)), x0 + 1)
 			var y0 := int((float(row_index) + 0.25) * float(height) / float(module_count))
-			var y1 := int((float(row_index) + 0.75) * float(height) / float(module_count))
-			if x1 <= x0 or y1 <= y0:
-				row.append(-1)
-				continue
+			var y1 := maxi(int((float(row_index) + 0.75) * float(height) / float(module_count)), y0 + 1)
 			var median := _median_gray(image, x0, y0, x1, y1)
 			if median < 96:
 				row.append(0)
@@ -115,7 +112,7 @@ static func save_png(image: Image, path: String) -> int:
 	return image.save_png(path)
 
 static func _read_symbol_region(image: Image) -> Dictionary:
-	var found: Dictionary = {}
+	var found: Array[Dictionary] = []
 	var width := image.get_width()
 	var height := image.get_height()
 	for grid in GRID_SIZES:
@@ -129,12 +126,11 @@ static func _read_symbol_region(image: Image) -> Dictionary:
 			var decoded := Codec.decode_matrix(rotated)
 			if decoded.get("ok", false):
 				var payload: PackedByteArray = decoded["payload"]
-				found[payload.hex_encode()] = decoded
+				found.append(decoded)
 			rotated = _rotate_matrix_ccw(rotated)
 	if found.size() != 1:
 		return {"ok": false, "error": "no unique valid VDCode matrix"}
-	var keys := found.keys()
-	return found[keys[0]]
+	return found[0]
 
 static func _rotate_matrix_ccw(matrix: Array) -> Array:
 	var side := matrix.size()
