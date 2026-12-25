@@ -486,7 +486,6 @@ jobs:
                   arg=len(decoded_expected),
                   timeout=10000,
               )
-              page.wait_for_function("window.__vdcodeDownloadEventSeen === true", timeout=1000) if False else None
               page.wait_for_timeout(1000)
               assert downloads, "Save button called download_buffer but Chromium emitted no download event"
               download = downloads[-1]
