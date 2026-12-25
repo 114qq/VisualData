@@ -41,10 +41,20 @@ jobs:
           status=$?
           cat godot-native-test.log
           exit $status
-      - name: Upload native M001 test log
+      - name: Run native M001 image adapter tests
+        shell: bash
+        run: |
+          set +e
+          timeout 180s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd > godot-native-image-test.log 2>&1
+          status=$?
+          cat godot-native-image-test.log
+          exit $status
+      - name: Upload native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: native-m001-godot-4.6.3-log
-          path: godot-native-test.log
+          name: native-m001-godot-4.6.3-logs
+          path: |
+            godot-native-test.log
+            godot-native-image-test.log
           if-no-files-found: ignore
