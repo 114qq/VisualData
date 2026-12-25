@@ -125,7 +125,6 @@ static func _read_symbol_region(image: Image) -> Dictionary:
 		for rotation_index in range(4):
 			var decoded := Codec.decode_matrix(rotated)
 			if decoded.get("ok", false):
-				var payload: PackedByteArray = decoded["payload"]
 				found.append(decoded)
 			rotated = _rotate_matrix_ccw(rotated)
 	if found.size() != 1:
