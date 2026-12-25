@@ -15,9 +15,10 @@ A separate, experimental native M001 revision-0 implementation is available in:
 
 - `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.
 - `scripts/m001_image_native.gd` — grayscale matrix rendering/sampling, four-orientation search, portrait-card crop and PNG load/save.
-- `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, and `tests/test_m001_parity_native.gd` — deterministic native and cross-language regression suites.
+- `scripts/m001_native_backend.gd` — isolated native file API for byte-exact PNG creation and image-to-file recovery, with overwrite/path guards.
+- `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, `tests/test_m001_parity_native.gd`, and `tests/test_m001_native_backend.gd` — deterministic native, file API and cross-language regression suites.
 
-**Latest Godot 4.6.3 + Python reference CI passed:** [run #51737797896](https://github.com/114qq/VisualData/actions/runs/51737797896). The Linux job decoded 33 Python-generated PNG/JPEG fixtures in GDScript (all four grids, both profiles, empty/short/maximum-capacity payloads, plus scale/blur/JPEG/illumination/noise cases) and decoded eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The same workflow's Windows job also passed the native codec and image adapter regression suites on Godot 4.6.3. No Godot or script errors were reported.
+**Latest Godot 4.6.3 Linux + Windows CI passed:** [run #51742835754](https://github.com/114qq/VisualData/actions/runs/51742835754). Both platforms passed the new 17-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal and exact byte recovery). Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter and file API suites.
 
 Run the native suites with Godot 4.6.3:
 
@@ -25,9 +26,10 @@ Run the native suites with Godot 4.6.3:
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity_native.gd
+godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd
 ```
 
-This prototype is **not the production codec backend**. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web export builds. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
+This prototype is **not the production codec backend**. The isolated `m001_native_backend.gd` now provides tested file-facing `encode_file` / `decode_file` operations, but it is not wired into the app. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web export builds. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
 
 ## Exported application mode
 
