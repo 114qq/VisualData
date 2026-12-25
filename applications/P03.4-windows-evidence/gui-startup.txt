@@ -1,0 +1,2 @@
+input_idle=True; elapsed_ms=447; exited=False; window_handle_nonzero=True
+after_1500ms_exit=False; peak_working_set_bytes=47030272; working_set_bytes=47026176

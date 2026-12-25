@@ -1,0 +1,10 @@
+compile exit=0
+python test_decoder.py
+12 round trips and one rejection passed
+exit=0
+python test_m001_prompt.py
+prompt byte-preservation tests passed, including UTF-8 BOM
+exit=0
+python test_m001_capacity.py
+all four M001 profile-3 source boundaries round-trip and reject +1 byte
+exit=0
