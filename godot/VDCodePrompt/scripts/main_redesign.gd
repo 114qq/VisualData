@@ -268,6 +268,9 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String, professi
 		var note_text := _make_label("Plain mode is not encrypted. Anyone with the card may be able to read its contents.", 12, Color("#315866"), false)
 		note_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.add_child(note_text)
+	else:
+		var plain_note := _make_label("Plain mode is not encrypted. Do not put secrets in a plain card.", 11, Color("#8A5B27"), false)
+		container.add_child(plain_note)
 
 func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_decode_status: String, professional: bool) -> void:
 	var heading := _make_label("Read a VDCode card", 26 if professional else 23, COLOR_INK, true)
