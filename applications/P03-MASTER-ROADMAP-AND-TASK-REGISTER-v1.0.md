@@ -203,7 +203,7 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 
 - Added the product/architecture proposal `applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md`.
 - Added a standalone browser concept `prototypes/VDCode-MaxVerify-clickable-model-v0.1.html`. It includes a working local SHA-256 sidecar demo and a clearly unimplemented future VDCode carrier-verification screen. It does not call M001 or claim visual-carrier verification.
-- MaxVerify is a separate line alongside Prompt: opaque binary payload, maximum net payload priority, and integrity status only. No user-facing restore, preview, copy or export of the stored payload.
+- Owner clarified on 2026-12-25 that Prompt and MaxVerify must be two selectable modes inside one VDCode application, not separate products. Prompt mode retains preview/recovery; MaxVerify mode carries opaque bytes and returns integrity status only. A shared optional encryption checkbox is independent of the selected mode.
 - Important: verification still requires an internal read/decode pass; “no recovery” means no user-visible plaintext output, not “no decoding.”
 - Removing restore UI does not itself increase carrier capacity. A real gain requires a separately versioned profile and measured changes to framing/redundancy/FEC, with a quantified reliability trade-off. Existing M001 and Prompt defaults remain unchanged.
 - Optional password encryption is a later gate. AEAD can authenticate ciphertext/header but consumes capacity for KDF metadata, salt, nonce and tag; it does not authenticate sender identity.
@@ -231,3 +231,14 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - Three NOT RUN: app-level `Save refused` callback; full keyboard-only completion/reverse traversal/assistive technology; absolute minimum usable window size.
 - ChatGPT posted independent review in #31 and concrete redesign requirements in #30. Follow-up requested under #31: test the app-level Save refused callback with a disposable fixture and full keyboard-only forward/reverse traversal if feasible; keep unavailable checks explicitly NOT RUN. No source changes requested under #31.
 - #31 remains PARTIAL / open; do not claim full acceptance or start #30 until the owner accepts the remaining evidence and the existing integration gates are satisfied. No PR merge or main production-code change.
+
+
+## 12. Unified VDCode app decision — 2026-12-25
+
+- Owner decision: combine Prompt and MaxVerify into one desktop application with two selectable modes. Do not build or distribute two separate apps.
+- Mode selector: mutually exclusive Prompt / Share and MaxVerify / Integrity cards (can be styled like checkboxes, but only one active mode at a time). Shared application shell, file handling, carrier infrastructure, settings and packaging.
+- Optional password encryption is a separate checkbox/setting independent of the active mode. Explain password handling and capacity overhead.
+- Prompt mode keeps text input/import, carrier generation, decode preview and exact-byte save.
+- MaxVerify mode accepts opaque files, creates/verifies carriers, and returns status only. Hide content preview, restore, copy and recovered-byte export.
+- Current Godot Windows UI baseline is Prompt-only: Create and Decode tabs, built in godot/VDCodePrompt/scripts/main.gd; no MaxVerify selector exists yet. Screenshots are in commit 824c742bc0695fdde9739a2526a0ec090a58afe6.
+- The existing screen was sent to owner for review. No Godot source code has been changed for this decision; new implementation remains gated by #31 baseline follow-up and explicit owner authorization.
