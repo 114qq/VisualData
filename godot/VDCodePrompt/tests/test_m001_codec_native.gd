@@ -3,7 +3,8 @@ extends SceneTree
 const Codec = preload("res://scripts/m001_codec_native.gd")
 
 func _initialize() -> void:
-	if not Codec.can_instantiate():
+	var codec_resource: Script = load("res://scripts/m001_codec_native.gd") as Script
+	if codec_resource == null or not codec_resource.can_instantiate():
 		push_error("Native M001 codec script did not compile; skipping dependent tests.")
 		quit(1)
 		return
