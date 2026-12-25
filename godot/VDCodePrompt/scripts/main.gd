@@ -306,39 +306,44 @@ func _on_open_image_pressed() -> void:
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", "Images")
 	add_child(dialog)
-	dialog.file_selected.connect(func(path: String):
-		_clear_decoded_result()
-		var output_path := _new_temp_path("decoded.bin")
-		var args := PackedStringArray([
-			"decode", "--image", path, "--output", output_path
-		])
-		var result := _run_bridge(args)
-		if result.get("status", "") != "verified":
-			decode_status.text = "Decode failed. No current payload to save."
-			_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
-			return
-		var file := FileAccess.open(output_path, FileAccess.READ)
-		if file == null:
-			decode_status.text = "Decode failed. No current payload to save."
-			_show_message("Decode failed", "Could not read bridge output.")
-			return
-		decoded_bytes = file.get_buffer(file.get_length())
-		file.close()
-		DirAccess.remove_absolute(output_path)
-		has_decoded_payload = true
-		save_button.disabled = false
-		if _is_valid_utf8(decoded_bytes):
-			decoded_preview.text = decoded_bytes.get_string_from_utf8()
-			decode_status.text = "Verified · %d bytes · SHA-256 %s" % [
-				decoded_bytes.size(), str(result.get("output_sha256", ""))
-			]
-		else:
-			decoded_preview.text = "[Payload is not valid UTF-8. Use Save exact recovered bytes.]"
-			decode_status.text = "Verified binary payload · %d bytes · SHA-256 %s" % [
-				decoded_bytes.size(), str(result.get("output_sha256", ""))
-			]
-	)
+	dialog.file_selected.connect(_decode_image_path)
 	dialog.popup_centered_ratio()
+
+func _decode_image_path(path: String) -> void:
+	_clear_decoded_result()
+	var output_path := _new_temp_path("decoded.bin")
+	var args := PackedStringArray([
+		"decode", "--image", path, "--output", output_path
+	])
+	var result := _run_bridge(args)
+	if result.get("status", "") != "verified":
+		DirAccess.remove_absolute(output_path)
+		_show_decode_failure(_decode_failure_message(str(result.get("reason", ""))))
+		return
+	var file := FileAccess.open(output_path, FileAccess.READ)
+	if file == null:
+		DirAccess.remove_absolute(output_path)
+		_show_decode_failure("Could not read bridge output.")
+		return
+	decoded_bytes = file.get_buffer(file.get_length())
+	file.close()
+	DirAccess.remove_absolute(output_path)
+	has_decoded_payload = true
+	save_button.disabled = false
+	if _is_valid_utf8(decoded_bytes):
+		decoded_preview.text = decoded_bytes.get_string_from_utf8()
+		decode_status.text = "Verified · %d bytes · SHA-256 %s" % [
+			decoded_bytes.size(), str(result.get("output_sha256", ""))
+		]
+	else:
+		decoded_preview.text = "[Payload is not valid UTF-8. Use Save exact recovered bytes.]"
+		decode_status.text = "Verified binary payload · %d bytes · SHA-256 %s" % [
+			decoded_bytes.size(), str(result.get("output_sha256", ""))
+		]
+
+func _show_decode_failure(message: String) -> void:
+	decode_status.text = "Decode failed. No current payload to save."
+	_show_message("Decode failed", message)
 
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
