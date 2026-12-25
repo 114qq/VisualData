@@ -1,0 +1,366 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: create isolated backend test directory
+PASS: write empty payload fixture
+PASS: native file backend encodes empty payload
+PASS: native file backend recovers exact empty payload
+PASS: write BOM/CRLF/UTF-8 fixture
+PASS: native file backend preserves BOM/CRLF/UTF-8 source digest
+PASS: native file backend round-trips exact UTF-8 bytes
+PASS: native byte API encodes PNG entirely in memory
+PASS: native byte API recovers exact in-memory PNG payload
+PASS: native byte API preflights and decodes JPEG buffers
+PASS: native byte API rejects unknown image buffers
+PASS: native byte API rejects oversized PNG dimensions before raster decode
+PASS: native byte API rejects payloads above 3313 bytes
+PASS: native renderer rejects oversized output before raster allocation
+PASS: write 3313-byte fixture
+PASS: native file backend encodes 3313-byte maximum
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a3)
+Unicode parsing error: Byte 35 is not a correct continuation byte after ec
+Unicode parsing error: Byte 10 is not a correct continuation byte after c7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bf)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9a)
+Unicode parsing error: Byte 2c is not a correct continuation byte after e3
+Unicode parsing error: Byte 24 is not a correct continuation byte after db
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b6)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (91)
+Unicode parsing error: Byte 40 is not a correct continuation byte after da
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (89)
+Unicode parsing error: Byte 1b is not a correct continuation byte after d2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ad)
+Unicode parsing error: Byte 3f is not a correct continuation byte after f6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a5)
+Unicode parsing error: Byte 37 is not a correct continuation byte after ee
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error: Byte 12 is not a correct continuation byte after c9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a4)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9c)
+Unicode parsing error: Byte 2e is not a correct continuation byte after e5
+Unicode parsing error: Byte 9 is not a correct continuation byte after c0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (93)
+Unicode parsing error: Byte 25 is not a correct continuation byte after dc
+Unicode parsing error: Byte 1d is not a correct continuation byte after d4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (af)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (f8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8a)
+Unicode parsing error: Byte 39 is not a correct continuation byte after d3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (82)
+Unicode parsing error: Byte 14 is not a correct continuation byte after cb
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a6)
+Unicode parsing error: Byte 38 is not a correct continuation byte after ef
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9e)
+Unicode parsing error: Byte 30 is not a correct continuation byte after e7
+Unicode parsing error: Byte b is not a correct continuation byte after c2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9d)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (95)
+Unicode parsing error: Byte 27 is not a correct continuation byte after de
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b9)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b1)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fa)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8c)
+Unicode parsing error: Byte 1e is not a correct continuation byte after d5
+Unicode parsing error: Byte 16 is not a correct continuation byte after cd
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a8)
+Unicode parsing error: Byte 3a is not a correct continuation byte after f1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (83)
+Unicode parsing error: Byte 32 is not a correct continuation byte after cc
+Unicode parsing error: Byte d is not a correct continuation byte after c4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9f)
+Unicode parsing error: Byte 31 is not a correct continuation byte after e8
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (97)
+Unicode parsing error: Byte 29 is not a correct continuation byte after e0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (96)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fc)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8e)
+Unicode parsing error: Byte 20 is not a correct continuation byte after d7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b2)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (aa)
+Unicode parsing error: Byte 3c is not a correct continuation byte after f3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (85)
+Unicode parsing error: Byte 17 is not a correct continuation byte after ce
+Unicode parsing error: Byte f is not a correct continuation byte after c6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a1)
+Unicode parsing error: Byte 33 is not a correct continuation byte after ea
+Unicode parsing error: Byte 2b is not a correct continuation byte after c5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (98)
+Unicode parsing error: Byte 2a is not a correct continuation byte after e1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (90)
+Unicode parsing error: Byte 22 is not a correct continuation byte after d9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b4)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8f)
+Unicode parsing error: Byte 3e is not a correct continuation byte after f5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (87)
+Unicode parsing error: Byte 19 is not a correct continuation byte after d0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ab)
+Unicode parsing error: Byte 5a is not a correct continuation byte after f4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a3)
+Unicode parsing error: Byte 35 is not a correct continuation byte after ec
+Unicode parsing error: Byte 10 is not a correct continuation byte after c7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bf)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9a)
+Unicode parsing error: Byte 2c is not a correct continuation byte after e3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (be)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b6)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (91)
+Unicode parsing error: Byte 23 is not a correct continuation byte after da
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (89)
+Unicode parsing error: Byte 1b is not a correct continuation byte after d2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ad)
+Unicode parsing error: Byte 3f is not a correct continuation byte after f6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (88)
+Unicode parsing error: Byte 37 is not a correct continuation byte after ee
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error: Byte 12 is not a correct continuation byte after c9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a4)
+Unicode parsing error: Byte 53 is not a correct continuation byte after ed
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9c)
+Unicode parsing error: Byte 2e is not a correct continuation byte after e5
+Unicode parsing error: Byte 9 is not a correct continuation byte after c0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (93)
+Unicode parsing error: Byte 25 is not a correct continuation byte after dc
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b7)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (af)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (f8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8a)
+Unicode parsing error: Byte 1c is not a correct continuation byte after d3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (82)
+Unicode parsing error: Byte 14 is not a correct continuation byte after cb
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a6)
+Unicode parsing error: Byte 38 is not a correct continuation byte after ef
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (81)
+Unicode parsing error: Byte 30 is not a correct continuation byte after e7
+Unicode parsing error: Byte b is not a correct continuation byte after c2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9d)
+Unicode parsing error: Byte 4c is not a correct continuation byte after e6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (95)
+Unicode parsing error: Byte 27 is not a correct continuation byte after de
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b9)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b1)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fa)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8c)
+Unicode parsing error: Byte 1e is not a correct continuation byte after d5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b0)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a8)
+Unicode parsing error: Byte 3a is not a correct continuation byte after f1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (83)
+Unicode parsing error: Byte 15 is not a correct continuation byte after cc
+Unicode parsing error: Byte d is not a correct continuation byte after c4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9f)
+Unicode parsing error: Byte 31 is not a correct continuation byte after e8
+Unicode parsing error: Byte 29 is not a correct continuation byte after e0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (96)
+Unicode parsing error: Byte 45 is not a correct continuation byte after df
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8e)
+Unicode parsing error: Byte 20 is not a correct continuation byte after d7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b2)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (aa)
+Unicode parsing error: Byte 3c is not a correct continuation byte after f3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (85)
+Unicode parsing error: Byte 17 is not a correct continuation byte after ce
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a9)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a1)
+Unicode parsing error: Byte 33 is not a correct continuation byte after ea
+Unicode parsing error: Byte e is not a correct continuation byte after c5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (98)
+Unicode parsing error: Byte 2a is not a correct continuation byte after e1
+Unicode parsing error: Byte 22 is not a correct continuation byte after d9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b4)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8f)
+Unicode parsing error: Byte 3e is not a correct continuation byte after d8
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (87)
+Unicode parsing error: Byte 19 is not a correct continuation byte after d0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ab)
+Unicode parsing error: Byte 3d is not a correct continuation byte after f4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a3)
+Unicode parsing error: Byte 35 is not a correct continuation byte after ec
+Unicode parsing error: Byte 10 is not a correct continuation byte after c7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a2)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9a)
+Unicode parsing error: Byte 2c is not a correct continuation byte after e3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (be)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b6)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (91)
+Unicode parsing error: Byte 23 is not a correct continuation byte after da
+Unicode parsing error: Byte 1b is not a correct continuation byte after d2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ad)
+Unicode parsing error: Byte 3f is not a correct continuation byte after f6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (88)
+Unicode parsing error: Byte 37 is not a correct continuation byte after d1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error: Byte 12 is not a correct continuation byte after c9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a4)
+Unicode parsing error: Byte 36 is not a correct continuation byte after ed
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9c)
+Unicode parsing error: Byte 2e is not a correct continuation byte after e5
+Unicode parsing error: Byte 9 is not a correct continuation byte after c0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9b)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (93)
+Unicode parsing error: Byte 25 is not a correct continuation byte after dc
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b7)
+PASS: native file backend recovers 3313 exact bytes
+PASS: write 3314-byte fixture
+ERROR: FAIL: native backend rejects 3314 bytes without output
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _check (<worktree>/audit-retest/backend-harness.gd:186)
+       [1] _run (<worktree>/audit-retest/backend-harness.gd:79)
+PASS: native backend refuses to overwrite existing PNG
+PASS: native backend refuses to overwrite recovered bytes
+PASS: native backend refuses identical input/output paths
+PASS: native backend refuses an existing directory as output
+PASS: write atomic race fixture A
+PASS: write atomic race fixture B
+PASS: start concurrent no-overwrite writers
+PASS: concurrent atomic writers commit exactly one output without overwrite
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a3)
+Unicode parsing error: Byte 35 is not a correct continuation byte after ec
+Unicode parsing error: Byte 10 is not a correct continuation byte after c7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bf)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9a)
+Unicode parsing error: Byte 2c is not a correct continuation byte after e3
+Unicode parsing error: Byte 24 is not a correct continuation byte after db
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b6)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (91)
+Unicode parsing error: Byte 40 is not a correct continuation byte after da
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (89)
+Unicode parsing error: Byte 1b is not a correct continuation byte after d2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ad)
+Unicode parsing error: Byte 3f is not a correct continuation byte after f6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a5)
+Unicode parsing error: Byte 37 is not a correct continuation byte after ee
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error: Byte 12 is not a correct continuation byte after c9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a4)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9c)
+Unicode parsing error: Byte 2e is not a correct continuation byte after e5
+Unicode parsing error: Byte 9 is not a correct continuation byte after c0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (93)
+Unicode parsing error: Byte 25 is not a correct continuation byte after dc
+Unicode parsing error: Byte 1d is not a correct continuation byte after d4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (af)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (f8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8a)
+Unicode parsing error: Byte 39 is not a correct continuation byte after d3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (82)
+Unicode parsing error: Byte 14 is not a correct continuation byte after cb
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a6)
+Unicode parsing error: Byte 38 is not a correct continuation byte after ef
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9e)
+Unicode parsing error: Byte 30 is not a correct continuation byte after e7
+Unicode parsing error: Byte b is not a correct continuation byte after c2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9d)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (95)
+Unicode parsing error: Byte 27 is not a correct continuation byte after de
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b9)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b1)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fa)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8c)
+Unicode parsing error: Byte 1e is not a correct continuation byte after d5
+Unicode parsing error: Byte 16 is not a correct continuation byte after cd
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a8)
+Unicode parsing error: Byte 3a is not a correct continuation byte after f1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (83)
+Unicode parsing error: Byte 32 is not a correct continuation byte after cc
+Unicode parsing error: Byte d is not a correct continuation byte after c4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9f)
+Unicode parsing error: Byte 31 is not a correct continuation byte after e8
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (97)
+Unicode parsing error: Byte 29 is not a correct continuation byte after e0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (96)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fc)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8e)
+Unicode parsing error: Byte 20 is not a correct continuation byte after d7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b2)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fb)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (aa)
+Unicode parsing error: Byte 3c is not a correct continuation byte after f3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (85)
+Unicode parsing error: Byte 17 is not a correct continuation byte after ce
+Unicode parsing error: Byte f is not a correct continuation byte after c6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a1)
+Unicode parsing error: Byte 33 is not a correct continuation byte after ea
+Unicode parsing error: Byte 2b is not a correct continuation byte after c5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (98)
+Unicode parsing error: Byte 2a is not a correct continuation byte after e1
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (90)
+Unicode parsing error: Byte 22 is not a correct continuation byte after d9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b4)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (fd)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8f)
+Unicode parsing error: Byte 3e is not a correct continuation byte after f5
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (87)
+Unicode parsing error: Byte 19 is not a correct continuation byte after d0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ab)
+Unicode parsing error: Byte 5a is not a correct continuation byte after f4
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a3)
+Unicode parsing error: Byte 35 is not a correct continuation byte after ec
+Unicode parsing error: Byte 10 is not a correct continuation byte after c7
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (bf)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9a)
+Unicode parsing error: Byte 2c is not a correct continuation byte after e3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (be)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b6)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ff)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (91)
+Unicode parsing error: Byte 23 is not a correct continuation byte after da
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (89)
+Unicode parsing error: Byte 1b is not a correct continuation byte after d2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (ad)
+Unicode parsing error: Byte 3f is not a correct continuation byte after f6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (88)
+Unicode parsing error: Byte 37 is not a correct continuation byte after ee
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (80)
+Unicode parsing error: Byte 12 is not a correct continuation byte after c9
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a4)
+Unicode parsing error: Byte 53 is not a correct continuation byte after ed
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9c)
+Unicode parsing error: Byte 2e is not a correct continuation byte after e5
+Unicode parsing error: Byte 9 is not a correct continuation byte after c0
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (93)
+Unicode parsing error: Byte 25 is not a correct continuation byte after dc
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b7)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (af)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (f8)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (8a)
+Unicode parsing error: Byte 1c is not a correct continuation byte after d3
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (82)
+Unicode parsing error: Byte 14 is not a correct continuation byte after cb
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (a6)
+Unicode parsing error: Byte 38 is not a correct continuation byte after ef
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (81)
+Unicode parsing error: Byte 30 is not a correct continuation byte after e7
+Unicode parsing error: Byte b is not a correct continuation byte after c2
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (9d)
+Unicode parsing error: Byte 4c is not a correct continuation byte after e6
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (95)
+Unicode parsing error: Byte 27 is not a correct continuation byte after de
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b9)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Invalid UTF-8 leading byte (b1)
+PASS: concurrent winner output remains byte-exact and decodable
+PASS: native backend rejects case-only Windows path aliases
+PASS: write valid non-VDCode PNG fixture
+PASS: native backend rejects non-VDCode PNG without stale output
+ERROR: M001 native file backend: 1 failure(s)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (<worktree>/audit-retest/backend-harness.gd:179)
+       [1] _run (<worktree>/audit-retest/backend-harness.gd:131)
