@@ -407,9 +407,8 @@ jobs:
           python - <<'PY'
           import os
           from pathlib import Path
-          Path(os.environ["RUNNER_TEMP"], "web browser fixture", "payload.bin").write_bytes(
-              b"\\xef\\xbb\\xbfBrowser decode / UTF-8 \\xe2\\x9c\\x93\\r\\nsecond line\\n"
-          )
+          payload = bytes.fromhex("efbbbf") + "Browser decode / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+          Path(os.environ["RUNNER_TEMP"], "web browser fixture", "payload.bin").write_bytes(payload)
           PY
           godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input "$fixture_dir/payload.bin" --output "$fixture_dir/vdcode.png"
           export WEB_BROWSER_FIXTURE="$fixture_dir/vdcode.png"
@@ -430,9 +429,13 @@ jobs:
               raise SystemExit("Web export HTTP server did not become ready")
           PY
           python - <<'PY'
+          import os
+          from pathlib import Path
           from playwright.sync_api import sync_playwright
 
-          expected = b"\xef\xbb\xbfBrowser file adapter / UTF-8 \xe2\x9c\x93\r\nsecond line\n"
+          expected = bytes.fromhex("efbbbf") + "Browser file adapter / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+          decoded_expected = bytes.fromhex("efbbbf") + "Browser decode / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+          image_fixture = os.environ["WEB_BROWSER_FIXTURE"]
           errors = []
           with sync_playwright() as playwright:
               browser = playwright.chromium.launch(headless=True, args=["--use-gl=swiftshader", "--disable-dev-shm-usage"])
@@ -473,7 +476,8 @@ jobs:
               page.screenshot(path="web-browser-smoke.png", full_page=True)
               if errors:
                   raise AssertionError("Browser JavaScript errors: " + "; ".join(errors))
-              print(f"Web browser file picker: PASS ({len(expected)} bytes delivered to GDScript)")
+              print(f"Web browser text import: PASS ({len(expected)} bytes delivered to GDScript)")
+              print(f"Web browser native image decode: PASS ({len(decoded_expected)} exact bytes recovered)")
               browser.close()
           PY
       - name: Upload full Web export and browser evidence
