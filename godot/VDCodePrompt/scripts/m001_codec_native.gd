@@ -3,7 +3,7 @@ class_name VDCodeM001Native
 
 # Pure GDScript M001 revision-0 encoder prototype.
 # The implementation deliberately follows research/A0/verify.py byte-for-byte.
-# RS correction is available as a byte-level primitive; matrix/image decoding is not yet implemented.
+# Deterministic matrix encoding, known-grid matrix decoding and RS correction are native GDScript.
 
 const GRID_SIZES := [64, 96, 128, 192]
 const RS_DATA_BYTES := 223
@@ -189,6 +189,148 @@ static func _rs_encode(data: PackedByteArray, generator: PackedInt32Array) -> Pa
 	for index in range(RS_PARITY_BYTES):
 		codeword.append(work[data.size() + index])
 	return codeword
+
+static func decode_matrix(matrix: Array) -> Dictionary:
+	var grid := matrix.size() - 8
+	if not GRID_SIZES.has(grid) or matrix.size() != grid + 8:
+		return {"ok": false, "error": "matrix dimensions"}
+	for row_index in range(matrix.size()):
+		if not (matrix[row_index] is Array) or matrix[row_index].size() != grid + 8:
+			return {"ok": false, "error": "matrix dimensions"}
+		for value in matrix[row_index]:
+			if int(value) != -1 and int(value) != 0 and int(value) != 1:
+				return {"ok": false, "error": "matrix alphabet"}
+
+	var layout := _make_layout(grid)
+	var base: Array = layout["base"]
+	var header_slots: Array = layout["header_slots"]
+	var data_cells: Array = layout["data_cells"]
+	var variable_cells: Dictionary = {}
+	for position in header_slots:
+		variable_cells[Vector2i(position.x + 4, position.y + 4)] = true
+	for position in data_cells:
+		variable_cells[Vector2i(position.x + 4, position.y + 4)] = true
+
+	for row_index in range(grid + 8):
+		for column_index in range(grid + 8):
+			var position := Vector2i(column_index, row_index)
+			if variable_cells.has(position):
+				continue
+			var expected := 1
+			if row_index >= 4 and row_index < grid + 4 and column_index >= 4 and column_index < grid + 4:
+				expected = int(base[row_index - 4][column_index - 4])
+			if int(matrix[row_index][column_index]) != expected:
+				return {"ok": false, "error": "fixed pattern"}
+
+	if header_slots.size() < 336:
+		return {"ok": false, "error": "header slots"}
+	var raw_header: Array[int] = []
+	for index in range(336):
+		var position: Vector2i = header_slots[index]
+		raw_header.append(int(matrix[position.y + 4][position.x + 4]))
+	var header_bits: Array[int] = []
+	for index in range(112):
+		var first_vote := raw_header[index]
+		var second_vote := raw_header[index + 112]
+		var third_vote := raw_header[index + 224]
+		var zero_votes := int(first_vote == 0) + int(second_vote == 0) + int(third_vote == 0)
+		var one_votes := int(first_vote == 1) + int(second_vote == 1) + int(third_vote == 1)
+		if zero_votes >= 2:
+			header_bits.append(0)
+		elif one_votes >= 2:
+			header_bits.append(1)
+		else:
+			return {"ok": false, "error": "header vote"}
+	var header := _unbits(header_bits)
+	if header.size() != 14:
+		return {"ok": false, "error": "header length"}
+	var magic := (int(header[0]) << 8) | int(header[1])
+	var revision := int(header[2])
+	var method := int(header[3])
+	var declared_grid := (int(header[4]) << 8) | int(header[5])
+	var bits_per_module := int(header[6])
+	var profile := int(header[7])
+	var payload_length := (int(header[8]) << 24) | (int(header[9]) << 16) | (int(header[10]) << 8) | int(header[11])
+	var declared_crc := (int(header[12]) << 8) | int(header[13])
+	if magic != 0x5644 or revision != 0 or method != 1 or declared_grid != grid or bits_per_module != 1:
+		return {"ok": false, "error": "header fields"}
+	if _crc16(header.slice(0, 12)) != declared_crc:
+		return {"ok": false, "error": "header crc"}
+
+	var params := _params(grid, profile)
+	if not params.get("ok", false):
+		return {"ok": false, "error": "unsupported profile"}
+	var blocks := int(params["blocks"])
+	var stream_size := int(params["stream_size"])
+	var multiplier := int(params["multiplier"])
+	if payload_length > RS_DATA_BYTES * blocks - HASH_BYTES:
+		return {"ok": false, "error": "payload length"}
+
+	var placed_bits: Array[int] = []
+	var placed_erasures: Array[bool] = []
+	for byte_index in range(stream_size):
+		var erased := false
+		for bit_index in range(8):
+			var cell_position: Vector2i = data_cells[byte_index * 8 + bit_index]
+			var value := int(matrix[cell_position.y + 4][cell_position.x + 4])
+			if value == -1:
+				erased = true
+				value = 0
+			placed_bits.append(value)
+		placed_erasures.append(erased)
+	var placed := _unbits(placed_bits)
+	var stream := PackedByteArray()
+	stream.resize(stream_size)
+	var stream_erasures: Array[bool] = []
+	stream_erasures.resize(stream_size)
+	stream_erasures.fill(false)
+	for index in range(stream_size):
+		var placed_index := (multiplier * index) % stream_size
+		stream[index] = placed[placed_index]
+		stream_erasures[index] = placed_erasures[placed_index]
+
+	var frame := PackedByteArray()
+	for block_index in range(blocks):
+		var block := PackedByteArray()
+		var block_erasures: Array[int] = []
+		for byte_index in range(RS_CODEWORD_BYTES):
+			var stream_index := byte_index * blocks + block_index
+			block.append(stream[stream_index])
+			if stream_erasures[stream_index]:
+				block_erasures.append(byte_index)
+		var decoded_block := rs_decode(block, block_erasures, RS_PARITY_BYTES)
+		if not decoded_block.get("ok", false):
+			return {"ok": false, "error": "RS block %d: %s" % [block_index, str(decoded_block.get("error", "decode failed"))]}
+		var recovered_codeword: PackedByteArray = decoded_block["codeword"]
+		frame.append_array(recovered_codeword.slice(0, RS_DATA_BYTES))
+
+	if frame.size() != blocks * RS_DATA_BYTES:
+		return {"ok": false, "error": "frame length"}
+	var payload := frame.slice(0, payload_length)
+	var digest := frame.slice(payload_length, payload_length + HASH_BYTES)
+	if digest != _sha256(payload):
+		return {"ok": false, "error": "payload digest"}
+	for index in range(payload_length + HASH_BYTES, frame.size()):
+		if frame[index] != 0:
+			return {"ok": false, "error": "nonzero padding"}
+	return {
+		"ok": true,
+		"payload": payload,
+		"grid": grid,
+		"profile": profile,
+		"corrected_frame": frame
+	}
+
+static func _unbits(bits: Array[int]) -> PackedByteArray:
+	var result := PackedByteArray()
+	if bits.size() % 8 != 0:
+		return result
+	for offset in range(0, bits.size(), 8):
+		var value := 0
+		for bit_index in range(8):
+			value = (value << 1) | bits[offset + bit_index]
+		result.append(value)
+	return result
 
 static func rs_decode(codeword: PackedByteArray, erasures: Array = [], parity_bytes: int = RS_PARITY_BYTES) -> Dictionary:
 	if codeword.size() != RS_CODEWORD_BYTES:
