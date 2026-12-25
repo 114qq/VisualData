@@ -17,6 +17,9 @@ func _ready() -> void:
 	_window = JavaScriptBridge.get_interface("window")
 	_callback_ref = JavaScriptBridge.create_callback(_on_browser_file_result)
 	_window.__vdcodeFileCallback = _callback_ref
+	_window.__vdcodeFileAdapterStatus = "ready"
+	_window.__vdcodeFileAdapterBytes = 0
+	_window.__vdcodeFileAdapterPurpose = ""
 	JavaScriptBridge.eval("""
 window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
 	const input = document.createElement("input");
@@ -93,8 +96,14 @@ func _on_browser_file_result(args: Array) -> void:
 	_pending_purpose = ""
 	match state:
 		"cancelled":
+			_window.__vdcodeFileAdapterStatus = "cancelled"
+			_window.__vdcodeFileAdapterPurpose = purpose
+			_window.__vdcodeFileAdapterBytes = 0
 			file_cancelled.emit(purpose)
 		"failed":
+			_window.__vdcodeFileAdapterStatus = "failed"
+			_window.__vdcodeFileAdapterPurpose = purpose
+			_window.__vdcodeFileAdapterBytes = 0
 			file_failed.emit(purpose, reason if not reason.is_empty() else "Selected file could not be read.")
 		"selected":
 			if args[4] == null or not JavaScriptBridge.is_js_buffer(args[4]):
@@ -102,10 +111,19 @@ func _on_browser_file_result(args: Array) -> void:
 				return
 			var bytes := JavaScriptBridge.js_buffer_to_packed_byte_array(args[4])
 			if (bytes.size() > _pending_max_bytes or (bytes.is_empty() and purpose != "import_text")):
+				_window.__vdcodeFileAdapterStatus = "failed"
+				_window.__vdcodeFileAdapterPurpose = purpose
+				_window.__vdcodeFileAdapterBytes = 0
 				file_failed.emit(purpose, "Selected file is empty or exceeds the size limit.")
 				return
+			_window.__vdcodeFileAdapterStatus = "selected"
+			_window.__vdcodeFileAdapterPurpose = purpose
+			_window.__vdcodeFileAdapterBytes = bytes.size()
 			file_selected.emit(purpose, file_name, bytes)
 		_:
+			_window.__vdcodeFileAdapterStatus = "failed"
+			_window.__vdcodeFileAdapterPurpose = purpose
+			_window.__vdcodeFileAdapterBytes = 0
 			file_failed.emit(purpose, "Browser file selection failed.")
 
 func _exit_tree() -> void:
