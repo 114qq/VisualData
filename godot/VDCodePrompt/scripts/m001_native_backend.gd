@@ -127,9 +127,15 @@ static func _read_limited_file(path: String, max_bytes: int, allow_empty: bool) 
 	if file == null:
 		return {"ok": false, "error": "input file could not be opened"}
 	var file_size := file.get_length()
-	if file_size < 0 or file_size > max_bytes or (file_size == 0 and not allow_empty):
+	if file_size < 0:
 		file.close()
-		return {"ok": false, "error": "input file size limit"}
+		return {"ok": false, "error": "input file size is invalid"}
+	if file_size > max_bytes:
+		file.close()
+		return {"ok": false, "error": "input file exceeds %d bytes" % max_bytes}
+	if file_size == 0 and not allow_empty:
+		file.close()
+		return {"ok": false, "error": "input file is empty"}
 	var bytes := file.get_buffer(file_size)
 	var read_error := file.get_error()
 	file.close()
@@ -217,9 +223,24 @@ try {
 		]), windows_output, true)
 		return OK if windows_exit == 0 else ERR_CANT_CREATE
 	if OS.get_name() == "Linux" or OS.get_name() == "macOS" or OS.get_name() == "FreeBSD":
+		# Execute a temporary script file rather than passing shell source through
+		# OS.execute()'s captured-output wrapper. That wrapper adds a shell layer;
+		# inline $dir/$tmp expressions were expanded by the outer shell on Linux.
 		var script := "set -eu\nsource_path=" + _shell_quote(source_path) + "\ndestination_path=" + _shell_quote(destination_path) + "\ndir=$(dirname \"$destination_path\")\ntmp=$(mktemp \"$dir/.vdcode.XXXXXX\")\ntrap 'rm -f \"$tmp\"' EXIT HUP INT TERM\ncat \"$source_path\" > \"$tmp\"\nlink \"$tmp\" \"$destination_path\"\n"
+		var helper := FileAccess.create_temp(FileAccess.WRITE, "vdcode-commit", ".sh", true)
+		if helper == null:
+			return ERR_CANT_CREATE
+		var helper_path := helper.get_path_absolute()
+		helper.store_string(script)
+		helper.flush()
+		var helper_error := helper.get_error()
+		helper.close()
+		if helper_error != OK:
+			DirAccess.remove_absolute(helper_path)
+			return ERR_CANT_CREATE
 		var posix_output: Array = []
-		var posix_exit := OS.execute("/bin/sh", PackedStringArray(["-c", script]), posix_output, true)
+		var posix_exit := OS.execute("/bin/sh", PackedStringArray([helper_path]), posix_output, true)
+		DirAccess.remove_absolute(helper_path)
 		return OK if posix_exit == 0 else ERR_CANT_CREATE
 	return ERR_UNAVAILABLE
 
