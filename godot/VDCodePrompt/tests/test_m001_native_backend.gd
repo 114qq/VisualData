@@ -107,7 +107,7 @@ func _cleanup() -> void:
 
 func _finish() -> void:
 	if failures == 0:
-		print("M001 native file backend: PASS (15 assertions)")
+		print("M001 native file backend: PASS (17 assertions)")
 		quit(0)
 	else:
 		push_error("M001 native file backend: %d failure(s)" % failures)
