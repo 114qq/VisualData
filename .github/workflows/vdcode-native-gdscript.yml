@@ -89,7 +89,7 @@ jobs:
 
           def invoke(operation, option, input_path, output_path):
               command = [
-                  "godot", "--headless", "--quiet", "--path", "godot/VDCodePrompt",
+                  "godot", "--headless", "--path", "godot/VDCodePrompt",
                   "--script", "res://scripts/m001_native_cli.gd", "--",
                   operation, option, str(input_path), "--output", str(output_path),
               ]
@@ -305,14 +305,14 @@ jobs:
           $recovered = Join-Path $env:RUNNER_TEMP "native-cli-recovered.bin"
           $payload = [byte[]](0xEF, 0xBB, 0xBF) + [System.Text.Encoding]::UTF8.GetBytes("Native CLI / UTF-8 ✓" + [char]13 + [char]10 + "second line" + [char]10)
           [System.IO.File]::WriteAllBytes($source, $payload)
-          & $env:VDCODE_GODOT_CONSOLE --headless --quiet --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input $source --output $image 2>&1 | Tee-Object -FilePath native-cli-encode.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input $source --output $image 2>&1 | Tee-Object -FilePath native-cli-encode.log
           $code = $LASTEXITCODE
           if ($code -ne 0) { throw "Native CLI encode exited $code" }
           $encodeLine = Get-Content native-cli-encode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
           if (-not $encodeLine) { throw "Native CLI encode returned no JSON" }
           $encode = $encodeLine | ConvertFrom-Json
           if ($encode.status -ne "verified") { throw "Native CLI encode did not verify: $encodeLine" }
-          & $env:VDCODE_GODOT_CONSOLE --headless --quiet --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image $image --output $recovered 2>&1 | Tee-Object -FilePath native-cli-decode.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image $image --output $recovered 2>&1 | Tee-Object -FilePath native-cli-decode.log
           $code = $LASTEXITCODE
           if ($code -ne 0) { throw "Native CLI decode exited $code" }
           $decodeLine = Get-Content native-cli-decode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
