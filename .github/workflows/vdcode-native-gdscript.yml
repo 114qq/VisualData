@@ -173,6 +173,7 @@ jobs:
         with:
           name: native-m001-godot-4.6.3-logs
           path: |
+            godot-import.log
             godot-native-test.log
             godot-native-image-test.log
             godot-native-parity-test.log
@@ -191,30 +192,47 @@ jobs:
         with:
           version: 4.6.3
           use-dotnet: false
+      - name: Install Godot console binary
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-console.zip"
+          $directory = Join-Path $env:RUNNER_TEMP "godot-console"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_win64.exe.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+          $godot = Join-Path $directory "Godot_v4.6.3-stable_win64_console.exe"
+          if (-not (Test-Path $godot)) { throw "Godot 4.6.3 console binary was not found" }
+          "VDCODE_GODOT_CONSOLE=$godot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Verify Godot version
         shell: pwsh
         run: |
-          godot --version
+          & $env:VDCODE_GODOT_CONSOLE --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Import project and parse scripts
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --editor --import --quit
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --editor --import --quit *> godot-import.log
+          $code = $LASTEXITCODE
+          Get-Content godot-import.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-import.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot import reported an error" }
       - name: Run native M001 golden vectors and correction tests
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd *> godot-native-test.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd 2>&1 | Tee-Object -FilePath godot-native-test.log
           $code = $LASTEXITCODE
-          Get-Content godot-native-test.log
           if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-test.log
+          if (-not $log.Contains("M001 native GDScript encoder vectors: PASS")) { throw "Native codec test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native codec log contains an error" }
       - name: Run native M001 image adapter tests
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd *> godot-native-image-test.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd 2>&1 | Tee-Object -FilePath godot-native-image-test.log
           $code = $LASTEXITCODE
-          Get-Content godot-native-image-test.log
           if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-image-test.log
+          if (-not $log.Contains("M001 native GDScript image adapter: PASS")) { throw "Native image test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native image log contains an error" }
       - name: Upload Windows native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
