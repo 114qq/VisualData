@@ -99,8 +99,39 @@ jobs:
                           "case": label,
                           "length": len(payload),
                       })
+          # Add controlled image-quality fixtures for the GDScript sampler.
+          grid, profile = 96, 3
+          payload = "VDCode image robustness / UTF-8 ✓".encode("utf-8")
+          rows = V.encode(grid, profile, payload)["matrix"]
+          matrix = np.asarray([list(map(int, row)) for row in rows], dtype=np.int8)
+          base = E.render(matrix, 8)
+          variants = []
+          for scale in (2, 3, 4):
+              variants.append((f"scale-{scale}", cv2.resize(base, ((grid + 8) * scale,) * 2, interpolation=cv2.INTER_AREA), "png"))
+          for sigma in (1, 2):
+              variants.append((f"gaussian-blur-{sigma}", cv2.GaussianBlur(base, (0, 0), sigma), "png"))
+          for quality in (70, 30):
+              encoded = cv2.imencode(".jpg", base, [cv2.IMWRITE_JPEG_QUALITY, quality])[1]
+              variants.append((f"jpeg-{quality}", cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE), "jpg"))
+          horizontal = np.linspace(0.72, 1.0, base.shape[1], dtype=np.float32)[None, :]
+          variants.append(("illumination-gradient", np.clip(base.astype(np.float32) * horizontal, 0, 255).astype(np.uint8), "png"))
+          rng = np.random.default_rng(20261225)
+          noise = rng.normal(0.0, 18.0, base.shape)
+          variants.append(("gaussian-noise-18", np.clip(base.astype(np.float32) + noise, 0, 255).astype(np.uint8), "png"))
+          for label, image, extension in variants:
+              assert E.read(image) == payload, f"Python reference failed robustness fixture {label}"
+              path = root / f"python-robust-{label}.{extension}"
+              assert cv2.imwrite(str(path), image), f"failed to write {path}"
+              cases.append({
+                  "path": str(path),
+                  "payload_hex": payload.hex(),
+                  "grid": grid,
+                  "profile": profile,
+                  "case": label,
+                  "length": len(payload),
+              })
           (root / "python-parity.json").write_text(json.dumps(cases), encoding="utf-8")
-          print(f"Generated {len(cases)} Python reference PNG fixtures")
+          print(f"Generated {len(cases)} Python reference PNG/JPEG fixtures")
           PY
       - name: Run multi-grid Python/GDScript image parity tests
         shell: bash
