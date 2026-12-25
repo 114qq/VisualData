@@ -386,3 +386,12 @@ Current implementation evidence:
 - Prompt mode preserves text preview and exact-byte recovery; MaxVerify mode hides all payload display/recovery/copy/export and returns integrity status only.
 - Actual current Godot baseline is Prompt-only with Create and Decode tabs; the main UI is built in godot/VDCodePrompt/scripts/main.gd. Screenshot evidence is at commit 824c742bc0695fdde9739a2526a0ec090a58afe6. No MaxVerify selector or mode is implemented yet.
 - Updated P03.7 design and roadmap to reflect one application/two modes. No Godot source changes or new Codex authorization.
+
+
+## UI platform assessment — 2026-12-25
+
+- ChatGPT's recommendation for owner review: move toward a web-first/offline-first UI (HTML/CSS/TypeScript), ship an offline PWA, and package the same UI for desktop with Tauri.
+- Current Godot is a basic widget shell around a Python codec bridge, not the M001 runtime. Keep it as a working reference; do not delete it or add substantial features before the owner decides.
+- The existing M001 implementation depends on Python, NumPy, OpenCV and Pillow. A browser-only offline version requires a TypeScript or Rust/WASM codec implementation; preserve Python as reference and use golden-vector parity tests before replacing anything.
+- Tauri may temporarily package the existing Python codec as a native sidecar, but this does not solve browser PWA execution. Browser file permissions, secure-origin service-worker setup, worker execution and resource caps need explicit tests.
+- This is a recommendation only. No source-code migration, M001 change, or new Codex task authorization has occurred.
