@@ -6,6 +6,9 @@ enum VisualStyle { PROFESSIONAL, SIMPLE }
 
 var visual_style: VisualStyle = VisualStyle.PROFESSIONAL
 var current_page := "create"
+var cached_prompt_text := ""
+var cached_decoded_text := ""
+var cached_decode_status := "Ready. All processing stays on this device."
 
 const COLOR_CANVAS := Color("#F3F6F8")
 const COLOR_SURFACE := Color("#FFFFFF")
@@ -18,15 +21,15 @@ const COLOR_SIDEBAR := Color("#142B3A")
 const COLOR_SIDEBAR_TEXT := Color("#DCE8EC")
 
 func _build_ui() -> void:
-	var saved_prompt := ""
-	var saved_decoded := ""
-	var saved_decode_status := "Ready. All processing stays on this device."
 	if prompt_edit != null:
-		saved_prompt = prompt_edit.text
+		cached_prompt_text = prompt_edit.text
 	if decoded_preview != null:
-		saved_decoded = decoded_preview.text
+		cached_decoded_text = decoded_preview.text
 	if decode_status != null and decode_status.text != "":
-		saved_decode_status = decode_status.text
+		cached_decode_status = decode_status.text
+	var saved_prompt := cached_prompt_text
+	var saved_decoded := cached_decoded_text
+	var saved_decode_status := cached_decode_status
 
 	for child in get_children():
 		remove_child(child)
@@ -104,6 +107,7 @@ func _build_professional_shell(root: Control, saved_prompt: String, saved_decode
 	main_column.add_child(top_bar)
 
 	var top_margin := MarginContainer.new()
+	top_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_margin.add_theme_constant_override("margin_left", 28)
 	top_margin.add_theme_constant_override("margin_right", 28)
 	top_margin.add_theme_constant_override("margin_top", 12)
