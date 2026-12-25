@@ -33,7 +33,7 @@ func _initialize() -> void:
 
 		var rotated := symbol_image.duplicate()
 		for rotation_index in range(3):
-			rotated.rotate_90(true)
+			rotated.rotate_90(CLOCKWISE)
 			var rotated_decode := ImageCodec.decode_image(rotated)
 			failures += _check(rotated_decode.get("ok", false) and rotated_decode.get("payload", PackedByteArray()) == payload, "decode rotated image %d" % (rotation_index + 1))
 
