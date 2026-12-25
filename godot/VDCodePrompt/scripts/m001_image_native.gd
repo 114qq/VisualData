@@ -41,7 +41,7 @@ static func render_card(matrix_rows: Array[String], scale: int = 8) -> Image:
 	var card_height := int(card_width * 5 / 4)
 	var card := Image.create(card_width, card_height, false, Image.FORMAT_L8)
 	card.fill(Color.WHITE)
-	card.blit_rect(symbol, Rect2i(0, 0, symbol_side, symbol_side), Vector2i(card_width / 10, card_width / 5))
+	card.blit_rect(symbol, Rect2i(0, 0, symbol_side, symbol_side), Vector2i(int(card_width / 10.0), int(card_width / 5.0)))
 	return card
 
 static func sample_matrix(image: Image, grid: int) -> Array:
@@ -87,7 +87,7 @@ static func decode_image(image: Image) -> Dictionary:
 	var expected_card_height := int(float(width * 5) / 4.0)
 	if height == expected_card_height and width % 10 == 0:
 		var symbol_side := int(width * 8 / 10)
-		var crop := image.get_region(Rect2i(width / 10, width / 5, symbol_side, symbol_side))
+		var crop := image.get_region(Rect2i(int(width / 10.0), int(width / 5.0), symbol_side, symbol_side))
 		if not crop.is_empty():
 			var cropped_result := _read_symbol_region(crop)
 			if cropped_result.get("ok", false):
@@ -156,7 +156,7 @@ static func _median_gray(image: Image, x0: int, y0: int, x1: int, y1: int) -> in
 	values.sort()
 	if values.is_empty():
 		return 128
-	var middle := values.size() / 2
+	var middle: int = int(values.size() / 2.0)
 	if values.size() % 2 == 0:
 		return int((values[middle - 1] + values[middle]) / 2.0)
 	return values[middle]
