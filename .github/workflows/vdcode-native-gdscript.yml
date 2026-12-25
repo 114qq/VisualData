@@ -473,11 +473,20 @@ jobs:
                   arg=len(decoded_expected),
                   timeout=30000,
               )
+              # Dismiss the import note, switch to Decode, and exercise the real Save button.
+              page.mouse.click(485, 338)
+              page.mouse.click(118, 100)
+              with page.expect_download(timeout=30000) as download_info:
+                  page.mouse.click(245, 126)
+              download = download_info.value
+              download.save_as("web-recovered.bin")
+              assert Path("web-recovered.bin").read_bytes() == decoded_expected
               page.screenshot(path="web-browser-smoke.png", full_page=True)
               if errors:
                   raise AssertionError("Browser JavaScript errors: " + "; ".join(errors))
               print(f"Web browser text import: PASS ({len(expected)} bytes delivered to GDScript)")
               print(f"Web browser native image decode: PASS ({len(decoded_expected)} exact bytes recovered)")
+              print(f"Web browser download_buffer: PASS ({len(decoded_expected)} exact bytes downloaded)")
               browser.close()
           PY
       - name: Upload full Web export and browser evidence
@@ -490,6 +499,7 @@ jobs:
             web-release-export.log
             web-server.log
             web-browser-smoke.png
+            web-recovered.bin
             godot/VDCodePrompt/build/web/index.html
             godot/VDCodePrompt/build/web/index.js
             godot/VDCodePrompt/build/web/index.wasm
