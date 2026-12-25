@@ -1,10 +1,10 @@
 ; VDCode Prompt Godot UI. Uses bundled codec in exports and Python bridge fallback in editor.
 config_version=5
 [application]
-config/name="VDCode Prompt"
-run/main_scene="res://scenes/main.tscn"
+config/name="VDCode"
+run/main_scene="res://scenes/main_redesign.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
-config/description="Local-first VDCode prompt encoder and decoder"
+config/description="Local-first VDCode app with professional and simple UI variants"
 [display]
 window/size/viewport_width=1000
 window/size/viewport_height=720
