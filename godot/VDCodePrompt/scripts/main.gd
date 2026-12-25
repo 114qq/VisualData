@@ -284,6 +284,22 @@ func _clear_decoded_result() -> void:
 	save_button.disabled = true
 	decode_status.text = "Decoding image…"
 
+func _decode_failure_message(reason: String) -> String:
+	# The bridge reports expected failures as JSON on stderr and exits nonzero.
+	# Only display known messages, since arbitrary diagnostics can include local paths.
+	if reason.begins_with("{"):
+		var diagnostic := JSON.new()
+		if diagnostic.parse(reason) == OK and diagnostic.data is Dictionary:
+			if diagnostic.data.get("status") == "failure":
+				reason = str(diagnostic.data.get("reason", ""))
+	match reason:
+		"invalid or oversized raster image":
+			return "This image is invalid or too large. Try the original VDCode PNG."
+		"Bundled VDCode codec is missing. Please repair or reinstall VDCode.":
+			return reason
+		_:
+			return "Could not verify this VDCode image. Try the original VDCode PNG."
+
 func _on_open_image_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -299,7 +315,7 @@ func _on_open_image_pressed() -> void:
 		var result := _run_bridge(args)
 		if result.get("status", "") != "verified":
 			decode_status.text = "Decode failed. No current payload to save."
-			_show_message("Decode failed", str(result.get("reason", "Unknown bridge error")))
+			_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
 			return
 		var file := FileAccess.open(output_path, FileAccess.READ)
 		if file == null:

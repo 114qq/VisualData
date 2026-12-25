@@ -36,13 +36,14 @@ func dismiss_messages() -> void:
 			child.hide()
 			child.queue_free()
 
-func select(path: String) -> void:
+func select(path: String, keep_message := false) -> void:
 	app._on_open_image_pressed()
 	var dialog = app.get_child(app.get_child_count() - 1)
 	dialog.hide()
 	dialog.file_selected.emit(path)
 	dialog.queue_free()
-	dismiss_messages()
+	if not keep_message:
+		dismiss_messages()
 
 func save_dialog():
 	app._on_save_exact_pressed()
@@ -77,7 +78,15 @@ func _run() -> void:
 	cancel_dialog.canceled.emit()
 	cancel_dialog.queue_free()
 	check(app.has_decoded_payload and app.decoded_preview.text == "old synthetic prompt", "cancel retains previous success")
-	select(invalid)
+	select(invalid, true)
+	var invalid_message = app.get_child(app.get_child_count() - 1)
+	check(invalid_message is AcceptDialog and not invalid_message is FileDialog
+		and invalid_message.dialog_text == "This image is invalid or too large. Try the original VDCode PNG.",
+		"invalid image reports an actionable message instead of codec JSON")
+	dismiss_messages()
+	check(app._decode_failure_message("unrecognized diagnostic with synthetic/private/path") ==
+		"Could not verify this VDCode image. Try the original VDCode PNG.",
+		"unknown codec diagnostic is not displayed")
 	check(not app.has_decoded_payload and app.decoded_bytes.is_empty(), "failed decode invalidates payload")
 	check(app.decoded_preview.text.is_empty() and app.decode_status.text.begins_with("Decode failed"), "failed decode clears preview and success status")
 	var button = app.get("save_button")
@@ -103,6 +112,15 @@ func _run() -> void:
 		binary_dialog.file_selected.emit(binary_target)
 		check(FileAccess.file_exists(binary_target) and FileAccess.get_file_as_bytes(binary_target) == PackedByteArray([255, 0]), "binary exact save")
 		binary_dialog.queue_free()
+		var existing_dialog = save_dialog()
+		existing_dialog.hide()
+		existing_dialog.file_selected.emit(invalid)
+		var refused = app.get_child(app.get_child_count() - 1)
+		check(refused is AcceptDialog and not refused is FileDialog and refused.title == "Save refused",
+			"existing destination reaches application-level refusal")
+		check(FileAccess.get_file_as_string(invalid) == "not an image", "existing destination bytes remain intact")
+		existing_dialog.queue_free()
+		dismiss_messages()
 
 	select(first)
 	var stale_dialog = save_dialog()
