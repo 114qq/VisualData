@@ -323,3 +323,13 @@ Current implementation evidence:
 - Codex status: Issue #31 remains the only active authorized task. Owner posted a status check-in asking Codex to claim and post the fresh production EXE hash/branch, or report the concrete blocker. At the time of this record, no Codex claim or `codex/p031*` branch had been observed. Issues #33/#34/#35 remain queued and unauthorized.
 - No code, encryption, M001, decoder default, main branch, PR merge or release status was changed.
 - Research branch commit after these document updates: `59e44a26965814ebb50ecccb913ade52f1f41234`.
+
+
+## P03.1.1 clickable Prompt product model — 2026-12-25
+
+- Created standalone concept prototype `prototypes/VDCode-Prompt-clickable-model-v0.1.html` and `prototypes/README.md`. The artifact has Create / Decode / About navigation, live UTF-8 byte count, strict UTF-8 import with untouched-byte retention, a 3,313-byte experimental boundary warning, local image selection metadata, and explicit plain-mode privacy language.
+- Created `applications/P03.1.1-CLICKABLE-PRODUCT-MODEL-v0.1.md` and cross-referenced it from the UI redesign brief, Prompt PRD and master roadmap.
+- This is a browser UX concept only. It does not call M001, generate a fake code pattern, decode an image, or provide password/encryption controls. It does not modify Python/Tkinter or Godot production clients. No encode/decode success is claimed.
+- Automated browser tests, accessibility checks, Windows browser/runtime matrix and M001 integration have NOT RUN. Production UI work remains gated by BOM/CRLF, decode-state, Godot export integration and Issue #31 Windows baseline evidence.
+- Issue #31 remains the only active owner-authorized Codex task; Issues #33, #34 and #35 remain queued and unauthorized. No Codex quota used for this concept.
+- No M001 change, decoder-default change, production-code change, main-branch change, PR merge or release claim.
