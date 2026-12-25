@@ -11,17 +11,23 @@ When run from the Godot editor, the project falls back to the repository's Pytho
 
 ## Experimental native GDScript codec core
 
-A separate, not-yet-integrated encoder prototype is available at `scripts/m001_codec_native.gd`. It implements deterministic M001 revision-0 matrix encoding (GF(256), RS parity generation, header CRC, frame/hash, interleave, permutation and matrix layout) in GDScript.
+A separate, experimental native M001 revision-0 implementation is available in:
 
-This prototype is **not** the production codec backend. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype now includes byte-level RS error/erasure correction, known-grid matrix decoding, grayscale image rendering/sampling, four-orientation search, the repository's portrait-card crop, and PNG load/save. Godot 4.6.3 CI also cross-decodes GDScript-generated PNGs with the Python reference decoder and decodes a Python-generated card in GDScript. It still does not implement arbitrary geometric localization, perspective correction, camera capture or platform-specific host adapters.
+- `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.
+- `scripts/m001_image_native.gd` — grayscale matrix rendering/sampling, four-orientation search, portrait-card crop and PNG load/save.
+- `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, and `tests/test_m001_parity_native.gd` — deterministic native and cross-language regression suites.
 
-Run its fixed golden-vector checks with Godot 4.6.3:
+**Latest Godot 4.6.3 + Python reference CI passed:** [run #51737797896](https://github.com/114qq/VisualData/actions/runs/51737797896). The run decoded 24 Python-generated PNG fixtures in GDScript (all four grids, both profiles, empty/short/maximum-capacity payloads) and decoded eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. Existing codec/image regressions also passed, with no Godot or script errors.
+
+Run the native suites with Godot 4.6.3:
 
 ```sh
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd
+godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd
+godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity_native.gd
 ```
 
-The expected headers, parity bytes and matrix digests are fixed reference values from the repository's A0 vectors. Do not switch the production UI to this prototype until the headless tests run, all grids/profiles and boundary cases are covered, and an independent cross-language review confirms exact Python/GDScript parity.
+This prototype is **not the production codec backend**. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web export builds. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
 
 ## Exported application mode
 
