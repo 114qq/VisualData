@@ -3,6 +3,11 @@ extends SceneTree
 const Codec = preload("res://scripts/m001_codec_native.gd")
 
 func _initialize() -> void:
+	if not Codec.can_instantiate():
+		push_error("Native M001 codec script did not compile; skipping dependent tests.")
+		quit(1)
+		return
+	print("Starting native M001 GDScript test suite")
 	var failures := 0
 	failures += _check(Codec._gf_mul(0x53, 0xca) == 0x8f, "GF(256) multiplication vector")
 	failures += _check(Codec._gf_pow(2, 255) == 1, "GF(256) primitive element order")
