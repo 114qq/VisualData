@@ -61,4 +61,8 @@ func _run() -> void:
 		_check(root.gui_get_focus_owner() != null and not preview.has_focus(), style + " Tab exits read-only preview")
 		app._toggle_visual_style()
 		app.cached_prompt_text = ""
+	if failures == 0:
+		print("Focus traversal regression: PASS (18 assertions)")
+	else:
+		push_error("Focus traversal regression: %d failure(s)" % failures)
 	quit(0 if failures == 0 else 1)
