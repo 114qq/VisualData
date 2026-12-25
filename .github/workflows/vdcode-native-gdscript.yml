@@ -63,6 +63,16 @@ jobs:
           status=$?
           cat godot-native-image-test.log
           exit $status
+      - name: Run native M001 file backend byte-fidelity tests
+        shell: bash
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd > godot-native-backend-test.log 2>&1
+          status=$?
+          cat godot-native-backend-test.log
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          grep -F "M001 native file backend: PASS (17 assertions)" godot-native-backend-test.log
+          if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" godot-native-backend-test.log; then exit 1; fi
       - name: Generate multi-grid Python parity fixtures
         run: |
           python - <<'PY'
@@ -176,6 +186,7 @@ jobs:
             godot-import.log
             godot-native-test.log
             godot-native-image-test.log
+            godot-native-backend-test.log
             godot-native-parity-test.log
           if-no-files-found: ignore
 
@@ -233,6 +244,15 @@ jobs:
           $log = Get-Content -Raw godot-native-image-test.log
           if (-not $log.Contains("M001 native GDScript image adapter: PASS")) { throw "Native image test did not report its PASS sentinel" }
           if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native image log contains an error" }
+      - name: Run native M001 file backend byte-fidelity tests
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd 2>&1 | Tee-Object -FilePath godot-native-backend-test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-backend-test.log
+          if (-not $log.Contains("M001 native file backend: PASS (17 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native file backend log contains an error" }
       - name: Upload Windows native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -241,4 +261,5 @@ jobs:
           path: |
             godot-native-test.log
             godot-native-image-test.log
+            godot-native-backend-test.log
           if-no-files-found: ignore
