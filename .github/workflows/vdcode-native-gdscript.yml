@@ -73,6 +73,48 @@ jobs:
           if [ "$status" -ne 0 ]; then exit "$status"; fi
           grep -F "M001 native file backend: PASS (18 assertions)" godot-native-backend-test.log
           if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" godot-native-backend-test.log; then exit 1; fi
+      - name: Run native M001 CLI encode/decode byte-exact smoke
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          source = root / "native-cli-input.bin"
+          image = root / "native-cli-output.png"
+          recovered = root / "native-cli-recovered.bin"
+          payload = b"\xef\xbb\xbfNative CLI / UTF-8 \xe2\x9c\x93\r\nsecond line\n"
+          source.write_bytes(payload)
+
+          def invoke(operation, option, input_path, output_path):
+              command = [
+                  "godot", "--headless", "--quiet", "--path", "godot/VDCodePrompt",
+                  "--script", "res://scripts/m001_native_cli.gd", "--",
+                  operation, option, str(input_path), "--output", str(output_path),
+              ]
+              result = subprocess.run(command, text=True, capture_output=True, timeout=90)
+              print("COMMAND:", " ".join(command))
+              print("STDOUT:", result.stdout)
+              if result.stderr:
+                  print("STDERR:", result.stderr)
+              if result.returncode != 0:
+                  raise SystemExit(f"{operation} CLI exited {result.returncode}")
+              lines = [line.strip() for line in result.stdout.splitlines() if line.strip().startswith("{")]
+              if not lines:
+                  raise SystemExit(f"{operation} CLI did not return JSON")
+              data = json.loads(lines[-1])
+              if data.get("status") != "verified":
+                  raise SystemExit(f"{operation} CLI did not verify: {data}")
+              return data
+
+          encoded = invoke("encode", "--input", source, image)
+          assert encoded["input_sha256"] == hashlib.sha256(payload).hexdigest()
+          decoded = invoke("decode", "--image", image, recovered)
+          assert decoded["output_sha256"] == hashlib.sha256(payload).hexdigest()
+          assert recovered.read_bytes() == payload
+          print("M001 native CLI: PASS (encode/decode exact bytes)")
+          PY
       - name: Generate multi-grid Python parity fixtures
         run: |
           python - <<'PY'
@@ -188,6 +230,8 @@ jobs:
             godot-native-image-test.log
             godot-native-backend-test.log
             godot-native-parity-test.log
+            native-cli-encode.log
+            native-cli-decode.log
           if-no-files-found: ignore
 
   native-m001-windows:
@@ -253,6 +297,32 @@ jobs:
           $log = Get-Content -Raw godot-native-backend-test.log
           if (-not $log.Contains("M001 native file backend: PASS (18 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
           if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native file backend log contains an error" }
+      - name: Run native M001 CLI encode/decode byte-exact smoke
+        shell: pwsh
+        run: |
+          $source = Join-Path $env:RUNNER_TEMP "native-cli-input.bin"
+          $image = Join-Path $env:RUNNER_TEMP "native-cli-output.png"
+          $recovered = Join-Path $env:RUNNER_TEMP "native-cli-recovered.bin"
+          $payload = [byte[]](0xEF, 0xBB, 0xBF) + [System.Text.Encoding]::UTF8.GetBytes("Native CLI / UTF-8 ✓" + [char]13 + [char]10 + "second line" + [char]10)
+          [System.IO.File]::WriteAllBytes($source, $payload)
+          & $env:VDCODE_GODOT_CONSOLE --headless --quiet --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input $source --output $image 2>&1 | Tee-Object -FilePath native-cli-encode.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { throw "Native CLI encode exited $code" }
+          $encodeLine = Get-Content native-cli-encode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
+          if (-not $encodeLine) { throw "Native CLI encode returned no JSON" }
+          $encode = $encodeLine | ConvertFrom-Json
+          if ($encode.status -ne "verified") { throw "Native CLI encode did not verify: $encodeLine" }
+          & $env:VDCODE_GODOT_CONSOLE --headless --quiet --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image $image --output $recovered 2>&1 | Tee-Object -FilePath native-cli-decode.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { throw "Native CLI decode exited $code" }
+          $decodeLine = Get-Content native-cli-decode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
+          if (-not $decodeLine) { throw "Native CLI decode returned no JSON" }
+          $decode = $decodeLine | ConvertFrom-Json
+          if ($decode.status -ne "verified") { throw "Native CLI decode did not verify: $decodeLine" }
+          $expected = [Convert]::ToHexString($payload)
+          $actual = [Convert]::ToHexString([System.IO.File]::ReadAllBytes($recovered))
+          if ($actual -ne $expected) { throw "Native CLI recovered bytes do not match the original payload" }
+          Write-Output "M001 native CLI: PASS (encode/decode exact bytes)"
       - name: Upload Windows native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -262,4 +332,6 @@ jobs:
             godot-native-test.log
             godot-native-image-test.log
             godot-native-backend-test.log
+            native-cli-encode.log
+            native-cli-decode.log
           if-no-files-found: ignore
