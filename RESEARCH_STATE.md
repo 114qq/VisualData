@@ -342,3 +342,16 @@ Current implementation evidence:
 - Issue #30 remains queued and is not yet authorized to start. Owner intent for a subsequent Codex implementation handoff is recorded there; start only after #31 evidence review and acceptance/integration of P03.5.1, decode-state and Godot export work, with a separate explicit authorization.
 - ChatGPT retains product UX, architecture, acceptance criteria, code review and integration ownership. Codex is expected to implement the approved local UI changes and provide real runtime evidence in its later scoped task.
 - No parallel Codex work, M001/wire-format change, regression-guard weakening, PR merge or release action.
+
+
+## P03.7 MaxVerify high-capacity integrity-only product line — 2026-12-25
+
+- Owner requested a second VDCode product model focused on storing the maximum possible payload and reporting integrity only, without user-facing recovery or other content functions; optional encryption may be added.
+- Drafted `applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md` and created `prototypes/VDCode-MaxVerify-clickable-model-v0.1.html`.
+- The browser concept functionally demonstrates local SHA-256 source fingerprinting and sidecar receipt comparison. It does not encode a VDCode image, run M001, or verify an image. No visual carrier success is fabricated.
+- MaxVerify product semantics: internally read/decode bounded bytes, verify digest or AEAD tag, discard bytes, and return only INTACT / DAMAGED_OR_UNREADABLE / UNSUPPORTED / RESOURCE_LIMIT / AUTH_FAILED. No plaintext preview, restore, copy or export.
+- Capacity warning: removing restore UI does not increase encoded capacity. A real increase requires inspecting M001's current symbol packing, metadata and any FEC/redundancy, then designing a separately versioned high-density profile and measuring the capacity-vs-robustness trade-off. Do not alter M001 or Prompt defaults.
+- Plain SHA-256 detects accidental changes but is not sender authentication; a malicious editor can replace both data and digest. Optional password AEAD can provide confidentiality and ciphertext/header authentication but adds salt/nonce/KDF/tag overhead and still does not identify the sender.
+- Browser sidecar demo has a 64 MiB limit due to Web Crypto ArrayBuffer processing; production design should use streaming hashes and strict resource bounds. This is a demo constraint, not product capacity.
+- Created Issue #36 as ChatGPT-owned product/design tracking only. It is not authorized for Codex; Codex's sole active assignment remains Issue #31.
+- No M001 change, encryption implementation, production code change, physical robustness result, MaxVerify capacity claim, PR merge or release claim.
