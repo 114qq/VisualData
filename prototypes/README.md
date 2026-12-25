@@ -31,3 +31,16 @@ The Generate action explains the integration boundary; it does not create an ima
 - Decoded prompts remain inert text.
 - Do not change M001 or the production clients based solely on this concept.
 - Production UI redesign remains gated by the BOM/CRLF, decode-state, export and Windows baseline acceptance work.
+
+
+## VDCode MaxVerify clickable concept v0.1
+
+Open `VDCode-MaxVerify-clickable-model-v0.1.html` in a modern browser.
+
+- Select a local source file, inspect exact byte length, calculate SHA-256, and export a sidecar integrity receipt.
+- Later select the source file and receipt to verify whether the file still matches.
+- No file content is uploaded or displayed.
+
+This is a functional sidecar integrity demo, **not a VDCode visual carrier**. It does not run M001 encoding or image verification. The browser demo is limited to 64 MiB per file because Web Crypto reads an ArrayBuffer; production should use streaming hashing and bounded resource management.
+
+See `applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md` for product requirements, capacity trade-offs, internal verification semantics, optional encryption and acceptance gates.
