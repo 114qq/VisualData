@@ -1,0 +1,18 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot call the parent class' virtual function "_gui_input()" because it hasn't been defined.
+   at: GDScript::reload (res://scripts/focus_text_edit.gd:10)
+SCRIPT ERROR: Parse Error: Cannot call the parent class' virtual function "_gui_input()" because it hasn't been defined.
+   at: GDScript::reload (res://scripts/focus_text_edit.gd:21)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+   at: GDScript::reload (res://scripts/main_redesign.gd:0)
+ERROR: Failed to load script "res://scripts/main_redesign.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+   at: _build_create_page (res://scripts/main_redesign.gd:241)
+   GDScript backtrace (most recent call first):
+       [0] _build_create_page (res://scripts/main_redesign.gd:241)
+       [1] _build_current_page (res://scripts/main_redesign.gd:207)
+       [2] _build_professional_shell (res://scripts/main_redesign.gd:149)
+       [3] _build_ui (res://scripts/main_redesign.gd:52)
+       [4] _ready (res://scripts/main.gd:22)
