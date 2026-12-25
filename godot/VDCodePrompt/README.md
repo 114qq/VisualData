@@ -16,11 +16,21 @@ An exported build does **not** search PATH for Python. It expects the standalone
 - macOS: `../Resources/codec/vdcode-codec` relative to the executable directory
 - Linux: `codec/vdcode-codec`
 
-If the bundled codec is missing, the exported application reports that VDCode must be repaired or reinstalled. The packaging workflow currently builds the codec and Python/Tkinter distributions, but it does not yet export or assemble the Godot EXE/PCK/installer.
+If the bundled codec is missing, the exported application reports that VDCode must be repaired or reinstalled. The existing Windows packaging workflow builds the codec and Python/Tkinter distributions. The local Godot release export script assembles a separate EXE + PCK + codec distribution.
 
 ## Run and export
 
-Open this folder with Godot 4.x and run the project. A Godot export requires the matching Godot export templates. No Godot EXE/PCK or combined installer is claimed as built until a Windows export and runtime test are recorded.
+Open this folder with Godot 4.6.3 stable for development. Windows release uses the matching official 4.6.3.stable export templates; acquire them from the [official release archive](https://godotengine.org/download/archive/4.6.3-stable/). From the repository root, first build the one-folder codec using `packaging/vdcode-codec.spec`, then export to a new directory:
+
+```powershell
+.\packaging\export-godot-windows.ps1 -GodotExe 'C:\path\Godot_v4.6.3-stable_win64_console.exe' -CodecDirectory 'dist/vdcode-codec' -OutputDirectory (Join-Path (Get-Location) 'dist/VDCode-Godot-Windows-x64')
+```
+
+Distribute the complete directory containing `VDCodePrompt.exe`, `VDCodePrompt.pck`, optional console wrapper `VDCodePrompt.console.exe` and complete sibling `codec/` folder. Launch `VDCodePrompt.exe` normally. Do not copy only the codec EXE without its PyInstaller runtime files. The export preset does not embed the PCK or enable signing.
+
+For automated bundled-runtime acceptance, repeat the script with `-Acceptance` and a different output directory. This creates a separate QA-only exported PCK whose startup scene instantiates the same main UI and exercises its existing codec subprocess path with synthetic exact-byte fixtures. The normal release PCK excludes the QA scene. Run its console wrapper with `--headless`; a separate directory containing only the QA EXEs and PCK can run `--headless -- --missing-codec` to validate the repair error. Keep the acceptance package separate from the distributable app.
+
+The actual Windows export and runtime results are recorded in [P03.5 Codex acceptance](../../applications/P03.5-codex-godot-export-acceptance-v0.1.md). Clean-machine and physical-channel validation remain separate.
 
 ## Fidelity and security notes
 

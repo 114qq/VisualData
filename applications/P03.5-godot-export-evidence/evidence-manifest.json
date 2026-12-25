@@ -1,0 +1,25 @@
+{
+  "issue": 26,
+  "base": "7b6b65da75836ee10fa9ba160592f2b557b8af43",
+  "tested_export_code_commit": "a7fc5d688f3d073339106ee5fea2a74e449ee310",
+  "status": "executed-with-artifacts",
+  "hash_scope": "SHA-256 of staged/committed Git blob bytes",
+  "artifacts": {
+    "applications/P03.5-codex-godot-export-acceptance-v0.1.md": "b94afc35e9ecc37935d6b51be28f4386634eb513434a74e2fc7f1ee54f2e28d1",
+    "applications/P03.5-godot-export-evidence/codec-build.txt": "45866429da2d8bd3e460b1ad54ca7e367cb8fd7402dad9f993e3af29dd77251c",
+    "applications/P03.5-godot-export-evidence/distribution-manifest.json": "881ae15aaf9ba6c66950d1c3dce3bc1647dfa2be33738e7bb2aa9e8881159195",
+    "applications/P03.5-godot-export-evidence/missing-codec.txt": "5bb9e0e8b5c27786dce6152f0f594ebc4562838037f81de001d6ea066c9f0176",
+    "applications/P03.5-godot-export-evidence/qa-export.txt": "a081e6323b54b483652ef3d9971810e68474d9878fa9bc15dbde4506ee78561f",
+    "applications/P03.5-godot-export-evidence/qa-runtime.txt": "35c6f45a3d5c6c8d9a0c970a00ecc7ac251c04ea126654a302c9344880f7a8af",
+    "applications/P03.5-godot-export-evidence/range-explicit-success.txt": "250c7be4a60b36bcadca91f4332b33badcc7a9ae424064328cfd3f9f15d866ab",
+    "applications/P03.5-godot-export-evidence/range-suffix-failure.txt": "2b17eb986bc3f7c172c99c0e46fa8193e0e8344446bc8c552c6fe119d59796eb",
+    "applications/P03.5-godot-export-evidence/release-export.txt": "00832dcdfe4cd474dbd80fe92a4cab20500739f8e1716a16138ab14d1e2e584c",
+    "applications/P03.5-godot-export-evidence/release-gui-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "applications/P03.5-godot-export-evidence/release-gui-stdout.txt": "d0a0c0a5e8111335abedf3ee526a0251208b91acc61984417587e72823704ba7",
+    "applications/P03.5-godot-export-evidence/release-headless.txt": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2",
+    "applications/P03.5-godot-export-evidence/template-extract.txt": "b456b73cfe4bec25c2eb8e46285d56c6ee7c4d38221a54e5ae17048656ba1313"
+  },
+  "network_disconnected_test": false,
+  "clean_vm": false,
+  "physical_experiment": false
+}

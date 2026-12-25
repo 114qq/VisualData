@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+plain raw_hex=68656c6c6f roundtrip_hex=68656c6c6f exact=true
+crlf raw_hex=6f6e650d0a74776f0d0a roundtrip_hex=6f6e650d0a74776f0d0a exact=true
+bom raw_hex=efbbbf68656c6c6f roundtrip_hex=68656c6c6f exact=false
+bom_crlf raw_hex=efbbbf6f6e650d0a74776f0d0a roundtrip_hex=6f6e650d0a74776f0d0a exact=false
