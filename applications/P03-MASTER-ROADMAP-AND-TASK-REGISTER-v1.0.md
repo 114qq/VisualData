@@ -251,3 +251,8 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - Keep Python as the reference codec until golden-vector parity tests exist. A browser PWA cannot spawn arbitrary local Python; M001 must eventually have a TypeScript or Rust/WASM implementation for true browser-only processing. A Tauri desktop may temporarily bundle Python as a platform-specific sidecar.
 - Browser file access is permission-mediated; PWA assets need service-worker caching from a secure origin. Use workers for image processing and strict resource limits.
 - Preserve the Godot baseline; do not add major features or delete it before the owner approves a platform decision. No M001 changes, code migration or new Codex authorization in this assessment.
+
+
+## 14. Owner clarification on platform direction — 2026-12-25
+
+The previous web-first/Tauri recommendation is not an approved migration decision. The owner prefers to evaluate Godot first because the repository already has a Godot desktop project and Codex has practical Godot experience. Target exploration: Windows desktop, browser/offline website, and WeChat distribution from one shared project where feasible. WeChat Mini Game and ordinary WeChat Mini Program must be distinguished. The current Python codec bridge is a cross-platform blocker for browser/WeChat runtimes; M001 must remain byte/matrix compatible. Codex has been asked for a limited advisory review as an addendum to existing sequential Issue #31 only, with no code, branch, build, export, install, benchmark or parallel task. No platform migration is approved until that review is independently checked with the owner.
