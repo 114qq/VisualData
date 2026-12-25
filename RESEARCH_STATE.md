@@ -355,3 +355,13 @@ Current implementation evidence:
 - Browser sidecar demo has a 64 MiB limit due to Web Crypto ArrayBuffer processing; production design should use streaming hashes and strict resource bounds. This is a demo constraint, not product capacity.
 - Created Issue #36 as ChatGPT-owned product/design tracking only. It is not authorized for Codex; Codex's sole active assignment remains Issue #31.
 - No M001 change, encryption implementation, production code change, physical robustness result, MaxVerify capacity claim, PR merge or release claim.
+
+
+## P03.7.1 M001 capacity accounting — 2026-12-25
+
+- Inspected current `main` files: `methods/M001-binary-spatial-matrix.md`, `research/A0/README.md`, `research/A0/verify.py`, `research/A0/experiment.py`, `research/A0/A1.1.md`, `decoder.py`, `make_vdcode.py`.
+- Confirmed M001 profiles 1 and 3 use RS(255,223) and a 32-byte SHA-256 digest; profile 3 changes affine byte permutation only and does not add parity overhead. H0 header uses separate ring cells, triple 112-bit repetition and CRC-16.
+- Calculated a no-payload-RS MAX-0 candidate while retaining SHA-256: G64 256 B vs 191 B; G96 768 B vs 637 B; G128 1,536 B vs 1,306 B; G192 3,840 B vs 3,313 B. At G192 this is +527 B / +15.9% theoretically. This is not implemented, not measured in actual images and has no physical robustness evidence.
+- MAX-0 trades away payload correction; any damaged/unreadable data must fail closed. No new profile ID is allocated. Existing M001 profiles and Prompt decoder defaults remain unchanged.
+- The current `decoder.py` emits recovered `text` and `payload_hex`; a verification-only product must use a separate status-only output path, with internal byte decoding followed by digest/tag verification and buffer discard.
+- The capacity accounting note was briefly written to `main` because one contents-API call omitted the branch argument; it was immediately removed from the current main tree and copied to `ai/chatgpt/p03-application-theory`. The add/remove commits remain in main history. No code or M001 file was modified.
