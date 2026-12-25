@@ -335,3 +335,48 @@ jobs:
             native-cli-encode.log
             native-cli-decode.log
           if-no-files-found: ignore
+
+  native-m001-web-pack:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Verify Godot version and import project
+        run: |
+          godot --version
+          godot --headless --path godot/VDCodePrompt --editor --import --quit
+      - name: Export all native resources with Web preset
+        run: |
+          mkdir -p godot/VDCodePrompt/build/web
+          godot --headless --path godot/VDCodePrompt --export-pack "Web Native M001 Smoke" build/web/native-m001-web.pck 2>&1 | tee web-pack-export.log
+          test -s godot/VDCodePrompt/build/web/native-m001-web.pck
+          python - <<'PY'
+          from pathlib import Path
+          pack = Path("godot/VDCodePrompt/build/web/native-m001-web.pck")
+          data = pack.read_bytes()
+          for resource in (
+              b"scripts/m001_codec_native.gd",
+              b"scripts/m001_image_native.gd",
+              b"scripts/m001_native_backend.gd",
+              b"scripts/m001_native_cli.gd",
+          ):
+              assert resource in data, f"Web PCK omitted {resource.decode()}"
+          print(f"Web preset resource pack: PASS ({len(data)} bytes; native GDScript resources present)")
+          PY
+      - name: Upload Web preset resource-pack evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-m001-web-resource-pack
+          path: |
+            web-pack-export.log
+            godot/VDCodePrompt/build/web/native-m001-web.pck
+          if-no-files-found: ignore
