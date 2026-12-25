@@ -430,12 +430,12 @@ jobs:
               response = page.goto("http://127.0.0.1:8765/index.html", wait_until="domcontentloaded", timeout=120000)
               assert response and response.status == 200
               page.wait_for_function(
-                  "typeof window.__vdcodeOpenFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
+                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
                   timeout=120000,
               )
               page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
               with page.expect_file_chooser(timeout=30000) as chooser_info:
-                  page.evaluate("window.__vdcodeOpenFile('import_text', '.txt,text/plain', 16000000)")
+                  page.evaluate("window.__vdcodeRequestFile('import_text')")
               chooser_info.value.set_files({
                   "name": "browser-smoke.txt",
                   "mimeType": "text/plain",
