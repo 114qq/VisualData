@@ -74,7 +74,7 @@ func _initialize() -> void:
 func _paint_module_patch(image: Image, cell: Vector2i, scale: int, color: Color) -> void:
 	var origin_x := (cell.x + 4) * scale
 	var origin_y := (cell.y + 4) * scale
-	for pixel_y in range(scale / 4, scale * 3 / 4):
+	for pixel_y in range(int(scale / 4.0), int(scale * 3 / 4.0)):
 		for pixel_x in range(scale / 4, scale * 3 / 4):
 			image.set_pixel(origin_x + pixel_x, origin_y + pixel_y, color)
 
