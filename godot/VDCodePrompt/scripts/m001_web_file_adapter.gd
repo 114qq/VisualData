@@ -25,6 +25,8 @@ func _ready() -> void:
 	_window.__vdcodeFileAdapterStatus = "ready"
 	_window.__vdcodeFileAdapterBytes = 0
 	_window.__vdcodeFileAdapterPurpose = ""
+	_window.__vdcodeLastDownloadStatus = "idle"
+	_window.__vdcodeLastDownloadBytes = 0
 	JavaScriptBridge.eval("""
 window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
 	const input = document.createElement("input");
@@ -87,6 +89,9 @@ func download_buffer(bytes: PackedByteArray, file_name: String, mime_type: Strin
 		return false
 	# Call from a button press; browsers may block downloads without user activation.
 	JavaScriptBridge.download_buffer(bytes, file_name, mime_type)
+	if _window != null:
+		_window.__vdcodeLastDownloadStatus = "called"
+		_window.__vdcodeLastDownloadBytes = bytes.size()
 	return true
 
 func _on_browser_pick_request(args: Array) -> void:
