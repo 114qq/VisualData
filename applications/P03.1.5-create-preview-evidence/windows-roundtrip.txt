@@ -1,0 +1,4 @@
+{"status": "verified", "operation": "decode", "output_bytes": 32, "output_sha256": "21e474d88b95b048b8eced27abaa31575b57c4ee5941d120297e8644e7bb2e3f", "utf8": true}
+PASS: vdcode recovered all 32 expected UTF-8 bytes.
+{"status": "verified", "operation": "decode", "output_bytes": 32, "output_sha256": "21e474d88b95b048b8eced27abaa31575b57c4ee5941d120297e8644e7bb2e3f", "utf8": true}
+PASS: clipboard-roundtrip recovered all 32 expected UTF-8 bytes.

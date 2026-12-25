@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: initial save disabled
+PASS: initial source UI decode
+PASS: cancel retains previous success
+PASS: invalid image reports an actionable message instead of codec JSON
+PASS: unknown codec diagnostic is not displayed
+PASS: failed decode invalidates payload
+PASS: failed decode clears preview and success status
+PASS: save disabled after failed decode
+PASS: empty payload is successful
+PASS: empty exact save
+PASS: binary recovered exactly
+PASS: binary exact save
+PASS: existing destination reaches application-level refusal
+PASS: existing destination bytes remain intact
+PASS: stale save dialog cannot export newer object
+PASS: newer result remains usable
+PASS: stale save dialog cannot export after failed decode
+PASS: failed result remains unavailable
+Godot decode state failures: 0
+Exit code: 0
