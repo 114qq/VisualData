@@ -370,12 +370,12 @@ jobs:
           godot --headless --path godot/VDCodePrompt --editor --import --quit
       - name: Export all native resources with Web preset
         run: |
-          mkdir -p godot/VDCodePrompt/build/web
-          godot --headless --path godot/VDCodePrompt --export-pack "Web Native M001 Smoke" build/web/native-m001-web.pck 2>&1 | tee web-pack-export.log
-          test -s godot/VDCodePrompt/build/web/native-m001-web.pck
+          mkdir -p godot/VDCodePrompt/build/web-smoke godot/VDCodePrompt/build/web-release
+          godot --headless --path godot/VDCodePrompt --export-pack "Web Native M001 Smoke" build/web-smoke/native-m001-web.pck 2>&1 | tee web-pack-export.log
+          test -s godot/VDCodePrompt/build/web-smoke/native-m001-web.pck
           python - <<'PY'
           from pathlib import Path
-          pack = Path("godot/VDCodePrompt/build/web/native-m001-web.pck")
+          pack = Path("godot/VDCodePrompt/build/web-smoke/native-m001-web.pck")
           data = pack.read_bytes()
           for resource in (
               b"scripts/m001_codec_native.gd",
@@ -389,11 +389,15 @@ jobs:
           PY
       - name: Export runnable Web application
         run: |
-          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Smoke" build/web/index.html 2>&1 | tee web-release-export.log
-          for file in index.html index.js index.wasm index.pck; do
-            test -s "godot/VDCodePrompt/build/web/$file" || { echo "Missing Web export file: $file"; exit 1; }
+          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Smoke" build/web-smoke/index.html 2>&1 | tee web-smoke-export.log
+          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Release" build/web-release/index.html 2>&1 | tee web-release-export.log
+          for directory in web-smoke web-release; do
+            for file in index.html index.js index.wasm index.pck; do
+              test -s "godot/VDCodePrompt/build/$directory/$file" || { echo "Missing Web export file: $directory/$file"; exit 1; }
+            done
           done
-          ls -lh godot/VDCodePrompt/build/web/index.html godot/VDCodePrompt/build/web/index.js godot/VDCodePrompt/build/web/index.wasm godot/VDCodePrompt/build/web/index.pck
+          ls -lh godot/VDCodePrompt/build/web-smoke/index.html godot/VDCodePrompt/build/web-smoke/index.js godot/VDCodePrompt/build/web-smoke/index.wasm godot/VDCodePrompt/build/web-smoke/index.pck
+          ls -lh godot/VDCodePrompt/build/web-release/index.html godot/VDCodePrompt/build/web-release/index.js godot/VDCodePrompt/build/web-release/index.wasm godot/VDCodePrompt/build/web-release/index.pck
       - name: Install Playwright Chromium
         run: |
           python -m pip install --disable-pip-version-check playwright
@@ -412,15 +416,19 @@ jobs:
           PY
           godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input "$fixture_dir/payload.bin" --output "$fixture_dir/vdcode.png"
           export WEB_BROWSER_FIXTURE="$fixture_dir/vdcode.png"
-          python3 -m http.server 8765 --directory godot/VDCodePrompt/build/web > web-server.log 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python3 -m http.server 8765 --directory godot/VDCodePrompt/build/web-smoke > web-server-smoke.log 2>&1 &
+          smoke_server_pid=$!
+          python3 -m http.server 8766 --directory godot/VDCodePrompt/build/web-release > web-server-release.log 2>&1 &
+          release_server_pid=$!
+          trap 'kill "$smoke_server_pid" "$release_server_pid" 2>/dev/null || true' EXIT
           python - <<'PY'
           import time
           import urllib.request
           for _ in range(60):
               try:
                   with urllib.request.urlopen("http://127.0.0.1:8765/index.html", timeout=2) as response:
+                      assert response.status == 200
+                  with urllib.request.urlopen("http://127.0.0.1:8766/index.html", timeout=2) as response:
                       assert response.status == 200
                   break
               except Exception:
@@ -493,6 +501,17 @@ jobs:
               download.save_as("web-recovered.bin")
               assert Path("web-recovered.bin").read_bytes() == decoded_expected
               page.screenshot(path="web-browser-smoke.png", full_page=True)
+              # Also launch the non-smoke release preset and ensure test-only hooks are absent.
+              release_page = browser.new_page(viewport={"width": 1100, "height": 820})
+              release_page.on("pageerror", lambda error: errors.append(str(error)))
+              release_response = release_page.goto("http://127.0.0.1:8766/index.html", wait_until="domcontentloaded", timeout=120000)
+              assert release_response and release_response.status == 200
+              release_page.wait_for_function(
+                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
+                  timeout=120000,
+              )
+              release_page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
+              assert release_page.evaluate("typeof window.__vdcodeRequestSaveForSmoke") == "undefined"
               if errors:
                   raise AssertionError("Browser JavaScript errors: " + "; ".join(errors))
               print(f"Web browser text import: PASS ({len(expected)} bytes delivered to GDScript)")
@@ -507,13 +526,18 @@ jobs:
           name: native-m001-web-browser-smoke
           path: |
             web-pack-export.log
+            web-smoke-export.log
             web-release-export.log
-            web-server.log
+            web-server-smoke.log
+            web-server-release.log
             web-browser-smoke.png
-            web-before-download.png
             web-recovered.bin
-            godot/VDCodePrompt/build/web/index.html
-            godot/VDCodePrompt/build/web/index.js
-            godot/VDCodePrompt/build/web/index.wasm
-            godot/VDCodePrompt/build/web/index.pck
+            godot/VDCodePrompt/build/web-smoke/index.html
+            godot/VDCodePrompt/build/web-smoke/index.js
+            godot/VDCodePrompt/build/web-smoke/index.wasm
+            godot/VDCodePrompt/build/web-smoke/index.pck
+            godot/VDCodePrompt/build/web-release/index.html
+            godot/VDCodePrompt/build/web-release/index.js
+            godot/VDCodePrompt/build/web-release/index.wasm
+            godot/VDCodePrompt/build/web-release/index.pck
           if-no-files-found: ignore
