@@ -4,7 +4,7 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd. This file changes presentation only.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
-var visual_style: VisualStyle = VisualStyle.PROFESSIONAL
+var visual_style = VisualStyle.PROFESSIONAL
 var current_page := "create"
 var cached_prompt_text := ""
 var cached_decoded_text := ""
