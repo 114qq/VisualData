@@ -1,0 +1,53 @@
+extends SceneTree
+
+const Codec = preload("res://scripts/m001_codec_native.gd")
+
+func _initialize() -> void:
+	var failures := 0
+
+	var empty := Codec.encode(PackedByteArray(), 64, 1)
+	failures += _check(empty.get("ok", false), "G64/P1 empty encode")
+	if empty.get("ok", false):
+		failures += _check(empty["header"].hex_encode() == "564400010040010100000000a97b", "G64/P1 empty header")
+		failures += _check(empty["matrix_sha256"] == "4bd40e4571677f702f095e9489ebe24951f655579ed9090117b27f0576248a2c", "G64/P1 empty matrix digest")
+
+	var ascii := "VisualData".to_utf8_buffer()
+	var small := Codec.encode(ascii, 64, 1)
+	failures += _check(small.get("ok", false), "G64/P1 ASCII encode")
+	if small.get("ok", false):
+		failures += _check(small["header"].hex_encode() == "56440001004001010000000a0831", "G64/P1 ASCII header")
+		failures += _check(small["matrix_sha256"] == "3db619957a030194f00cd8b69dee4150b94e5be0a8f639a1d1426d4bc8efce6a", "G64/P1 ASCII matrix digest")
+		var parity := small["codewords"][0].slice(223, 255).hex_encode()
+		failures += _check(parity == "a14741c3a328b25c7839789c50951a8e62ee9ee279e76919cf76ba02d7eb17c0", "G64/P1 ASCII RS parity")
+
+	var profile_three := Codec.encode(ascii, 96, 3)
+	failures += _check(profile_three.get("ok", false), "G96/P3 ASCII encode")
+	if profile_three.get("ok", false):
+		failures += _check(profile_three["header"].hex_encode() == "56440001006001030000000a2244", "G96/P3 ASCII header")
+		failures += _check(profile_three["matrix_sha256"] == "e5420e8823e3b2e49ecca0d25b937ef6e6a4d9478020ed800035ed215a7604a4", "G96/P3 ASCII matrix digest")
+
+	failures += _check(Codec.payload_capacity(64, 3) == 191, "G64/P3 capacity")
+	failures += _check(Codec.payload_capacity(96, 3) == 637, "G96/P3 capacity")
+	failures += _check(Codec.payload_capacity(128, 3) == 1306, "G128/P3 capacity")
+	failures += _check(Codec.payload_capacity(192, 3) == 3313, "G192/P3 capacity")
+
+	var automatic := Codec.encode(PackedByteArray().repeat(192))
+	failures += _check(automatic.get("ok", false) and automatic.get("grid", -1) == 96, "automatic grid selection")
+	var maximum := Codec.encode(PackedByteArray().repeat(3313))
+	failures += _check(maximum.get("ok", false) and maximum.get("grid", -1) == 192, "3313-byte maximum")
+	var oversized := Codec.encode(PackedByteArray().repeat(3314))
+	failures += _check(not oversized.get("ok", false), "3314-byte rejection")
+
+	if failures == 0:
+		print("M001 native GDScript encoder vectors: PASS")
+		quit(0)
+	else:
+		push_error("M001 native GDScript encoder vectors: %d failure(s)" % failures)
+		quit(1)
+
+func _check(condition: bool, label: String) -> int:
+	if condition:
+		print("PASS: " + label)
+		return 0
+	push_error("FAIL: " + label)
+	return 1
