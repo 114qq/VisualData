@@ -1,10 +1,13 @@
 extends "res://scripts/main.gd"
 
 # Two visual presentations share the exact same Prompt/Decode handlers and
-# codec bridge from main.gd. This file changes presentation only.
+# codec bridge from main.gd.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
+const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
+const MAX_CLIPBOARD_PIXELS := 16000000
+const MAX_CLIPBOARD_PNG_BYTES := 16000000
 
 var visual_style = VisualStyle.PROFESSIONAL
 var current_page := "create"
@@ -21,6 +24,67 @@ const COLOR_ACCENT_HOVER := Color("#126A7B")
 const COLOR_BORDER := Color("#DCE5E9")
 const COLOR_SIDEBAR := Color("#142B3A")
 const COLOR_SIDEBAR_TEXT := Color("#DCE8EC")
+
+func _ready() -> void:
+	super._ready()
+	get_window().files_dropped.connect(_on_image_files_dropped)
+
+func _input(event: InputEvent) -> void:
+	if current_page != "decode" or _has_open_dialog() or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		return
+	if event.is_action_pressed("ui_paste", false, true):
+		get_viewport().set_input_as_handled()
+		_on_paste_image_pressed()
+
+func _has_open_dialog() -> bool:
+	for child in get_children():
+		if child is AcceptDialog and child.visible:
+			return true
+	return false
+
+func _on_image_files_dropped(paths: PackedStringArray) -> void:
+	if paths.is_empty() or _has_open_dialog():
+		return
+	if paths.size() != 1 or not CARD_IMAGE_EXTENSIONS.has(paths[0].get_extension().to_lower()):
+		_show_message("Drop a card image", "Drop one PNG, JPG, JPEG or BMP file at a time.")
+		return
+	if current_page != "decode":
+		_set_page("decode")
+	_decode_image_path(paths[0])
+
+func _on_paste_image_pressed() -> void:
+	if not DisplayServer.clipboard_has_image():
+		_show_message("No image to paste", "Copy a screenshot of the complete VDCode card, then paste it here.")
+		return
+	_decode_clipboard_image(DisplayServer.clipboard_get_image())
+
+func _decode_clipboard_image(image: Image) -> void:
+	if image == null or image.is_empty():
+		_show_message("No image to paste", "Copy a screenshot of the complete VDCode card, then paste it here.")
+		return
+	if image.get_width() * image.get_height() > MAX_CLIPBOARD_PIXELS:
+		_clear_decoded_result()
+		_show_decode_failure("The screenshot is too large. Crop around the complete VDCode card and try again.")
+		return
+	var png_bytes := image.save_png_to_buffer()
+	if png_bytes.is_empty() or png_bytes.size() > MAX_CLIPBOARD_PNG_BYTES:
+		_clear_decoded_result()
+		_show_decode_failure("Could not prepare the screenshot. Crop around the complete card and try again.")
+		return
+	var staged := FileAccess.create_temp(FileAccess.WRITE, "vdcode-clipboard", "png", true)
+	if staged == null:
+		_clear_decoded_result()
+		_show_decode_failure("Could not create a temporary file for the screenshot.")
+		return
+	var path := staged.get_path_absolute()
+	var wrote_png := staged.store_buffer(png_bytes)
+	staged.close()
+	if wrote_png:
+		_decode_image_path(path)
+	else:
+		_clear_decoded_result()
+		_show_decode_failure("Could not write a temporary file for the screenshot.")
+	DirAccess.remove_absolute(path)
 
 func _build_ui() -> void:
 	if prompt_edit != null:
@@ -292,7 +356,7 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 	action_text.add_theme_constant_override("separation", 4)
 	action_content.add_child(action_text)
 	action_text.add_child(_make_label("Choose a card image", 15, COLOR_INK, true))
-	var formats := _make_label("PNG, JPG or BMP", 12, COLOR_MUTED, false)
+	var formats := _make_label("Drop a PNG, JPG or BMP, or paste a screenshot.", 12, COLOR_MUTED, false)
 	action_text.add_child(formats)
 
 	var open_button := Button.new()
@@ -301,6 +365,14 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 	_style_button(open_button, "primary")
 	open_button.pressed.connect(_on_open_image_pressed)
 	action_content.add_child(open_button)
+
+	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		var paste_button := Button.new()
+		paste_button.text = "Paste screenshot"
+		paste_button.custom_minimum_size = Vector2(136, 42)
+		_style_button(paste_button, "secondary")
+		paste_button.pressed.connect(_on_paste_image_pressed)
+		action_content.add_child(paste_button)
 
 	var result_card := PanelContainer.new()
 	result_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -463,6 +535,7 @@ func _style_button(button: Button, kind: String) -> void:
 	button.add_theme_stylebox_override("focus", focus_style)
 	button.add_theme_color_override("font_color", foreground)
 	button.add_theme_color_override("font_hover_color", foreground)
+	button.add_theme_color_override("font_focus_color", foreground)
 	button.add_theme_color_override("font_pressed_color", foreground)
 	button.add_theme_color_override("font_disabled_color", Color("#9AA8AE"))
 	button.add_theme_font_size_override("font_size", 13)
