@@ -7,7 +7,7 @@ Godot 4.x UI client for the shared M001 implementation. The UI has Create and De
 When run from the Godot editor, the project falls back to the repository's Python bridge:
 - Python interpreter: `VDCODE_PYTHON` if set, otherwise `python` on Windows or `python3` on macOS/Linux.
 - Repository dependencies: install `requirements-decoder.txt`.
-- The bridge calls the existing `make_card` and `decode_image` functions; M001 is not reimplemented in GDScript.
+- The production bridge calls the existing `make_card` and `decode_image` functions; the separate experimental GDScript encoder prototype below is not wired into the production UI.
 
 ## Experimental native GDScript codec core
 
