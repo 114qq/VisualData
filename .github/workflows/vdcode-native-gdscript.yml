@@ -402,6 +402,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          fixture_dir="$RUNNER_TEMP/web browser fixture"
+          mkdir -p "$fixture_dir"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          Path(os.environ["RUNNER_TEMP"], "web browser fixture", "payload.bin").write_bytes(
+              b"\\xef\\xbb\\xbfBrowser decode / UTF-8 \\xe2\\x9c\\x93\\r\\nsecond line\\n"
+          )
+          PY
+          godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input "$fixture_dir/payload.bin" --output "$fixture_dir/vdcode.png"
+          export WEB_BROWSER_FIXTURE="$fixture_dir/vdcode.png"
           python3 -m http.server 8765 --directory godot/VDCodePrompt/build/web > web-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
@@ -444,6 +455,19 @@ jobs:
               page.wait_for_function(
                   "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'import_text' && window.__vdcodeFileAdapterBytes === size",
                   arg=len(expected),
+                  timeout=30000,
+              )
+              with page.expect_file_chooser(timeout=30000) as image_chooser_info:
+                  page.evaluate("window.__vdcodeRequestFile('decode_image')")
+              image_chooser_info.value.set_files(image_fixture)
+              page.wait_for_function(
+                  "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'decode_image' && window.__vdcodeFileAdapterBytes === size",
+                  arg=Path(image_fixture).stat().st_size,
+                  timeout=30000,
+              )
+              page.wait_for_function(
+                  "size => window.__vdcodeWebDecodeStatus === 'verified' && window.__vdcodeWebDecodedBytes === size",
+                  arg=len(decoded_expected),
                   timeout=30000,
               )
               page.screenshot(path="web-browser-smoke.png", full_page=True)
