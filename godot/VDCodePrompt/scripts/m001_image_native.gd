@@ -18,7 +18,11 @@ static func render_matrix(matrix_rows: Array[String], scale: int = 8) -> Image:
 			var symbol := row.substr(column_index, 1)
 			if symbol != "0" and symbol != "1":
 				return Image.new()
-	var output := Image.create(module_count * scale, matrix_rows.size() * scale, false, Image.FORMAT_L8)
+	var output_width := module_count * scale
+	var output_height := matrix_rows.size() * scale
+	if output_width <= 0 or output_height <= 0 or output_width > 16384 or output_height > 16384 or output_width * output_height > MAX_IMAGE_PIXELS:
+		return Image.new()
+	var output := Image.create(output_width, output_height, false, Image.FORMAT_L8)
 	output.fill(Color.WHITE)
 	for row_index in range(matrix_rows.size()):
 		var row := matrix_rows[row_index]
@@ -39,6 +43,8 @@ static func render_card(matrix_rows: Array[String], scale: int = 8) -> Image:
 	var symbol_side := symbol.get_width()
 	var card_width := int(symbol_side * 5 / 4)
 	var card_height := int(card_width * 5 / 4)
+	if card_width <= 0 or card_height <= 0 or card_width > 16384 or card_height > 16384 or card_width * card_height > MAX_IMAGE_PIXELS:
+		return Image.new()
 	var card := Image.create(card_width, card_height, false, Image.FORMAT_L8)
 	card.fill(Color.WHITE)
 	card.blit_rect(symbol, Rect2i(0, 0, symbol_side, symbol_side), Vector2i(int(card_width / 10.0), int(card_width / 5.0)))
