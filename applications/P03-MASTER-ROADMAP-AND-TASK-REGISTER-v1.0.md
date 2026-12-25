@@ -242,3 +242,12 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - MaxVerify mode accepts opaque files, creates/verifies carriers, and returns status only. Hide content preview, restore, copy and recovered-byte export.
 - Current Godot Windows UI baseline is Prompt-only: Create and Decode tabs, built in godot/VDCodePrompt/scripts/main.gd; no MaxVerify selector exists yet. Screenshots are in commit 824c742bc0695fdde9739a2526a0ec090a58afe6.
 - The existing screen was sent to owner for review. No Godot source code has been changed for this decision; new implementation remains gated by #31 baseline follow-up and explicit owner authorization.
+
+
+## 13. VDCode UI platform assessment — 2026-12-25
+
+- Current Godot UI is a conventional widget shell and delegates M001 to a Python bridge (NumPy/OpenCV/Pillow). It is useful as a working baseline but is not the only or necessarily best long-term UI.
+- ChatGPT recommends a web-first/offline-first front end using HTML/CSS/TypeScript, with PWA delivery for offline browser use and Tauri as the preferred desktop wrapper. The same front end should power both desktop and browser variants.
+- Keep Python as the reference codec until golden-vector parity tests exist. A browser PWA cannot spawn arbitrary local Python; M001 must eventually have a TypeScript or Rust/WASM implementation for true browser-only processing. A Tauri desktop may temporarily bundle Python as a platform-specific sidecar.
+- Browser file access is permission-mediated; PWA assets need service-worker caching from a secure origin. Use workers for image processing and strict resource limits.
+- Preserve the Godot baseline; do not add major features or delete it before the owner approves a platform decision. No M001 changes, code migration or new Codex authorization in this assessment.
