@@ -100,11 +100,13 @@ func _run() -> void:
 	var race_start_a := race_thread_a.start(Callable(self, "_encode_race_thread").bind(race_input_a, race_output, race_gate))
 	var race_start_b := race_thread_b.start(Callable(self, "_encode_race_thread").bind(race_input_b, race_output, race_gate))
 	failures += _check(race_start_a == OK and race_start_b == OK, "start concurrent no-overwrite writers")
+	if race_start_a == OK:
+		race_gate.post()
+	if race_start_b == OK:
+		race_gate.post()
+	var race_result_a: Dictionary = race_thread_a.wait_to_finish() if race_start_a == OK else {}
+	var race_result_b: Dictionary = race_thread_b.wait_to_finish() if race_start_b == OK else {}
 	if race_start_a == OK and race_start_b == OK:
-		race_gate.post()
-		race_gate.post()
-		var race_result_a: Dictionary = race_thread_a.wait_to_finish()
-		var race_result_b: Dictionary = race_thread_b.wait_to_finish()
 		var race_winners := int(race_result_a.get("status") == "verified") + int(race_result_b.get("status") == "verified")
 		failures += _check(race_winners == 1 and FileAccess.file_exists(race_output), "concurrent atomic writers commit exactly one output without overwrite")
 		var race_decoded := Backend.decode_file(race_output, race_recovered)
