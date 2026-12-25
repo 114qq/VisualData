@@ -110,7 +110,9 @@ static func encode(payload: PackedByteArray, grid: int = 0, profile: int = 3) ->
 		"matrix_sha256": _matrix_sha256(matrix_rows),
 		"payload_capacity": capacity,
 		"blocks": blocks,
-		"permutation_multiplier": multiplier
+		"permutation_multiplier": multiplier,
+		"header_slots_count": header_slots.size(),
+		"data_cells_count": data_cells.size()
 	}
 
 static func _params(grid: int, profile: int) -> Dictionary:
