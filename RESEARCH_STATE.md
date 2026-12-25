@@ -377,3 +377,12 @@ Current implementation evidence:
 - NOT RUN: application-level Save refused callback; full keyboard-only completion/reverse traversal/assistive technology; absolute minimum usable window.
 - ChatGPT reviewed the report/build log/manifest/file inventory and posted a targeted follow-up in #31; design findings were recorded in #30. The requested follow-up does not authorize source changes under #31. #31 remains PARTIAL/open until owner accepts remaining NOT RUN items or further evidence is supplied.
 - No PR merge, M001 change, main production-code change or redesign implementation.
+
+
+## Unified VDCode app decision — 2026-12-25
+
+- Owner corrected the product architecture: VDCode Prompt and MaxVerify are two selectable modes in one application, not two separately installed products.
+- Main UI should offer two mutually exclusive mode choices (Prompt / Share and MaxVerify / Integrity) and a separate optional password-encryption checkbox.
+- Prompt mode preserves text preview and exact-byte recovery; MaxVerify mode hides all payload display/recovery/copy/export and returns integrity status only.
+- Actual current Godot baseline is Prompt-only with Create and Decode tabs; the main UI is built in godot/VDCodePrompt/scripts/main.gd. Screenshot evidence is at commit 824c742bc0695fdde9739a2526a0ec090a58afe6. No MaxVerify selector or mode is implemented yet.
+- Updated P03.7 design and roadmap to reflect one application/two modes. No Godot source changes or new Codex authorization.
