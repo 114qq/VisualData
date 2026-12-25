@@ -1,26 +1,34 @@
-# VDCode Prompt — Godot desktop client
+# VDCode Prompt — Godot desktop and Web client
 
-Godot 4.x UI client for the shared M001 implementation. The UI has Create and Decode workflows connected to the file-based codec bridge.
+Godot 4.x UI client for the shared M001 implementation. The desktop UI uses the existing file-based codec bridge; Web builds use the native in-memory GDScript backend and browser file adapter.
 
 ## Development mode
 
-When run from the Godot editor, the project falls back to the repository's Python bridge:
+When run from the Godot editor on desktop, the project uses the repository's Python bridge:
 - Python interpreter: `VDCODE_PYTHON` if set, otherwise `python` on Windows or `python3` on macOS/Linux.
 - Repository dependencies: install `requirements-decoder.txt`.
-- The production bridge calls the existing `make_card` and `decode_image` functions; the separate experimental GDScript encoder prototype below is not wired into the production UI.
+- The desktop production bridge calls the existing `make_card` and `decode_image` functions. Web exports do not require a Python sidecar and use the native in-memory backend described below.
 
-## Experimental native GDScript codec core
+## Native GDScript codec and Web file workflow
 
-A separate, experimental native M001 revision-0 implementation is available in:
+The experimental native M001 revision-0 implementation now provides byte, matrix, image, file and browser layers:
 
 - `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.
-- `scripts/m001_image_native.gd` — grayscale matrix rendering/sampling, four-orientation search, portrait-card crop and PNG load/save.
-- `scripts/m001_native_backend.gd` — isolated native file API for byte-exact PNG creation and image-to-file recovery, with overwrite/path guards.
-- `scripts/m001_native_cli.gd` — headless JSON CLI with encode/decode arguments matching the existing file bridge.
-- Web Native M001 Smoke export preset — exports all resources into a Web-target PCK for packaging checks.
-- `tests/test_m001_codec_native.gd`, `tests/test_m001_image_native.gd`, `tests/test_m001_parity_native.gd`, and `tests/test_m001_native_backend.gd` — deterministic native, file API and cross-language regression suites.
+- `scripts/m001_image_native.gd` — grayscale rendering/sampling, four-orientation search, portrait-card crop, PNG/JPEG/BMP in-memory image decoding and preflight raster-dimension limits.
+- `scripts/m001_native_backend.gd` — `encode_file` / `decode_file` and `encode_bytes` / `decode_image_bytes`; generated images and recovered payloads are verified byte-for-byte.
+- `scripts/m001_native_cli.gd` — headless JSON CLI with bridge-shaped encode/decode arguments.
+- `scripts/m001_web_file_adapter.gd` — browser file picker via FileReader and file download via `JavaScriptBridge.download_buffer`; browser filesystem paths are never passed into the native codec.
+- `scripts/main.gd` — Web Create/Decode routes use the native in-memory API; desktop editor and Windows release workflows retain the existing Python/bundled codec route.
+- `tests/test_m001_codec_native.gd`, `test_m001_image_native.gd`, `test_m001_parity_native.gd`, and `test_m001_native_backend.gd` — deterministic native, file/buffer and Python parity suites.
+- `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web-preset CI passed:** [run #51744827712](https://github.com/114qq/VisualData/actions/runs/51744827712). Both platforms passed the 18-assertion file API suite (empty payload, UTF-8 BOM/CRLF, 3313-byte max, 3314-byte rejection, overwrite refusal, case-insensitive Windows path alias rejection and exact byte recovery) and a native JSON CLI encode/decode smoke test with filesystem paths containing spaces. Linux also decoded 33 Python-generated PNG/JPEG fixtures in GDScript and eight GDScript-generated maximum-capacity PNGs with the Python reference decoder. The Windows job passed the native codec, image adapter, file API and CLI suites. The Web preset job exported a 79,264-byte Web-target PCK and verified all native GDScript resources are included. This is a resource-pack smoke test only; it is not a Web binary export or browser runtime test.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51753395381](https://github.com/114qq/VisualData/actions/runs/51753395381), tested head `f9de1dfd242e6ec67e2ad3ad3c6b4bffecebb3f2`.
+
+- Linux: 159 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 24 file/buffer API assertions.
+- Windows: 115 PASS records, including the 24 file/buffer API assertions and native JSON CLI byte-exact round trip.
+- Web resource pack: 92,172-byte PCK containing the native codec, image adapter, file backend, CLI and browser adapter.
+- Full Web exports: both Smoke and Release presets produce `index.html`, `index.js`, `index.wasm` (~36 MB) and `index.pck`.
+- Chromium: browser text import (49 bytes), native decode of a selected VDCode image (43 exact bytes), and browser download through the GDScript save handler (43 exact bytes). The non-smoke Release build also boots and does not expose the smoke-only save callback.
 
 Run the native suites with Godot 4.6.3:
 
@@ -31,14 +39,20 @@ godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd
 ```
 
-Native headless CLI examples (the script returns one JSON result line):
+Native headless CLI examples:
 
 ```sh
 godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input prompt.bin --output prompt.png
 godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image prompt.png --output recovered.bin
 ```
 
-This prototype is **not the production codec backend**. The isolated `m001_native_backend.gd` now provides tested file-facing `encode_file` / `decode_file` operations, and `m001_native_cli.gd` exposes a matching headless JSON CLI. Neither is wired into the app. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype does not yet provide arbitrary geometric localization, perspective correction, camera capture, browser/WeChat host adapters, or accepted Windows/Web binary exports or browser runtime. The current Web preset only verifies resource-pack inclusion; browser file-picker/download adapters remain future work. Keep Python as the reference oracle and do not switch the production UI until platform validation and independent review are complete.
+Export the Web Release preset from the project directory:
+
+```sh
+godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Release" build/web-release/index.html
+```
+
+Serve the exported directory over HTTP(S); do not open the HTML with `file://`. The current preset disables Web threads for simpler hosting. Desktop production selection of the native backend remains off pending independent review and Windows EXE/PCK acceptance. The native file API also does not claim an atomic OS-level no-clobber guarantee against hostile concurrent filesystem writers.
 
 ## Exported application mode
 
