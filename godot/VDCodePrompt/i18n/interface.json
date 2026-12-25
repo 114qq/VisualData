@@ -1,0 +1,433 @@
+{
+  "languages": {
+    "en": "English",
+    "zh_CN": "简体中文",
+    "ja": "日本語"
+  },
+  "messages": {
+    "Interface language": {
+      "zh_CN": "界面语言",
+      "ja": "表示言語"
+    },
+    "VISUAL DATA CODE": {
+      "zh_CN": "可视数据码",
+      "ja": "ビジュアルデータコード"
+    },
+    "WORKSPACE": {
+      "zh_CN": "工作区",
+      "ja": "ワークスペース"
+    },
+    "Create a card": {
+      "zh_CN": "生成卡片",
+      "ja": "カードを作成"
+    },
+    "Read a card": {
+      "zh_CN": "读取卡片",
+      "ja": "カードを読み取る"
+    },
+    "About VDCode": {
+      "zh_CN": "关于 VDCode",
+      "ja": "VDCode について"
+    },
+    "PRIVATE BY DESIGN": {
+      "zh_CN": "隐私保护",
+      "ja": "プライバシー"
+    },
+    "Files are processed locally.\nNothing is uploaded.": {
+      "zh_CN": "文件在本机处理。\n不会上传任何内容。",
+      "ja": "ファイルは端末内で処理されます。\nアップロードは行いません。"
+    },
+    "Switch to simple": {
+      "zh_CN": "切换到简洁界面",
+      "ja": "シンプル表示に切替"
+    },
+    "Switch to professional": {
+      "zh_CN": "切换到专业界面",
+      "ja": "プロ表示に切替"
+    },
+    "Visual Data Code · Local file tool": {
+      "zh_CN": "可视数据码 · 本地文件工具",
+      "ja": "ビジュアルデータコード · ローカルファイルツール"
+    },
+    "Create": {
+      "zh_CN": "生成",
+      "ja": "作成"
+    },
+    "Read": {
+      "zh_CN": "读取",
+      "ja": "読み取り"
+    },
+    "About": {
+      "zh_CN": "关于",
+      "ja": "概要"
+    },
+    "Local processing · No account · No upload": {
+      "zh_CN": "本地处理 · 无需账号 · 无需上传",
+      "ja": "端末内で処理 · アカウント不要 · アップロードなし"
+    },
+    "Create a prompt card": {
+      "zh_CN": "生成提示词卡片",
+      "ja": "プロンプトカードを作成"
+    },
+    "Turn text into a visual card that can be saved and shared.": {
+      "zh_CN": "将文本转换成可保存和分享的卡片。",
+      "ja": "テキストを保存・共有できるカードに変換します。"
+    },
+    "Your content": {
+      "zh_CN": "卡片内容",
+      "ja": "カードの内容"
+    },
+    "Import text file": {
+      "zh_CN": "导入文本文件",
+      "ja": "テキストファイルを読み込む"
+    },
+    "Paste or type your prompt here…": {
+      "zh_CN": "在此粘贴或输入提示词…",
+      "ja": "ここにプロンプトを貼り付けるか入力してください…"
+    },
+    "Generate card": {
+      "zh_CN": "生成卡片",
+      "ja": "カードを生成"
+    },
+    "Plain mode is not encrypted. Anyone with the card may be able to read its contents.": {
+      "zh_CN": "明文模式不加密，拿到卡片的人可能读到内容。",
+      "ja": "平文モードでは暗号化されません。カードを入手した人は内容を読み取れる可能性があります。"
+    },
+    "Plain mode is not encrypted. Do not put secrets in a plain card.": {
+      "zh_CN": "明文卡片不加密，请勿放入机密内容。",
+      "ja": "平文カードは暗号化されません。機密情報は入力しないでください。"
+    },
+    "Generation failed": {
+      "zh_CN": "生成失败",
+      "ja": "生成に失敗しました"
+    },
+    "Could not generate a VDCode card. Check the local codec and try again.": {
+      "zh_CN": "无法生成 VDCode 卡片。请检查本地编解码组件后重试。",
+      "ja": "VDCode カードを生成できませんでした。端末のコーデックを確認してから、再試行してください。"
+    },
+    "VDCode card preview": {
+      "zh_CN": "VDCode 卡片预览",
+      "ja": "VDCode カードのプレビュー"
+    },
+    "Close": {
+      "zh_CN": "关闭",
+      "ja": "閉じる"
+    },
+    "Generated locally · %d UTF-8 bytes": {
+      "zh_CN": "已在本机生成 · %d 个 UTF-8 字节",
+      "ja": "端末内で生成 · UTF-8 で %d バイト"
+    },
+    "Copy image": {
+      "zh_CN": "复制图片",
+      "ja": "画像をコピー"
+    },
+    "Image copied to clipboard.": {
+      "zh_CN": "已将图片复制到剪贴板。",
+      "ja": "画像をクリップボードにコピーしました。"
+    },
+    "Could not copy the image. You can still save it as a PNG.": {
+      "zh_CN": "无法复制图片，仍可保存为 PNG。",
+      "ja": "画像をコピーできませんでした。PNG として保存できます。"
+    },
+    "Save PNG…": {
+      "zh_CN": "保存 PNG…",
+      "ja": "PNG を保存…"
+    },
+    "VDCode PNG saved.": {
+      "zh_CN": "已保存 VDCode PNG。",
+      "ja": "VDCode の PNG を保存しました。"
+    },
+    "Could not save the PNG. Choose an unused filename and try again.": {
+      "zh_CN": "无法保存 PNG。请选择一个未使用的文件名后重试。",
+      "ja": "PNG を保存できませんでした。未使用のファイル名を選んでから、再試行してください。"
+    },
+    "Read a VDCode card": {
+      "zh_CN": "读取 VDCode 卡片",
+      "ja": "VDCode カードを読み取る"
+    },
+    "Open a card image to check it and view its recovered content.": {
+      "zh_CN": "打开卡片图片以验证并查看恢复的内容。",
+      "ja": "カード画像を開き、検証して復元した内容を表示します。"
+    },
+    "Choose a card image": {
+      "zh_CN": "选择卡片图片",
+      "ja": "カード画像を選ぶ"
+    },
+    "Drop a PNG, JPG or BMP, or paste a screenshot.": {
+      "zh_CN": "拖入 PNG、JPG 或 BMP，或粘贴截图。",
+      "ja": "PNG、JPG、BMP をドロップするか、スクリーンショットを貼り付けてください。"
+    },
+    "Open image": {
+      "zh_CN": "打开图片",
+      "ja": "画像を開く"
+    },
+    "Paste screenshot": {
+      "zh_CN": "粘贴截图",
+      "ja": "スクリーンショットを貼り付け"
+    },
+    "Recovered content": {
+      "zh_CN": "恢复的内容",
+      "ja": "復元した内容"
+    },
+    "Save exact bytes": {
+      "zh_CN": "保存原始字节",
+      "ja": "復元バイト列を保存"
+    },
+    "Verified content will appear here.": {
+      "zh_CN": "验证后的内容会显示在这里。",
+      "ja": "検証済みの内容がここに表示されます。"
+    },
+    "A local-first visual data tool.": {
+      "zh_CN": "在本机运行的可视数据工具。",
+      "ja": "端末内で動作するビジュアルデータツールです。"
+    },
+    "Convert text into a VDCode image, then save the image locally.": {
+      "zh_CN": "将文本转换成 VDCode 图片并保存到本机。",
+      "ja": "テキストを VDCode 画像に変換し、端末に保存できます。"
+    },
+    "Open a compatible image, verify it and view or save the recovered bytes.": {
+      "zh_CN": "打开兼容的图片，经验证后查看或保存恢复的字节。",
+      "ja": "対応する画像を開いて検証し、復元した内容の表示やバイト列の保存ができます。"
+    },
+    "Privacy": {
+      "zh_CN": "隐私",
+      "ja": "プライバシー"
+    },
+    "Processing happens on this device. Plain-mode cards are not encrypted. Do not put secrets in a plain card.": {
+      "zh_CN": "所有操作均在本机处理。明文卡片不加密，请勿放入机密内容。",
+      "ja": "処理は端末内で行われます。平文カードは暗号化されません。機密情報は入力しないでください。"
+    },
+    "Safety": {
+      "zh_CN": "安全",
+      "ja": "安全性"
+    },
+    "Recovered text is displayed as inert text. VDCode does not execute prompts or automatically open links.": {
+      "zh_CN": "恢复的内容以纯文本显示。VDCode 不会执行提示词或自动打开链接。",
+      "ja": "復元した内容はテキストとして表示されます。VDCode がプロンプトを実行したり、リンクを自動で開いたりすることはありません。"
+    },
+    "Drop a card image": {
+      "zh_CN": "拖入卡片图片",
+      "ja": "カード画像をドロップ"
+    },
+    "Drop one PNG, JPG, JPEG or BMP file at a time.": {
+      "zh_CN": "每次拖入一张 PNG、JPG、JPEG 或 BMP 图片。",
+      "ja": "PNG、JPG、JPEG、BMP の画像を一度に1枚ドロップしてください。"
+    },
+    "No image to paste": {
+      "zh_CN": "没有可粘贴的图片",
+      "ja": "貼り付ける画像がありません"
+    },
+    "Copy a screenshot of the complete VDCode card, then paste it here.": {
+      "zh_CN": "截取完整的 VDCode 卡片并复制图片，然后粘贴到这里。",
+      "ja": "VDCode カード全体のスクリーンショットをコピーして、ここに貼り付けてください。"
+    },
+    "The screenshot is too large. Crop around the complete VDCode card and try again.": {
+      "zh_CN": "截图过大。请裁剪到完整卡片的范围后重试。",
+      "ja": "スクリーンショットが大きすぎます。VDCode カード全体が残るように切り抜いてから、再試行してください。"
+    },
+    "Could not prepare the screenshot. Crop around the complete card and try again.": {
+      "zh_CN": "无法处理截图。请裁剪到完整卡片的范围后重试。",
+      "ja": "スクリーンショットを処理できませんでした。カード全体が残るように切り抜いてから、再試行してください。"
+    },
+    "Could not create a temporary file for the screenshot.": {
+      "zh_CN": "无法为截图创建临时文件。",
+      "ja": "スクリーンショット用の一時ファイルを作成できませんでした。"
+    },
+    "Could not write a temporary file for the screenshot.": {
+      "zh_CN": "无法将截图写入临时文件。",
+      "ja": "スクリーンショットを一時ファイルに書き込めませんでした。"
+    },
+    "Ready. All processing stays on this device.": {
+      "zh_CN": "已就绪。所有操作均在本机处理。",
+      "ja": "準備完了。すべての処理は端末内で行われます。"
+    },
+    "Import failed. No current prompt to generate. Import a valid file or enter new text.": {
+      "zh_CN": "导入失败，当前没有可生成的提示词。请导入有效文件或输入新文本。",
+      "ja": "読み込みに失敗しました。有効なファイルを読み込むか、新しいテキストを入力してください。"
+    },
+    "Original imported bytes (BOM/line endings preserved)": {
+      "zh_CN": "保留导入的字节（含 BOM 和换行符）",
+      "ja": "読み込んだバイト列（BOM と改行コードを保持）"
+    },
+    "Editor UTF-8 bytes (no BOM added)": {
+      "zh_CN": "编辑器的 UTF-8 字节（不添加 BOM）",
+      "ja": "エディターの UTF-8 バイト列（BOM の追加なし）"
+    },
+    "%d UTF-8 bytes · within single-image source limit (%d bytes) · %s": {
+      "zh_CN": "%d 个 UTF-8 字节 · 未超单图上限（%d 字节）· %s",
+      "ja": "UTF-8 で %d バイト · 1枚あたりの上限（%d バイト）以内 · %s"
+    },
+    "%d UTF-8 bytes · over single-image source limit (%d bytes) · %s": {
+      "zh_CN": "%d 个 UTF-8 字节 · 超过单图上限（%d 字节）· %s",
+      "ja": "UTF-8 で %d バイト · 1枚あたりの上限（%d バイト）を超過 · %s"
+    },
+    "Import failed. No current payload to save.": {
+      "zh_CN": "导入失败，当前没有可保存的内容。",
+      "ja": "読み込みに失敗しました。保存できる内容はありません。"
+    },
+    "Import failed": {
+      "zh_CN": "导入失败",
+      "ja": "読み込みに失敗しました"
+    },
+    "Could not read selected file.": {
+      "zh_CN": "无法读取所选文件。",
+      "ja": "選択したファイルを読み込めませんでした。"
+    },
+    "Selected file could not be read completely or is not valid UTF-8.": {
+      "zh_CN": "无法完整读取所选文件，或文件不是有效的 UTF-8。",
+      "ja": "選択したファイルを最後まで読み込めないか、UTF-8 として無効です。"
+    },
+    "Import note": {
+      "zh_CN": "导入说明",
+      "ja": "読み込みについて"
+    },
+    "Unedited imports generate the exact original bytes, including BOM and line endings. Editing switches to the editor's UTF-8 text and line endings; no BOM is added.": {
+      "zh_CN": "导入后直接生成会保留原始字节，包括 BOM 和换行符。编辑后使用编辑器的 UTF-8 文本和换行符，不添加 BOM。",
+      "ja": "編集せずに生成すると、BOM や改行コードを含む元のバイト列をそのまま使います。編集後はエディターの UTF-8 テキストと改行コードを使い、BOM は追加しません。"
+    },
+    "Generation unavailable": {
+      "zh_CN": "暂时无法生成",
+      "ja": "生成できません"
+    },
+    "Import a valid UTF-8 file or enter new text first.": {
+      "zh_CN": "请先导入有效的 UTF-8 文件或输入新文本。",
+      "ja": "先に有効な UTF-8 ファイルを読み込むか、新しいテキストを入力してください。"
+    },
+    "Prompt too large": {
+      "zh_CN": "提示词过长",
+      "ja": "プロンプトが長すぎます"
+    },
+    "This single-image source limit is %d bytes. Nothing was truncated.": {
+      "zh_CN": "单张图片最多支持 %d 字节。内容未被截断。",
+      "ja": "画像1枚あたりの上限は %d バイトです。内容は切り詰めていません。"
+    },
+    "Decoding image…": {
+      "zh_CN": "正在解码图片…",
+      "ja": "画像をデコードしています…"
+    },
+    "This image is invalid or too large. Try the original VDCode PNG.": {
+      "zh_CN": "该图片无效或过大。请尝试使用原始 VDCode PNG。",
+      "ja": "画像が無効か、大きすぎます。元の VDCode PNG をお試しください。"
+    },
+    "Bundled VDCode codec is missing. Please repair or reinstall VDCode.": {
+      "zh_CN": "缺少随附的 VDCode 编解码组件。请修复或重新安装 VDCode。",
+      "ja": "同梱の VDCode コーデックが見つかりません。VDCode を修復するか、再インストールしてください。"
+    },
+    "Could not verify this VDCode image. Try the original VDCode PNG.": {
+      "zh_CN": "无法验证这张 VDCode 图片。请尝试使用原始 VDCode PNG。",
+      "ja": "この VDCode 画像を検証できませんでした。元の VDCode PNG をお試しください。"
+    },
+    "Could not read bridge output.": {
+      "zh_CN": "无法读取编解码组件的输出。",
+      "ja": "コーデックの出力を読み込めませんでした。"
+    },
+    "[Payload is not valid UTF-8. Use Save exact recovered bytes.]": {
+      "zh_CN": "[恢复的内容不是有效 UTF-8，请使用「保存原始字节」。]",
+      "ja": "[復元した内容は有効な UTF-8 ではありません。「復元バイト列を保存」を使用してください。]"
+    },
+    "Verified · %d bytes · SHA-256 %s": {
+      "zh_CN": "已验证 · %d 字节 · SHA-256 %s",
+      "ja": "検証済み · %d バイト · SHA-256 %s"
+    },
+    "Verified binary payload · %d bytes · SHA-256 %s": {
+      "zh_CN": "已验证二进制内容 · %d 字节 · SHA-256 %s",
+      "ja": "バイナリデータを検証済み · %d バイト · SHA-256 %s"
+    },
+    "Decode failed. No current payload to save.": {
+      "zh_CN": "解码失败，当前没有可保存的内容。",
+      "ja": "デコードに失敗しました。保存できる内容はありません。"
+    },
+    "Decode failed": {
+      "zh_CN": "解码失败",
+      "ja": "デコードに失敗しました"
+    },
+    "Nothing to save": {
+      "zh_CN": "没有可保存的内容",
+      "ja": "保存できる内容がありません"
+    },
+    "Decode an image first.": {
+      "zh_CN": "请先解码一张图片。",
+      "ja": "先に画像をデコードしてください。"
+    },
+    "Save canceled": {
+      "zh_CN": "已取消保存",
+      "ja": "保存を取り消しました"
+    },
+    "The decoded result changed. Start a new save for the current result.": {
+      "zh_CN": "解码结果已变更。请重新保存当前结果。",
+      "ja": "デコード結果が変わりました。現在の結果について保存し直してください。"
+    },
+    "Save refused": {
+      "zh_CN": "未保存",
+      "ja": "保存できません"
+    },
+    "The selected file already exists. Choose a new filename.": {
+      "zh_CN": "所选文件已存在。请选择新文件名。",
+      "ja": "選択したファイルはすでに存在します。別のファイル名を選んでください。"
+    },
+    "Save failed": {
+      "zh_CN": "保存失败",
+      "ja": "保存に失敗しました"
+    },
+    "Could not create output file.": {
+      "zh_CN": "无法创建输出文件。",
+      "ja": "出力ファイルを作成できませんでした。"
+    },
+    "Exact recovered bytes saved · %d bytes": {
+      "zh_CN": "已保存恢复的原始字节 · %d 字节",
+      "ja": "復元バイト列を保存しました · %d バイト"
+    },
+    "Open": {
+      "zh_CN": "打开",
+      "ja": "開く"
+    },
+    "Save": {
+      "zh_CN": "保存",
+      "ja": "保存"
+    },
+    "Cancel": {
+      "zh_CN": "取消",
+      "ja": "キャンセル"
+    },
+    "OK": {
+      "zh_CN": "确定",
+      "ja": "OK"
+    },
+    "UTF-8 text": {
+      "zh_CN": "UTF-8 文本",
+      "ja": "UTF-8 テキスト"
+    },
+    "PNG image": {
+      "zh_CN": "PNG 图片",
+      "ja": "PNG 画像"
+    },
+    "Images": {
+      "zh_CN": "图片文件",
+      "ja": "画像ファイル"
+    },
+    "All files": {
+      "zh_CN": "所有文件",
+      "ja": "すべてのファイル"
+    },
+    "Path:": {
+      "zh_CN": "路径：",
+      "ja": "パス："
+    },
+    "Favorites:": {
+      "zh_CN": "收藏：",
+      "ja": "お気に入り："
+    },
+    "Recent:": {
+      "zh_CN": "最近使用：",
+      "ja": "最近使った場所："
+    },
+    "Directories & Files:": {
+      "zh_CN": "文件夹和文件：",
+      "ja": "フォルダーとファイル："
+    },
+    "File:": {
+      "zh_CN": "文件：",
+      "ja": "ファイル："
+    }
+  }
+}

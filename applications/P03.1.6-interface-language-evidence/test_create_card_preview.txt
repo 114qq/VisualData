@@ -1,0 +1,12 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Real codec produced a preview PNG
+PASS: Generate opens the card preview immediately
+PASS: Preview contains the generated card pixels
+PASS: Save PNG is offered on the preview
+PASS: Canceling Save returns to the same preview
+PASS: Saving returns to the same preview
+PASS: Save writes the same PNG, with imported BOM and CRLF intact
+PASS: Existing destination is preserved
+Create preview failures: 0
+Exit code: 0

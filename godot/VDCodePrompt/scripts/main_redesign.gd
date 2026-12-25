@@ -5,6 +5,7 @@ extends "res://scripts/main.gd"
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
+const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
 const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
 const MAX_CLIPBOARD_PIXELS := 16000000
 const MAX_CLIPBOARD_PNG_BYTES := 16000000
@@ -13,7 +14,8 @@ var visual_style = VisualStyle.PROFESSIONAL
 var current_page := "create"
 var cached_prompt_text := ""
 var cached_decoded_text := ""
-var cached_decode_status := "Ready. All processing stays on this device."
+var interface_languages := InterfaceLanguages.new()
+var language_selector: OptionButton
 
 const COLOR_CANVAS := Color("#F3F6F8")
 const COLOR_SURFACE := Color("#FFFFFF")
@@ -26,8 +28,38 @@ const COLOR_SIDEBAR := Color("#142B3A")
 const COLOR_SIDEBAR_TEXT := Color("#DCE8EC")
 
 func _ready() -> void:
+	interface_languages.load_catalog()
+	TranslationServer.set_locale(interface_languages.saved_locale())
 	super._ready()
 	get_window().files_dropped.connect(_on_image_files_dropped)
+
+func _exit_tree() -> void:
+	interface_languages.unload_catalog()
+
+func _add_language_selector(parent: HBoxContainer) -> void:
+	language_selector = OptionButton.new()
+	language_selector.name = "LanguageSelector"
+	language_selector.tooltip_text = tr("Interface language")
+	language_selector.accessibility_name = tr("Interface language")
+	language_selector.custom_minimum_size = Vector2(100, 40)
+	_style_button(language_selector, "secondary")
+	for locale in interface_languages.names:
+		var index := language_selector.item_count
+		language_selector.add_item(interface_languages.names[locale])
+		language_selector.set_item_auto_translate_mode(index, Node.AUTO_TRANSLATE_MODE_DISABLED)
+		language_selector.set_item_metadata(index, locale)
+		if locale == TranslationServer.get_locale():
+			language_selector.select(index)
+	language_selector.item_selected.connect(_select_interface_language)
+	parent.add_child(language_selector)
+
+func _select_interface_language(index: int) -> void:
+	var locale: String = language_selector.get_item_metadata(index)
+	TranslationServer.set_locale(locale)
+	if interface_languages.save_locale(locale) != OK:
+		push_warning("Could not save the interface language preference.")
+	_build_ui()
+	language_selector.grab_focus.call_deferred()
 
 func _input(event: InputEvent) -> void:
 	if current_page != "decode" or _has_open_dialog() or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
@@ -91,11 +123,8 @@ func _build_ui() -> void:
 		cached_prompt_text = prompt_edit.text
 	if decoded_preview != null:
 		cached_decoded_text = decoded_preview.text
-	if decode_status != null and decode_status.text != "":
-		cached_decode_status = decode_status.text
 	var saved_prompt := cached_prompt_text
 	var saved_decoded := cached_decoded_text
-	var saved_decode_status := cached_decode_status
 
 	for child in get_children():
 		remove_child(child)
@@ -113,13 +142,13 @@ func _build_ui() -> void:
 	add_child(root)
 
 	if visual_style == VisualStyle.PROFESSIONAL:
-		_build_professional_shell(root, saved_prompt, saved_decoded, saved_decode_status)
+		_build_professional_shell(root, saved_prompt, saved_decoded)
 	else:
-		_build_simple_shell(root, saved_prompt, saved_decoded, saved_decode_status)
+		_build_simple_shell(root, saved_prompt, saved_decoded)
 
 	_update_count()
 
-func _build_professional_shell(root: Control, saved_prompt: String, saved_decoded: String, saved_decode_status: String) -> void:
+func _build_professional_shell(root: Control, saved_prompt: String, saved_decoded: String) -> void:
 	_add_canvas_background(root)
 
 	var frame := HBoxContainer.new()
@@ -188,9 +217,10 @@ func _build_professional_shell(root: Control, saved_prompt: String, saved_decode
 	var location_label := _make_label("VDCode  /  " + _page_title(), 13, COLOR_MUTED, false)
 	location_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_content.add_child(location_label)
+	_add_language_selector(top_content)
 
 	var style_button := Button.new()
-	style_button.text = "Switch to simple"
+	style_button.text = tr("Switch to simple")
 	style_button.custom_minimum_size = Vector2(142, 40)
 	_style_button(style_button, "secondary")
 	style_button.pressed.connect(_toggle_visual_style)
@@ -210,9 +240,9 @@ func _build_professional_shell(root: Control, saved_prompt: String, saved_decode
 	page_content.add_theme_constant_override("separation", 16)
 	content_margin.add_child(page_content)
 
-	_build_current_page(page_content, saved_prompt, saved_decoded, saved_decode_status, true)
+	_build_current_page(page_content, saved_prompt, saved_decoded, true)
 
-func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: String, saved_decode_status: String) -> void:
+func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: String) -> void:
 	_add_canvas_background(root)
 
 	var outer_margin := MarginContainer.new()
@@ -235,11 +265,12 @@ func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: Str
 	brand_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	brand_stack.add_theme_constant_override("separation", 0)
 	header.add_child(brand_stack)
+	_add_language_selector(header)
 	brand_stack.add_child(_make_label("VDCode", 26, COLOR_INK, true))
 	brand_stack.add_child(_make_label("Visual Data Code · Local file tool", 12, COLOR_MUTED, false))
 
 	var style_button := Button.new()
-	style_button.text = "Switch to professional"
+	style_button.text = tr("Switch to professional")
 	style_button.custom_minimum_size = Vector2(176, 40)
 	_style_button(style_button, "secondary")
 	style_button.pressed.connect(_toggle_visual_style)
@@ -260,17 +291,17 @@ func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: Str
 	page_content.add_theme_constant_override("separation", 14)
 	layout.add_child(page_content)
 
-	_build_current_page(page_content, saved_prompt, saved_decoded, saved_decode_status, false)
+	_build_current_page(page_content, saved_prompt, saved_decoded, false)
 
 	var footer := _make_label("Local processing · No account · No upload", 11, COLOR_MUTED, false)
 	layout.add_child(footer)
 
-func _build_current_page(container: VBoxContainer, saved_prompt: String, saved_decoded: String, saved_decode_status: String, professional: bool) -> void:
+func _build_current_page(container: VBoxContainer, saved_prompt: String, saved_decoded: String, professional: bool) -> void:
 	match current_page:
 		"create":
 			_build_create_page(container, saved_prompt, professional)
 		"decode":
-			_build_decode_page(container, saved_decoded, saved_decode_status, professional)
+			_build_decode_page(container, saved_decoded, professional)
 		_:
 			_build_about_page(container, professional)
 
@@ -296,14 +327,14 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String, professi
 	editor_header.add_child(editor_title)
 
 	var import_button := Button.new()
-	import_button.text = "Import text file"
+	import_button.text = tr("Import text file")
 	import_button.custom_minimum_size = Vector2(142, 38)
 	_style_button(import_button, "secondary")
 	import_button.pressed.connect(_on_import_pressed)
 	editor_header.add_child(import_button)
 
 	prompt_edit = FocusTextEdit.new()
-	prompt_edit.placeholder_text = "Paste or type your prompt here…"
+	prompt_edit.placeholder_text = tr("Paste or type your prompt here…")
 	prompt_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	prompt_edit.custom_minimum_size = Vector2(0, 220 if professional else 190)
 	prompt_edit.text = saved_prompt
@@ -321,7 +352,7 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String, professi
 	footer.add_child(status_label)
 
 	generate_button = Button.new()
-	generate_button.text = "Generate card"
+	generate_button.text = tr("Generate card")
 	generate_button.custom_minimum_size = Vector2(160, 44)
 	_style_button(generate_button, "primary")
 	generate_button.pressed.connect(_on_generate_pressed)
@@ -374,14 +405,14 @@ func _render_card_preview(raw: PackedByteArray) -> Dictionary:
 
 func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image) -> void:
 	var dialog := AcceptDialog.new()
-	dialog.title = "VDCode card preview"
-	dialog.ok_button_text = "Close"
+	dialog.title = tr("VDCode card preview")
+	dialog.ok_button_text = tr("Close")
 	add_child(dialog)
 
 	var content := VBoxContainer.new()
 	dialog.add_child(content)
 	var info := Label.new()
-	info.text = "Generated locally · %d UTF-8 bytes" % raw.size()
+	info.text = tr("Generated locally · %d UTF-8 bytes") % raw.size()
 	content.add_child(info)
 	var picture := TextureRect.new()
 	picture.texture = ImageTexture.create_from_image(image)
@@ -395,14 +426,14 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	content.add_child(feedback)
 
 	if OS.get_name() == "Windows":
-		var copy_button := dialog.add_button("Copy image", true)
+		var copy_button := dialog.add_button(tr("Copy image"), true)
 		copy_button.pressed.connect(func():
 			if _copy_card_to_clipboard(png):
-				feedback.text = "Image copied to clipboard."
+				feedback.text = tr("Image copied to clipboard.")
 			else:
-				feedback.text = "Could not copy the image. You can still save it as a PNG."
+				feedback.text = tr("Could not copy the image. You can still save it as a PNG.")
 		)
-	var save_button_for_card := dialog.add_button("Save PNG…", true)
+	var save_button_for_card := dialog.add_button(tr("Save PNG…"), true)
 	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, raw))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
@@ -413,14 +444,15 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, raw: PackedByteAr
 	var picker := FileDialog.new()
 	picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	picker.access = FileDialog.ACCESS_FILESYSTEM
-	picker.add_filter("*.png", "PNG image")
+	picker.add_filter("*.png", tr("PNG image"))
+	_localize_file_dialog(picker, "Save PNG…")
 	picker.current_file = "vdcode.png"
 	add_child(picker)
 	picker.file_selected.connect(func(path: String):
 		# Use the same immutable source snapshot and codec. Its exclusive output
 		# creation prevents overwrites, including a destination created meanwhile.
 		var result := _encode_card(raw, path)
-		feedback.text = "VDCode PNG saved." if result.get("status") == "verified" else "Could not save the PNG. Choose an unused filename and try again."
+		feedback.text = tr("VDCode PNG saved.") if result.get("status") == "verified" else tr("Could not save the PNG. Choose an unused filename and try again.")
 		picker.queue_free()
 		preview.popup_centered.call_deferred(Vector2i(430, 510))
 	)
@@ -458,7 +490,7 @@ try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Disp
 	DirAccess.remove_absolute(path)
 	return exit_code == 0
 
-func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_decode_status: String, professional: bool) -> void:
+func _build_decode_page(container: VBoxContainer, saved_decoded: String, professional: bool) -> void:
 	var heading := _make_label("Read a VDCode card", 26 if professional else 23, COLOR_INK, true)
 	container.add_child(heading)
 	container.add_child(_make_label("Open a card image to check it and view its recovered content.", 13, COLOR_MUTED, false))
@@ -480,7 +512,7 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 	action_text.add_child(formats)
 
 	var open_button := Button.new()
-	open_button.text = "Open image"
+	open_button.text = tr("Open image")
 	open_button.custom_minimum_size = Vector2(136, 42)
 	_style_button(open_button, "primary")
 	open_button.pressed.connect(_on_open_image_pressed)
@@ -488,7 +520,7 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 
 	if DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		var paste_button := Button.new()
-		paste_button.text = "Paste screenshot"
+		paste_button.text = tr("Paste screenshot")
 		paste_button.custom_minimum_size = Vector2(136, 42)
 		_style_button(paste_button, "secondary")
 		paste_button.pressed.connect(_on_paste_image_pressed)
@@ -511,7 +543,7 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 	result_header.add_child(result_title)
 
 	save_button = Button.new()
-	save_button.text = "Save exact bytes"
+	save_button.text = tr("Save exact bytes")
 	save_button.custom_minimum_size = Vector2(144, 38)
 	save_button.disabled = not has_decoded_payload
 	_style_button(save_button, "secondary")
@@ -520,14 +552,18 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_d
 
 	decoded_preview = FocusTextEdit.new()
 	decoded_preview.editable = false
-	decoded_preview.placeholder_text = "Verified content will appear here."
+	decoded_preview.placeholder_text = tr("Verified content will appear here.")
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	decoded_preview.custom_minimum_size = Vector2(0, 170)
-	decoded_preview.text = saved_decoded
+	if has_decoded_payload and not _is_valid_utf8(decoded_bytes):
+		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
+	else:
+		decoded_preview.text = saved_decoded
 	_style_text_edit(decoded_preview)
 	result_content.add_child(decoded_preview)
 
-	decode_status = _make_label(saved_decode_status, 12, COLOR_MUTED, false)
+	decode_status = _make_label("", 12, COLOR_MUTED, false)
+	_refresh_decode_status()
 	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result_content.add_child(decode_status)
 
@@ -553,7 +589,7 @@ func _build_about_page(container: VBoxContainer, professional: bool) -> void:
 
 func _add_professional_nav(parent: VBoxContainer, caption: String, page: String) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = tr(caption)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size = Vector2(0, 44)
 	button.toggle_mode = true
@@ -564,7 +600,7 @@ func _add_professional_nav(parent: VBoxContainer, caption: String, page: String)
 
 func _add_simple_nav(parent: HBoxContainer, caption: String, page: String) -> void:
 	var button := Button.new()
-	button.text = caption
+	button.text = tr(caption)
 	button.custom_minimum_size = Vector2(112, 38)
 	button.toggle_mode = true
 	button.button_pressed = current_page == page
@@ -583,11 +619,11 @@ func _toggle_visual_style() -> void:
 func _page_title() -> String:
 	match current_page:
 		"create":
-			return "Create"
+			return tr("Create")
 		"decode":
-			return "Read"
+			return tr("Read")
 		_:
-			return "About"
+			return tr("About")
 
 func _add_canvas_background(root: Control) -> void:
 	var background := ColorRect.new()
@@ -598,7 +634,7 @@ func _add_canvas_background(root: Control) -> void:
 
 func _make_label(caption: String, font_size: int, font_color: Color, bold: bool) -> Label:
 	var label := Label.new()
-	label.text = caption
+	label.text = tr(caption)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", font_color)
 	if bold:
