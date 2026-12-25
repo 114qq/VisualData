@@ -3,7 +3,7 @@ class_name VDCodeM001Native
 
 # Pure GDScript M001 revision-0 encoder prototype.
 # The implementation deliberately follows research/A0/verify.py byte-for-byte.
-# It does not yet implement image sampling or RS correction/decoding.
+# RS correction is available as a byte-level primitive; matrix/image decoding is not yet implemented.
 
 const GRID_SIZES := [64, 96, 128, 192]
 const RS_DATA_BYTES := 223
@@ -189,6 +189,175 @@ static func _rs_encode(data: PackedByteArray, generator: PackedInt32Array) -> Pa
 	for index in range(RS_PARITY_BYTES):
 		codeword.append(work[data.size() + index])
 	return codeword
+
+static func rs_decode(codeword: PackedByteArray, erasures: Array = [], parity_bytes: int = RS_PARITY_BYTES) -> Dictionary:
+	if codeword.size() != RS_CODEWORD_BYTES:
+		return {"ok": false, "error": "codeword length"}
+	if parity_bytes <= 0 or parity_bytes >= RS_CODEWORD_BYTES:
+		return {"ok": false, "error": "parity length"}
+	if erasures.size() > parity_bytes:
+		return {"ok": false, "error": "erasures"}
+	var seen: Dictionary = {}
+	for position in erasures:
+		if int(position) < 0 or int(position) >= codeword.size() or seen.has(int(position)):
+			return {"ok": false, "error": "erasures"}
+		seen[int(position)] = true
+
+	var tables := _gf_tables()
+	var exp: Array[int] = tables["exp"]
+	var log: Array[int] = tables["log"]
+	var syndromes := _rs_syndromes(codeword, parity_bytes, exp, log)
+	var modified_syndromes: Array[int] = syndromes.duplicate()
+	var erasure_locator: Array[int] = [1]
+	for position in erasures:
+		var location := exp[codeword.size() - 1 - int(position)]
+		erasure_locator = _poly_mul_array(erasure_locator, [1, location], exp, log)
+		var next_syndromes: Array[int] = []
+		for index in range(modified_syndromes.size() - 1):
+			next_syndromes.append(modified_syndromes[index + 1] ^ _gf_mul_fast(location, modified_syndromes[index], exp, log))
+		modified_syndromes = next_syndromes
+
+	var unknown_locator := _berlekamp_massey(modified_syndromes, exp, log)
+	var unknown_errors := unknown_locator.size() - 1
+	if 2 * unknown_errors + erasures.size() > parity_bytes:
+		return {"ok": false, "error": "correction radius"}
+
+	var locator := _poly_mul_array(erasure_locator, unknown_locator, exp, log)
+	var positions: Array[int] = []
+	for index in range(codeword.size()):
+		var location := exp[codeword.size() - 1 - index]
+		if _poly_eval(locator, _gf_inv_fast(location, exp, log), exp, log) == 0:
+			positions.append(index)
+	if positions.size() != locator.size() - 1:
+		return {"ok": false, "error": "error locator roots"}
+
+	var count := positions.size()
+	var equations: Array = []
+	for syndrome_index in range(count):
+		var equation: Array[int] = []
+		for position in positions:
+			equation.append(exp[((codeword.size() - 1 - position) * syndrome_index) % 255])
+		equation.append(syndromes[syndrome_index])
+		equations.append(equation)
+
+	for column in range(count):
+		var pivot := -1
+		for row_index in range(column, count):
+			if equations[row_index][column] != 0:
+				pivot = row_index
+				break
+		if pivot < 0:
+			return {"ok": false, "error": "singular magnitude system"}
+		if pivot != column:
+			var temporary: Array[int] = equations[column]
+			equations[column] = equations[pivot]
+			equations[pivot] = temporary
+		var scale := _gf_inv_fast(equations[column][column], exp, log)
+		for cell in range(count + 1):
+			equations[column][cell] = _gf_mul_fast(equations[column][cell], scale, exp, log)
+		for row_index in range(count):
+			if row_index == column:
+				continue
+			var factor := equations[row_index][column]
+			if factor == 0:
+				continue
+			for cell in range(count + 1):
+				equations[row_index][cell] = equations[row_index][cell] ^ _gf_mul_fast(factor, equations[column][cell], exp, log)
+
+	var corrected := codeword.duplicate()
+	for index in range(count):
+		var position := positions[index]
+		corrected[position] = corrected[position] ^ equations[index][count]
+	var final_syndromes := _rs_syndromes(corrected, parity_bytes, exp, log)
+	for syndrome in final_syndromes:
+		if syndrome != 0:
+			return {"ok": false, "error": "syndrome verification"}
+	return {
+		"ok": true,
+		"codeword": corrected,
+		"corrected_positions": positions,
+		"corrected_count": count
+	}
+
+static func _gf_tables() -> Dictionary:
+	var exp: Array[int] = [1]
+	var log: Array[int] = []
+	log.resize(256)
+	log.fill(0)
+	for index in range(254):
+		var value := exp[exp.size() - 1] * 2
+		if value >= 256:
+			value = value ^ 0x11d
+		exp.append(value)
+	for index in range(255):
+		log[exp[index]] = index
+	for index in range(255):
+		exp.append(exp[index])
+	return {"exp": exp, "log": log}
+
+static func _gf_mul_fast(a: int, b: int, exp: Array[int], log: Array[int]) -> int:
+	if a == 0 or b == 0:
+		return 0
+	return exp[log[a] + log[b]]
+
+static func _gf_inv_fast(value: int, exp: Array[int], log: Array[int]) -> int:
+	if value == 0:
+		return 0
+	return exp[255 - log[value]]
+
+static func _poly_mul_array(left: Array[int], right: Array[int], exp: Array[int], log: Array[int]) -> Array[int]:
+	var product: Array[int] = []
+	product.resize(left.size() + right.size() - 1)
+	product.fill(0)
+	for left_index in range(left.size()):
+		for right_index in range(right.size()):
+			product[left_index + right_index] = product[left_index + right_index] ^ _gf_mul_fast(left[left_index], right[right_index], exp, log)
+	return product
+
+static func _poly_eval(polynomial: Array[int], value: int, exp: Array[int], log: Array[int]) -> int:
+	var result := 0
+	for index in range(polynomial.size() - 1, -1, -1):
+		result = _gf_mul_fast(result, value, exp, log) ^ polynomial[index]
+	return result
+
+static func _rs_syndromes(codeword: PackedByteArray, parity_bytes: int, exp: Array[int], log: Array[int]) -> Array[int]:
+	var syndromes: Array[int] = []
+	for root_index in range(parity_bytes):
+		var root := exp[root_index]
+		var value := 0
+		for symbol in codeword:
+			value = _gf_mul_fast(value, root, exp, log) ^ int(symbol)
+		syndromes.append(value)
+	return syndromes
+
+static func _berlekamp_massey(syndromes: Array[int], exp: Array[int], log: Array[int]) -> Array[int]:
+	var current: Array[int] = [1]
+	var previous: Array[int] = [1]
+	var degree := 0
+	var shift := 1
+	var last_discrepancy := 1
+	for index in range(syndromes.size()):
+		var discrepancy := syndromes[index]
+		for coefficient in range(1, degree + 1):
+			discrepancy = discrepancy ^ _gf_mul_fast(current[coefficient], syndromes[index - coefficient], exp, log)
+		if discrepancy == 0:
+			shift += 1
+			continue
+		var snapshot: Array[int] = current.duplicate()
+		var factor := _gf_mul_fast(discrepancy, _gf_inv_fast(last_discrepancy, exp, log), exp, log)
+		var required_size := previous.size() + shift
+		while current.size() < required_size:
+			current.append(0)
+		for coefficient in range(previous.size()):
+			current[coefficient + shift] = current[coefficient + shift] ^ _gf_mul_fast(factor, previous[coefficient], exp, log)
+		if 2 * degree <= index:
+			degree = index + 1 - degree
+			previous = snapshot
+			last_discrepancy = discrepancy
+			shift = 1
+		else:
+			shift += 1
+	return current.slice(0, degree + 1)
 
 static func _crc16(data: PackedByteArray) -> int:
 	var checksum := 0xffff
