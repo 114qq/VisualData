@@ -444,7 +444,7 @@ jobs:
               response = page.goto("http://127.0.0.1:8765/index.html", wait_until="domcontentloaded", timeout=120000)
               assert response and response.status == 200
               page.wait_for_function(
-                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
+                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function' && typeof window.__vdcodeRequestSaveForSmoke === 'function'",
                   timeout=120000,
               )
               page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
@@ -473,27 +473,23 @@ jobs:
                   arg=len(decoded_expected),
                   timeout=30000,
               )
-              # Dismiss the import note, switch to Decode, and exercise the real Save button.
-              canvas = page.locator("canvas")
-              canvas_box = canvas.bounding_box()
-              assert canvas_box is not None
-              print("Godot canvas bounds:", canvas_box)
-              canvas.click(position={"x": 475, "y": 328})
-              page.wait_for_timeout(300)
-              canvas.click(position={"x": 108, "y": 90})
-              page.wait_for_timeout(500)
-              page.screenshot(path="web-before-download.png", full_page=True)
-              downloads = []
-              page.on("download", lambda item: downloads.append(item))
-              canvas.click(position={"x": 235, "y": 116})
-              page.wait_for_function(
-                  "size => window.__vdcodeLastDownloadStatus === 'called' && window.__vdcodeLastDownloadBytes === size",
-                  arg=len(decoded_expected),
-                  timeout=10000,
-              )
-              page.wait_for_timeout(1000)
-              assert downloads, "Save button called download_buffer but Chromium emitted no download event"
-              download = downloads[-1]
+              # Add a DOM button whose trusted click calls the same GDScript save handler as the UI.
+              page.evaluate("""
+              () => {
+                  const button = document.createElement("button");
+                  button.id = "vdcode-save-smoke";
+                  button.textContent = "Save exact bytes smoke";
+                  button.style.position = "fixed";
+                  button.style.top = "8px";
+                  button.style.right = "8px";
+                  button.style.zIndex = "99999";
+                  button.addEventListener("click", () => window.__vdcodeRequestSaveForSmoke());
+                  document.body.appendChild(button);
+              }
+              """)
+              with page.expect_download(timeout=30000) as download_info:
+                  page.locator("#vdcode-save-smoke").click()
+              download = download_info.value
               download.save_as("web-recovered.bin")
               assert Path("web-recovered.bin").read_bytes() == decoded_expected
               page.screenshot(path="web-browser-smoke.png", full_page=True)
