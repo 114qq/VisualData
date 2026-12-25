@@ -398,7 +398,8 @@ func _make_label(caption: String, font_size: int, font_color: Color, bold: bool)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", font_color)
 	if bold:
-		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+		label.add_theme_constant_override("outline_size", 1)
+		label.add_theme_color_override("font_outline_color", font_color)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
 
@@ -445,6 +446,9 @@ func _style_button(button: Button, kind: String) -> void:
 	button.add_theme_stylebox_override("hover", _make_panel_style(hover, border, 9, 10))
 	button.add_theme_stylebox_override("pressed", _make_panel_style(pressed, border, 9, 10))
 	button.add_theme_stylebox_override("disabled", _make_panel_style(Color("#E9EEF0"), Color("#E9EEF0"), 9, 10))
+	var focus_style := _make_panel_style(background, COLOR_ACCENT, 9, 10)
+	focus_style.set_border_width_all(2)
+	button.add_theme_stylebox_override("focus", focus_style)
 	button.add_theme_color_override("font_color", foreground)
 	button.add_theme_color_override("font_hover_color", foreground)
 	button.add_theme_color_override("font_pressed_color", foreground)
@@ -454,6 +458,9 @@ func _style_button(button: Button, kind: String) -> void:
 
 func _style_text_edit(edit: TextEdit) -> void:
 	edit.add_theme_stylebox_override("normal", _make_panel_style(Color("#FBFCFD"), COLOR_BORDER, 10, 12))
+	var focus_style := _make_panel_style(Color("#FBFCFD"), COLOR_ACCENT, 10, 12)
+	focus_style.set_border_width_all(2)
+	edit.add_theme_stylebox_override("focus", focus_style)
 	edit.add_theme_color_override("font_color", COLOR_INK)
 	edit.add_theme_color_override("font_placeholder_color", Color("#91A0A8"))
 	edit.add_theme_color_override("caret_color", COLOR_ACCENT)
