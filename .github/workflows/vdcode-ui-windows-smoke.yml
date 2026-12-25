@@ -92,6 +92,7 @@ jobs:
             $log = Get-Content -Raw focus-traversal-test.log
             $passCount = [regex]::Matches($log, "PASS:").Count
             if ($passCount -ne 18) { throw "Expected 18 focus assertions, found $passCount" }
+            if (-not $log.Contains("Focus traversal regression: PASS (18 assertions)")) { throw "Focus traversal summary sentinel is missing" }
             if ($log -match "FAIL:|ERROR:|SCRIPT ERROR:") { throw "Focus traversal test log contains an error" }
           } else {
             Write-Output "PR #41 two-style focus test is not present on this branch; skipping."
