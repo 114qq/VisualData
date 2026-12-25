@@ -1,5 +1,4 @@
 extends RefCounted
-class_name VDCodeM001Native
 
 # Pure GDScript M001 revision-0 encoder prototype.
 # The implementation deliberately follows research/A0/verify.py byte-for-byte.
