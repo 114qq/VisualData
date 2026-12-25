@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Backend = preload("res://scripts/m001_native_backend.gd")
+const Codec = preload("res://scripts/m001_codec_native.gd")
 const MAX_PAYLOAD_BYTES := 3313
 
 var failures := 0
