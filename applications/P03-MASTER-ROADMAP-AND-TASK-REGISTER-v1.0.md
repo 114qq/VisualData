@@ -153,6 +153,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 | 10 | User discovery and willingness-to-pay validation | ChatGPT + owner | PLANNED | demoable Prompt MVP |
 | 11 | Multi-card transfer design and experiments | ChatGPT | PLANNED | capacity/user need evidence |
 | 12 | Physical print/camera validation | ChatGPT plans; owner provides physical access | PLANNED | preregistration and sample access |
+| 13 | Issue #36 — MaxVerify high-capacity integrity-only profile and M001 capacity accounting | ChatGPT | DESIGN DRAFT + source-derived capacity accounting complete; no implementation; no Codex authorization | M001 source audit; separate owner approval for any code/Codex handoff |
 
 ## 4. Current active defect and evidence
 
@@ -208,3 +209,12 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - Optional password encryption is a later gate. AEAD can authenticate ciphertext/header but consumes capacity for KDF metadata, salt, nonce and tag; it does not authenticate sender identity.
 - No MaxVerify capacity, physical robustness, M001 modification, encryption implementation, production client change or release is claimed. Browser sidecar demo is limited to 64 MiB and is not the final visual-carrier workflow.
 - Track this product line under Issue #36. It is ChatGPT-owned research/product planning, not a Codex task. Codex's only active task remains Issue #31; do not consume Codex quota for MaxVerify until the owner separately authorizes a later implementation/benchmark handoff.
+
+
+## 10. MaxVerify source-derived capacity accounting — 2026-12-25
+
+- Inspection of current `main` M001/A0 source confirms payload RS(255,223) plus SHA-256 framing for profiles 1 and 3. Profile 3's affine byte permutation is a bijection, not extra redundancy. The header remains separate from the data region and uses triple 112-bit repetition plus CRC-16.
+- Created `applications/P03.7.1-M001-MAXVERIFY-CAPACITY-ACCOUNTING-v0.1.md`. At G=192, the existing 3,313 B profile-3 ceiling can be compared with a no-payload-RS candidate of 3,840 B (32-byte SHA-256 retained), a theoretical +527 B / +15.9%. This is a source-derived geometry calculation, not a measured/implemented result.
+- MAX-0 would reject damaged payloads rather than correct them. It is a digital-file-first hypothesis; print/photo robustness is not claimed. The existing M001 profile IDs and defaults must remain unchanged.
+- Current `decoder.py` emits plaintext and payload hex; MaxVerify needs a distinct status-only API/CLI that never exposes bytes. Internal decode/read remains necessary for verification.
+- The capacity accounting note was initially committed to `main` by a contents-API write that omitted the branch argument. It was immediately removed in commit `71940589dad9eb58b82ce35c24534aff9ed3f761` and copied to this research branch in commit `d3d01abdfc17aa913507bd881bb3cf592caf7cce`. Current main tree should not retain this research file; the add/remove commits remain in main history. No production code or M001 files were changed.
