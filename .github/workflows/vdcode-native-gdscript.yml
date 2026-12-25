@@ -479,7 +479,6 @@ jobs:
               assert canvas_box is not None
               print("Godot canvas bounds:", canvas_box)
               canvas.click(position={"x": 475, "y": 328})
-              page.keyboard.press("Enter")
               page.wait_for_timeout(300)
               canvas.click(position={"x": 108, "y": 90})
               page.wait_for_timeout(500)
