@@ -54,7 +54,7 @@ func _build_ui() -> void:
 	_update_count()
 
 func _build_professional_shell(root: Control, saved_prompt: String, saved_decoded: String, saved_decode_status: String) -> void:
-	root.add_theme_stylebox_override("panel", _make_panel_style(COLOR_CANVAS, COLOR_CANVAS, 0, 0))
+	_add_canvas_background(root)
 
 	var frame := HBoxContainer.new()
 	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -391,6 +391,13 @@ func _page_title() -> String:
 			return "Read"
 		_:
 			return "About"
+
+func _add_canvas_background(root: Control) -> void:
+	var background := ColorRect.new()
+	background.color = COLOR_CANVAS
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(background)
 
 func _make_label(caption: String, font_size: int, font_color: Color, bold: bool) -> Label:
 	var label := Label.new()
