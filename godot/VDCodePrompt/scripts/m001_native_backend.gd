@@ -8,6 +8,56 @@ const ImageCodec = preload("res://scripts/m001_image_native.gd")
 const MAX_PAYLOAD_BYTES := 3313
 const MAX_IMAGE_FILE_BYTES := 16000000
 
+static func encode_bytes(payload: PackedByteArray, grid: int = 0, profile: int = 3, scale: int = 8) -> Dictionary:
+	if payload.size() > MAX_PAYLOAD_BYTES:
+		return _failure("payload exceeds 3313 bytes")
+	if scale < 1 or scale > 64:
+		return _failure("image scale out of range")
+	var encoded := Codec.encode(payload, grid, profile)
+	if not encoded.get("ok", false):
+		return _failure(str(encoded.get("error", "native encoder failed")))
+	var matrix_rows: Array[String] = encoded["matrix"]
+	var image := ImageCodec.render_card(matrix_rows, scale)
+	if image.is_empty():
+		return _failure("native renderer could not create the PNG image")
+	var png_bytes := image.save_png_to_buffer()
+	if png_bytes.is_empty() or png_bytes.size() > MAX_IMAGE_FILE_BYTES:
+		return _failure("PNG output size limit")
+	var verification_image := Image.new()
+	if verification_image.load_png_from_buffer(png_bytes) != OK or verification_image.is_empty():
+		return _failure("generated PNG could not be reopened")
+	var round_trip := ImageCodec.decode_image(verification_image)
+	if not round_trip.get("ok", false) or round_trip.get("payload", PackedByteArray()) != payload:
+		return _failure("generated PNG failed native byte-exact verification")
+	return {
+		"status": "verified",
+		"png": png_bytes,
+		"input_bytes": payload.size(),
+		"input_sha256": Codec._sha256(payload).hex_encode(),
+		"output_bytes": png_bytes.size(),
+		"output_sha256": Codec._sha256(png_bytes).hex_encode(),
+		"grid": int(encoded["grid"]),
+		"profile": int(encoded["profile"]),
+		"image_width": image.get_width(),
+		"image_height": image.get_height()
+	}
+
+static func decode_image_bytes(image_bytes: PackedByteArray) -> Dictionary:
+	var decoded := ImageCodec.decode_image_bytes(image_bytes)
+	if not decoded.get("ok", false):
+		return _failure(str(decoded.get("error", "image decode failed")))
+	var payload: PackedByteArray = decoded["payload"]
+	if payload.size() > MAX_PAYLOAD_BYTES:
+		return _failure("decoded payload exceeds 3313 bytes")
+	return {
+		"status": "verified",
+		"payload": payload,
+		"output_bytes": payload.size(),
+		"output_sha256": Codec._sha256(payload).hex_encode(),
+		"grid": int(decoded.get("grid", -1)),
+		"profile": int(decoded.get("profile", -1))
+	}
+
 static func encode_file(input_path: String, output_path: String, grid: int = 0, profile: int = 3, scale: int = 8) -> Dictionary:
 	if input_path.is_empty() or output_path.is_empty():
 		return _failure("input and output paths are required")
