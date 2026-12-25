@@ -30,6 +30,9 @@ func _initialize() -> void:
 		failures += _check(sampled_decode.get("ok", false) and sampled_decode.get("payload", PackedByteArray()) == payload, "sample rendered image back to exact payload")
 		var image_decode := ImageCodec.decode_image(symbol_image)
 		failures += _check(image_decode.get("ok", false) and image_decode.get("payload", PackedByteArray()) == payload, "decode rendered symbol image")
+		var one_pixel_modules := ImageCodec.render_matrix(matrix_rows, 1)
+		var one_pixel_decode := ImageCodec.decode_image(one_pixel_modules)
+		failures += _check(one_pixel_decode.get("ok", false) and one_pixel_decode.get("payload", PackedByteArray()) == payload, "decode minimum-size one-pixel modules")
 
 		var rotated := symbol_image.duplicate()
 		for rotation_index in range(3):
