@@ -61,11 +61,14 @@ func _run() -> void:
 	var same_path := Backend.encode_file(text_input, text_input)
 	failures += _check(same_path.get("status") == "failure" and str(same_path.get("reason", "")).contains("differ"), "native backend refuses identical input/output paths")
 
-	var invalid_image := root_dir.path_join("invalid.png")
+	var invalid_image := root_dir.path_join("not-vdcode.png")
 	var invalid_output := root_dir.path_join("invalid-recovered.bin")
-	failures += _write_bytes(invalid_image, "not a PNG".to_utf8_buffer(), "write invalid image fixture")
+	var tiny_image := Image.create(16, 16, false, Image.FORMAT_L8)
+	tiny_image.fill(Color.WHITE)
+	var tiny_save := tiny_image.save_png(invalid_image)
+	failures += _check(tiny_save == OK, "write valid non-VDCode PNG fixture")
 	var invalid := Backend.decode_file(invalid_image, invalid_output)
-	failures += _check(invalid.get("status") == "failure" and not FileAccess.file_exists(invalid_output), "native backend rejects invalid image without stale output")
+	failures += _check(invalid.get("status") == "failure" and not FileAccess.file_exists(invalid_output), "native backend rejects non-VDCode PNG without stale output")
 
 	_cleanup()
 	_finish()
@@ -100,7 +103,7 @@ func _cleanup() -> void:
 		"empty.bin", "empty.png", "empty-recovered.bin",
 		"utf8-bom-crlf.bin", "utf8-bom-crlf.png", "utf8-bom-crlf-recovered.bin",
 		"maximum.bin", "maximum.png", "maximum-recovered.bin",
-		"oversized.bin", "oversized.png", "invalid.png", "invalid-recovered.bin"
+		"oversized.bin", "oversized.png", "not-vdcode.png", "invalid-recovered.bin"
 	]:
 		var path := root_dir.path_join(name)
 		if FileAccess.file_exists(path):
