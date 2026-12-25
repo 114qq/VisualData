@@ -13,7 +13,7 @@ When run from the Godot editor, the project falls back to the repository's Pytho
 
 A separate, not-yet-integrated encoder prototype is available at `scripts/m001_codec_native.gd`. It implements deterministic M001 revision-0 matrix encoding (GF(256), RS parity generation, header CRC, frame/hash, interleave, permutation and matrix layout) in GDScript.
 
-This prototype is **not** the production codec backend. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype now includes byte-level RS error/erasure correction and known-grid matrix decoding. It still does not implement image sampling, geometric localization, perspective correction, image rendering or host-specific file/camera adapters.
+This prototype is **not** the production codec backend. The production Create/Read UI continues to use the Python reference bridge in the editor and the bundled standalone codec in exported builds. The prototype now includes byte-level RS error/erasure correction, known-grid matrix decoding, grayscale image rendering/sampling, four-orientation search, the repository's portrait-card crop, and PNG load/save. It still does not implement arbitrary geometric localization, perspective correction, camera capture or platform-specific host adapters.
 
 Run its fixed golden-vector checks with Godot 4.6.3:
 
