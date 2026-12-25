@@ -38,6 +38,28 @@ func _run() -> void:
 	var text_decoded := Backend.decode_file(text_png, text_output)
 	failures += _check(text_decoded.get("status") == "verified" and _read_bytes(text_output) == text_payload, "native file backend round-trips exact UTF-8 bytes")
 
+	var memory_encoded := Backend.encode_bytes(text_payload)
+	var memory_png: PackedByteArray = memory_encoded.get("png", PackedByteArray())
+	failures += _check(memory_encoded.get("status") == "verified" and not memory_png.is_empty(), "native byte API encodes PNG entirely in memory")
+	var memory_decoded := Backend.decode_image_bytes(memory_png)
+	failures += _check(memory_decoded.get("status") == "verified" and memory_decoded.get("payload", PackedByteArray()) == text_payload, "native byte API recovers exact in-memory PNG payload")
+	var jpeg_image := Image.new()
+	var jpeg_load_error := jpeg_image.load_png_from_buffer(memory_png)
+	var jpeg_bytes := jpeg_image.save_jpg_to_buffer(0.9) if jpeg_load_error == OK else PackedByteArray()
+	var jpeg_decoded := Backend.decode_image_bytes(jpeg_bytes)
+	failures += _check(jpeg_decoded.get("status") == "verified" and jpeg_decoded.get("payload", PackedByteArray()) == text_payload, "native byte API preflights and decodes JPEG buffers")
+	var malformed_buffer := Backend.decode_image_bytes(PackedByteArray([1, 2, 3, 4]))
+	failures += _check(malformed_buffer.get("status") == "failure", "native byte API rejects unknown image buffers")
+	var oversized_header := PackedByteArray([
+		0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+		0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52,
+		0, 0, 0x40, 0, 0, 0, 0x40, 0
+	])
+	var oversized_dimensions := Backend.decode_image_bytes(oversized_header)
+	failures += _check(oversized_dimensions.get("status") == "failure" and str(oversized_dimensions.get("reason", "")).contains("pixel limit"), "native byte API rejects oversized PNG dimensions before raster decode")
+	var oversized_memory_encode := Backend.encode_bytes(_make_payload(MAX_PAYLOAD_BYTES + 1))
+	failures += _check(oversized_memory_encode.get("status") == "failure" and not oversized_memory_encode.has("png"), "native byte API rejects payloads above 3313 bytes")
+
 	var maximum := _make_payload(MAX_PAYLOAD_BYTES)
 	var maximum_input := root_dir.path_join("maximum.bin")
 	var maximum_png := root_dir.path_join("maximum.png")
@@ -116,7 +138,7 @@ func _cleanup() -> void:
 
 func _finish() -> void:
 	if failures == 0:
-		print("M001 native file backend: PASS (18 assertions)")
+		print("M001 native file backend: PASS (24 assertions)")
 		quit(0)
 	else:
 		push_error("M001 native file backend: %d failure(s)" % failures)
