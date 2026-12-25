@@ -333,3 +333,12 @@ Current implementation evidence:
 - Automated browser tests, accessibility checks, Windows browser/runtime matrix and M001 integration have NOT RUN. Production UI work remains gated by BOM/CRLF, decode-state, Godot export integration and Issue #31 Windows baseline evidence.
 - Issue #31 remains the only active owner-authorized Codex task; Issues #33, #34 and #35 remain queued and unauthorized. No Codex quota used for this concept.
 - No M001 change, decoder-default change, production-code change, main-branch change, PR merge or release claim.
+
+
+## Codex UI collaboration direction — 2026-12-25
+
+- Owner asked to involve Codex in the eventual local Windows/Godot UI beautification and scoped code-quality improvements. Its actual local desktop runtime is a key advantage.
+- Issue #31 remains the sole active Codex task: complete the already-authorized fresh production-Windows visual baseline first; no redesign/source changes under #31. Owner reaffirmed this direction in the issue on 2026-12-25.
+- Issue #30 remains queued and is not yet authorized to start. Owner intent for a subsequent Codex implementation handoff is recorded there; start only after #31 evidence review and acceptance/integration of P03.5.1, decode-state and Godot export work, with a separate explicit authorization.
+- ChatGPT retains product UX, architecture, acceptance criteria, code review and integration ownership. Codex is expected to implement the approved local UI changes and provide real runtime evidence in its later scoped task.
+- No parallel Codex work, M001/wire-format change, regression-guard weakening, PR merge or release action.
