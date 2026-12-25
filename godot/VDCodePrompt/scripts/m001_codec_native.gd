@@ -211,7 +211,8 @@ static func rs_decode(codeword: PackedByteArray, erasures: Array = [], parity_by
 	var erasure_locator: Array[int] = [1]
 	for position in erasures:
 		var location := exp[codeword.size() - 1 - int(position)]
-		erasure_locator = _poly_mul_array(erasure_locator, [1, location], exp, log)
+		var erasure_factor: Array[int] = [1, location]
+		erasure_locator = _poly_mul_array(erasure_locator, erasure_factor, exp, log)
 		var next_syndromes: Array[int] = []
 		for index in range(modified_syndromes.size() - 1):
 			next_syndromes.append(modified_syndromes[index + 1] ^ _gf_mul_fast(location, modified_syndromes[index], exp, log))
