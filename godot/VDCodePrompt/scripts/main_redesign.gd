@@ -147,7 +147,7 @@ func _build_professional_shell(root: Control, saved_prompt: String, saved_decode
 	_build_current_page(page_content, saved_prompt, saved_decoded, saved_decode_status, true)
 
 func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: String, saved_decode_status: String) -> void:
-	root.add_theme_stylebox_override("panel", _make_panel_style(COLOR_CANVAS, COLOR_CANVAS, 0, 0))
+	_add_canvas_background(root)
 
 	var outer_margin := MarginContainer.new()
 	outer_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
