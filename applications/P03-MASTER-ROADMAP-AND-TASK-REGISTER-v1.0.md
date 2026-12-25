@@ -141,7 +141,7 @@ Commercialization is the ordering principle, not a license to skip reliability o
 
 | Order | Task | Owner | Status | Depends on |
 |---|---|---|---|---|
-| 1 | Issue #31 — Windows desktop UI visual baseline audit | Codex | ACTIVE / OWNER-AUTHORIZED; owner check-in posted 2026-12-24; awaiting claim or blocker | reviewed PR #32 head; fresh production build |
+| 1 | Issue #31 — Windows desktop UI visual baseline audit | Codex | EVIDENCE DELIVERED / PARTIAL; independent review posted; one FAIL + three NOT RUN; targeted follow-up requested | reviewed PR #32 head; fresh production build |
 | 2 | PR #32 / Issue #29 — UTF-8 BOM/CRLF fix | ChatGPT + owner/maintainer | TECHNICAL REVIEW PASS; awaiting independent approval and integration | PR #28 |
 | 3 | Reconcile PR #27/#28/#32 onto current PR #20 head; preserve all evidence | ChatGPT | PLANNED after PR #32 approval | #31 baseline and owner approval |
 | 4 | Issue #33 — integrated Windows clean-machine/offline acceptance | Codex | QUEUED / NOT AUTHORIZED; do not claim | #31 reviewed; #32 integrated; exact commit + owner authorization |
@@ -218,3 +218,16 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - MAX-0 would reject damaged payloads rather than correct them. It is a digital-file-first hypothesis; print/photo robustness is not claimed. The existing M001 profile IDs and defaults must remain unchanged.
 - Current `decoder.py` emits plaintext and payload hex; MaxVerify needs a distinct status-only API/CLI that never exposes bytes. Internal decode/read remains necessary for verification.
 - The capacity accounting note was initially committed to `main` by a contents-API write that omitted the branch argument. It was immediately removed in commit `71940589dad9eb58b82ce35c24534aff9ed3f761` and copied to this research branch in commit `d3d01abdfc17aa913507bd881bb3cf592caf7cce`. Current main tree should not retain this research file; the add/remove commits remain in main history. No production code or M001 files were changed.
+
+
+## 11. Codex Windows UI baseline — independent review 2026-12-25
+
+- Codex claimed Issue #31 after owner authorization and delivered evidence commit `824c742bc0695fdde9739a2526a0ec090a58afe6` on `codex/p031-windows-ui-baseline`.
+- Reported environment: Windows 10 Pro x64 build 19045, 1920×1080, Godot 4.6.3 official template; fresh export exit 0. EXE SHA-256 `91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6`; PCK SHA-256 `876488e211235496053476d5e664781820e4c9591bf4c1b74c55833449f27cc3`.
+- Evidence commit includes report, sanitized build log, 18 screenshots and a SHA256SUMS manifest covering 20 files.
+- PASS as reported: core Create/Decode workflow, invalid-image stale-result clearing, 3314-byte over-limit guard, forward Tab focus, overwrite cancellation, and empty-state layout at 100/125/150% DPI at requested 960×640.
+- One explicit FAIL: long path in overwrite confirmation clips at 125% / 960×640.
+- Additional UX observation, not a second table FAIL: invalid-image dialog exposes raw JSON. Further observations: status digest competes for space; read-only preview is subdued; long uninterrupted Create line scrolls horizontally.
+- Three NOT RUN: app-level `Save refused` callback; full keyboard-only completion/reverse traversal/assistive technology; absolute minimum usable window size.
+- ChatGPT posted independent review in #31 and concrete redesign requirements in #30. Follow-up requested under #31: test the app-level Save refused callback with a disposable fixture and full keyboard-only forward/reverse traversal if feasible; keep unavailable checks explicitly NOT RUN. No source changes requested under #31.
+- #31 remains PARTIAL / open; do not claim full acceptance or start #30 until the owner accepts the remaining evidence and the existing integration gates are satisfied. No PR merge or main production-code change.
