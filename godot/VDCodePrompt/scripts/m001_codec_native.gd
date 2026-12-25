@@ -239,7 +239,7 @@ static func _bits(data: PackedByteArray) -> Array[int]:
 static func _make_layout(grid: int) -> Dictionary:
 	var base: Array = []
 	for row_index in range(grid):
-		var row := PackedInt32Array()
+		var row: Array[int] = []
 		row.resize(grid)
 		row.fill(1)
 		base.append(row)
