@@ -12,6 +12,7 @@ func _initialize() -> void:
 	failures += _check(Codec._gf_mul(0x53, 0xca) == 0x8f, "GF(256) multiplication vector")
 	failures += _check(Codec._gf_pow(2, 255) == 1, "GF(256) primitive element order")
 	failures += _check(Codec._crc16("123456789".to_utf8_buffer()) == 0x29b1, "CRC-16/CCITT-FALSE check vector")
+	failures += _check(Codec._sha256(PackedByteArray()).hex_encode() == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "SHA-256 empty payload vector")
 	var generator_bytes := PackedByteArray()
 	for coefficient in Codec._rs_generator(32):
 		generator_bytes.append(coefficient)
