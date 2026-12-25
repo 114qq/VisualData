@@ -19,6 +19,7 @@ var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
 var web_file_adapter: Node
+var web_save_smoke_callback: JavaScriptObject
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
@@ -32,6 +33,9 @@ func _ready() -> void:
 		var browser_window := JavaScriptBridge.get_interface("window")
 		browser_window.__vdcodeWebDecodeStatus = "idle"
 		browser_window.__vdcodeWebDecodedBytes = 0
+		if OS.has_feature("native-m001-smoke"):
+			web_save_smoke_callback = JavaScriptBridge.create_callback(_on_web_save_smoke_request)
+			browser_window.__vdcodeRequestSaveForSmoke = web_save_smoke_callback
 	_build_ui()
 	_update_count()
 
@@ -428,6 +432,10 @@ func _on_open_image_pressed() -> void:
 			]
 	)
 	dialog.popup_centered_ratio()
+
+func _on_web_save_smoke_request(_args: Array) -> void:
+	# Test-preset-only DOM click bridge; it exercises the same save handler as the UI button.
+	_on_save_exact_pressed()
 
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
