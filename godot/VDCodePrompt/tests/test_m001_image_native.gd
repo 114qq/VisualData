@@ -53,13 +53,28 @@ func _initialize() -> void:
 		var card_decode := ImageCodec.decode_image(card_image)
 		failures += _check(card_decode.get("ok", false) and card_decode.get("payload", PackedByteArray()) == payload, "decode card via reference crop geometry")
 
-		var test_path := "user://m001-native-image-test.png"
+		var test_path := OS.get_environment("NATIVE_M001_IMAGE_OUT")
+		var card_path := OS.get_environment("NATIVE_M001_CARD_OUT")
+		if test_path.is_empty():
+			test_path = "user://m001-native-image-test.png"
+		if card_path.is_empty():
+			card_path = "user://m001-native-card-test.png"
 		var save_result := ImageCodec.save_png(symbol_image, test_path)
 		failures += _check(save_result == OK, "save native PNG")
 		if save_result == OK:
 			var file_decode := ImageCodec.load_and_decode(test_path)
 			failures += _check(file_decode.get("ok", false) and file_decode.get("payload", PackedByteArray()) == payload, "load PNG and decode exact payload")
+		var card_save_result := ImageCodec.save_png(card_image, card_path)
+		failures += _check(card_save_result == OK, "save native portrait card PNG")
+		if card_save_result == OK and card_path.begins_with("user://"):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(card_path))
+		if save_result == OK and test_path.begins_with("user://"):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
+
+		var python_card_path := OS.get_environment("NATIVE_M001_PYTHON_CARD")
+		if not python_card_path.is_empty():
+			var python_card_decode := ImageCodec.load_and_decode(python_card_path)
+			failures += _check(python_card_decode.get("ok", false) and python_card_decode.get("payload", PackedByteArray()) == payload, "decode Python reference card in GDScript")
 
 	var tiny_image := Image.create(16, 16, false, Image.FORMAT_L8)
 	failures += _check(not ImageCodec.decode_image(tiny_image).get("ok", false), "reject image too small for a matrix")
