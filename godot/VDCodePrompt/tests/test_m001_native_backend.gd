@@ -1,0 +1,121 @@
+extends SceneTree
+
+const Backend = preload("res://scripts/m001_native_backend.gd")
+const MAX_PAYLOAD_BYTES := 3313
+
+var failures := 0
+var root_dir := ""
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	root_dir = OS.get_user_data_dir().path_join("m001-native-backend-test")
+	var mkdir_error := DirAccess.make_dir_recursive_absolute(root_dir)
+	failures += _check(mkdir_error == OK or mkdir_error == ERR_ALREADY_EXISTS, "create isolated backend test directory")
+	if failures > 0:
+		_finish()
+		return
+
+	var empty_input := root_dir.path_join("empty.bin")
+	var empty_png := root_dir.path_join("empty.png")
+	var empty_output := root_dir.path_join("empty-recovered.bin")
+	failures += _write_bytes(empty_input, PackedByteArray(), "write empty payload fixture")
+	var empty_encoded := Backend.encode_file(empty_input, empty_png)
+	failures += _check(empty_encoded.get("status") == "verified" and int(empty_encoded.get("input_bytes", -1)) == 0, "native file backend encodes empty payload")
+	var empty_decoded := Backend.decode_file(empty_png, empty_output)
+	failures += _check(empty_decoded.get("status") == "verified" and _read_bytes(empty_output) == PackedByteArray(), "native file backend recovers exact empty payload")
+
+	var text_payload := PackedByteArray([0xef, 0xbb, 0xbf])
+	text_payload.append_array("first line\r\n第二行 ✓\n".to_utf8_buffer())
+	var text_input := root_dir.path_join("utf8-bom-crlf.bin")
+	var text_png := root_dir.path_join("utf8-bom-crlf.png")
+	var text_output := root_dir.path_join("utf8-bom-crlf-recovered.bin")
+	failures += _write_bytes(text_input, text_payload, "write BOM/CRLF/UTF-8 fixture")
+	var text_encoded := Backend.encode_file(text_input, text_png)
+	failures += _check(text_encoded.get("status") == "verified" and text_encoded.get("input_sha256") == text_payload.sha256_text(), "native file backend preserves BOM/CRLF/UTF-8 source digest")
+	var text_decoded := Backend.decode_file(text_png, text_output)
+	failures += _check(text_decoded.get("status") == "verified" and _read_bytes(text_output) == text_payload, "native file backend round-trips exact UTF-8 bytes")
+
+	var maximum := _make_payload(MAX_PAYLOAD_BYTES)
+	var maximum_input := root_dir.path_join("maximum.bin")
+	var maximum_png := root_dir.path_join("maximum.png")
+	var maximum_output := root_dir.path_join("maximum-recovered.bin")
+	failures += _write_bytes(maximum_input, maximum, "write 3313-byte fixture")
+	var maximum_encoded := Backend.encode_file(maximum_input, maximum_png)
+	failures += _check(maximum_encoded.get("status") == "verified" and int(maximum_encoded.get("input_bytes", -1)) == MAX_PAYLOAD_BYTES, "native file backend encodes 3313-byte maximum")
+	var maximum_decoded := Backend.decode_file(maximum_png, maximum_output)
+	failures += _check(maximum_decoded.get("status") == "verified" and _read_bytes(maximum_output) == maximum, "native file backend recovers 3313 exact bytes")
+
+	var oversized_input := root_dir.path_join("oversized.bin")
+	var oversized_output := root_dir.path_join("oversized.png")
+	failures += _write_bytes(oversized_input, _make_payload(MAX_PAYLOAD_BYTES + 1), "write 3314-byte fixture")
+	var oversized := Backend.encode_file(oversized_input, oversized_output)
+	failures += _check(oversized.get("status") == "failure" and str(oversized.get("reason", "")).contains("3313") and not FileAccess.file_exists(oversized_output), "native backend rejects 3314 bytes without output")
+
+	var overwrite := Backend.encode_file(text_input, text_png)
+	failures += _check(overwrite.get("status") == "failure" and str(overwrite.get("reason", "")).contains("already exists"), "native backend refuses to overwrite existing PNG")
+	var decode_overwrite := Backend.decode_file(text_png, text_output)
+	failures += _check(decode_overwrite.get("status") == "failure" and str(decode_overwrite.get("reason", "")).contains("already exists") and _read_bytes(text_output) == text_payload, "native backend refuses to overwrite recovered bytes")
+	var same_path := Backend.encode_file(text_input, text_input)
+	failures += _check(same_path.get("status") == "failure" and str(same_path.get("reason", "")).contains("differ"), "native backend refuses identical input/output paths")
+
+	var invalid_image := root_dir.path_join("invalid.png")
+	var invalid_output := root_dir.path_join("invalid-recovered.bin")
+	failures += _write_bytes(invalid_image, "not a PNG".to_utf8_buffer(), "write invalid image fixture")
+	var invalid := Backend.decode_file(invalid_image, invalid_output)
+	failures += _check(invalid.get("status") == "failure" and not FileAccess.file_exists(invalid_output), "native backend rejects invalid image without stale output")
+
+	_cleanup()
+	_finish()
+
+func _write_bytes(path: String, bytes: PackedByteArray, label: String) -> int:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return _check(false, label)
+	file.store_buffer(bytes)
+	var error := file.get_error()
+	file.close()
+	return _check(error == OK, label)
+
+func _read_bytes(path: String) -> PackedByteArray:
+	if not FileAccess.file_exists(path):
+		return PackedByteArray()
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return PackedByteArray()
+	var bytes := file.get_buffer(file.get_length())
+	file.close()
+	return bytes
+
+func _make_payload(length: int) -> PackedByteArray:
+	var result := PackedByteArray()
+	for index in range(length):
+		result.append((index * 73 + int(index / 8.0) * 29 + 17) & 0xff)
+	return result
+
+func _cleanup() -> void:
+	for name in [
+		"empty.bin", "empty.png", "empty-recovered.bin",
+		"utf8-bom-crlf.bin", "utf8-bom-crlf.png", "utf8-bom-crlf-recovered.bin",
+		"maximum.bin", "maximum.png", "maximum-recovered.bin",
+		"oversized.bin", "oversized.png", "invalid.png", "invalid-recovered.bin"
+	]:
+		var path := root_dir.path_join(name)
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+
+func _finish() -> void:
+	if failures == 0:
+		print("M001 native file backend: PASS (15 assertions)")
+		quit(0)
+	else:
+		push_error("M001 native file backend: %d failure(s)" % failures)
+		quit(1)
+
+func _check(condition: bool, label: String) -> int:
+	if condition:
+		print("PASS: " + label)
+		return 0
+	push_error("FAIL: " + label)
+	return 1
