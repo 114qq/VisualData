@@ -60,8 +60,11 @@ func _run() -> void:
 	failures += _check(decode_overwrite.get("status") == "failure" and str(decode_overwrite.get("reason", "")).contains("already exists") and _read_bytes(text_output) == text_payload, "native backend refuses to overwrite recovered bytes")
 	var same_path := Backend.encode_file(text_input, text_input)
 	failures += _check(same_path.get("status") == "failure" and str(same_path.get("reason", "")).contains("differ"), "native backend refuses identical input/output paths")
-	var case_alias := Backend.encode_file(text_input.to_lower(), text_input) if OS.get_name() == "Windows" else {"status": "failure", "reason": "case-sensitive platform"}
-	failures += _check(case_alias.get("status") == "failure" and str(case_alias.get("reason", "")).contains("differ"), "native backend rejects case-only Windows path aliases")
+	if OS.get_name() == "Windows":
+		var case_alias := Backend.encode_file(text_input.to_lower(), text_input)
+		failures += _check(case_alias.get("status") == "failure" and str(case_alias.get("reason", "")).contains("differ"), "native backend rejects case-only Windows path aliases")
+	else:
+		failures += _check(true, "case-only path alias check is Windows-specific")
 
 	var invalid_image := root_dir.path_join("not-vdcode.png")
 	var invalid_output := root_dir.path_join("invalid-recovered.bin")
