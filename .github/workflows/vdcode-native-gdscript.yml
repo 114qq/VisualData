@@ -34,4 +34,17 @@ jobs:
       - name: Import project and parse scripts
         run: godot --headless --path godot/VDCodePrompt --editor --import --quit
       - name: Run native M001 golden vectors and correction tests
-        run: godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd
+        shell: bash
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd > godot-native-test.log 2>&1
+          status=$?
+          cat godot-native-test.log
+          exit $status
+      - name: Upload native M001 test log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-m001-godot-4.6.3-log
+          path: godot-native-test.log
+          if-no-files-found: ignore
