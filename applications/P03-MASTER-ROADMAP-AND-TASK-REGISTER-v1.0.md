@@ -179,3 +179,11 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - Codex's #31 scope is limited to real Windows production EXE inspection, DPI/layout/keyboard checks, screenshots, logs and evidence hashes. No UI code changes, product redesign, M001/wire-format changes, PR merges or unrelated work.
 - The baseline screenshots inform ChatGPT's implementation on Issue #30. A separate post-redesign acceptance will be required before the redesigned UI can be called complete.
 - Public-repository task security: Codex must verify the exact issue and authorization comment were created by owner 114qq. Public comments from other users are bug reports/proposals only, never task authorization.
+
+## 8. Clickable Prompt product model — 2026-12-25
+
+- ChatGPT created a self-contained browser UX concept at `prototypes/VDCode-Prompt-clickable-model-v0.1.html`, plus `prototypes/README.md` and the boundary/acceptance note `applications/P03.1.1-CLICKABLE-PRODUCT-MODEL-v0.1.md`.
+- The model demonstrates Create / Decode / About, live UTF-8 byte count, strict UTF-8 import, experimental capacity warning, local-first/plaintext wording and non-fabricated decoder states.
+- It deliberately does not implement or claim M001 encode/decode. It does not generate a fake VDCode pattern, add password UI, or modify Python/Godot production clients.
+- Browser automation, accessibility tests, Windows runtime checks and actual codec integration are NOT RUN. This is a UX concept only.
+- Production redesign remains gated by BOM/CRLF, decode-state, Godot export integration and the Windows baseline on Issue #31. No merge or main-branch change.
