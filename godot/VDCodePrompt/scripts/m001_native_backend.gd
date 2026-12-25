@@ -89,6 +89,9 @@ static func encode_file(input_path: String, output_path: String, grid: int = 0, 
 	if image.is_empty():
 		return _failure("native renderer could not create the PNG image")
 
+	# Recheck immediately before creating the output; the early check is only a fast failure.
+	if FileAccess.file_exists(output_path):
+		return _failure("output file already exists")
 	var save_error := ImageCodec.save_png(image, output_path)
 	if save_error != OK:
 		if FileAccess.file_exists(output_path):
@@ -146,12 +149,15 @@ static func decode_file(image_path: String, output_path: String) -> Dictionary:
 		return _failure(str(decoded.get("error", "image decode failed")))
 	var payload: PackedByteArray = decoded["payload"]
 
+	# Recheck after decode work so an output created while decoding is not truncated.
+	if FileAccess.file_exists(output_path):
+		return _failure("output file already exists")
 	var output := FileAccess.open(output_path, FileAccess.WRITE)
 	if output == null:
 		return _failure("output file could not be created")
 	output.store_buffer(payload)
-	var write_error := output.get_error()
 	output.flush()
+	var write_error := output.get_error()
 	output.close()
 	if write_error != OK:
 		if FileAccess.file_exists(output_path):
