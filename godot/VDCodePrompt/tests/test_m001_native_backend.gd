@@ -59,6 +59,8 @@ func _run() -> void:
 	failures += _check(oversized_dimensions.get("status") == "failure" and str(oversized_dimensions.get("reason", "")).contains("pixel limit"), "native byte API rejects oversized PNG dimensions before raster decode")
 	var oversized_memory_encode := Backend.encode_bytes(_make_payload(MAX_PAYLOAD_BYTES + 1))
 	failures += _check(oversized_memory_encode.get("status") == "failure" and not oversized_memory_encode.has("png"), "native byte API rejects payloads above 3313 bytes")
+	var oversized_render := Backend.encode_bytes(text_payload, 0, 3, 64)
+	failures += _check(oversized_render.get("status") == "failure", "native renderer rejects oversized output before raster allocation")
 
 	var maximum := _make_payload(MAX_PAYLOAD_BYTES)
 	var maximum_input := root_dir.path_join("maximum.bin")
@@ -82,6 +84,32 @@ func _run() -> void:
 	failures += _check(decode_overwrite.get("status") == "failure" and str(decode_overwrite.get("reason", "")).contains("already exists") and _read_bytes(text_output) == text_payload, "native backend refuses to overwrite recovered bytes")
 	var same_path := Backend.encode_file(text_input, text_input)
 	failures += _check(same_path.get("status") == "failure" and str(same_path.get("reason", "")).contains("differ"), "native backend refuses identical input/output paths")
+	var directory_output := Backend.encode_file(text_input, root_dir)
+	failures += _check(directory_output.get("status") == "failure", "native backend refuses an existing directory as output")
+	var race_payload_a := _make_payload(257)
+	var race_payload_b := _make_payload(509)
+	var race_input_a := root_dir.path_join("race-a.bin")
+	var race_input_b := root_dir.path_join("race-b.bin")
+	var race_output := root_dir.path_join("race-output.png")
+	var race_recovered := root_dir.path_join("race-recovered.bin")
+	failures += _write_bytes(race_input_a, race_payload_a, "write atomic race fixture A")
+	failures += _write_bytes(race_input_b, race_payload_b, "write atomic race fixture B")
+	var race_gate := Semaphore.new()
+	var race_thread_a := Thread.new()
+	var race_thread_b := Thread.new()
+	var race_start_a := race_thread_a.start(Callable(self, "_encode_race_thread").bind(race_input_a, race_output, race_gate))
+	var race_start_b := race_thread_b.start(Callable(self, "_encode_race_thread").bind(race_input_b, race_output, race_gate))
+	failures += _check(race_start_a == OK and race_start_b == OK, "start concurrent no-overwrite writers")
+	if race_start_a == OK and race_start_b == OK:
+		race_gate.post()
+		race_gate.post()
+		var race_result_a: Dictionary = race_thread_a.wait_to_finish()
+		var race_result_b: Dictionary = race_thread_b.wait_to_finish()
+		var race_winners := int(race_result_a.get("status") == "verified") + int(race_result_b.get("status") == "verified")
+		failures += _check(race_winners == 1 and FileAccess.file_exists(race_output), "concurrent atomic writers commit exactly one output without overwrite")
+		var race_decoded := Backend.decode_file(race_output, race_recovered)
+		var race_bytes := _read_bytes(race_recovered)
+		failures += _check(race_decoded.get("status") == "verified" and (race_bytes == race_payload_a or race_bytes == race_payload_b), "concurrent winner output remains byte-exact and decodable")
 	if OS.get_name() == "Windows":
 		var case_alias := Backend.encode_file(text_input.to_lower(), text_input)
 		failures += _check(case_alias.get("status") == "failure" and str(case_alias.get("reason", "")).contains("differ"), "native backend rejects case-only Windows path aliases")
@@ -99,6 +127,10 @@ func _run() -> void:
 
 	_cleanup()
 	_finish()
+
+func _encode_race_thread(input_path: String, output_path: String, gate: Semaphore) -> Dictionary:
+	gate.wait()
+	return Backend.encode_file(input_path, output_path)
 
 func _write_bytes(path: String, bytes: PackedByteArray, label: String) -> int:
 	var file := FileAccess.open(path, FileAccess.WRITE)
@@ -130,7 +162,8 @@ func _cleanup() -> void:
 		"empty.bin", "empty.png", "empty-recovered.bin",
 		"utf8-bom-crlf.bin", "utf8-bom-crlf.png", "utf8-bom-crlf-recovered.bin",
 		"maximum.bin", "maximum.png", "maximum-recovered.bin",
-		"oversized.bin", "oversized.png", "not-vdcode.png", "invalid-recovered.bin"
+		"oversized.bin", "oversized.png", "not-vdcode.png", "invalid-recovered.bin",
+		"race-a.bin", "race-b.bin", "race-output.png", "race-recovered.bin"
 	]:
 		var path := root_dir.path_join(name)
 		if FileAccess.file_exists(path):
@@ -138,7 +171,7 @@ func _cleanup() -> void:
 
 func _finish() -> void:
 	if failures == 0:
-		print("M001 native file backend: PASS (24 assertions)")
+		print("M001 native file backend: PASS (29 assertions)")
 		quit(0)
 	else:
 		push_error("M001 native file backend: %d failure(s)" % failures)
