@@ -41,14 +41,42 @@ jobs:
           status=$?
           cat godot-native-test.log
           exit $status
+      - name: Install Python reference decoder dependencies
+        run: python -m pip install -r requirements-decoder.txt
+      - name: Generate Python reference portrait card
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          Path(os.environ["RUNNER_TEMP"], "payload.bin").write_bytes(b"VisualData image adapter")
+          PY
+          python make_vdcode.py "$RUNNER_TEMP/payload.bin" "$RUNNER_TEMP/python-card.png"
       - name: Run native M001 image adapter tests
         shell: bash
+        env:
+          NATIVE_M001_IMAGE_OUT: ${{ runner.temp }}/native-symbol.png
+          NATIVE_M001_CARD_OUT: ${{ runner.temp }}/native-card.png
+          NATIVE_M001_PYTHON_CARD: ${{ runner.temp }}/python-card.png
         run: |
           set +e
           timeout 180s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd > godot-native-image-test.log 2>&1
           status=$?
           cat godot-native-image-test.log
           exit $status
+      - name: Cross-decode native Godot PNGs with Python reference
+        run: |
+          python decoder.py "$RUNNER_TEMP/native-symbol.png" --output "$RUNNER_TEMP/native-symbol.bin"
+          python decoder.py "$RUNNER_TEMP/native-card.png" --output "$RUNNER_TEMP/native-card.bin"
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          root = Path(os.environ["RUNNER_TEMP"])
+          expected = b"VisualData image adapter"
+          for name in ("native-symbol", "native-card"):
+              actual = (root / f"{name}.bin").read_bytes()
+              assert actual == expected, f"{name} payload mismatch"
+          print("PASS: Python reference decoder recovered exact bytes from both Godot-generated PNGs")
+          PY
       - name: Upload native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
