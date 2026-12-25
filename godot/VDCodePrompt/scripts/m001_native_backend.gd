@@ -255,8 +255,43 @@ static func _same_path(left: String, right: String) -> bool:
 		normalized_right = normalized_right.to_lower()
 	return normalized_left == normalized_right
 
-static func _is_valid_utf8(bytes: PackedByteArray) -> bool:
-	return bytes.get_string_from_utf8().to_utf8_buffer() == bytes
+# Validate Unicode scalar values directly. String conversion may strip a leading
+# UTF-8 BOM or replace malformed bytes, so conversion equality is not validation.
+static func _is_valid_utf8(raw: PackedByteArray) -> bool:
+	var index := 0
+	while index < raw.size():
+		var first := raw[index]
+		var length := 1
+		var lower := 0x80
+		var upper := 0xbf
+		if first < 0x80:
+			index += 1
+			continue
+		elif first >= 0xc2 and first <= 0xdf:
+			length = 2
+		elif first >= 0xe0 and first <= 0xef:
+			length = 3
+			if first == 0xe0:
+				lower = 0xa0
+			elif first == 0xed:
+				upper = 0x9f
+		elif first >= 0xf0 and first <= 0xf4:
+			length = 4
+			if first == 0xf0:
+				lower = 0x90
+			elif first == 0xf4:
+				upper = 0x8f
+		else:
+			return false
+		if index + length > raw.size():
+			return false
+		if raw[index + 1] < lower or raw[index + 1] > upper:
+			return false
+		for continuation in range(index + 2, index + length):
+			if raw[continuation] < 0x80 or raw[continuation] > 0xbf:
+				return false
+		index += length
+	return true
 
 static func _failure(reason: String, operation: String = "") -> Dictionary:
 	var result := {"status": "failure", "reason": reason}
