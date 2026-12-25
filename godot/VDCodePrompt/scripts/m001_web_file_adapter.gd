@@ -43,7 +43,7 @@ window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
 			finish("cancelled", "", "", null);
 			return;
 		}
-		if (file.size <= 0 || file.size > maxBytes) {
+		if (file.size > maxBytes) {
 			finish("failed", file.name, "Selected file is empty or exceeds the size limit.", null);
 			return;
 		}
@@ -101,7 +101,7 @@ func _on_browser_file_result(args: Array) -> void:
 				file_failed.emit(purpose, "Browser returned an invalid file buffer.")
 				return
 			var bytes := JavaScriptBridge.js_buffer_to_packed_byte_array(args[4])
-			if bytes.is_empty() or bytes.size() > _pending_max_bytes:
+			if (bytes.size() > _pending_max_bytes or (bytes.is_empty() and purpose != "import_text")):
 				file_failed.emit(purpose, "Selected file is empty or exceeds the size limit.")
 				return
 			file_selected.emit(purpose, file_name, bytes)
