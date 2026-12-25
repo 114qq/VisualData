@@ -196,3 +196,15 @@ Codex's only active task remains Issue #31: freshly build the normal production 
 - **Issue #30 remains queued, not authorized to start.** Owner direction was recorded there on 2026-12-25: after #31 evidence is reviewed and P03.5.1 / decode-state / export integration is accepted, prepare a separate explicit Codex handoff for approved production UI implementation and scoped code-quality work.
 - ChatGPT remains product/architecture/design owner and performs integration review. Codex can implement the approved local UI changes, run actual Windows/Godot acceptance and provide screenshots/logs/hashes.
 - No parallel Codex task, M001/wire-format changes, weakening of exact-byte/BOM/CRLF/stale-result protections, merge, or release action is authorized by this direction.
+
+
+## 9. P03.7 MaxVerify — high-capacity integrity-only product line (2026-12-25)
+
+- Added the product/architecture proposal `applications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md`.
+- Added a standalone browser concept `prototypes/VDCode-MaxVerify-clickable-model-v0.1.html`. It includes a working local SHA-256 sidecar demo and a clearly unimplemented future VDCode carrier-verification screen. It does not call M001 or claim visual-carrier verification.
+- MaxVerify is a separate line alongside Prompt: opaque binary payload, maximum net payload priority, and integrity status only. No user-facing restore, preview, copy or export of the stored payload.
+- Important: verification still requires an internal read/decode pass; “no recovery” means no user-visible plaintext output, not “no decoding.”
+- Removing restore UI does not itself increase carrier capacity. A real gain requires a separately versioned profile and measured changes to framing/redundancy/FEC, with a quantified reliability trade-off. Existing M001 and Prompt defaults remain unchanged.
+- Optional password encryption is a later gate. AEAD can authenticate ciphertext/header but consumes capacity for KDF metadata, salt, nonce and tag; it does not authenticate sender identity.
+- No MaxVerify capacity, physical robustness, M001 modification, encryption implementation, production client change or release is claimed. Browser sidecar demo is limited to 64 MiB and is not the final visual-carrier workflow.
+- Track this product line under Issue #36. It is ChatGPT-owned research/product planning, not a Codex task. Codex's only active task remains Issue #31; do not consume Codex quota for MaxVerify until the owner separately authorizes a later implementation/benchmark handoff.
