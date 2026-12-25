@@ -33,7 +33,7 @@ func _run() -> void:
 	var text_output := root_dir.path_join("utf8-bom-crlf-recovered.bin")
 	failures += _write_bytes(text_input, text_payload, "write BOM/CRLF/UTF-8 fixture")
 	var text_encoded := Backend.encode_file(text_input, text_png)
-	failures += _check(text_encoded.get("status") == "verified" and text_encoded.get("input_sha256") == text_payload.sha256_text(), "native file backend preserves BOM/CRLF/UTF-8 source digest")
+	failures += _check(text_encoded.get("status") == "verified" and text_encoded.get("input_sha256") == Codec._sha256(text_payload).hex_encode(), "native file backend preserves BOM/CRLF/UTF-8 source digest")
 	var text_decoded := Backend.decode_file(text_png, text_output)
 	failures += _check(text_decoded.get("status") == "verified" and _read_bytes(text_output) == text_payload, "native file backend round-trips exact UTF-8 bytes")
 
