@@ -1,0 +1,37 @@
+name: VDCode native GDScript M001 regression
+
+on:
+  push:
+    branches:
+      - chatgpt/p03-gdscript-m001-core-prototype
+  pull_request:
+    branches:
+      - codex/p030-decode-error
+    paths:
+      - "godot/VDCodePrompt/**"
+      - ".github/workflows/vdcode-native-gdscript.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-m001:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Verify Godot version
+        run: godot --version
+      - name: Import project and parse scripts
+        run: godot --headless --path godot/VDCodePrompt --editor --import --quit
+      - name: Run native M001 golden vectors and correction tests
+        run: godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd
