@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Professional ordinary typing
+PASS: Professional Tab moves to Generate without inserting
+PASS: Professional Shift+Tab returns from Generate to editor
+PASS: Professional Shift+Tab moves from editor to Import without inserting
+PASS: Professional Tab returns from Import to editor
+PASS: Professional preview remains read-only
+PASS: Professional Shift+Tab moves from preview to Save
+PASS: Professional Tab returns from Save to preview
+PASS: Professional Tab exits read-only preview
+PASS: Simple ordinary typing
+PASS: Simple Tab moves to Generate without inserting
+PASS: Simple Shift+Tab returns from Generate to editor
+PASS: Simple Shift+Tab moves from editor to Import without inserting
+PASS: Simple Tab returns from Import to editor
+PASS: Simple preview remains read-only
+PASS: Simple Shift+Tab moves from preview to Save
+PASS: Simple Tab returns from Save to preview
+PASS: Simple Tab exits read-only preview
+Focus traversal regression: PASS (18 assertions)
+Exit code: 0

@@ -239,14 +239,32 @@ func _on_import_pressed() -> void:
 	)
 	dialog.popup_centered_ratio()
 
-func _on_generate_pressed() -> void:
-	_update_count()
+func _can_generate(raw: PackedByteArray) -> bool:
 	if import_failed:
 		_show_message("Generation unavailable", "Import a valid UTF-8 file or enter new text first.")
-		return
-	var raw := _prompt_bytes()
+		return false
 	if raw.size() > MAX_PAYLOAD_BYTES:
 		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
+		return false
+	return true
+
+func _encode_card(raw: PackedByteArray, output_path: String) -> Dictionary:
+	var input := FileAccess.create_temp(FileAccess.WRITE, "vdcode-prompt", "bin", true)
+	if input == null:
+		return {"status": "failure", "reason": "Could not create temporary input file."}
+	var input_path := input.get_path_absolute()
+	var written := input.store_buffer(raw)
+	input.close()
+	var result := {"status": "failure", "reason": "Could not write temporary input file."}
+	if written:
+		result = _run_bridge(PackedStringArray(["encode", "--input", input_path, "--output", output_path]))
+	DirAccess.remove_absolute(input_path)
+	return result
+
+func _on_generate_pressed() -> void:
+	_update_count()
+	var raw := _prompt_bytes()
+	if not _can_generate(raw):
 		return
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
@@ -254,18 +272,7 @@ func _on_generate_pressed() -> void:
 	dialog.add_filter("*.png", "PNG image")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
-		var input_path := _new_temp_path("prompt.bin")
-		var input_file := FileAccess.open(input_path, FileAccess.WRITE)
-		if input_file == null:
-			_show_message("Generation failed", "Could not create temporary input file.")
-			return
-		input_file.store_buffer(raw)
-		input_file.close()
-		var args := PackedStringArray([
-			"encode", "--input", input_path, "--output", path
-		])
-		var result := _run_bridge(args)
-		DirAccess.remove_absolute(input_path)
+		var result := _encode_card(raw, path)
 		if result.get("status", "") != "verified":
 			_show_message("Generation failed", str(result.get("reason", "Unknown bridge error")))
 			return

@@ -338,6 +338,126 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String, professi
 		var plain_note := _make_label("Plain mode is not encrypted. Do not put secrets in a plain card.", 11, Color("#8A5B27"), false)
 		container.add_child(plain_note)
 
+func _on_generate_pressed() -> void:
+	_update_count()
+	var raw := _prompt_bytes()
+	if not _can_generate(raw):
+		return
+	var generated := _render_card_preview(raw)
+	if generated.is_empty():
+		_show_message("Generation failed", "Could not generate a VDCode card. Check the local codec and try again.")
+		return
+	_show_card_preview(raw, generated["png"], generated["image"])
+
+func _render_card_preview(raw: PackedByteArray) -> Dictionary:
+	# Keep the intermediate PNG inside a uniquely named directory. The codec
+	# refuses existing output files, so its output path must start absent.
+	var reservation := FileAccess.create_temp(FileAccess.WRITE, "vdcode-preview", "tmp", true)
+	if reservation == null:
+		return {}
+	var reservation_path := reservation.get_path_absolute()
+	reservation.close()
+	var directory := reservation_path + ".preview"
+	if DirAccess.make_dir_absolute(directory) != OK:
+		DirAccess.remove_absolute(reservation_path)
+		return {}
+	var output_path := directory.path_join("card.png")
+	var result := _encode_card(raw, output_path)
+	var png := FileAccess.get_file_as_bytes(output_path) if result.get("status") == "verified" else PackedByteArray()
+	DirAccess.remove_absolute(output_path)
+	DirAccess.remove_absolute(directory)
+	DirAccess.remove_absolute(reservation_path)
+	var image := Image.new()
+	if png.is_empty() or image.load_png_from_buffer(png) != OK:
+		return {}
+	return {"png": png, "image": image}
+
+func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image) -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "VDCode card preview"
+	dialog.ok_button_text = "Close"
+	add_child(dialog)
+
+	var content := VBoxContainer.new()
+	dialog.add_child(content)
+	var info := Label.new()
+	info.text = "Generated locally · %d UTF-8 bytes" % raw.size()
+	content.add_child(info)
+	var picture := TextureRect.new()
+	picture.texture = ImageTexture.create_from_image(image)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	picture.custom_minimum_size = Vector2(0, 290)
+	content.add_child(picture)
+	var feedback := Label.new()
+	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(feedback)
+
+	if OS.get_name() == "Windows":
+		var copy_button := dialog.add_button("Copy image", true)
+		copy_button.pressed.connect(func():
+			if _copy_card_to_clipboard(png):
+				feedback.text = "Image copied to clipboard."
+			else:
+				feedback.text = "Could not copy the image. You can still save it as a PNG."
+		)
+	var save_button_for_card := dialog.add_button("Save PNG…", true)
+	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, raw))
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(430, 510))
+
+func _choose_card_save(preview: AcceptDialog, feedback: Label, raw: PackedByteArray) -> void:
+	preview.hide()
+	var picker := FileDialog.new()
+	picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.add_filter("*.png", "PNG image")
+	picker.current_file = "vdcode.png"
+	add_child(picker)
+	picker.file_selected.connect(func(path: String):
+		# Use the same immutable source snapshot and codec. Its exclusive output
+		# creation prevents overwrites, including a destination created meanwhile.
+		var result := _encode_card(raw, path)
+		feedback.text = "VDCode PNG saved." if result.get("status") == "verified" else "Could not save the PNG. Choose an unused filename and try again."
+		picker.queue_free()
+		preview.popup_centered.call_deferred(Vector2i(430, 510))
+	)
+	picker.canceled.connect(func():
+		picker.queue_free()
+		preview.popup_centered.call_deferred(Vector2i(430, 510))
+	)
+	picker.popup_centered_ratio.call_deferred()
+
+func _copy_card_to_clipboard(png: PackedByteArray) -> bool:
+	# Godot 4.6 can read clipboard pixels but has no bitmap clipboard setter.
+	if OS.get_name() != "Windows":
+		return false
+	var file := FileAccess.create_temp(FileAccess.WRITE, "vdcode-copy", "png", true)
+	if file == null:
+		return false
+	var path := file.get_path_absolute()
+	var written := file.store_buffer(png)
+	file.close()
+	var exit_code := -1
+	if written:
+		var path_data := Marshalls.raw_to_base64(path.to_utf8_buffer())
+		var command := """
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+$path = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('%s'))
+$image = [System.Drawing.Image]::FromFile($path)
+try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Dispose() }
+""" % path_data
+		var encoded := Marshalls.raw_to_base64(command.to_utf16_buffer())
+		exit_code = OS.execute("powershell.exe", PackedStringArray([
+			"-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-EncodedCommand", encoded
+		]), [], true)
+	DirAccess.remove_absolute(path)
+	return exit_code == 0
+
 func _build_decode_page(container: VBoxContainer, saved_decoded: String, saved_decode_status: String, professional: bool) -> void:
 	var heading := _make_label("Read a VDCode card", 26 if professional else 23, COLOR_INK, true)
 	container.add_child(heading)

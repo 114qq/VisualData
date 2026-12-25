@@ -1,0 +1,80 @@
+extends SceneTree
+
+const APP_SCENE := preload("res://scenes/main_redesign.tscn")
+var failures := 0
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _check(condition: bool, label: String) -> void:
+	print("PASS: " if condition else "FAIL: ", label)
+	if not condition:
+		failures += 1
+
+func _run() -> void:
+	var app = APP_SCENE.instantiate()
+	root.add_child(app)
+	await process_frame
+	var payload := PackedByteArray([239, 187, 191])
+	payload.append_array("Synthetic preview café\r\n".to_utf8_buffer())
+	app.prompt_edit.text = "Synthetic preview café\n"
+	app.imported_display = app.prompt_edit.text
+	app.imported_bytes = payload
+	app.has_import_snapshot = true
+
+	var generated: Dictionary = app._render_card_preview(payload)
+	var expected_png: PackedByteArray = generated.get("png", PackedByteArray())
+	_check(not expected_png.is_empty(), "Real codec produced a preview PNG")
+	app._on_generate_pressed()
+	await process_frame
+	var preview := app.get_child(-1) as AcceptDialog
+	if preview == null or not preview.visible:
+		_check(false, "Generate opens the card preview immediately")
+		quit(1)
+		return
+	_check(true, "Generate opens the card preview immediately")
+	var picture := preview.get_child(-1).get_child(1) as TextureRect
+	var expected := Image.new()
+	if expected.load_png_from_buffer(expected_png) != OK or picture == null:
+		_check(false, "Preview contains the generated card")
+		quit(1)
+		return
+	_check(picture.texture.get_image().get_data() == expected.get_data(),
+		"Preview contains the generated card pixels")
+	var save: Button
+	for node in preview.get_ok_button().get_parent().get_children():
+		if node is Button and node.text.begins_with("Save PNG"):
+			save = node
+	_check(save != null, "Save PNG is offered on the preview")
+	if save == null:
+		quit(1)
+		return
+
+	save.pressed.emit()
+	await process_frame
+	var picker := app.get_child(-1) as FileDialog
+	picker.hide()
+	picker.canceled.emit()
+	await process_frame
+	await process_frame
+	_check(preview.visible, "Canceling Save returns to the same preview")
+
+	app.prompt_edit.text = "Changed following generation"
+	var output: String = app.temp_dir.path_join("saved-preview-%d.png" % Time.get_ticks_usec())
+	save.pressed.emit()
+	await process_frame
+	picker = app.get_child(-1) as FileDialog
+	picker.hide()
+	picker.file_selected.emit(output)
+	await process_frame
+	await process_frame
+	_check(preview.visible, "Saving returns to the same preview")
+	_check(FileAccess.get_file_as_bytes(output) == expected_png,
+		"Save writes the same PNG, with imported BOM and CRLF intact")
+	var overwrite: Dictionary = app._encode_card("different".to_utf8_buffer(), output)
+	_check(overwrite.get("status") != "verified" and FileAccess.get_file_as_bytes(output) == expected_png,
+		"Existing destination is preserved")
+	DirAccess.remove_absolute(output)
+	preview.hide()
+	print("Create preview failures: ", failures)
+	quit(0 if failures == 0 else 1)
