@@ -4,6 +4,13 @@ const Codec = preload("res://scripts/m001_codec_native.gd")
 
 func _initialize() -> void:
 	var failures := 0
+	failures += _check(Codec._gf_mul(0x53, 0xca) == 0x8f, "GF(256) multiplication vector")
+	failures += _check(Codec._gf_pow(2, 255) == 1, "GF(256) primitive element order")
+	failures += _check(Codec._crc16("123456789".to_utf8_buffer()) == 0x29b1, "CRC-16/CCITT-FALSE check vector")
+	var generator_bytes := PackedByteArray()
+	for coefficient in Codec._rs_generator(32):
+		generator_bytes.append(coefficient)
+	failures += _check(generator_bytes.hex_encode() == "01744034ae367e10c2a221219db0c5e10c3b37fde4942fb3b9188afd148e37ac58", "RS(255,223) generator vector")
 
 	var empty := Codec.encode(PackedByteArray(), 64, 1)
 	failures += _check(empty.get("ok", false), "G64/P1 empty encode")
