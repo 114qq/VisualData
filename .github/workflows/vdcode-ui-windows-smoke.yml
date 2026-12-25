@@ -32,29 +32,53 @@ jobs:
       - name: Verify Godot version
         shell: pwsh
         run: |
-          godot --version
+          $godot = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          & $godot --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Import project and parse scripts
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --editor --import --quit
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $godot = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          & $godot --headless --path godot/VDCodePrompt --editor --import --quit *> godot-import.log
+          $code = $LASTEXITCODE
+          Get-Content godot-import.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-import.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot import reported an error" }
       - name: Launch configured UI scene
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --quit-after 3
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $godot = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          & $godot --headless --path godot/VDCodePrompt --quit-after 3 *> godot-launch.log
+          $code = $LASTEXITCODE
+          Get-Content godot-launch.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-launch.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot scene launch reported an error" }
       - name: Verify Tab and Shift-Tab focus traversal
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd *> focus-text-edit-test.log
+          $godot = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          & $godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd 2>&1 | Tee-Object -FilePath focus-text-edit-test.log
           $code = $LASTEXITCODE
-          Get-Content focus-text-edit-test.log
           if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw focus-text-edit-test.log
+          foreach ($required in @(
+            "PASS: editor can receive keyboard focus",
+            "PASS: Tab moves focus from editor to Generate",
+            "PASS: Tab does not insert indentation",
+            "PASS: Shift+Tab moves focus from editor to Import",
+            "PASS: Shift+Tab does not insert indentation",
+            "FocusTextEdit keyboard traversal: PASS"
+          )) {
+            if (-not $log.Contains($required)) { throw "Missing focus test result: $required" }
+          }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Focus test log contains an error" }
       - name: Upload Windows UI smoke logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vdcode-ui-windows-godot-4.6.3-logs
-          path: focus-text-edit-test.log
+          path: |
+            godot-import.log
+            godot-launch.log
+            focus-text-edit-test.log
           if-no-files-found: ignore
