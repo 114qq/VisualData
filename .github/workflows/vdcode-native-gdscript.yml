@@ -63,19 +63,78 @@ jobs:
           status=$?
           cat godot-native-image-test.log
           exit $status
+      - name: Generate multi-grid Python parity fixtures
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          import cv2
+          import numpy as np
+          sys.path.insert(0, "research/A0")
+          import verify as V
+          import experiment as E
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          cases = []
+          for grid in (64, 96, 128, 192):
+              for profile in (1, 3):
+                  blocks, _, _ = V.params(grid, profile)
+                  capacity = 223 * blocks - 32
+                  fixtures = (
+                      ("empty", b""),
+                      ("short", bytes((i * 73 + grid * 10 + profile * 29 + i // 8) & 0xff for i in range(min(37, capacity)))),
+                      ("capacity", bytes((i * 73 + grid * 10 + profile * 29 + i // 8) & 0xff for i in range(capacity))),
+                  )
+                  for label, payload in fixtures:
+                      rows = V.encode(grid, profile, payload)["matrix"]
+                      matrix = np.asarray([list(map(int, row)) for row in rows], dtype=np.int8)
+                      image = E.render(matrix, 2)
+                      path = root / f"python-g{grid}-p{profile}-{label}.png"
+                      assert cv2.imwrite(str(path), image), f"failed to write {path}"
+                      cases.append({
+                          "path": str(path),
+                          "payload_hex": payload.hex(),
+                          "grid": grid,
+                          "profile": profile,
+                          "case": label,
+                          "length": len(payload),
+                      })
+          (root / "python-parity.json").write_text(json.dumps(cases), encoding="utf-8")
+          print(f"Generated {len(cases)} Python reference PNG fixtures")
+          PY
+      - name: Run multi-grid Python/GDScript image parity tests
+        shell: bash
+        env:
+          NATIVE_M001_PYTHON_MANIFEST: ${{ runner.temp }}/python-parity.json
+          NATIVE_M001_NATIVE_MANIFEST: ${{ runner.temp }}/native-parity.json
+          NATIVE_M001_NATIVE_DIR: ${{ runner.temp }}/native-parity
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity_native.gd > godot-native-parity-test.log 2>&1
+          status=$?
+          cat godot-native-parity-test.log
+          exit $status
       - name: Cross-decode native Godot PNGs with Python reference
         run: |
           python decoder.py "$RUNNER_TEMP/native-symbol.png" --output "$RUNNER_TEMP/native-symbol.bin"
           python decoder.py "$RUNNER_TEMP/native-card.png" --output "$RUNNER_TEMP/native-card.bin"
           python - <<'PY'
+          import json, os, sys
           from pathlib import Path
-          import os
           root = Path(os.environ["RUNNER_TEMP"])
           expected = b"VisualData image adapter"
           for name in ("native-symbol", "native-card"):
               actual = (root / f"{name}.bin").read_bytes()
               assert actual == expected, f"{name} payload mismatch"
-          print("PASS: Python reference decoder recovered exact bytes from both Godot-generated PNGs")
+          sys.path.insert(0, ".")
+          from decoder import decode_image
+          native_cases = json.loads((root / "native-parity.json").read_text(encoding="utf-8"))
+          for item in native_cases:
+              actual = decode_image(item["path"])
+              assert actual.hex() == item["payload_hex"], (
+                  f"native G{item['grid']}/P{item['profile']} payload mismatch"
+              )
+          print(f"PASS: Python reference decoder recovered exact bytes from {len(native_cases)} native GDScript PNGs plus the symbol/card fixtures")
           PY
       - name: Upload native M001 test logs
         if: always()
@@ -85,4 +144,5 @@ jobs:
           path: |
             godot-native-test.log
             godot-native-image-test.log
+            godot-native-parity-test.log
           if-no-files-found: ignore
