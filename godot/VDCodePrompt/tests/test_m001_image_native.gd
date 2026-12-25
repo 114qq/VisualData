@@ -1,0 +1,86 @@
+extends SceneTree
+
+const Codec = preload("res://scripts/m001_codec_native.gd")
+const ImageCodec = preload("res://scripts/m001_image_native.gd")
+
+func _initialize() -> void:
+	var codec_resource: Script = load("res://scripts/m001_codec_native.gd") as Script
+	var image_resource: Script = load("res://scripts/m001_image_native.gd") as Script
+	if codec_resource == null or not codec_resource.can_instantiate() or image_resource == null or not image_resource.can_instantiate():
+		push_error("Native M001 image or matrix codec did not compile.")
+		quit(1)
+		return
+
+	var payload := "VisualData image adapter".to_utf8_buffer()
+	var encoded := Codec.encode(payload, 96, 3)
+	var failures := 0
+	failures += _check(encoded.get("ok", false), "G96/P3 image fixture encode")
+	if not encoded.get("ok", false):
+		push_error("Cannot run image tests without the encoded fixture.")
+		quit(1)
+		return
+
+	var matrix_rows: Array[String] = encoded["matrix"]
+	var symbol_image := ImageCodec.render_matrix(matrix_rows, 8)
+	failures += _check(not symbol_image.is_empty(), "render square grayscale symbol image")
+	if not symbol_image.is_empty():
+		failures += _check(symbol_image.get_width() == 832 and symbol_image.get_height() == 832, "symbol image dimensions")
+		var sampled := ImageCodec.sample_matrix(symbol_image, 96)
+		var sampled_decode := Codec.decode_matrix(sampled)
+		failures += _check(sampled_decode.get("ok", false) and sampled_decode.get("payload", PackedByteArray()) == payload, "sample rendered image back to exact payload")
+		var image_decode := ImageCodec.decode_image(symbol_image)
+		failures += _check(image_decode.get("ok", false) and image_decode.get("payload", PackedByteArray()) == payload, "decode rendered symbol image")
+
+		var rotated := symbol_image.duplicate()
+		for rotation_index in range(3):
+			rotated.rotate_90(true)
+			var rotated_decode := ImageCodec.decode_image(rotated)
+			failures += _check(rotated_decode.get("ok", false) and rotated_decode.get("payload", PackedByteArray()) == payload, "decode rotated image %d" % (rotation_index + 1))
+
+		var erased_image := symbol_image.duplicate()
+		var params: Dictionary = Codec._params(96, 3)
+		var data_cells: Array = Codec._make_layout(96)["data_cells"]
+		for byte_index in range(32):
+			var stream_index := byte_index * int(params["blocks"])
+			var placed_index := (int(params["multiplier"]) * stream_index) % int(params["stream_size"])
+			var cell: Vector2i = data_cells[placed_index * 8]
+			_paint_module_patch(erased_image, cell, 8, Color(0.5, 0.5, 0.5, 1.0))
+		var erased_decode := ImageCodec.decode_image(erased_image)
+		failures += _check(erased_decode.get("ok", false) and erased_decode.get("payload", PackedByteArray()) == payload, "image sampling marks 32 uncertain bytes as erasures")
+
+		var card_image := ImageCodec.render_card(matrix_rows, 8)
+		failures += _check(not card_image.is_empty() and card_image.get_height() == int(float(card_image.get_width() * 5) / 4.0), "render self-describing portrait card")
+		var card_decode := ImageCodec.decode_image(card_image)
+		failures += _check(card_decode.get("ok", false) and card_decode.get("payload", PackedByteArray()) == payload, "decode card via reference crop geometry")
+
+		var test_path := "user://m001-native-image-test.png"
+		var save_result := ImageCodec.save_png(symbol_image, test_path)
+		failures += _check(save_result == OK, "save native PNG")
+		if save_result == OK:
+			var file_decode := ImageCodec.load_and_decode(test_path)
+			failures += _check(file_decode.get("ok", false) and file_decode.get("payload", PackedByteArray()) == payload, "load PNG and decode exact payload")
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
+
+	var tiny_image := Image.create(16, 16, false, Image.FORMAT_L8)
+	failures += _check(not ImageCodec.decode_image(tiny_image).get("ok", false), "reject image too small for a matrix")
+
+	if failures == 0:
+		print("M001 native GDScript image adapter: PASS")
+		quit(0)
+	else:
+		push_error("M001 native GDScript image adapter: %d failure(s)" % failures)
+		quit(1)
+
+func _paint_module_patch(image: Image, cell: Vector2i, scale: int, color: Color) -> void:
+	var origin_x := (cell.x + 4) * scale
+	var origin_y := (cell.y + 4) * scale
+	for pixel_y in range(scale / 4, scale * 3 / 4):
+		for pixel_x in range(scale / 4, scale * 3 / 4):
+			image.set_pixel(origin_x + pixel_x, origin_y + pixel_y, color)
+
+func _check(condition: bool, label: String) -> int:
+	if condition:
+		print("PASS: " + label)
+		return 0
+	push_error("FAIL: " + label)
+	return 1
