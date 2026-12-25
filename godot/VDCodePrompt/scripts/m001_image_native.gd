@@ -98,13 +98,99 @@ static func load_and_decode(path: String) -> Dictionary:
 	if file == null:
 		return {"ok": false, "error": "file open failed"}
 	var file_size := file.get_length()
-	file.close()
-	if file_size > MAX_FILE_BYTES:
+	if file_size <= 0 or file_size > MAX_FILE_BYTES:
+		file.close()
 		return {"ok": false, "error": "file size limit"}
-	var image := Image.load_from_file(path)
-	if image == null or image.is_empty():
+	var image_bytes := file.get_buffer(file_size)
+	var read_error := file.get_error()
+	file.close()
+	if read_error != OK or image_bytes.size() != file_size:
+		return {"ok": false, "error": "file read failed"}
+	return decode_image_bytes(image_bytes)
+
+static func decode_image_bytes(image_bytes: PackedByteArray) -> Dictionary:
+	if image_bytes.is_empty() or image_bytes.size() > MAX_FILE_BYTES:
+		return {"ok": false, "error": "image file size limit"}
+	var preflight := _preflight_image_dimensions(image_bytes)
+	if not preflight.get("ok", false):
+		return {"ok": false, "error": str(preflight.get("error", "invalid image header"))}
+	var image := Image.new()
+	var load_error := ERR_FILE_UNRECOGNIZED
+	match str(preflight["format"]):
+		"png":
+			load_error = image.load_png_from_buffer(image_bytes)
+		"jpeg":
+			load_error = image.load_jpg_from_buffer(image_bytes)
+		"bmp":
+			load_error = image.load_bmp_from_buffer(image_bytes)
+	if load_error != OK or image.is_empty():
 		return {"ok": false, "error": "invalid image"}
+	if image.get_width() != int(preflight["width"]) or image.get_height() != int(preflight["height"]):
+		return {"ok": false, "error": "image dimensions do not match header"}
+	if image.get_width() * image.get_height() > MAX_IMAGE_PIXELS:
+		return {"ok": false, "error": "image pixel limit"}
 	return decode_image(image)
+
+static func _preflight_image_dimensions(image_bytes: PackedByteArray) -> Dictionary:
+	# Reject oversized raster dimensions before asking the decoder to allocate pixels.
+	if image_bytes.size() >= 24 and image_bytes[0] == 0x89 and image_bytes[1] == 0x50 and image_bytes[2] == 0x4e and image_bytes[3] == 0x47 and image_bytes[4] == 0x0d and image_bytes[5] == 0x0a and image_bytes[6] == 0x1a and image_bytes[7] == 0x0a:
+		if image_bytes[12] != 0x49 or image_bytes[13] != 0x48 or image_bytes[14] != 0x44 or image_bytes[15] != 0x52:
+			return {"ok": false, "error": "invalid PNG header"}
+		return _checked_dimensions("png", _read_u32_be(image_bytes, 16), _read_u32_be(image_bytes, 20))
+	if image_bytes.size() >= 26 and image_bytes[0] == 0x42 and image_bytes[1] == 0x4d:
+		var dib_size := _read_u32_le(image_bytes, 14)
+		if dib_size < 40 or image_bytes.size() < 54:
+			return {"ok": false, "error": "unsupported BMP header"}
+		var bmp_width := _read_u32_le(image_bytes, 18)
+		var raw_height := _read_u32_le(image_bytes, 22)
+		var bmp_height := raw_height if raw_height < 0x80000000 else 0x100000000 - raw_height
+		return _checked_dimensions("bmp", bmp_width, bmp_height)
+	if image_bytes.size() >= 4 and image_bytes[0] == 0xff and image_bytes[1] == 0xd8:
+		var cursor := 2
+		while cursor + 3 < image_bytes.size():
+			if image_bytes[cursor] != 0xff:
+				cursor += 1
+				continue
+			while cursor < image_bytes.size() and image_bytes[cursor] == 0xff:
+				cursor += 1
+			if cursor >= image_bytes.size():
+				break
+			var marker := int(image_bytes[cursor])
+			cursor += 1
+			if marker == 0xd9 or marker == 0xda:
+				break
+			if marker == 0x01 or (marker >= 0xd0 and marker <= 0xd8):
+				continue
+			if cursor + 1 >= image_bytes.size():
+				break
+			var segment_length := (int(image_bytes[cursor]) << 8) | int(image_bytes[cursor + 1])
+			if segment_length < 2 or cursor + segment_length > image_bytes.size():
+				return {"ok": false, "error": "invalid JPEG segment"}
+			if _is_jpeg_sof(marker):
+				if segment_length < 7:
+					return {"ok": false, "error": "invalid JPEG frame header"}
+				var jpeg_height := (int(image_bytes[cursor + 3]) << 8) | int(image_bytes[cursor + 4])
+				var jpeg_width := (int(image_bytes[cursor + 5]) << 8) | int(image_bytes[cursor + 6])
+				return _checked_dimensions("jpeg", jpeg_width, jpeg_height)
+			cursor += segment_length
+		return {"ok": false, "error": "JPEG frame dimensions not found"}
+	return {"ok": false, "error": "unsupported image format"}
+
+static func _checked_dimensions(format_name: String, width: int, height: int) -> Dictionary:
+	if width <= 0 or height <= 0 or width > 16384 or height > 16384:
+		return {"ok": false, "error": "image dimensions out of range"}
+	if width * height > MAX_IMAGE_PIXELS:
+		return {"ok": false, "error": "image pixel limit"}
+	return {"ok": true, "format": format_name, "width": width, "height": height}
+
+static func _is_jpeg_sof(marker: int) -> bool:
+	return [0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].has(marker)
+
+static func _read_u32_be(data: PackedByteArray, offset: int) -> int:
+	return (int(data[offset]) << 24) | (int(data[offset + 1]) << 16) | (int(data[offset + 2]) << 8) | int(data[offset + 3])
+
+static func _read_u32_le(data: PackedByteArray, offset: int) -> int:
+	return int(data[offset]) | (int(data[offset + 1]) << 8) | (int(data[offset + 2]) << 16) | (int(data[offset + 3]) << 24)
 
 static func save_png(image: Image, path: String) -> int:
 	if image == null or image.is_empty():
