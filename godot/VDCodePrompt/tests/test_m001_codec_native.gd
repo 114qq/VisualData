@@ -62,7 +62,7 @@ func _initialize() -> void:
 	if small.get("ok", false):
 		failures += _check(small["header"].hex_encode() == "56440001004001010000000a0831", "G64/P1 ASCII header")
 		failures += _check(small["matrix_sha256"] == "3db619957a030194f00cd8b69dee4150b94e5be0a8f639a1d1426d4bc8efce6a", "G64/P1 ASCII matrix digest")
-		var parity := small["codewords"][0].slice(223, 255).hex_encode()
+		var parity: String = small["codewords"][0].slice(223, 255).hex_encode()
 		failures += _check(parity == "a14741c3a328b25c7839789c50951a8e62ee9ee279e76919cf76ba02d7eb17c0", "G64/P1 ASCII RS parity")
 
 	var profile_three := Codec.encode(ascii, 96, 3)
