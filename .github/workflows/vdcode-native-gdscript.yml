@@ -344,7 +344,7 @@ jobs:
       (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
       (github.event_name != 'pull_request' && github.actor == '114qq')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot 4.6.3
@@ -352,6 +352,18 @@ jobs:
         with:
           version: 4.6.3
           use-dotnet: false
+      - name: Install official Godot 4.6.3 export templates
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/godot-4.6.3-export-templates.tpz"
+          mkdir -p "$RUNNER_TEMP/godot-templates" "$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz" \
+            --output "$archive"
+          unzip -q "$archive" -d "$RUNNER_TEMP/godot-templates"
+          cp -a "$RUNNER_TEMP/godot-templates/templates/." "$HOME/.local/share/godot/export_templates/4.6.3.stable/"
+          test -s "$HOME/.local/share/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+          ls -lh "$HOME/.local/share/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
       - name: Verify Godot version and import project
         run: |
           godot --version
@@ -375,12 +387,83 @@ jobs:
               assert resource in data, f"Web PCK omitted {resource.decode()}"
           print(f"Web preset resource pack: PASS ({len(data)} bytes; native GDScript resources present)")
           PY
-      - name: Upload Web preset resource-pack evidence
+      - name: Export runnable Web application
+        run: |
+          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Smoke" build/web/index.html 2>&1 | tee web-release-export.log
+          for file in index.html index.js index.wasm index.pck; do
+            test -s "godot/VDCodePrompt/build/web/$file" || { echo "Missing Web export file: $file"; exit 1; }
+          done
+          ls -lh godot/VDCodePrompt/build/web/index.html godot/VDCodePrompt/build/web/index.js godot/VDCodePrompt/build/web/index.wasm godot/VDCodePrompt/build/web/index.pck
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Run browser file-picker callback smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --directory godot/VDCodePrompt/build/web > web-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time
+          import urllib.request
+          for _ in range(60):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8765/index.html", timeout=2) as response:
+                      assert response.status == 200
+                  break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Web export HTTP server did not become ready")
+          PY
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+
+          expected = b"\xef\xbb\xbfBrowser file adapter / UTF-8 \xe2\x9c\x93\r\nsecond line\n"
+          errors = []
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(headless=True, args=["--use-gl=swiftshader", "--disable-dev-shm-usage"])
+              page = browser.new_page(viewport={"width": 1100, "height": 820})
+              page.on("pageerror", lambda error: errors.append(str(error)))
+              response = page.goto("http://127.0.0.1:8765/index.html", wait_until="domcontentloaded", timeout=120000)
+              assert response and response.status == 200
+              page.wait_for_function(
+                  "typeof window.__vdcodeOpenFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
+                  timeout=120000,
+              )
+              page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
+              with page.expect_file_chooser(timeout=30000) as chooser_info:
+                  page.evaluate("window.__vdcodeOpenFile('import_text', '.txt,text/plain', 16000000)")
+              chooser_info.value.set_files({
+                  "name": "browser-smoke.txt",
+                  "mimeType": "text/plain",
+                  "buffer": expected,
+              })
+              page.wait_for_function(
+                  "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'import_text' && window.__vdcodeFileAdapterBytes === size",
+                  arg=len(expected),
+                  timeout=30000,
+              )
+              page.screenshot(path="web-browser-smoke.png", full_page=True)
+              if errors:
+                  raise AssertionError("Browser JavaScript errors: " + "; ".join(errors))
+              print(f"Web browser file picker: PASS ({len(expected)} bytes delivered to GDScript)")
+              browser.close()
+          PY
+      - name: Upload full Web export and browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: native-m001-web-resource-pack
+          name: native-m001-web-browser-smoke
           path: |
             web-pack-export.log
-            godot/VDCodePrompt/build/web/native-m001-web.pck
+            web-release-export.log
+            web-server.log
+            web-browser-smoke.png
+            godot/VDCodePrompt/build/web/index.html
+            godot/VDCodePrompt/build/web/index.js
+            godot/VDCodePrompt/build/web/index.wasm
+            godot/VDCodePrompt/build/web/index.pck
           if-no-files-found: ignore
