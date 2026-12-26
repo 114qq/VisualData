@@ -102,6 +102,10 @@ func set_smoke_save_position(position: Vector2) -> void:
 		_window.__vdcodeSmokeSaveX = position.x
 		_window.__vdcodeSmokeSaveY = position.y
 
+func set_smoke_inspector_zoom(zoom: float) -> void:
+	if OS.has_feature("native-m001-smoke") and _window != null:
+		_window.__vdcodeSmokeInspectorZoom = zoom
+
 func set_decode_status(status: String, byte_count: int) -> void:
 	if _window == null:
 		return
@@ -199,3 +203,4 @@ func _exit_tree() -> void:
 		if OS.has_feature("native-m001-smoke"):
 			_window.__vdcodeSmokeSaveX = null
 			_window.__vdcodeSmokeSaveY = null
+			_window.__vdcodeSmokeInspectorZoom = null
