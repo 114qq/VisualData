@@ -68,7 +68,7 @@ def run_browser(browser_type, browser_name: str) -> None:
             firefox_profile = tempfile.TemporaryDirectory(prefix="vdcode-firefox-profile-")
             context = browser_type.launch_persistent_context(
                 user_data_dir=firefox_profile.name,
-                headless=True,
+                headless=False,
                 viewport={"width": 1100, "height": 820},
                 accept_downloads=True,
                 env={
