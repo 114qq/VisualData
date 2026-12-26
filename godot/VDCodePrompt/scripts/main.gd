@@ -2,8 +2,7 @@ extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
 const MAX_WEB_FILE_BYTES := 16000000
-const NativeBackend = preload("res://scripts/m001_native_backend.gd")
-const WebFileAdapter = preload("res://scripts/m001_web_file_adapter.gd")
+var native_backend
 var prompt_edit: TextEdit
 var generate_button: Button
 var imported_bytes := PackedByteArray()
@@ -19,26 +18,28 @@ var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
 var web_file_adapter: Node
-var web_save_smoke_callback: JavaScriptObject
-var web_empty_save_smoke_callback: JavaScriptObject
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
 	DirAccess.make_dir_recursive_absolute(temp_dir)
 	if OS.has_feature("web"):
-		web_file_adapter = WebFileAdapter.new()
-		add_child(web_file_adapter)
-		web_file_adapter.file_selected.connect(_on_web_file_selected)
-		web_file_adapter.file_failed.connect(_on_web_file_failed)
-		web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
-		var browser_window := JavaScriptBridge.get_interface("window")
-		browser_window.__vdcodeWebDecodeStatus = "idle"
-		browser_window.__vdcodeWebDecodedBytes = 0
-		if OS.has_feature("native-m001-smoke"):
-			web_save_smoke_callback = JavaScriptBridge.create_callback(_on_web_save_smoke_request)
-			web_empty_save_smoke_callback = JavaScriptBridge.create_callback(_on_web_empty_save_smoke_request)
-			browser_window.__vdcodeRequestSaveForSmoke = web_save_smoke_callback
-			browser_window.__vdcodeRequestEmptySaveForSmoke = web_empty_save_smoke_callback
+		# These modules are loaded only by Web exports. Desktop release exports use
+		# the existing Python/bundled codec path and do not depend on browser scripts.
+		native_backend = load("res://scripts/m001_native_backend.gd")
+		var web_adapter_script = load("res://scripts/m001_web_file_adapter.gd")
+		if native_backend == null or web_adapter_script == null:
+			push_error("Native Web codec resources are missing from this export.")
+		else:
+			web_file_adapter = web_adapter_script.new()
+			add_child(web_file_adapter)
+			web_file_adapter.file_selected.connect(_on_web_file_selected)
+			web_file_adapter.file_failed.connect(_on_web_file_failed)
+			web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
+			if OS.has_feature("native-m001-smoke"):
+				web_file_adapter.install_smoke_hooks(
+					Callable(self, "_on_web_save_smoke_request"),
+					Callable(self, "_on_web_empty_save_smoke_request")
+				)
 	_build_ui()
 	_update_count()
 
@@ -291,11 +292,9 @@ func _on_web_file_cancelled(purpose: String) -> void:
 		decode_status.text = "Ready. All processing stays on this device."
 
 func _decode_web_image_bytes(raw: PackedByteArray) -> void:
-	var result := NativeBackend.decode_image_bytes(raw)
-	var browser_window := JavaScriptBridge.get_interface("window")
+	var result := native_backend.decode_image_bytes(raw)
 	if result.get("status", "") != "verified":
-		browser_window.__vdcodeWebDecodeStatus = "failed"
-		browser_window.__vdcodeWebDecodedBytes = 0
+		web_file_adapter.set_decode_status("failed", 0)
 		has_decoded_payload = false
 		decoded_bytes = PackedByteArray()
 		save_button.disabled = true
@@ -303,8 +302,7 @@ func _decode_web_image_bytes(raw: PackedByteArray) -> void:
 		_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
 		return
 	decoded_bytes = result["payload"]
-	browser_window.__vdcodeWebDecodeStatus = "verified"
-	browser_window.__vdcodeWebDecodedBytes = decoded_bytes.size()
+	web_file_adapter.set_decode_status("verified", decoded_bytes.size())
 	has_decoded_payload = true
 	save_button.disabled = false
 	if _is_valid_utf8(decoded_bytes):
@@ -328,7 +326,7 @@ func _on_generate_pressed() -> void:
 		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
 		return
 	if OS.has_feature("web"):
-		var native_result := NativeBackend.encode_bytes(raw)
+		var native_result := native_backend.encode_bytes(raw)
 		if native_result.get("status", "") != "verified":
 			_show_message("Generation failed", str(native_result.get("reason", "Native browser encoder failed.")))
 			return
