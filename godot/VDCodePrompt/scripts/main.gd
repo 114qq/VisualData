@@ -292,7 +292,7 @@ func _on_web_file_cancelled(purpose: String) -> void:
 		decode_status.text = "Ready. All processing stays on this device."
 
 func _decode_web_image_bytes(raw: PackedByteArray) -> void:
-	var result := native_backend.decode_image_bytes(raw)
+	var result: Dictionary = native_backend.decode_image_bytes(raw)
 	if result.get("status", "") != "verified":
 		web_file_adapter.set_decode_status("failed", 0)
 		has_decoded_payload = false
@@ -326,7 +326,7 @@ func _on_generate_pressed() -> void:
 		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
 		return
 	if OS.has_feature("web"):
-		var native_result := native_backend.encode_bytes(raw)
+		var native_result: Dictionary = native_backend.encode_bytes(raw)
 		if native_result.get("status", "") != "verified":
 			_show_message("Generation failed", str(native_result.get("reason", "Native browser encoder failed.")))
 			return
