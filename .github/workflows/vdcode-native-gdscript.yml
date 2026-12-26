@@ -341,7 +341,7 @@ jobs:
       - name: Install official Godot 4.6.3 Windows export templates
         shell: pwsh
         run: |
-          $archive = Join-Path $env:RUNNER_TEMP "godot-4.6.3-export-templates.tpz"
+          $archive = Join-Path $env:RUNNER_TEMP "godot-4.6.3-export-templates.zip"
           $extract = Join-Path $env:RUNNER_TEMP "godot-export-templates"
           $templateDir = Join-Path $env:APPDATA "Godot/export_templates/4.6.3.stable"
           Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz" -OutFile $archive
