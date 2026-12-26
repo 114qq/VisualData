@@ -121,6 +121,8 @@ jobs:
           assert recovered.read_bytes() == payload
           print("M001 native CLI: PASS (relative paths, UTF-8 metadata, exact bytes)")
           PY
+      - name: Run clean native CLI wrapper contract
+        run: python -B godot/VDCodePrompt/tests/test_m001_native_cli_wrapper.py
       - name: Generate multi-grid Python parity fixtures
         run: |
           python - <<'PY'
@@ -338,6 +340,11 @@ jobs:
           $actual = [Convert]::ToHexString([System.IO.File]::ReadAllBytes($recovered))
           if ($actual -ne $expected) { throw "Native CLI recovered bytes do not match the original payload" }
           Write-Output "M001 native CLI: PASS (encode/decode exact bytes)"
+      - name: Run clean native CLI wrapper contract
+        shell: pwsh
+        run: |
+          $env:VDCODE_GODOT = $env:VDCODE_GODOT_CONSOLE
+          python -B godot/VDCodePrompt/tests/test_m001_native_cli_wrapper.py
       - name: Install official Godot 4.6.3 Windows export templates
         shell: pwsh
         run: |
