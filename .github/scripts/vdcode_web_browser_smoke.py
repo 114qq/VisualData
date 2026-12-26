@@ -41,6 +41,34 @@ def wait_for_app(page, browser_name: str, errors: list[str]) -> None:
         raise
 
 
+def check_picker_lifecycle(page) -> None:
+    page.evaluate("""
+    () => {
+        const openFile = window.__vdcodeOpenFile;
+        const requests = [];
+        window.__vdcodeOpenFile = (_purpose, _accept, _maxBytes, request) => requests.push(request);
+        try {
+            window.__vdcodeRequestFile("import_text");
+            window.__vdcodeRequestFile("import_text");
+            if (requests.length !== 1) throw new Error("Overlapping picker request opened");
+            const first = requests[0];
+            window.__vdcodeFileCallback("cancelled", "import_text", "", "", null, first);
+            window.__vdcodeRequestFile("import_text");
+            const second = requests[1];
+            if (requests.length !== 2 || first === second) throw new Error("Picker did not reopen");
+            window.__vdcodeFileCallback("selected", "import_text", "stale.txt", "", new Uint8Array([65]).buffer, first);
+            if (window.__vdcodeFileAdapterStatus !== "cancelled") throw new Error("Accepted a stale result");
+            window.__vdcodeFileCallback("selected", "import_text", "current.txt", "", new Uint8Array([66, 67]).buffer, second);
+            if (window.__vdcodeFileAdapterStatus !== "selected" || window.__vdcodeFileAdapterBytes !== 2) {
+                throw new Error("Current result was not accepted");
+            }
+        } finally {
+            window.__vdcodeOpenFile = openFile;
+        }
+    }
+    """)
+
+
 def install_save_click(page) -> None:
     page.evaluate("""
     () => {
@@ -55,6 +83,21 @@ def install_save_click(page) -> None:
         document.body.appendChild(button);
     }
     """)
+
+
+def click_canvas_save(page) -> None:
+    canvas = page.locator("canvas")
+    canvas.focus()
+    page.keyboard.press("Escape")  # Dismiss the earlier text-import note.
+    page.evaluate("window.__vdcodeRequestSaveForSmoke('canvas')")
+    page.wait_for_function(
+        "Number.isFinite(window.__vdcodeSmokeSaveX) && Number.isFinite(window.__vdcodeSmokeSaveY)",
+        timeout=10000,
+    )
+    x, y = page.evaluate("[window.__vdcodeSmokeSaveX, window.__vdcodeSmokeSaveY]")
+    box = canvas.bounding_box()
+    assert box and 0 < x < 1 and 0 < y < 1
+    page.mouse.click(box["x"] + box["width"] * x, box["y"] + box["height"] * y)
 
 
 def run_browser(browser_type, browser_name: str) -> None:
@@ -97,6 +140,14 @@ def run_browser(browser_type, browser_name: str) -> None:
                 viewport={"width": 1100, "height": 820},
                 accept_downloads=True,
             )
+        picker_page = context.new_page()
+        try:
+            wait_for_app(picker_page, browser_name, errors)
+            check_picker_lifecycle(picker_page)
+        finally:
+            picker_page.close()
+        print(f"{browser_name} picker lifecycle: PASS (overlap, cancel, reopen, stale callback)")
+
         page = context.new_page()
         wait_for_app(page, browser_name, errors)
 
@@ -136,9 +187,14 @@ def run_browser(browser_type, browser_name: str) -> None:
         with tempfile.TemporaryDirectory(prefix=f"vdcode-{browser_name}-") as temporary:
             recovered_path = Path(temporary) / "recovered.bin"
             with page.expect_download(timeout=30000) as download_info:
-                page.locator("#vdcode-save-smoke").click()
+                if browser_name == "chromium":
+                    click_canvas_save(page)
+                else:
+                    page.locator("#vdcode-save-smoke").click()
             download_info.value.save_as(str(recovered_path))
             assert recovered_path.read_bytes() == DECODED_TEXT
+            if browser_name == "chromium":
+                print("Chromium canvas Save click: PASS (exact recovered bytes)")
 
             with page.expect_file_chooser(timeout=30000) as empty_image_chooser:
                 page.evaluate("window.__vdcodeRequestFile('decode_image')")

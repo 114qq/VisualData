@@ -35,10 +35,6 @@ func _ready() -> void:
 			web_file_adapter.file_selected.connect(_on_web_file_selected)
 			web_file_adapter.file_failed.connect(_on_web_file_failed)
 			web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
-			if OS.has_feature("native-m001-smoke"):
-				web_file_adapter.install_smoke_hooks(
-					Callable(self, "_on_web_save_smoke_request")
-				)
 	_build_ui()
 	_update_count()
 
@@ -120,6 +116,8 @@ func _build_ui() -> void:
 	decode_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	decode_page.add_child(decode_status)
 	decode_status.text = "Ready. All processing stays on this device."
+	if OS.has_feature("native-m001-smoke") and web_file_adapter != null:
+		web_file_adapter.install_smoke_hooks(_on_web_save_smoke_request.bind(tabs))
 
 func _update_count() -> void:
 	if prompt_edit == null or status_label == null:
@@ -394,8 +392,9 @@ func _decode_failure_message(reason: String) -> String:
 
 func _on_open_image_pressed() -> void:
 	if OS.has_feature("web"):
-		_clear_decoded_result()
-		if not web_file_adapter.pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_WEB_FILE_BYTES):
+		if web_file_adapter.pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_WEB_FILE_BYTES):
+			_clear_decoded_result()
+		else:
 			decode_status.text = "Browser file picker is not available."
 		return
 	var dialog := FileDialog.new()
@@ -437,7 +436,15 @@ func _on_open_image_pressed() -> void:
 	)
 	dialog.popup_centered_ratio()
 
-func _on_web_save_smoke_request(_args: Array) -> void:
+func _on_web_save_smoke_request(args: Array, tabs: TabContainer) -> void:
+	if not args.is_empty() and str(args[0]) == "canvas":
+		tabs.current_tab = 1
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if save_button.is_visible_in_tree() and not save_button.disabled:
+			var position := save_button.get_global_rect().get_center() / get_viewport_rect().size
+			web_file_adapter.set_smoke_save_position(position)
+		return
 	# Test-preset-only DOM bridge presses the actual Godot Save button signal.
 	# The connected production handler performs the download.
 	if save_button != null and not save_button.disabled:

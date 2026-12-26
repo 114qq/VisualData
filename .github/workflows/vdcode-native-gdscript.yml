@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - chatgpt/p03-gdscript-m001-core-prototype
+      - codex/p039-web-picker
   pull_request:
     branches:
       - codex/p030-decode-error
+      - chatgpt/p03-gdscript-m001-core-prototype
     paths:
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-native-gdscript.yml"
