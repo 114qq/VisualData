@@ -41,6 +41,8 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		var label := "%dx%d" % [viewport_size.x, viewport_size.y]
+		if viewport_size == TEST_SIZES[0]:
+			_dump_metrics(instance)
 		var root_rect := instance.get_global_rect()
 		failures += _check(
 			root_rect.size.x >= float(viewport_size.x - 1)
@@ -66,6 +68,13 @@ func _run() -> void:
 	await process_frame
 	_finish()
 
+func _dump_metrics(node: Node) -> void:
+	if node is Control:
+		var control := node as Control
+		print("UI METRIC: ", control.get_path(), " rect=", control.get_global_rect(), " min=", control.get_combined_minimum_size())
+	for child in node.get_children():
+		_dump_metrics(child)
+
 func _find_tabs(node: Node) -> TabContainer:
 	if node is TabContainer:
 		return node as TabContainer
@@ -88,7 +97,7 @@ func _check_layout(node: Node, viewport_size: Vector2i, context: String) -> void
 				rect.position.x >= -1.0 and rect.position.y >= -1.0
 				and rect.end.x <= float(viewport_size.x) + 1.0
 				and rect.end.y <= float(viewport_size.y) + 1.0,
-				context + ": " + str(control.get_path()) + " stays inside viewport; rect=" + str(rect) + " viewport=" + str(viewport_size)
+				context + ": " + str(control.get_path()) + " stays inside viewport; rect=" + str(rect) + " viewport=" + str(viewport_size) + " min=" + str(control.get_combined_minimum_size())
 			)
 			if control is VBoxContainer or control is HBoxContainer:
 				_check_sibling_overlap(control, context)
