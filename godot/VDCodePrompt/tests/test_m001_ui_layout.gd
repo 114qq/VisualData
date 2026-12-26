@@ -41,8 +41,6 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		var label := "%dx%d" % [viewport_size.x, viewport_size.y]
-		if viewport_size == TEST_SIZES[0]:
-			_dump_metrics(instance)
 		var root_rect := instance.get_global_rect()
 		failures += _check(
 			root_rect.size.x >= float(viewport_size.x - 1)
@@ -58,22 +56,51 @@ func _run() -> void:
 
 	# Node names are not part of the external contract; verify the functional controls
 	# through their owning script fields instead of relying on generated child paths.
-	failures += _check(instance.get("prompt_edit") is TextEdit, "Create tab owns a prompt TextEdit")
-	failures += _check(instance.get("generate_button") is Button, "Create tab owns a Generate button")
-	failures += _check(instance.get("decoded_preview") is TextEdit, "Decode tab owns a preview TextEdit")
-	failures += _check(instance.get("save_button") is Button, "Decode tab owns a Save button")
+	var prompt_edit := instance.get("prompt_edit") as TextEdit
+	var generate_button := instance.get("generate_button") as Button
+	var status_label := instance.get("status_label") as Label
+	var decoded_preview := instance.get("decoded_preview") as TextEdit
+	var save_button := instance.get("save_button") as Button
+	var decode_status := instance.get("decode_status") as Label
+	failures += _check(prompt_edit != null, "Create tab owns a prompt TextEdit")
+	failures += _check(generate_button != null, "Create tab owns a Generate button")
+	failures += _check(status_label != null, "Create tab owns a status Label")
+	failures += _check(decoded_preview != null, "Decode tab owns a preview TextEdit")
+	failures += _check(save_button != null, "Decode tab owns a Save button")
+	failures += _check(decode_status != null, "Decode tab owns a status Label")
+	if prompt_edit != null and generate_button != null and status_label != null:
+		tabs.current_tab = 0
+		await process_frame
+		prompt_edit.text = "UI ✓"
+		instance.call("_update_count")
+		failures += _check(status_label.text.contains("6 UTF-8 bytes"), "prompt edits refresh the UTF-8 byte count")
+		failures += _check(not generate_button.disabled, "Generate button remains available for an empty or valid prompt")
+		failures += _check(
+			generate_button.pressed.is_connected(Callable(instance, "_on_generate_pressed")),
+			"Generate button is connected to the production handler"
+		)
+		failures += _check(
+			status_label.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART,
+			"Create status label wraps long status text"
+		)
+	if decoded_preview != null:
+		failures += _check(not decoded_preview.editable, "Decode preview is read-only")
+	if save_button != null:
+		failures += _check(save_button.disabled, "Save button starts disabled until bytes are decoded")
+		failures += _check(
+			save_button.pressed.is_connected(Callable(instance, "_on_save_exact_pressed")),
+			"Save button is connected to the production handler"
+		)
+	if decode_status != null:
+		failures += _check(
+			decode_status.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART,
+			"Decode status label wraps long status text"
+		)
 
 	instance.queue_free()
 	viewport.queue_free()
 	await process_frame
 	_finish()
-
-func _dump_metrics(node: Node) -> void:
-	if node is Control:
-		var control := node as Control
-		print("UI METRIC: ", control.get_path(), " rect=", control.get_global_rect(), " min=", control.get_combined_minimum_size())
-	for child in node.get_children():
-		_dump_metrics(child)
 
 func _find_tabs(node: Node) -> TabContainer:
 	if node is TabContainer:
