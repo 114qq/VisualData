@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"grid":64,"image_height":900,"image_width":720,"input_bytes":9,"input_sha256":"720a1eb6b30d33223985f4821a6c37f8f1054f33f2ff071ca21f5bdfadf011c7","operation":"encode","output_bytes":3360,"output_path":"D:\\GodotGames/VisualData-worktrees/p039-followup/synthetic caller/card test.png","output_sha256":"de0d9848e32c8824373559d1c7db041ea46381cd89f369d19fd07e468a5cf1bc","profile":3,"status":"verified"}
+Encode exit: 0
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+{"grid":64,"operation":"decode","output_bytes":9,"output_path":"D:\\GodotGames/VisualData-worktrees/p039-followup/synthetic caller/decoded result.bin","output_sha256":"720a1eb6b30d33223985f4821a6c37f8f1054f33f2ff071ca21f5bdfadf011c7","profile":3,"status":"verified","utf8":true}
+Decode exit: 0
+720A1EB6B30D33223985F4821A6C37F8F1054F33F2FF071CA21F5BDFADF011C7  synthetic input.bin
+720A1EB6B30D33223985F4821A6C37F8F1054F33F2FF071CA21F5BDFADF011C7  decoded result.bin

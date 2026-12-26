@@ -1,0 +1,37 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: create isolated backend test directory
+PASS: write empty payload fixture
+PASS: native file backend encodes empty payload
+PASS: native file backend recovers exact empty payload
+PASS: write BOM/CRLF/UTF-8 fixture
+PASS: native file backend preserves BOM/CRLF/UTF-8 source digest
+PASS: native file backend round-trips exact UTF-8 bytes
+PASS: native file backend reports BOM-prefixed UTF-8 payload metadata
+PASS: native backend reports arbitrary binary payload as non-UTF-8
+PASS: native byte API encodes PNG entirely in memory
+PASS: native byte API recovers exact in-memory PNG payload
+PASS: native byte API preflights and decodes JPEG buffers
+PASS: native byte API rejects unknown image buffers
+PASS: native byte API rejects oversized PNG dimensions before raster decode
+PASS: native byte API rejects payloads above 3313 bytes
+PASS: native renderer rejects oversized output before raster allocation
+PASS: write 3313-byte fixture
+PASS: native file backend encodes 3313-byte maximum
+PASS: native file backend recovers 3313 exact bytes
+PASS: write 3314-byte fixture
+PASS: native backend rejects 3314 bytes without output
+PASS: native backend refuses to overwrite existing PNG
+PASS: native backend refuses to overwrite recovered bytes
+PASS: native backend refuses identical input/output paths
+PASS: native backend refuses an existing directory as output
+PASS: write atomic race fixture A
+PASS: write atomic race fixture B
+PASS: start concurrent no-overwrite writers
+PASS: concurrent atomic writers commit exactly one output without overwrite
+PASS: concurrent winner output remains byte-exact and decodable
+PASS: native backend rejects case-only Windows path aliases
+PASS: write valid non-VDCode PNG fixture
+PASS: native backend rejects non-VDCode PNG without stale output
+M001 native file backend: PASS (31 assertions)
+Backend exit: 0

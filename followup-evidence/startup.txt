@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/m001_native_backend.gd" does not exist.
+   at: GDScript::reload (res://scripts/main.gd:5)
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/m001_web_file_adapter.gd" does not exist.
+   at: GDScript::reload (res://scripts/main.gd:6)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "result" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/main.gd:294)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "native_result" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/main.gd:331)
+ERROR: Failed to load script "res://scripts/main.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
+Startup exit: 0
