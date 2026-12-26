@@ -97,6 +97,11 @@ func install_smoke_hooks(save_callback: Callable) -> void:
 	_save_smoke_callback_ref = JavaScriptBridge.create_callback(save_callback)
 	_window.__vdcodeRequestSaveForSmoke = _save_smoke_callback_ref
 
+func set_smoke_save_position(position: Vector2) -> void:
+	if OS.has_feature("native-m001-smoke") and _window != null:
+		_window.__vdcodeSmokeSaveX = position.x
+		_window.__vdcodeSmokeSaveY = position.y
+
 func set_decode_status(status: String, byte_count: int) -> void:
 	if _window == null:
 		return
@@ -191,3 +196,6 @@ func _exit_tree() -> void:
 		_window.__vdcodeOpenFile = null
 		_window.__vdcodeDownloadEmpty = null
 		_window.__vdcodeRequestSaveForSmoke = null
+		if OS.has_feature("native-m001-smoke"):
+			_window.__vdcodeSmokeSaveX = null
+			_window.__vdcodeSmokeSaveY = null

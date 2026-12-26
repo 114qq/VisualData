@@ -85,6 +85,21 @@ def install_save_click(page) -> None:
     """)
 
 
+def click_canvas_save(page) -> None:
+    canvas = page.locator("canvas")
+    canvas.focus()
+    page.keyboard.press("Escape")  # Dismiss the earlier text-import note.
+    page.evaluate("window.__vdcodeRequestSaveForSmoke('canvas')")
+    page.wait_for_function(
+        "Number.isFinite(window.__vdcodeSmokeSaveX) && Number.isFinite(window.__vdcodeSmokeSaveY)",
+        timeout=10000,
+    )
+    x, y = page.evaluate("[window.__vdcodeSmokeSaveX, window.__vdcodeSmokeSaveY]")
+    box = canvas.bounding_box()
+    assert box and 0 < x < 1 and 0 < y < 1
+    page.mouse.click(box["x"] + box["width"] * x, box["y"] + box["height"] * y)
+
+
 def run_browser(browser_type, browser_name: str) -> None:
     launch_args = ["--use-gl=swiftshader", "--disable-dev-shm-usage"] if browser_name == "chromium" else []
     browser = None
@@ -172,9 +187,14 @@ def run_browser(browser_type, browser_name: str) -> None:
         with tempfile.TemporaryDirectory(prefix=f"vdcode-{browser_name}-") as temporary:
             recovered_path = Path(temporary) / "recovered.bin"
             with page.expect_download(timeout=30000) as download_info:
-                page.locator("#vdcode-save-smoke").click()
+                if browser_name == "chromium":
+                    click_canvas_save(page)
+                else:
+                    page.locator("#vdcode-save-smoke").click()
             download_info.value.save_as(str(recovered_path))
             assert recovered_path.read_bytes() == DECODED_TEXT
+            if browser_name == "chromium":
+                print("Chromium canvas Save click: PASS (exact recovered bytes)")
 
             with page.expect_file_chooser(timeout=30000) as empty_image_chooser:
                 page.evaluate("window.__vdcodeRequestFile('decode_image')")
