@@ -88,7 +88,11 @@ def run_browser(browser_type, browser_name: str) -> None:
                 },
             )
         else:
-            browser = browser_type.launch(headless=True, args=launch_args)
+            browser = browser_type.launch(
+                headless=browser_name == "chromium",
+                args=launch_args,
+                env={**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1"},
+            )
             context = browser.new_context(
                 viewport={"width": 1100, "height": 820},
                 accept_downloads=True,
