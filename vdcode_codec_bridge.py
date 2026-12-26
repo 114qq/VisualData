@@ -8,47 +8,57 @@ import hashlib
 import json
 import os
 import sys
-from tempfile import NamedTemporaryFile
 from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
 
-import cv2
-
-from decoder import decode_image
-from make_vdcode import make_card
+MAX_PREVIEW_PNG_BYTES = 16_000_000
 
 
 def emit(payload, stream=sys.stdout):
     print(json.dumps(payload, ensure_ascii=True), file=stream)
 
 
+def _publish_new_output(output_path: Path, write_staged):
+    # Keep the filename suffix for image format detection, and keep the stage
+    # on the destination filesystem so publishing never copies a partial file.
+    with TemporaryDirectory(dir=output_path.parent, prefix=".vdcode-") as directory:
+        staged = Path(directory) / output_path.name
+        write_staged(staged)
+        size = staged.stat().st_size
+        try:
+            if os.name == "nt":
+                staged.rename(output_path)
+            else:
+                os.link(staged, output_path)
+        except FileExistsError as exc:
+            raise FileExistsError("output already exists; refusing to overwrite") from exc
+    return size
+
+
 def encode(input_path: Path, output_path: Path):
+    from make_vdcode import make_card
+
     if output_path.exists():
         raise FileExistsError("output already exists; refusing to overwrite")
     raw = input_path.read_bytes()
     if len(raw) > 3313:
         raise ValueError(f"payload is {len(raw)} bytes; current M001 source limit is 3313")
-    # Reserve the destination with exclusive creation so an existing file is
-    # never silently replaced by the generator.
-    with output_path.open("xb"):
-        pass
-    try:
-        make_card(raw, output_path)
-    except Exception:
-        output_path.unlink(missing_ok=True)
-        raise
+    output_bytes = _publish_new_output(output_path, lambda staged: make_card(raw, staged))
     emit({
         "status": "verified",
         "operation": "encode",
         "input_bytes": len(raw),
         "input_sha256": hashlib.sha256(raw).hexdigest(),
-        "output_bytes": output_path.stat().st_size,
+        "output_bytes": output_bytes,
     })
 
 
 def decode(image_path: Path, output_path: Path):
+    from decoder import decode_image
+
     raw = decode_image(image_path)
-    with output_path.open("xb") as stream:
-        stream.write(raw)
+    _publish_new_output(output_path, lambda staged: staged.write_bytes(raw))
     emit({
         "status": "verified",
         "operation": "decode",
@@ -60,25 +70,16 @@ def decode(image_path: Path, output_path: Path):
 
 def save_png(input_path: Path, output_path: Path):
     with input_path.open("rb") as source:
-        raw = source.read(16_000_001)
-    if len(raw) > 16_000_000 or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        raw = source.read(MAX_PREVIEW_PNG_BYTES + 1)
+    if len(raw) > MAX_PREVIEW_PNG_BYTES or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
         raise ValueError("invalid preview PNG")
+    size = _publish_new_output(output_path, lambda staged: staged.write_bytes(raw))
+    emit({"status": "verified", "operation": "save-png", "output_bytes": size})
 
-    # Stage beside the destination so publishing never copies a partial file.
-    # Windows rename and POSIX link both refuse an existing destination.
-    with NamedTemporaryFile(dir=output_path.parent, prefix=".vdcode-", delete=False) as staged:
-        staging_path = Path(staged.name)
-        try:
-            staged.write(raw)
-            staged.close()
-            if os.name == "nt":
-                staging_path.rename(output_path)
-            else:
-                os.link(staging_path, output_path)
-        finally:
-            staged.close()
-            staging_path.unlink(missing_ok=True)
-    emit({"status": "verified", "operation": "save-png", "output_bytes": len(raw)})
+
+def save_bytes(input_path: Path, output_path: Path):
+    size = _publish_new_output(output_path, lambda staged: copyfile(input_path, staged))
+    emit({"status": "verified", "operation": "save-bytes", "output_bytes": size})
 
 
 def _is_utf8(raw):
@@ -92,25 +93,31 @@ def _is_utf8(raw):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    enc = sub.add_parser("encode")
-    enc.add_argument("--input", required=True, type=Path)
-    enc.add_argument("--output", required=True, type=Path)
-    dec = sub.add_parser("decode")
-    dec.add_argument("--image", required=True, type=Path)
-    dec.add_argument("--output", required=True, type=Path)
-    save = sub.add_parser("save-png")
-    save.add_argument("--input", required=True, type=Path)
-    save.add_argument("--output", required=True, type=Path)
+    for name, handler, input_option in (
+        ("encode", encode, "--input"),
+        ("decode", decode, "--image"),
+        ("save-png", save_png, "--input"),
+        ("save-bytes", save_bytes, "--input"),
+    ):
+        command = sub.add_parser(name)
+        command.add_argument(input_option, required=True, type=Path, dest="source")
+        command.add_argument("--output", required=True, type=Path)
+        command.set_defaults(handler=handler)
     args = parser.parse_args()
+
+    errors = (OSError, ValueError)
+    if args.command in ("encode", "decode"):
+        from decoder import cv2
+
+        errors += (cv2.error,)
+
     try:
-        if args.command == "encode":
-            encode(args.input, args.output)
-        elif args.command == "decode":
-            decode(args.image, args.output)
-        else:
-            save_png(args.input, args.output)
+        args.handler(args.source, args.output)
         return 0
-    except (OSError, ValueError, cv2.error) as exc:
+    except FileExistsError as exc:
+        emit({"status": "failure", "code": "output_exists", "reason": str(exc)}, sys.stderr)
+        return 1
+    except errors as exc:
         emit({"status": "failure", "reason": str(exc)}, sys.stderr)
         return 1
 

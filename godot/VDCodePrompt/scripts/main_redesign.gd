@@ -460,18 +460,8 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteAr
 	picker.popup_centered_ratio.call_deferred()
 
 func _save_preview_png(png: PackedByteArray, path: String) -> bool:
-	var staged := FileAccess.create_temp(FileAccess.WRITE, "vdcode-preview-save", "png", true)
-	if staged == null:
-		return false
-	var input_path := staged.get_path_absolute()
-	var written := staged.store_buffer(png)
-	staged.close()
-	var saved := false
-	if written:
-		var result := _run_bridge(PackedStringArray(["save-png", "--input", input_path, "--output", path]))
-		saved = result.get("status") == "verified"
-	DirAccess.remove_absolute(input_path)
-	return saved
+	var result := _run_bridge_with_bytes("save-png", png, path)
+	return result.get("status") == "verified"
 
 func _copy_card_to_clipboard(png: PackedByteArray) -> bool:
 	# Godot 4.6 can read clipboard pixels but has no bitmap clipboard setter.

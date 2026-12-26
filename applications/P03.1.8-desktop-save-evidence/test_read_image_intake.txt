@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Professional dropped image opens Read and recovers exact bytes
+PASS: Professional multiple files are rejected without replacing the result
+PASS: Professional invalid dropped card clears stale output
+PASS: Professional clipboard pixels recover exact BOM and CRLF bytes
+PASS: Professional no clipboard image leaves the result intact
+PASS: Professional invalid clipboard card clears stale output
+PASS: Simple dropped image opens Read and recovers exact bytes
+PASS: Simple multiple files are rejected without replacing the result
+PASS: Simple invalid dropped card clears stale output
+PASS: Simple clipboard pixels recover exact BOM and CRLF bytes
+PASS: Simple no clipboard image leaves the result intact
+PASS: Simple invalid clipboard card clears stale output
+Read image intake failures: 0
+Exit code: 0

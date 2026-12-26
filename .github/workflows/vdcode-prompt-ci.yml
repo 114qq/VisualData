@@ -9,9 +9,12 @@ on:
     branches:
       - codex/p035-godot-export
       - ai/chatgpt/p03-application-theory
+      - codex/p030-windows-candidate
     paths:
       - "vdcode_prompt_app.py"
       - "test_desktop_decode_state.py"
+      - "vdcode_codec_bridge.py"
+      - "test_codec_bridge.py"
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-prompt-ci.yml"
   workflow_dispatch:

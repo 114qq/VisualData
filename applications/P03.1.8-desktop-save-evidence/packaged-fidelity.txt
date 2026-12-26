@@ -1,0 +1,2 @@
+packaged codec byte-exact, Unicode-path, overwrite and capacity tests passed
+Exit code: 0

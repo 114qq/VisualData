@@ -23,16 +23,21 @@ if ($Acceptance) {
     # Keep QA-only startup scene out of the normal release package.
     $staging = Join-Path (Split-Path -Parent $destination) ('godot-acceptance-source-' + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $staging | Out-Null
-    foreach ($item in @('project.godot', 'export_presets.cfg', 'scripts', 'scenes', 'tests')) {
+    foreach ($item in @('project.godot', 'export_presets.cfg', 'i18n', 'scripts', 'scenes', 'tests')) {
         Copy-Item -LiteralPath (Join-Path $project $item) -Destination $staging -Recurse
     }
+    $acceptanceScene = 'res://tests/exported_codec_acceptance.tscn'
     $projectFile = Join-Path $staging 'project.godot'
     $projectText = Get-Content -LiteralPath $projectFile -Raw
-    $projectText = $projectText.Replace('run/main_scene="res://scenes/main.tscn"', 'run/main_scene="res://tests/exported_codec_acceptance.tscn"')
+    $startupSetting = [regex] '(?m)^run/main_scene="[^"\r\n]+"'
+    if (-not $startupSetting.IsMatch($projectText)) { throw 'Acceptance project has no startup scene setting.' }
+    $projectText = $startupSetting.Replace($projectText, ('run/main_scene="' + $acceptanceScene + '"'), 1)
     Set-Content -LiteralPath $projectFile -Value $projectText -Encoding utf8 -NoNewline
     $presetFile = Join-Path $staging 'export_presets.cfg'
     $presetText = Get-Content -LiteralPath $presetFile -Raw
-    $presetText = $presetText.Replace('export_files=PackedStringArray("res://scenes/main.tscn")', 'export_files=PackedStringArray("res://scenes/main.tscn", "res://tests/exported_codec_acceptance.tscn")')
+    $exportedScenes = [regex] '(?m)^export_files=PackedStringArray\(([^\r\n)]*)\)'
+    if (-not $exportedScenes.IsMatch($presetText)) { throw 'Acceptance export preset has no scene list.' }
+    $presetText = $exportedScenes.Replace($presetText, ('export_files=PackedStringArray($1, "' + $acceptanceScene + '")'), 1)
     Set-Content -LiteralPath $presetFile -Value $presetText -Encoding utf8 -NoNewline
     $project = $staging
     Write-Output "Acceptance source retained at $staging"

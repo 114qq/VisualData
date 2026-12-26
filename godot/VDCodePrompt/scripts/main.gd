@@ -203,6 +203,10 @@ func _run_bridge(arguments: PackedStringArray) -> Dictionary:
 	var exit_code := OS.execute(executable, final_args, output, true)
 	if exit_code != 0:
 		var detail := "\n".join(output)
+		var diagnostic := JSON.new()
+		if diagnostic.parse(detail) == OK and diagnostic.data is Dictionary:
+			if diagnostic.data.get("status") == "failure":
+				return diagnostic.data
 		return {"status": "failure", "reason": detail if detail != "" else "Codec process exited with code %d" % exit_code}
 	if output.is_empty():
 		return {"status": "failure", "reason": "Codec process returned no status"}
@@ -253,7 +257,10 @@ func _can_generate(raw: PackedByteArray) -> bool:
 	return true
 
 func _encode_card(raw: PackedByteArray, output_path: String) -> Dictionary:
-	var input := FileAccess.create_temp(FileAccess.WRITE, "vdcode-prompt", "bin", true)
+	return _run_bridge_with_bytes("encode", raw, output_path)
+
+func _run_bridge_with_bytes(operation: String, raw: PackedByteArray, output_path: String) -> Dictionary:
+	var input := FileAccess.create_temp(FileAccess.WRITE, "vdcode-input", "bin", true)
 	if input == null:
 		return {"status": "failure", "reason": "Could not create temporary input file."}
 	var input_path := input.get_path_absolute()
@@ -261,7 +268,7 @@ func _encode_card(raw: PackedByteArray, output_path: String) -> Dictionary:
 	input.close()
 	var result := {"status": "failure", "reason": "Could not write temporary input file."}
 	if written:
-		result = _run_bridge(PackedStringArray(["encode", "--input", input_path, "--output", output_path]))
+		result = _run_bridge(PackedStringArray([operation, "--input", input_path, "--output", output_path]))
 	DirAccess.remove_absolute(input_path)
 	return result
 
@@ -297,13 +304,7 @@ func _clear_decoded_result() -> void:
 	_set_decode_status("Decoding image…")
 
 func _decode_failure_message(reason: String) -> String:
-	# The bridge reports expected failures as JSON on stderr and exits nonzero.
 	# Only display known messages, since arbitrary diagnostics can include local paths.
-	if reason.begins_with("{"):
-		var diagnostic := JSON.new()
-		if diagnostic.parse(reason) == OK and diagnostic.data is Dictionary:
-			if diagnostic.data.get("status") == "failure":
-				reason = str(diagnostic.data.get("reason", ""))
 	match reason:
 		"invalid or oversized raster image":
 			return "This image is invalid or too large. Try the original VDCode PNG."
@@ -369,19 +370,19 @@ func _on_save_exact_pressed() -> void:
 	dialog.add_filter("*.*", tr("All files"))
 	_localize_file_dialog(dialog, "Save exact bytes")
 	add_child(dialog)
+	dialog.canceled.connect(dialog.queue_free)
 	dialog.file_selected.connect(func(path: String):
+		dialog.queue_free()
 		if generation != decode_generation or not has_decoded_payload:
 			_show_message("Save canceled", "The decoded result changed. Start a new save for the current result.")
 			return
-		if FileAccess.file_exists(path):
+		var result := _run_bridge_with_bytes("save-bytes", decoded_bytes, path)
+		if result.get("code") == "output_exists":
 			_show_message("Save refused", "The selected file already exists. Choose a new filename.")
 			return
-		var file := FileAccess.open(path, FileAccess.WRITE)
-		if file == null:
+		if result.get("status") != "verified":
 			_show_message("Save failed", "Could not create output file.")
 			return
-		file.store_buffer(decoded_bytes)
-		file.close()
 		_set_decode_status("Exact recovered bytes saved · %d bytes", [decoded_bytes.size()])
 	)
 	dialog.popup_centered_ratio()
@@ -400,7 +401,12 @@ func _refresh_decode_status() -> void:
 func _localize_file_dialog(dialog: FileDialog, caption: String) -> void:
 	dialog.mode_overrides_title = false
 	dialog.title = tr(caption)
-	dialog.ok_button_text = tr("Save") if dialog.file_mode == FileDialog.FILE_MODE_SAVE_FILE else tr("Open")
+	if dialog.file_mode == FileDialog.FILE_MODE_SAVE_FILE:
+		# The bridge only creates new files, so skip the dialog's overwrite prompt.
+		dialog.overwrite_warning_enabled = false
+		dialog.ok_button_text = tr("Save")
+	else:
+		dialog.ok_button_text = tr("Open")
 	dialog.cancel_button_text = tr("Cancel")
 
 func _show_message(caption: String, message: String) -> void:

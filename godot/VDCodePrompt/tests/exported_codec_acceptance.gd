@@ -1,6 +1,6 @@
 extends Node
 
-const UI_SCENE := preload("res://scenes/main.tscn")
+const UI_SCENE := preload("res://scenes/main_redesign.tscn")
 var failures := 0
 var directory: String
 var files: Array[String] = []
@@ -59,7 +59,25 @@ func _ready() -> void:
 		var expected_hash := hash_context.finish().hex_encode()
 		check(dec.get("status") == "verified" and FileAccess.file_exists(output) and FileAccess.get_file_as_bytes(output) == expected and dec.get("output_sha256") == expected_hash, name + " bundled decode, exact bytes and SHA-256")
 		print("fixture ", name, " bytes=", expected.size(), " sha256=", expected_hash)
+		if name == "crlf-lf":
+			check_recovered_file_save(app, card, expected)
 	_finish()
+
+func check_recovered_file_save(app: Control, card: String, expected: PackedByteArray) -> void:
+	app._set_page("decode")
+	app._decode_image_path(card)
+	check(app.has_decoded_payload and app.decoded_bytes == expected, "exported Read page recovered exact bytes")
+	app._on_save_exact_pressed()
+	var picker := app.get_child(-1) as FileDialog
+	check(picker != null, "exported Read page opened the Save dialog")
+	if picker == null:
+		return
+	var destination := directory.path_join("saved CRLF.bin")
+	files.append(destination)
+	picker.hide()
+	picker.file_selected.emit(destination)
+	check(FileAccess.file_exists(destination) and FileAccess.get_file_as_bytes(destination) == expected,
+		"exported Save dialog published recovered bytes using the bundled codec")
 
 func _finish() -> void:
 	for path in files:
