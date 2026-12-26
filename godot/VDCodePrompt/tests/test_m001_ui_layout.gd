@@ -88,7 +88,7 @@ func _check_layout(node: Node, viewport_size: Vector2i, context: String) -> void
 				rect.position.x >= -1.0 and rect.position.y >= -1.0
 				and rect.end.x <= float(viewport_size.x) + 1.0
 				and rect.end.y <= float(viewport_size.y) + 1.0,
-				context + ": " + str(control.get_path()) + " stays inside viewport"
+				context + ": " + str(control.get_path()) + " stays inside viewport; rect=" + str(rect) + " viewport=" + str(viewport_size)
 			)
 			if control is VBoxContainer or control is HBoxContainer:
 				_check_sibling_overlap(control, context)
