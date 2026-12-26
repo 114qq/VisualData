@@ -54,7 +54,6 @@ func _run() -> void:
 			var tab_name := "Create" if tab_index == 0 else "Decode"
 			_check_layout(instance, viewport_size, label + " / " + tab_name)
 
-	var prompt := instance.get_node_or_null("VBoxContainer/TabContainer/Create/VBoxContainer/TextEdit")
 	# Node names are not part of the external contract; verify the functional controls
 	# through their owning script fields instead of relying on generated child paths.
 	failures += _check(instance.get("prompt_edit") is TextEdit, "Create tab owns a prompt TextEdit")
