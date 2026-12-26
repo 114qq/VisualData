@@ -24,7 +24,7 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `tests/test_m001_native_cli_wrapper.py` — checks caller-relative paths, paths with spaces, reordered flags, JSON-only stdout/stderr and exact bytes.
 - `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only Save-button test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51907452298](https://github.com/114qq/VisualData/actions/runs/51907452298), tested head `6a3826941bbacd5bbcb4444beba479bac83ab7e2`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51907895352](https://github.com/114qq/VisualData/actions/runs/51907895352), tested head `8b7278a9f01c5f0809665e45f2fedd96bed60958`.
 
 - Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 31 file/buffer API assertions.
 - Windows: 124 PASS records, including the 31 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
