@@ -13,6 +13,10 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	failures += _check(
+		bool(ProjectSettings.get_setting("display/window/dpi/allow_hidpi", false)),
+		"project explicitly enables HiDPI support"
+	)
 	var packed := load("res://scenes/main.tscn") as PackedScene
 	failures += _check(packed != null, "load main UI scene")
 	if packed == null:
