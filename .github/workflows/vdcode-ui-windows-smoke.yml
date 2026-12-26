@@ -32,10 +32,14 @@ jobs:
           version: 4.6.3
           use-dotnet: false
           include-templates: true
-      - name: Verify Godot version
+      - name: Install and verify Godot console
         shell: pwsh
         run: |
-          $console = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          $archive = Join-Path $env:RUNNER_TEMP "godot-console.zip"
+          $directory = Join-Path $env:RUNNER_TEMP "godot-console"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_win64.exe.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+          $console = Join-Path $directory "Godot_v4.6.3-stable_win64_console.exe"
           if (-not (Test-Path -LiteralPath $console -PathType Leaf)) { throw "Missing Godot console executable" }
           & $console --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
