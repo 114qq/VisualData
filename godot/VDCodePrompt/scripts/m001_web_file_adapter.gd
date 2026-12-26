@@ -10,7 +10,6 @@ var _window: JavaScriptObject
 var _callback_ref: JavaScriptObject
 var _request_callback_ref: JavaScriptObject
 var _save_smoke_callback_ref: JavaScriptObject
-var _empty_save_smoke_callback_ref: JavaScriptObject
 var _pending_purpose := ""
 var _pending_max_bytes := 0
 const MAX_BROWSER_FILE_BYTES := 16000000
@@ -90,13 +89,11 @@ window.__vdcodeDownloadEmpty = function(fileName, mimeType) {
 };
 """, true)
 
-func install_smoke_hooks(save_callback: Callable, empty_save_callback: Callable) -> void:
+func install_smoke_hooks(save_callback: Callable) -> void:
 	if not OS.has_feature("web") or not OS.has_feature("native-m001-smoke") or _window == null:
 		return
 	_save_smoke_callback_ref = JavaScriptBridge.create_callback(save_callback)
-	_empty_save_smoke_callback_ref = JavaScriptBridge.create_callback(empty_save_callback)
 	_window.__vdcodeRequestSaveForSmoke = _save_smoke_callback_ref
-	_window.__vdcodeRequestEmptySaveForSmoke = _empty_save_smoke_callback_ref
 
 func set_decode_status(status: String, byte_count: int) -> void:
 	if _window == null:
@@ -185,4 +182,3 @@ func _exit_tree() -> void:
 		_window.__vdcodeOpenFile = null
 		_window.__vdcodeDownloadEmpty = null
 		_window.__vdcodeRequestSaveForSmoke = null
-		_window.__vdcodeRequestEmptySaveForSmoke = null
