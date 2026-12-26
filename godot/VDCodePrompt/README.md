@@ -17,18 +17,21 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `scripts/m001_image_native.gd` — grayscale rendering/sampling, four-orientation search, portrait-card crop, PNG/JPEG/BMP in-memory image decoding and preflight raster-dimension limits.
 - `scripts/m001_native_backend.gd` — `encode_file` / `decode_file` and `encode_bytes` / `decode_image_bytes`; generated images and recovered payloads are verified byte-for-byte.
 - `scripts/m001_native_cli.gd` — headless JSON CLI with bridge-shaped encode/decode arguments.
-- `scripts/m001_web_file_adapter.gd` — browser file picker via FileReader and file download via `JavaScriptBridge.download_buffer`; browser filesystem paths are never passed into the native codec.
-- `scripts/main.gd` — Web Create/Decode routes use the native in-memory API; desktop editor and Windows release workflows retain the existing Python/bundled codec route.
+- `scripts/m001_web_file_adapter.gd` — browser file picker via FileReader and file download via `JavaScriptBridge.download_buffer` (zero-byte Blob path included); browser filesystem paths are never passed into the native codec.
+- `scripts/main.gd` — Web Create/Decode routes dynamically load the native in-memory API; desktop editor and Windows release workflows retain the existing Python/bundled codec route. Web-only modules are not static preloads in the Windows release scene.
 - `tests/test_m001_codec_native.gd`, `test_m001_image_native.gd`, `test_m001_parity_native.gd`, and `test_m001_native_backend.gd` — deterministic native, file/buffer and Python parity suites.
-- `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only test callback is not included in the release preset.
+- `tools/m001_native_cli.py` — clean JSON launcher for the native GDScript CLI; it preserves the caller's working directory and filters the Godot engine banner. Set `VDCODE_GODOT` to choose a specific Godot executable.
+- `tests/test_m001_native_cli_wrapper.py` — checks caller-relative paths, paths with spaces, reordered flags, JSON-only stdout/stderr and exact bytes.
+- `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only Save-button test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51757998322](https://github.com/114qq/VisualData/actions/runs/51757639938), tested head `99c7547cc3e727f87e4d8906619cc9365643fa86`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51907452298](https://github.com/114qq/VisualData/actions/runs/51907452298), tested head `6a3826941bbacd5bbcb4444beba479bac83ab7e2`.
 
 - Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 31 file/buffer API assertions.
 - Windows: 124 PASS records, including the 31 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
+- Windows Release: official Godot 4.6.3 templates exported EXE + PCK (17,040-byte PCK); the packaged console app booted for three headless frames without missing-resource, parse or runtime errors.
 - Web resource pack: 99,324-byte PCK containing the native codec, image adapter, file backend, CLI and browser adapter.
 - Full Web exports: both Smoke and Release presets produce `index.html`, `index.js`, `index.wasm` (~36 MB) and `index.pck`.
-- Chromium: browser text import (49 bytes), native decode of a selected VDCode image (43 exact bytes), and browser download through the GDScript save handler (43 exact bytes), plus a separate zero-byte download verified as an empty file. The non-smoke Release build also boots and does not expose the smoke-only save callback.
+- Chromium: browser text import (49 bytes), native decode of a selected VDCode image (43 exact bytes), then a DOM user click emits the actual Godot Save button signal and downloads the exact bytes. A valid zero-byte M001 image is also decoded and saved through that same button signal as an actual empty file. The non-smoke Release build boots and does not expose the smoke-only callback.
 
 Run the native suites with Godot 4.6.3:
 
@@ -39,12 +42,14 @@ godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity
 godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd
 ```
 
-Native headless CLI examples:
+Native CLI examples (run from the directory containing the files; output is one JSON line without the Godot banner):
 
 ```sh
-godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input prompt.bin --output prompt.png --cwd "$PWD"
-godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --image prompt.png --output recovered.bin --cwd "$PWD"
+python godot/VDCodePrompt/tools/m001_native_cli.py encode --input prompt.bin --output prompt.png
+python godot/VDCodePrompt/tools/m001_native_cli.py decode --image prompt.png --output recovered.bin
 ```
+
+The GDScript CLI can also be called directly with `godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- ...`; direct invocation includes Godot's startup banner. The Python launcher only normalizes CWD and output streams; all encoding/decoding remains in GDScript.
 
 Export the Web Release preset from the project directory:
 
@@ -52,7 +57,7 @@ Export the Web Release preset from the project directory:
 godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Release" build/web-release/index.html
 ```
 
-Serve the exported directory over HTTP(S); do not open the HTML with `file://`. The current preset disables Web threads for simpler hosting. Desktop production selection of the native backend remains off pending independent review and Windows EXE/PCK acceptance. Desktop file writes now stage and verify bytes before atomic no-replace publication; concurrent-writer tests pass on Linux and Windows. Symlink/hardlink semantics still require independent review.
+Serve the exported directory over HTTP(S); do not open the HTML with `file://`. The current preset disables Web threads for simpler hosting. Desktop production selection of the native backend remains off pending independent review and interactive Windows GUI/DPI acceptance. The Windows x64 release preset now exports EXE/PCK and the packaged console app boots for three headless frames without missing-resource or script errors; the existing Python/bundled codec remains the desktop default. Desktop file writes stage and verify bytes before atomic no-replace publication; concurrent-writer tests pass on Linux and Windows. Symlink/hardlink semantics still require independent review.
 
 ## Exported application mode
 
