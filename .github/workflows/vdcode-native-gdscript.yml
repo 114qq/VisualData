@@ -578,6 +578,7 @@ jobs:
             web-server-smoke.log
             web-server-release.log
             web-browser-smoke.png
+            *-startup-failure.png
             web-recovered.bin
             web-empty.bin
             godot/VDCodePrompt/build/web-smoke/index.html
