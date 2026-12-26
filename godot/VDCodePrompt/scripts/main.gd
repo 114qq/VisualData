@@ -390,8 +390,9 @@ func _decode_failure_message(reason: String) -> String:
 
 func _on_open_image_pressed() -> void:
 	if OS.has_feature("web"):
-		_clear_decoded_result()
-		if not web_file_adapter.pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_WEB_FILE_BYTES):
+		if web_file_adapter.pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_WEB_FILE_BYTES):
+			_clear_decoded_result()
+		else:
 			decode_status.text = "Browser file picker is not available."
 		return
 	var dialog := FileDialog.new()

@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - chatgpt/p03-gdscript-m001-core-prototype
+      - codex/p039-web-picker
   pull_request:
     branches:
       - codex/p030-decode-error
+      - chatgpt/p03-gdscript-m001-core-prototype
     paths:
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-native-gdscript.yml"
@@ -520,6 +522,35 @@ jobs:
                   timeout=120000,
               )
               page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
+              # Hold file dialogs open without depending on the browser's dialog timing.
+              page.evaluate("""
+              () => {
+                  const openFile = window.__vdcodeOpenFile;
+                  const requests = [];
+                  window.__vdcodeOpenFile = (...args) => requests.push(args);
+                  try {
+                      window.__vdcodeRequestFile("import_text");
+                      window.__vdcodeRequestFile("import_text");
+                      if (requests.length !== 1) throw new Error("Overlapping picker request opened");
+                      const first = requests[0][3];
+                      window.__vdcodeFileCallback("cancelled", "import_text", "", "", null, first);
+                      window.__vdcodeRequestFile("import_text");
+                      if (requests.length !== 2 || requests[1][3] === first) {
+                          throw new Error("Picker did not reopen with a fresh request");
+                      }
+                      const second = requests[1][3];
+                      window.__vdcodeFileCallback("selected", "import_text", "stale.txt", "", new Uint8Array([65]).buffer, first);
+                      if (window.__vdcodeFileAdapterStatus !== "cancelled") throw new Error("Accepted a stale result");
+                      window.__vdcodeFileCallback("selected", "import_text", "current.txt", "", new Uint8Array([66, 67]).buffer, second);
+                      if (window.__vdcodeFileAdapterStatus !== "selected" || window.__vdcodeFileAdapterBytes !== 2) {
+                          throw new Error("Current result was not accepted");
+                      }
+                  } finally {
+                      window.__vdcodeOpenFile = openFile;
+                  }
+              }
+              """)
+              print("Web browser picker request lifecycle: PASS (overlap, cancel, reopen, stale callback)")
               with page.expect_file_chooser(timeout=30000) as chooser_info:
                   page.evaluate("window.__vdcodeRequestFile('import_text')")
               chooser_info.value.set_files({
