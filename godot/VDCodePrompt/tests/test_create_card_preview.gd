@@ -1,6 +1,7 @@
 extends SceneTree
 
 const APP_SCENE := preload("res://scenes/main_redesign.tscn")
+const CardImageInspector := preload("res://scripts/card_image_inspector.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -12,6 +13,7 @@ func _check(condition: bool, label: String) -> void:
 		failures += 1
 
 func _run() -> void:
+	root.size = Vector2i(800, 600)
 	var app = APP_SCENE.instantiate()
 	root.add_child(app)
 	await process_frame
@@ -33,14 +35,16 @@ func _run() -> void:
 		quit(1)
 		return
 	_check(true, "Generate opens the card preview immediately")
-	var picture := preview.get_child(-1).get_child(1) as TextureRect
+	_check(Rect2i(Vector2i.ZERO, root.size).encloses(Rect2i(preview.position, preview.size)),
+		"Professional preview fits a smaller desktop viewport")
+	var inspector := preview.get_child(-1).get_child(1) as CardImageInspector
 	var expected := Image.new()
-	if expected.load_png_from_buffer(expected_png) != OK or picture == null:
-		_check(false, "Preview contains the generated card")
+	if expected.load_png_from_buffer(expected_png) != OK or inspector == null:
+		_check(false, "Professional preview contains the image inspector")
 		quit(1)
 		return
-	_check(picture.texture.get_image().get_data() == expected.get_data(),
-		"Preview contains the generated card pixels")
+	_check(inspector.canvas.image.get_data() == expected.get_data(),
+		"Professional inspector contains the original generated card pixels")
 	var save: Button
 	for node in preview.get_ok_button().get_parent().get_children():
 		if node is Button and node.text.begins_with("Save PNG"):
@@ -80,5 +84,13 @@ func _run() -> void:
 		"Saving writes the supplied PNG bytes without re-encoding")
 	DirAccess.remove_absolute(output)
 	preview.hide()
+	app._toggle_visual_style()
+	app._on_generate_pressed()
+	await process_frame
+	var simple_preview := app.get_child(-1) as AcceptDialog
+	_check(simple_preview != null and simple_preview.get_child(-1).get_child(1) is TextureRect,
+		"Simple preview presents a direct image")
+	if simple_preview != null:
+		simple_preview.hide()
 	print("Create preview failures: ", failures)
 	quit(0 if failures == 0 else 1)
