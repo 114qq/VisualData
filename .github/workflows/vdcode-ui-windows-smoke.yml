@@ -11,6 +11,7 @@ on:
       - codex/p030-interface-language
       - codex/p030-windows-candidate
       - codex/p030-atomic-desktop-save
+      - codex/p030-background-decode
     paths:
       - "godot/VDCodePrompt/**"
       - "vdcode_codec_bridge.py"
@@ -76,6 +77,7 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_card_image_inspector = "Card inspector failures: 0"
             test_background_decode = "Background decode failures: 0"
             test_decode_state = "Godot decode state failures: 0"
             test_create_card_preview = "Create preview failures: 0"
@@ -85,7 +87,7 @@ jobs:
             & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script "res://tests/$test.gd" *> $log
             $result = $LASTEXITCODE
             Get-Content $log
-            if ($result -ne 0 -or -not (Select-String -Quiet -Path $log -SimpleMatch $tests[$test])) {
+            if ($result -ne 0 -or -not (Select-String -Quiet -Path $log -SimpleMatch $tests[$test]) -or (Select-String -Quiet -Path $log -Pattern "ERROR:")) {
               throw "$test failed ($result)"
             }
           }
@@ -115,6 +117,7 @@ jobs:
           name: vdcode-ui-windows-godot-4.6.3-logs
           path: |
             focus-text-edit-test.log
+            test_card_image_inspector.log
             test_background_decode.log
             test_decode_state.log
             test_create_card_preview.log

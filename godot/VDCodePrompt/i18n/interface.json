@@ -109,6 +109,38 @@
       "zh_CN": "VDCode 卡片预览",
       "ja": "VDCode カードのプレビュー"
     },
+    "Fit image": {
+      "zh_CN": "适合窗口",
+      "ja": "全体表示"
+    },
+    "Fit the whole image": {
+      "zh_CN": "将整张图显示在窗口内",
+      "ja": "画像全体をウィンドウ内に表示"
+    },
+    "Actual pixels": {
+      "zh_CN": "按原始像素显示",
+      "ja": "実ピクセルで表示"
+    },
+    "Zoom in": {
+      "zh_CN": "放大",
+      "ja": "拡大"
+    },
+    "Zoom out": {
+      "zh_CN": "缩小",
+      "ja": "縮小"
+    },
+    "Scroll to zoom · Drag to pan": {
+      "zh_CN": "滚轮缩放 · 拖动平移",
+      "ja": "スクロールで拡大・縮小 · ドラッグで移動"
+    },
+    "%d × %d px · %d%%": {
+      "zh_CN": "%d × %d 像素 · %d%%",
+      "ja": "%d × %d px · %d%%"
+    },
+    "Pixel (%d, %d) · #%s": {
+      "zh_CN": "像素 (%d, %d) · #%s",
+      "ja": "ピクセル (%d, %d) · #%s"
+    },
     "Close": {
       "zh_CN": "关闭",
       "ja": "閉じる"

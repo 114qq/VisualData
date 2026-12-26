@@ -6,6 +6,7 @@ enum VisualStyle { PROFESSIONAL, SIMPLE }
 
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
 const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
+const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
 const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
 const MAX_CLIPBOARD_PIXELS := 16000000
 
@@ -386,13 +387,20 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	var info := Label.new()
 	info.text = tr("Generated locally · %d UTF-8 bytes") % raw.size()
 	content.add_child(info)
-	var picture := TextureRect.new()
-	picture.texture = ImageTexture.create_from_image(image)
-	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	picture.custom_minimum_size = Vector2(0, 290)
-	content.add_child(picture)
+	var professional: bool = visual_style == VisualStyle.PROFESSIONAL
+	if professional:
+		var inspector := CardImageInspector.new()
+		inspector.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content.add_child(inspector)
+		inspector.set_image(image)
+	else:
+		var picture := TextureRect.new()
+		picture.texture = ImageTexture.create_from_image(image)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		picture.custom_minimum_size = Vector2(0, 290)
+		content.add_child(picture)
 	var feedback := Label.new()
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(feedback)
@@ -409,9 +417,10 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, png))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
-	dialog.popup_centered(Vector2i(430, 510))
+	dialog.popup_centered_clamped(Vector2i(650, 590) if professional else Vector2i(430, 510), 0.92)
 
 func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteArray) -> void:
+	var preview_size := preview.size
 	preview.hide()
 	var picker := FileDialog.new()
 	picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
@@ -423,11 +432,11 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteAr
 	picker.file_selected.connect(func(path: String):
 		feedback.text = tr("VDCode PNG saved.") if _save_preview_png(png, path) else tr("Could not save the PNG. Choose an unused filename and try again.")
 		picker.queue_free()
-		preview.popup_centered.call_deferred(Vector2i(430, 510))
+		preview.popup_centered_clamped.call_deferred(preview_size, 0.92)
 	)
 	picker.canceled.connect(func():
 		picker.queue_free()
-		preview.popup_centered.call_deferred(Vector2i(430, 510))
+		preview.popup_centered_clamped.call_deferred(preview_size, 0.92)
 	)
 	picker.popup_centered_ratio.call_deferred()
 

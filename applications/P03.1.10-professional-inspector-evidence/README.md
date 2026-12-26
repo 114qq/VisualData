@@ -1,0 +1,13 @@
+# P03.1.10 Professional card preview
+
+[Issue #30](https://github.com/114qq/VisualData/issues/30) · Base `3b1e1e850320136625a31694a5baf3d94c0c42ad` from [PR #48](https://github.com/114qq/VisualData/pull/48). Web counterpart is [PR #49](https://github.com/114qq/VisualData/pull/49) at `a7ce1b4c6fcb45d92c1626277641389e8249c8f9`.
+
+Professional Generate opens a responsive Godot inspection viewport for the generated PNG. Users can fit the visible image, view at 1:1 canvas scale, zoom around the pointer, pan, and inspect source dimensions, coordinates and RGB values. Pan and zoom leave the generated PNG available for byte-exact copy and save. Simple view keeps its direct preview. The Web Inspect tab uses the same GDScript viewport.
+
+Navigation references include [Photoshop zoom](https://helpx.adobe.com/photoshop/desktop/get-started/learn-the-basics/zoom-images.html), [Photoshop pan](https://helpx.adobe.com/photoshop/desktop/get-started/learn-the-basics/navigate-and-pan-images.html) and [GIMP zoom](https://docs.gimp.org/3.2/en_GB/gimp-view-zoom.html). The toolbar uses a wrapping [Godot FlowContainer](https://docs.godotengine.org/en/4.6/classes/class_flowcontainer.html) with a clipped texture viewport and native input events.
+
+Local tests ran on Windows 10 x64 build 19045 with Godot 4.6.3 stable and source Python 3.10.11. Three source suites passed with the logs provided. They cover pointer-centered zoom, drag, exact coordinates/RGB, restored Fit, a small 800×600 Professional preview, the Simple visual path and localized preview. The final exported QA package continued to process frames during actual codec decoding, then recovered and saved exact bytes. It also rendered the Professional inspector and switched to 1:1. It exited with zero failures and no engine errors. Desktop testing used headless Godot input/control tests. Chromium provides the real browser pointer and download path in the separate [Web run](https://github.com/114qq/VisualData/actions/runs/51940166657).
+
+Exported with `packaging/export-godot-windows.ps1` for the release and the isolated `-Acceptance` package. The latter runs its console with `--headless`. Both use the #47 sidecar codec, since the desktop decode and preview controls did not require a new codec binary. The ZIP includes the application, PCK and complete sidecar directory. Its checksum is in `release-sha256.txt`.
+
+Earlier test attempts exposed a GDScript type-inference error and an undersized headless popup geometry. The first logs record those attempts. After explicitly typing the mode flag, clamping the popup to the viewport and assigning a real test viewport, the final runs passed.

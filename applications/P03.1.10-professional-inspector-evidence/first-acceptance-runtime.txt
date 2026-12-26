@@ -1,0 +1,36 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: official exported runtime (not editor)
+PASS: install-relative Windows codec path
+Runtime version: 4.6.3-stable (official)
+PASS: bundled sibling codec present
+PASS: fresh installation-local fixture directory
+PASS: empty bundled encode
+PASS: empty bundled decode, exact bytes and SHA-256
+fixture empty bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: bom bundled encode
+PASS: bom bundled decode, exact bytes and SHA-256
+fixture bom bytes=11 sha256=568850d76a2d22677b6dba25e80ef65d53b150938e9174ebf45f4a9859607d18
+PASS: crlf-lf bundled encode
+PASS: crlf-lf bundled decode, exact bytes and SHA-256
+fixture crlf-lf bytes=14 sha256=cf2b70bd33e3007efe8ac0c66ab14a6adfd2e90a1335bc4bc336cfbe5066c3e5
+exported decode elapsed_ms=5647 processed_frames=811 max_frame_gap_ms=72
+PASS: exported Read page continued processing frames during codec work
+PASS: exported Read page recovered exact bytes
+PASS: exported Read page opened the Save dialog
+PASS: exported Save dialog published recovered bytes using the bundled codec
+ERROR: Window 0 spawned at invalid position: (-293, -263).
+   at: _popup_base (scene/main/window.cpp:2157)
+PASS: exported Professional preview contains a native inspector and the source raster
+PASS: exported inspector can switch to actual pixels
+PASS: chinese bundled encode
+PASS: chinese bundled decode, exact bytes and SHA-256
+fixture chinese bytes=15 sha256=8fcf8e5b1edaf2187de4fc704a2fed647a2d833a742ade16f2d74bf8cd92890a
+PASS: emoji bundled encode
+PASS: emoji bundled decode, exact bytes and SHA-256
+fixture emoji bytes=10 sha256=7bc2d2259ba3b048ec345f9fea15069ff667c9fb2ce66ba0e8fe3adcf07d930a
+PASS: combining bundled encode
+PASS: combining bundled decode, exact bytes and SHA-256
+fixture combining bytes=3 sha256=bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6
+Export acceptance failures: 0
+Exit code: 0

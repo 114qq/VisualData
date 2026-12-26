@@ -1,0 +1,12 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Fit shows the entire source inside a clipped viewport
+PASS: Readout reports source dimensions
+PASS: Actual pixels maps one image pixel to one canvas unit
+PASS: Pointer shows the exact original pixel coordinate and RGB value
+PASS: Wheel zoom keeps the sampled source pixel under the pointer
+PASS: Dragging pans the source texture
+PASS: Inspection transforms preserve the original source pixels
+PASS: Fit restores the full image after panning
+Card inspector failures: 0
+Exit code: 0

@@ -22,6 +22,7 @@ func _choose(app: Control, locale: String) -> void:
 	_check(false, "Language is available: " + locale)
 
 func _run() -> void:
+	root.size = Vector2i(1000, 720)
 	var preferences := "user://language-test-%d.cfg" % Time.get_ticks_usec()
 	var app = APP_SCENE.instantiate()
 	app.interface_languages.preferences_path = preferences

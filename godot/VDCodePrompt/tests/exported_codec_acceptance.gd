@@ -1,6 +1,7 @@
 extends Node
 
 const UI_SCENE := preload("res://scenes/main_redesign.tscn")
+const CardImageInspector := preload("res://scripts/card_image_inspector.gd")
 var failures := 0
 var directory: String
 var files: Array[String] = []
@@ -13,6 +14,7 @@ func check(condition: bool, label: String) -> void:
 		printerr("FAIL: ", label)
 
 func _ready() -> void:
+	get_tree().root.size = Vector2i(1000, 720)
 	var app = UI_SCENE.instantiate()
 	add_child(app)
 	check(OS.has_feature("template") and not OS.has_feature("editor"), "official exported runtime (not editor)")
@@ -61,6 +63,7 @@ func _ready() -> void:
 		print("fixture ", name, " bytes=", expected.size(), " sha256=", expected_hash)
 		if name == "crlf-lf":
 			await check_recovered_file_save(app, card, expected)
+			await check_professional_preview(app)
 	_finish()
 
 func check_recovered_file_save(app: Control, card: String, expected: PackedByteArray) -> void:
@@ -90,6 +93,23 @@ func check_recovered_file_save(app: Control, card: String, expected: PackedByteA
 	picker.file_selected.emit(destination)
 	check(FileAccess.file_exists(destination) and FileAccess.get_file_as_bytes(destination) == expected,
 		"exported Save dialog published recovered bytes using the bundled codec")
+
+func check_professional_preview(app: Control) -> void:
+	app._set_page("create")
+	app.prompt_edit.text = "Professional inspector fixture"
+	app._on_generate_pressed()
+	await get_tree().process_frame
+	var preview := app.get_child(-1) as AcceptDialog
+	var inspector: CardImageInspector
+	if preview != null:
+		inspector = preview.get_child(-1).get_child(1) as CardImageInspector
+	check(inspector != null and inspector.canvas.image.get_size() == Vector2i(720, 900),
+		"exported Professional preview contains a native inspector and the source raster")
+	if inspector != null:
+		inspector.canvas.zoom_at(1.0, inspector.canvas.size * 0.5)
+		check(is_equal_approx(inspector.canvas.zoom, 1.0), "exported inspector can switch to actual pixels")
+	if preview != null:
+		preview.hide()
 
 func _finish() -> void:
 	for path in files:

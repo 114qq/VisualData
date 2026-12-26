@@ -34,6 +34,7 @@ The actual Windows export and runtime results are recorded in [P03.5 Codex accep
 
 ## Fidelity and security notes
 
+- Professional card previews include a source-image inspector with Fit, 1:1, pointer-centered zoom, pan and pixel RGB readout. The display transformations leave the original generated PNG available for saving and clipboard use. Simple view presents the card directly.
 - Valid UTF-8 imports retain an original byte snapshot, including BOM, CRLF/LF/mixed line endings and empty content. Generating without edits uses those exact bytes. An edit switches permanently to the editor text encoded as UTF-8, with its displayed line endings and no automatically added BOM; the byte counter reflects the bytes actually generated. Invalid UTF-8 imports clear stale state and disable generation until a valid import or new text.
 - The codec publishes complete generated PNGs and recovered files without replacing existing files. On POSIX, the destination filesystem must support hard links. Exported acceptance exercises the saved bytes through the same Read page handler as the release.
 - Processing is local. No encryption, cloud upload, telemetry, or automatic prompt execution is implemented.
