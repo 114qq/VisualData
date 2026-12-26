@@ -418,6 +418,8 @@ jobs:
             [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
             [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
             [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern IntPtr GetWindowDpiAwarenessContext(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern int GetAwarenessFromDpiAwarenessContext(IntPtr value);
           }
           "@
           $exe = Join-Path $env:VDCODE_WINDOWS_RELEASE_DIR "VDCodePrompt.exe"
@@ -438,11 +440,16 @@ jobs:
             $width = $rect.Right - $rect.Left
             $height = $rect.Bottom - $rect.Top
             $dpi = [VdCodeWindowProbe]::GetDpiForWindow($handle)
+            $dpiContext = [VdCodeWindowProbe]::GetWindowDpiAwarenessContext($handle)
+            $dpiAwareness = [VdCodeWindowProbe]::GetAwarenessFromDpiAwarenessContext($dpiContext)
             if ($width -lt 900 -or $height -lt 650) { throw "Unexpected GUI window geometry: ${width}x${height}" }
             if ($dpi -lt 48 -or $dpi -gt 768) { throw "Unexpected Windows window DPI: $dpi" }
-            "Windows GUI window: PASS ($($width)x$($height) physical pixels; $dpi DPI)"
+            if ($dpiAwareness -lt 1 -or $dpiAwareness -gt 2) { throw "Windows GUI is not DPI aware (awareness=$dpiAwareness)" }
+            $dpiMode = if ($dpiAwareness -eq 2) { "per-monitor aware" } else { "system aware" }
+            "Windows GUI window: PASS ($($width)x$($height) physical pixels; $dpi DPI; $dpiMode)"
             "WINDOW RECT: left=$($rect.Left) top=$($rect.Top) right=$($rect.Right) bottom=$($rect.Bottom)" | Out-File -FilePath windows-gui-window.log -Encoding utf8
             "WINDOW DPI: $dpi" | Out-File -FilePath windows-gui-window.log -Append -Encoding utf8
+            "WINDOW DPI AWARENESS: $dpiAwareness ($dpiMode)" | Out-File -FilePath windows-gui-window.log -Append -Encoding utf8
           }
           finally {
             if ($null -ne $process -and -not $process.HasExited) {
