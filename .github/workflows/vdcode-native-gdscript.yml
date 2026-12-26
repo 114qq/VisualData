@@ -524,10 +524,12 @@ jobs:
           done
           ls -lh godot/VDCodePrompt/build/web-smoke/index.html godot/VDCodePrompt/build/web-smoke/index.js godot/VDCodePrompt/build/web-smoke/index.wasm godot/VDCodePrompt/build/web-smoke/index.pck
           ls -lh godot/VDCodePrompt/build/web-release/index.html godot/VDCodePrompt/build/web-release/index.js godot/VDCodePrompt/build/web-release/index.wasm godot/VDCodePrompt/build/web-release/index.pck
-      - name: Install Playwright Chromium, Firefox and WebKit
+      - name: Install Playwright Chromium, Firefox, WebKit and Xvfb
         run: |
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium firefox webkit
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
       - name: Run browser file-picker callback smoke
         shell: bash
         run: |
@@ -565,7 +567,7 @@ jobs:
           else:
               raise SystemExit("Web export HTTP server did not become ready")
           PY
-          python .github/scripts/vdcode_web_browser_smoke.py
+          xvfb-run -a python .github/scripts/vdcode_web_browser_smoke.py
       - name: Upload full Web export and browser evidence
         if: always()
         uses: actions/upload-artifact@v4
