@@ -37,8 +37,7 @@ func _ready() -> void:
 			web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
 			if OS.has_feature("native-m001-smoke"):
 				web_file_adapter.install_smoke_hooks(
-					Callable(self, "_on_web_save_smoke_request"),
-					Callable(self, "_on_web_empty_save_smoke_request")
+					Callable(self, "_on_web_save_smoke_request")
 				)
 	_build_ui()
 	_update_count()
