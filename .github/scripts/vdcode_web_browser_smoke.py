@@ -125,10 +125,16 @@ def run_browser(browser_type, browser_name: str) -> None:
                 viewport={"width": 1100, "height": 820},
                 accept_downloads=True,
             )
+        picker_page = context.new_page()
+        try:
+            wait_for_app(picker_page, browser_name, errors)
+            check_picker_lifecycle(picker_page)
+        finally:
+            picker_page.close()
+        print(f"{browser_name} picker lifecycle: PASS (overlap, cancel, reopen, stale callback)")
+
         page = context.new_page()
         wait_for_app(page, browser_name, errors)
-        check_picker_lifecycle(page)
-        print(f"{browser_name} picker lifecycle: PASS (overlap, cancel, reopen, stale callback)")
 
         with page.expect_file_chooser(timeout=30000) as chooser_info:
             page.evaluate("window.__vdcodeRequestFile('import_text')")
