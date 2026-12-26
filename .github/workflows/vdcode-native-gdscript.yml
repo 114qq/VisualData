@@ -238,6 +238,8 @@ jobs:
             godot-native-parity-test.log
             native-cli-encode.log
             native-cli-decode.log
+            windows-release-export.log
+            windows-release-startup.log
           if-no-files-found: ignore
 
   native-m001-windows:
@@ -336,6 +338,47 @@ jobs:
           $actual = [Convert]::ToHexString([System.IO.File]::ReadAllBytes($recovered))
           if ($actual -ne $expected) { throw "Native CLI recovered bytes do not match the original payload" }
           Write-Output "M001 native CLI: PASS (encode/decode exact bytes)"
+      - name: Install official Godot 4.6.3 Windows export templates
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-4.6.3-export-templates.tpz"
+          $extract = Join-Path $env:RUNNER_TEMP "godot-export-templates"
+          $templateDir = Join-Path $env:APPDATA "Godot/export_templates/4.6.3.stable"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract -Force
+          New-Item -ItemType Directory -Force -Path $templateDir | Out-Null
+          Copy-Item -Path (Join-Path $extract "templates/*") -Destination $templateDir -Recurse -Force
+          foreach ($template in @("windows_release_x86_64.exe", "windows_debug_x86_64.exe")) {
+            if (-not (Test-Path (Join-Path $templateDir $template))) { throw "Missing Windows export template: $template" }
+          }
+      - name: Export Windows x64 release EXE and PCK
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-native-windows-release"
+          New-Item -ItemType Directory -Force -Path $build | Out-Null
+          $exe = Join-Path $build "VDCodePrompt.exe"
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
+          $code = $LASTEXITCODE
+          Get-Content windows-release-export.log
+          if ($code -ne 0) { throw "Windows release export failed ($code)" }
+          foreach ($file in @("VDCodePrompt.exe", "VDCodePrompt.pck", "VDCodePrompt.console.exe")) {
+            if (-not (Test-Path (Join-Path $build $file) -PathType Leaf)) { throw "Missing Windows release output: $file" }
+          }
+          $pck = Join-Path $build "VDCodePrompt.pck"
+          if ((Get-Item $pck).Length -lt 1024) { throw "Windows release PCK is unexpectedly small" }
+          Write-Output "Windows release EXE/PCK export: PASS ($((Get-Item $pck).Length) PCK bytes)"
+          "VDCODE_WINDOWS_RELEASE_DIR=$build" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Boot exported Windows release and check startup log
+        shell: pwsh
+        run: |
+          $console = Join-Path $env:VDCODE_WINDOWS_RELEASE_DIR "VDCodePrompt.console.exe"
+          & $console --headless --quit-after 3 *> windows-release-startup.log
+          $code = $LASTEXITCODE
+          Get-Content windows-release-startup.log
+          if ($code -ne 0) { throw "Exported Windows app startup exited $code" }
+          $log = Get-Content -Raw windows-release-startup.log
+          if ($log -match "SCRIPT ERROR:|Parse Error:|ERROR:") { throw "Exported Windows app startup reported an engine/script error" }
+          Write-Output "Windows release startup: PASS (3 headless frames; no script/resource errors)"
       - name: Upload Windows native M001 test logs
         if: always()
         uses: actions/upload-artifact@v4
