@@ -22,11 +22,11 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `tests/test_m001_codec_native.gd`, `test_m001_image_native.gd`, `test_m001_parity_native.gd`, and `test_m001_native_backend.gd` — deterministic native, file/buffer and Python parity suites.
 - `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51757639938](https://github.com/114qq/VisualData/actions/runs/51757639938), tested head `1a7883daf479f9c4310abfe3fa564a39a424732c`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51757998322](https://github.com/114qq/VisualData/actions/runs/51757639938), tested head `99c7547cc3e727f87e4d8906619cc9365643fa86`.
 
 - Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 31 file/buffer API assertions.
-- Windows: 124 PASS records, including the 24 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
-- Web resource pack: 92,172-byte PCK containing the native codec, image adapter, file backend, CLI and browser adapter.
+- Windows: 124 PASS records, including the 31 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
+- Web resource pack: 99,324-byte PCK containing the native codec, image adapter, file backend, CLI and browser adapter.
 - Full Web exports: both Smoke and Release presets produce `index.html`, `index.js`, `index.wasm` (~36 MB) and `index.pck`.
 - Chromium: browser text import (49 bytes), native decode of a selected VDCode image (43 exact bytes), and browser download through the GDScript save handler (43 exact bytes), plus a separate zero-byte download verified as an empty file. The non-smoke Release build also boots and does not expose the smoke-only save callback.
 
