@@ -10,6 +10,7 @@ on:
       - chatgpt/p03-godot-ui-visual-variants-v2
       - codex/p030-interface-language
       - codex/p030-windows-candidate
+      - codex/p030-atomic-desktop-save
     paths:
       - "godot/VDCodePrompt/**"
       - "vdcode_codec_bridge.py"
@@ -75,6 +76,7 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_background_decode = "Background decode failures: 0"
             test_decode_state = "Godot decode state failures: 0"
             test_create_card_preview = "Create preview failures: 0"
           }
@@ -113,6 +115,7 @@ jobs:
           name: vdcode-ui-windows-godot-4.6.3-logs
           path: |
             focus-text-edit-test.log
+            test_background_decode.log
             test_decode_state.log
             test_create_card_preview.log
             windows-release-export.log

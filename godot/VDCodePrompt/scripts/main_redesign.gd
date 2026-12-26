@@ -8,12 +8,10 @@ const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
 const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
 const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
 const MAX_CLIPBOARD_PIXELS := 16000000
-const MAX_CLIPBOARD_PNG_BYTES := 16000000
 
 var visual_style = VisualStyle.PROFESSIONAL
 var current_page := "create"
 var cached_prompt_text := ""
-var cached_decoded_text := ""
 var interface_languages := InterfaceLanguages.new()
 var language_selector: OptionButton
 
@@ -34,6 +32,7 @@ func _ready() -> void:
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
 func _exit_tree() -> void:
+	super._exit_tree()
 	interface_languages.unload_catalog()
 
 func _add_language_selector(parent: HBoxContainer) -> void:
@@ -68,12 +67,6 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_on_paste_image_pressed()
 
-func _has_open_dialog() -> bool:
-	for child in get_children():
-		if child is AcceptDialog and child.visible:
-			return true
-	return false
-
 func _on_image_files_dropped(paths: PackedStringArray) -> void:
 	if paths.is_empty() or _has_open_dialog():
 		return
@@ -98,33 +91,12 @@ func _decode_clipboard_image(image: Image) -> void:
 		_clear_decoded_result()
 		_show_decode_failure("The screenshot is too large. Crop around the complete VDCode card and try again.")
 		return
-	var png_bytes := image.save_png_to_buffer()
-	if png_bytes.is_empty() or png_bytes.size() > MAX_CLIPBOARD_PNG_BYTES:
-		_clear_decoded_result()
-		_show_decode_failure("Could not prepare the screenshot. Crop around the complete card and try again.")
-		return
-	var staged := FileAccess.create_temp(FileAccess.WRITE, "vdcode-clipboard", "png", true)
-	if staged == null:
-		_clear_decoded_result()
-		_show_decode_failure("Could not create a temporary file for the screenshot.")
-		return
-	var path := staged.get_path_absolute()
-	var wrote_png := staged.store_buffer(png_bytes)
-	staged.close()
-	if wrote_png:
-		_decode_image_path(path)
-	else:
-		_clear_decoded_result()
-		_show_decode_failure("Could not write a temporary file for the screenshot.")
-	DirAccess.remove_absolute(path)
+	_request_decode("", image)
 
 func _build_ui() -> void:
 	if prompt_edit != null:
 		cached_prompt_text = prompt_edit.text
-	if decoded_preview != null:
-		cached_decoded_text = decoded_preview.text
 	var saved_prompt := cached_prompt_text
-	var saved_decoded := cached_decoded_text
 
 	for child in get_children():
 		remove_child(child)
@@ -142,13 +114,13 @@ func _build_ui() -> void:
 	add_child(root)
 
 	if visual_style == VisualStyle.PROFESSIONAL:
-		_build_professional_shell(root, saved_prompt, saved_decoded)
+		_build_professional_shell(root, saved_prompt)
 	else:
-		_build_simple_shell(root, saved_prompt, saved_decoded)
+		_build_simple_shell(root, saved_prompt)
 
 	_update_count()
 
-func _build_professional_shell(root: Control, saved_prompt: String, saved_decoded: String) -> void:
+func _build_professional_shell(root: Control, saved_prompt: String) -> void:
 	_add_canvas_background(root)
 
 	var frame := HBoxContainer.new()
@@ -240,9 +212,9 @@ func _build_professional_shell(root: Control, saved_prompt: String, saved_decode
 	page_content.add_theme_constant_override("separation", 16)
 	content_margin.add_child(page_content)
 
-	_build_current_page(page_content, saved_prompt, saved_decoded, true)
+	_build_current_page(page_content, saved_prompt, true)
 
-func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: String) -> void:
+func _build_simple_shell(root: Control, saved_prompt: String) -> void:
 	_add_canvas_background(root)
 
 	var outer_margin := MarginContainer.new()
@@ -291,17 +263,17 @@ func _build_simple_shell(root: Control, saved_prompt: String, saved_decoded: Str
 	page_content.add_theme_constant_override("separation", 14)
 	layout.add_child(page_content)
 
-	_build_current_page(page_content, saved_prompt, saved_decoded, false)
+	_build_current_page(page_content, saved_prompt, false)
 
 	var footer := _make_label("Local processing · No account · No upload", 11, COLOR_MUTED, false)
 	layout.add_child(footer)
 
-func _build_current_page(container: VBoxContainer, saved_prompt: String, saved_decoded: String, professional: bool) -> void:
+func _build_current_page(container: VBoxContainer, saved_prompt: String, professional: bool) -> void:
 	match current_page:
 		"create":
 			_build_create_page(container, saved_prompt, professional)
 		"decode":
-			_build_decode_page(container, saved_decoded, professional)
+			_build_decode_page(container, professional)
 		_:
 			_build_about_page(container, professional)
 
@@ -491,7 +463,7 @@ try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Disp
 	DirAccess.remove_absolute(path)
 	return exit_code == 0
 
-func _build_decode_page(container: VBoxContainer, saved_decoded: String, professional: bool) -> void:
+func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	var heading := _make_label("Read a VDCode card", 26 if professional else 23, COLOR_INK, true)
 	container.add_child(heading)
 	container.add_child(_make_label("Open a card image to check it and view its recovered content.", 13, COLOR_MUTED, false))
@@ -546,7 +518,6 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, profess
 	save_button = Button.new()
 	save_button.text = tr("Save exact bytes")
 	save_button.custom_minimum_size = Vector2(144, 38)
-	save_button.disabled = not has_decoded_payload
 	_style_button(save_button, "secondary")
 	save_button.pressed.connect(_on_save_exact_pressed)
 	result_header.add_child(save_button)
@@ -556,12 +527,9 @@ func _build_decode_page(container: VBoxContainer, saved_decoded: String, profess
 	decoded_preview.placeholder_text = tr("Verified content will appear here.")
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	decoded_preview.custom_minimum_size = Vector2(0, 170)
-	if has_decoded_payload and not _is_valid_utf8(decoded_bytes):
-		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
-	else:
-		decoded_preview.text = saved_decoded
 	_style_text_edit(decoded_preview)
 	result_content.add_child(decoded_preview)
+	_refresh_decoded_controls()
 
 	decode_status = _make_label("", 12, COLOR_MUTED, false)
 	_refresh_decode_status()

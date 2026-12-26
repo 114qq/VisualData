@@ -1,6 +1,7 @@
 extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
+const DesktopDecodeJob = preload("res://scripts/desktop_decode_job.gd")
 var prompt_edit: TextEdit
 var generate_button: Button
 var imported_bytes := PackedByteArray()
@@ -17,12 +18,24 @@ var decode_generation := 0
 var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
+var _active_decode: DesktopDecodeJob
+var _next_decode: DesktopDecodeJob
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
 	DirAccess.make_dir_recursive_absolute(temp_dir)
 	_build_ui()
 	_update_count()
+	set_process(false)
+
+func _process(_delta: float) -> void:
+	_advance_decode()
+
+func _exit_tree() -> void:
+	_next_decode = null
+	if _active_decode != null:
+		_active_decode.close()
+		_active_decode = null
 
 func _build_ui() -> void:
 	var root := VBoxContainer.new()
@@ -189,8 +202,7 @@ func _python_executable() -> String:
 		return configured
 	return "python" if OS.get_name() == "Windows" else "python3"
 
-func _run_bridge(arguments: PackedStringArray) -> Dictionary:
-	var output: Array = []
+func _bridge_command(arguments: PackedStringArray) -> Dictionary:
 	var codec_path := _bundled_codec_executable()
 	var executable := codec_path
 	var final_args := arguments
@@ -200,7 +212,14 @@ func _run_bridge(arguments: PackedStringArray) -> Dictionary:
 		executable = _python_executable()
 		final_args = PackedStringArray([ProjectSettings.globalize_path("res://../../vdcode_codec_bridge.py")])
 		final_args.append_array(arguments)
-	var exit_code := OS.execute(executable, final_args, output, true)
+	return {"executable": executable, "arguments": final_args}
+
+func _run_bridge(arguments: PackedStringArray) -> Dictionary:
+	var command := _bridge_command(arguments)
+	if not command.has("executable"):
+		return command
+	var output: Array = []
+	var exit_code := OS.execute(command["executable"], command["arguments"], output, true)
 	if exit_code != 0:
 		var detail := "\n".join(output)
 		var diagnostic := JSON.new()
@@ -214,9 +233,6 @@ func _run_bridge(arguments: PackedStringArray) -> Dictionary:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return {"status": "failure", "reason": "Codec process returned invalid JSON"}
 	return parsed
-
-func _new_temp_path(suffix: String) -> String:
-	return temp_dir.path_join("%d_%s" % [Time.get_ticks_usec(), suffix])
 
 func _on_import_pressed() -> void:
 	var dialog := FileDialog.new()
@@ -297,10 +313,12 @@ func _on_generate_pressed() -> void:
 
 func _clear_decoded_result() -> void:
 	decode_generation += 1
+	_next_decode = null
+	if _active_decode != null:
+		_active_decode.cancel()
 	has_decoded_payload = false
 	decoded_bytes = PackedByteArray()
-	decoded_preview.text = ""
-	save_button.disabled = true
+	_refresh_decoded_controls()
 	_set_decode_status("Decoding image…")
 
 func _decode_failure_message(reason: String) -> String:
@@ -320,44 +338,78 @@ func _on_open_image_pressed() -> void:
 	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", tr("Images"))
 	_localize_file_dialog(dialog, "Open image")
 	add_child(dialog)
-	dialog.file_selected.connect(_decode_image_path)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.file_selected.connect(func(path: String):
+		dialog.hide()
+		dialog.queue_free()
+		_decode_image_path(path)
+	)
 	dialog.popup_centered_ratio()
 
 func _decode_image_path(path: String) -> void:
+	_request_decode(path)
+
+func _request_decode(path: String, image: Image = null) -> void:
 	_clear_decoded_result()
-	var output_path := _new_temp_path("decoded.bin")
-	var args := PackedStringArray([
-		"decode", "--image", path, "--output", output_path
-	])
-	var result := _run_bridge(args)
+	_next_decode = DesktopDecodeJob.new(decode_generation, path, image)
+	_advance_decode()
+
+func _advance_decode() -> void:
+	if _active_decode != null:
+		var result := _active_decode.poll()
+		if result.is_empty():
+			return
+		_complete_decode(result)
+	if _next_decode != null:
+		_active_decode = _next_decode
+		_next_decode = null
+		var result := _active_decode.start(_bridge_command(PackedStringArray()))
+		if not result.is_empty():
+			_complete_decode(result)
+	set_process(_active_decode != null)
+
+func _complete_decode(result: Dictionary) -> void:
+	var generation := _active_decode.generation
+	_active_decode = null
+	if generation != decode_generation or result.get("status") == "cancelled":
+		return
 	if result.get("status", "") != "verified":
-		DirAccess.remove_absolute(output_path)
-		_show_decode_failure(_decode_failure_message(str(result.get("reason", ""))))
+		var message := str(result.get("message", ""))
+		if message.is_empty():
+			message = _decode_failure_message(str(result.get("reason", "")))
+		_show_decode_failure(message)
 		return
-	var file := FileAccess.open(output_path, FileAccess.READ)
-	if file == null:
-		DirAccess.remove_absolute(output_path)
-		_show_decode_failure("Could not read bridge output.")
-		return
-	decoded_bytes = file.get_buffer(file.get_length())
-	file.close()
-	DirAccess.remove_absolute(output_path)
+	decoded_bytes = result["bytes"]
 	has_decoded_payload = true
-	save_button.disabled = false
+	_refresh_decoded_controls()
 	if _is_valid_utf8(decoded_bytes):
+		_set_decode_status("Verified · %d bytes · SHA-256 %s", [decoded_bytes.size(), result["sha256"]])
+	else:
+		_set_decode_status("Verified binary payload · %d bytes · SHA-256 %s", [decoded_bytes.size(), result["sha256"]])
+
+func _refresh_decoded_controls() -> void:
+	if save_button == null or decoded_preview == null:
+		return
+	save_button.disabled = not has_decoded_payload
+	if not has_decoded_payload:
+		decoded_preview.text = ""
+	elif _is_valid_utf8(decoded_bytes):
 		decoded_preview.text = decoded_bytes.get_string_from_utf8()
-		_set_decode_status("Verified · %d bytes · SHA-256 %s", [
-			decoded_bytes.size(), str(result.get("output_sha256", ""))
-		])
 	else:
 		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
-		_set_decode_status("Verified binary payload · %d bytes · SHA-256 %s", [
-			decoded_bytes.size(), str(result.get("output_sha256", ""))
-		])
 
 func _show_decode_failure(message: String) -> void:
+	if decode_status == null or _has_open_dialog():
+		_set_decode_status(message)
+		return
 	_set_decode_status("Decode failed. No current payload to save.")
 	_show_message("Decode failed", message)
+
+func _has_open_dialog() -> bool:
+	for child in get_children():
+		if child is AcceptDialog and child.visible:
+			return true
+	return false
 
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
@@ -393,6 +445,8 @@ func _set_decode_status(source: String, args: Array = []) -> void:
 	_refresh_decode_status()
 
 func _refresh_decode_status() -> void:
+	if decode_status == null:
+		return
 	var caption := tr(decode_status_source)
 	if not decode_status_args.is_empty():
 		caption = caption % decode_status_args

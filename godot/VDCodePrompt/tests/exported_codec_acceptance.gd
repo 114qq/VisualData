@@ -60,12 +60,24 @@ func _ready() -> void:
 		check(dec.get("status") == "verified" and FileAccess.file_exists(output) and FileAccess.get_file_as_bytes(output) == expected and dec.get("output_sha256") == expected_hash, name + " bundled decode, exact bytes and SHA-256")
 		print("fixture ", name, " bytes=", expected.size(), " sha256=", expected_hash)
 		if name == "crlf-lf":
-			check_recovered_file_save(app, card, expected)
+			await check_recovered_file_save(app, card, expected)
 	_finish()
 
 func check_recovered_file_save(app: Control, card: String, expected: PackedByteArray) -> void:
 	app._set_page("decode")
+	var started := Time.get_ticks_msec()
 	app._decode_image_path(card)
+	var frames := 0
+	var previous_frame := started
+	var max_gap := 0
+	while app.is_processing() and Time.get_ticks_msec() - started < 30000:
+		await get_tree().process_frame
+		var now := Time.get_ticks_msec()
+		max_gap = maxi(max_gap, now - previous_frame)
+		previous_frame = now
+		frames += 1
+	print("exported decode elapsed_ms=", Time.get_ticks_msec() - started, " processed_frames=", frames, " max_frame_gap_ms=", max_gap)
+	check(not app.is_processing() and frames > 10, "exported Read page continued processing frames during codec work")
 	check(app.has_decoded_payload and app.decoded_bytes == expected, "exported Read page recovered exact bytes")
 	app._on_save_exact_pressed()
 	var picker := app.get_child(-1) as FileDialog

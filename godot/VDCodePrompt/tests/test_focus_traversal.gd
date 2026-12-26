@@ -46,7 +46,7 @@ func _run() -> void:
 		_check(editor.has_focus() and editor.text == "a", style + " Tab returns from Import to editor")
 
 		app.has_decoded_payload = true
-		app.cached_decoded_text = "Synthetic recovered content"
+		app.decoded_bytes = "Synthetic recovered content".to_utf8_buffer()
 		app._set_page("decode")
 		await process_frame
 		var preview: TextEdit = app.decoded_preview

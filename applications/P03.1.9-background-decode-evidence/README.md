@@ -1,0 +1,11 @@
+# P03.1.9 Desktop decode responsiveness
+
+[Issue #30](https://github.com/114qq/VisualData/issues/30) · Baseline `1d3bb24f63f3cc899d4cac6b16304bbf57540244` from [PR #47](https://github.com/114qq/VisualData/pull/47).
+
+The Windows editor and exported desktop app use Godot's non-blocking subprocess pipes for file and clipboard decoding. There is one active job and room for one pending request. A newer request cancels and replaces the prior job. A completion must match the current generation. Clipboard PNG staging runs on a worker that has no contact with the scene tree. The program verifies the returned byte count and SHA-256 before enabling Save. Each launched decode owns a temporary directory for input and codec staging.
+
+Local environment was Windows 10 x64 build 19045, Godot 4.6.3 stable and Python 3.10.11. Commands against the working source were `Godot --headless --path godot/VDCodePrompt --script res://tests/<name>.gd`. All eight scripts exited 0. The 3-second synthetic worker test measured a 12 ms submission, 190 processed frames and a 39 ms largest observed frame gap at a 60 fps cap. It also exercised page/layout switching, replacing an active process, wrong output digest, failed output and closing a running process. Closing the synthetic job took 34 ms in this run. This is a controlled software test.
+
+The Windows approval build used `packaging/export-godot-windows.ps1 -Acceptance` with the matching codec binaries from #47. Running the acceptance console with `--headless` exercised the actual exported Read and Save handlers. The real CRLF/LF card decode took 3716 ms, during which 535 headless frames were processed with a 45 ms maximum observed gap. Recovered bytes matched the fixture after Save. This is event-loop timing with the actual bundled codec. Interactive desktop rendering, macOS and Linux package behavior still need separate verification.
+
+Relevant runtime references include [OS subprocess pipes](https://docs.godotengine.org/en/4.6/classes/class_os.html#class-os-method-execute-with-pipe) and [Godot thread-safe APIs](https://docs.godotengine.org/en/4.6/tutorials/performance/thread_safe_apis.html). The follow-up professional inspector builds on this work while keeping the shared inspection widget independent of the desktop process.

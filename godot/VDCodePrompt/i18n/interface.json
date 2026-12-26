@@ -305,6 +305,14 @@
       "zh_CN": "正在解码图片…",
       "ja": "画像をデコードしています…"
     },
+    "Could not create a temporary file for decoding.": {
+      "zh_CN": "无法为解码创建临时文件。",
+      "ja": "デコード用の一時ファイルを作成できませんでした。"
+    },
+    "Could not start the local VDCode codec.": {
+      "zh_CN": "无法启动本地 VDCode 编解码组件。",
+      "ja": "端末の VDCode コーデックを起動できませんでした。"
+    },
     "This image is invalid or too large. Try the original VDCode PNG.": {
       "zh_CN": "该图片无效或过大。请尝试使用原始 VDCode PNG。",
       "ja": "画像が無効か、大きすぎます。元の VDCode PNG をお試しください。"
