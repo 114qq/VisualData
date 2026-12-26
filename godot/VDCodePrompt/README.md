@@ -23,16 +23,17 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `tests/test_m001_ui_layout.gd` — five viewport sizes × both tabs; checks clipping, sibling overlap, prompt byte-count refresh, button signal wiring and read-only preview state.
 - `tools/m001_native_cli.py` — clean JSON launcher for the native GDScript CLI; it preserves the caller's working directory and filters the Godot engine banner. Set `VDCODE_GODOT` to choose a specific Godot executable.
 - `tests/test_m001_native_cli_wrapper.py` — checks caller-relative paths, paths with spaces, reordered flags, JSON-only stdout/stderr and exact bytes.
+- `.github/scripts/vdcode_web_browser_smoke.py` — same byte-exact browser file import, image decode, normal/zero-byte download and Release-hook isolation tests on Chromium, Firefox and WebKit.
 - `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only Save-button test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium CI passed:** [run #51915335304](https://github.com/114qq/VisualData/actions/runs/51915335304), tested head `3006ceda960b43fbc069d4dccce107cdf0a7413c`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium/Firefox/WebKit CI passed:** [run #51917149548](https://github.com/114qq/VisualData/actions/runs/51917149548), tested head `a5301939ad012ac3e8ba1fb52cf5b029fc749df9`.
 
 - Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 31 file/buffer API assertions.
 - Windows: 124 PASS records, including the 31 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
 - Windows Release: official Godot 4.6.3 templates exported EXE + PCK (17,296-byte PCK); the packaged console app booted for three headless frames without missing-resource, parse or runtime errors. The actual GUI process also created a visible 1016×759 physical-pixel window at 96 DPI.
 - Web resource pack: 104,720-byte PCK containing the native codec, image adapter, file backend, CLI, browser adapter and UI layout test.
 - Full Web exports: both Smoke and Release presets produce `index.html`, `index.js`, `index.wasm` (~36 MB) and `index.pck`.
-- Chromium: browser text import (49 bytes), native decode of a selected VDCode image (43 exact bytes), then a DOM user click emits the actual Godot Save button signal and downloads the exact bytes. A valid zero-byte M001 image is also decoded and saved through that same button signal as an actual empty file. The non-smoke Release build boots and does not expose the smoke-only callback.
+- Chromium, Firefox and WebKit: **all three browser engines pass** the same text import (49 bytes), native image decode (43 exact bytes), actual Godot Save-button-signal download, valid zero-byte decode/download, and Release build smoke-hook isolation. Chromium uses headless SwiftShader; Firefox and WebKit use headed sessions under Xvfb with Mesa software rendering.
 - Linux + Windows UI regression: five viewport sizes (640×480, 800×600, 1000×720, 1280×720, 1920×1080) across Create and Decode; no visible control escapes the viewport or overlaps siblings. Prompt edits update the UTF-8 byte count; Generate/Save production signals are connected; Decode preview is read-only and Save starts disabled.
 
 Run the native suites with Godot 4.6.3:
@@ -59,7 +60,7 @@ Export the Web Release preset from the project directory:
 godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Release" build/web-release/index.html
 ```
 
-Serve the exported directory over HTTP(S); do not open the HTML with `file://`. The current preset disables Web threads for simpler hosting. Desktop production selection of the native backend remains off pending independent review, high-DPI (125%/150%/200%), multi-monitor and clean-machine GUI acceptance. The hosted Windows runner verifies a visible native GUI window at 1016×759 physical pixels and 96 DPI; higher-DPI behavior remains unverified. The Windows x64 release preset now exports EXE/PCK and the packaged console app boots for three headless frames without missing-resource or script errors; the existing Python/bundled codec remains the desktop default. Desktop file writes stage and verify bytes before atomic no-replace publication; concurrent-writer tests pass on Linux and Windows. Symlink/hardlink semantics still require independent review.
+Serve the exported directory over HTTP(S); do not open the HTML with `file://`. The current preset disables Web threads for simpler hosting. Desktop production selection of the native backend remains off pending independent review, high-DPI (125%/150%/200%), multi-monitor and clean-machine GUI acceptance. The hosted Windows runner verifies a visible native GUI window at 1016×759 physical pixels and 96 DPI; higher-DPI behavior remains unverified. Mobile Safari/iOS, Edge, Android WebView and WeChat host compatibility remain future acceptance gates. The Windows x64 release preset now exports EXE/PCK and the packaged console app boots for three headless frames without missing-resource or script errors; the existing Python/bundled codec remains the desktop default. Desktop file writes stage and verify bytes before atomic no-replace publication; concurrent-writer tests pass on Linux and Windows. Symlink/hardlink semantics still require independent review.
 
 ## Exported application mode
 
