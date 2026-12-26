@@ -59,13 +59,40 @@ def install_save_click(page) -> None:
 
 def run_browser(browser_type, browser_name: str) -> None:
     launch_args = ["--use-gl=swiftshader", "--disable-dev-shm-usage"] if browser_name == "chromium" else []
-    browser = browser_type.launch(headless=True, args=launch_args)
+    browser = None
+    context = None
+    firefox_profile = None
     errors: list[str] = []
     try:
-        context = browser.new_context(
-            viewport={"width": 1100, "height": 820},
-            accept_downloads=True,
-        )
+        if browser_name == "firefox":
+            firefox_profile = tempfile.TemporaryDirectory(prefix="vdcode-firefox-profile-")
+            context = browser_type.launch_persistent_context(
+                user_data_dir=firefox_profile.name,
+                headless=True,
+                viewport={"width": 1100, "height": 820},
+                accept_downloads=True,
+                env={
+                    **os.environ,
+                    "LIBGL_ALWAYS_SOFTWARE": "1",
+                    "MOZ_WEBRENDER": "1",
+                    "MOZ_WEBRENDER_SOFTWARE": "1",
+                },
+                firefox_user_prefs={
+                    "webgl.disabled": False,
+                    "webgl.force-enabled": True,
+                    "webgl.enable-webgl2": True,
+                    "webgl.disable-fail-if-major-performance-caveat": True,
+                    "gfx.webrender.all": True,
+                    "gfx.webrender.software": True,
+                    "layers.acceleration.force-enabled": True,
+                },
+            )
+        else:
+            browser = browser_type.launch(headless=True, args=launch_args)
+            context = browser.new_context(
+                viewport={"width": 1100, "height": 820},
+                accept_downloads=True,
+            )
         page = context.new_page()
         wait_for_app(page, browser_name, errors)
 
@@ -157,7 +184,12 @@ def run_browser(browser_type, browser_name: str) -> None:
             flush=True,
         )
     finally:
-        browser.close()
+        if context is not None:
+            context.close()
+        if browser is not None:
+            browser.close()
+        if firefox_profile is not None:
+            firefox_profile.cleanup()
 
 
 def main() -> None:
