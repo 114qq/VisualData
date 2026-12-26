@@ -435,13 +435,10 @@ func _on_open_image_pressed() -> void:
 	dialog.popup_centered_ratio()
 
 func _on_web_save_smoke_request(_args: Array) -> void:
-	# Test-preset-only DOM click bridge; it exercises the same save handler as the UI button.
-	_on_save_exact_pressed()
-
-func _on_web_empty_save_smoke_request(_args: Array) -> void:
-	# Test-preset-only zero-byte path through the production browser download adapter.
-	if web_file_adapter != null:
-		web_file_adapter.download_buffer(PackedByteArray(), "vdcode-empty.bin", "application/octet-stream")
+	# Test-preset-only DOM bridge presses the actual Godot Save button signal.
+	# The connected production handler performs the download.
+	if save_button != null and not save_button.disabled:
+		save_button.emit_signal("pressed")
 
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
