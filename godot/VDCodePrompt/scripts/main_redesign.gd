@@ -434,12 +434,12 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 				feedback.text = tr("Could not copy the image. You can still save it as a PNG.")
 		)
 	var save_button_for_card := dialog.add_button(tr("Save PNG…"), true)
-	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, raw))
+	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, png))
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered(Vector2i(430, 510))
 
-func _choose_card_save(preview: AcceptDialog, feedback: Label, raw: PackedByteArray) -> void:
+func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteArray) -> void:
 	preview.hide()
 	var picker := FileDialog.new()
 	picker.file_mode = FileDialog.FILE_MODE_SAVE_FILE
@@ -449,10 +449,7 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, raw: PackedByteAr
 	picker.current_file = "vdcode.png"
 	add_child(picker)
 	picker.file_selected.connect(func(path: String):
-		# Use the same immutable source snapshot and codec. Its exclusive output
-		# creation prevents overwrites, including a destination created meanwhile.
-		var result := _encode_card(raw, path)
-		feedback.text = tr("VDCode PNG saved.") if result.get("status") == "verified" else tr("Could not save the PNG. Choose an unused filename and try again.")
+		feedback.text = tr("VDCode PNG saved.") if _save_preview_png(png, path) else tr("Could not save the PNG. Choose an unused filename and try again.")
 		picker.queue_free()
 		preview.popup_centered.call_deferred(Vector2i(430, 510))
 	)
@@ -461,6 +458,20 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, raw: PackedByteAr
 		preview.popup_centered.call_deferred(Vector2i(430, 510))
 	)
 	picker.popup_centered_ratio.call_deferred()
+
+func _save_preview_png(png: PackedByteArray, path: String) -> bool:
+	var staged := FileAccess.create_temp(FileAccess.WRITE, "vdcode-preview-save", "png", true)
+	if staged == null:
+		return false
+	var input_path := staged.get_path_absolute()
+	var written := staged.store_buffer(png)
+	staged.close()
+	var saved := false
+	if written:
+		var result := _run_bridge(PackedStringArray(["save-png", "--input", input_path, "--output", path]))
+		saved = result.get("status") == "verified"
+	DirAccess.remove_absolute(input_path)
+	return saved
 
 func _copy_card_to_clipboard(png: PackedByteArray) -> bool:
 	# Godot 4.6 can read clipboard pixels but has no bitmap clipboard setter.

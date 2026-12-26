@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - chatgpt/p03-godot-ui-export-keyboard-fixes
+      - codex/p030-windows-candidate
   pull_request:
     branches:
       - chatgpt/p03-godot-ui-visual-variants-v2
+      - codex/p030-interface-language
     paths:
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-ui-windows-smoke.yml"
@@ -29,6 +31,7 @@ jobs:
         with:
           version: 4.6.3
           use-dotnet: false
+          include-templates: true
       - name: Verify Godot version
         shell: pwsh
         run: |
@@ -51,10 +54,32 @@ jobs:
           $code = $LASTEXITCODE
           Get-Content focus-text-edit-test.log
           if ($code -ne 0) { exit $code }
+      - name: Verify exported Windows startup
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-windows-candidate"
+          New-Item -ItemType Directory -Force -Path $build | Out-Null
+          $exe = Join-Path $build "VDCodePrompt.exe"
+          godot --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
+          $result = $LASTEXITCODE
+          Get-Content windows-release-export.log
+          if ($result -ne 0) { throw "Windows export exited $result" }
+          foreach ($file in @("VDCodePrompt.exe", "VDCodePrompt.pck", "VDCodePrompt.console.exe")) {
+            if (-not (Test-Path (Join-Path $build $file) -PathType Leaf)) { throw "Missing Windows export file: $file" }
+          }
+          & (Join-Path $build "VDCodePrompt.console.exe") --headless --quit-after 4 *> windows-release-startup.log
+          $result = $LASTEXITCODE
+          Get-Content windows-release-startup.log
+          if ($result -ne 0 -or (Select-String -Quiet -Path windows-release-startup.log -Pattern "SCRIPT ERROR:|Parse Error:|ERROR:")) {
+            throw "Exported Windows application failed startup ($result)"
+          }
       - name: Upload Windows UI smoke logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vdcode-ui-windows-godot-4.6.3-logs
-          path: focus-text-edit-test.log
+          path: |
+            focus-text-edit-test.log
+            windows-release-export.log
+            windows-release-startup.log
           if-no-files-found: ignore

@@ -71,9 +71,13 @@ func _run() -> void:
 	_check(preview.visible, "Saving returns to the same preview")
 	_check(FileAccess.get_file_as_bytes(output) == expected_png,
 		"Save writes the same PNG, with imported BOM and CRLF intact")
-	var overwrite: Dictionary = app._encode_card("different".to_utf8_buffer(), output)
-	_check(overwrite.get("status") != "verified" and FileAccess.get_file_as_bytes(output) == expected_png,
-		"Existing destination is preserved")
+	var distinct_png := expected_png.duplicate()
+	distinct_png.append_array("preview-only fixture bytes".to_utf8_buffer())
+	_check(not app._save_preview_png(distinct_png, output) and FileAccess.get_file_as_bytes(output) == expected_png,
+		"Saving a different PNG preserves the existing destination")
+	DirAccess.remove_absolute(output)
+	_check(app._save_preview_png(distinct_png, output) and FileAccess.get_file_as_bytes(output) == distinct_png,
+		"Saving writes the supplied PNG bytes without re-encoding")
 	DirAccess.remove_absolute(output)
 	preview.hide()
 	print("Create preview failures: ", failures)
