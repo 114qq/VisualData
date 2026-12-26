@@ -1,5 +1,7 @@
 extends SceneTree
 
+const DecodeTestWaiter = preload("res://tests/decode_test_waiter.gd")
+
 var failures := 0
 var app
 var directory: String
@@ -42,6 +44,7 @@ func select(path: String, keep_message := false) -> void:
 	dialog.hide()
 	dialog.file_selected.emit(path)
 	dialog.queue_free()
+	check(await DecodeTestWaiter.wait_for_idle(app), "image selection finished")
 	if not keep_message:
 		dismiss_messages()
 
@@ -70,7 +73,7 @@ func _run() -> void:
 	file.close()
 
 	check(not app.has_decoded_payload and app.save_button.disabled, "initial save disabled")
-	select(first)
+	await select(first)
 	check(app.has_decoded_payload and app.decoded_preview.text == "old synthetic prompt", "initial source UI decode")
 	app._on_open_image_pressed()
 	var cancel_dialog = app.get_child(app.get_child_count() - 1)
@@ -78,7 +81,7 @@ func _run() -> void:
 	cancel_dialog.canceled.emit()
 	cancel_dialog.queue_free()
 	check(app.has_decoded_payload and app.decoded_preview.text == "old synthetic prompt", "cancel retains previous success")
-	select(invalid, true)
+	await select(invalid, true)
 	var invalid_message = app.get_child(app.get_child_count() - 1)
 	check(invalid_message is AcceptDialog and not invalid_message is FileDialog
 		and invalid_message.dialog_text == "This image is invalid or too large. Try the original VDCode PNG.",
@@ -92,7 +95,7 @@ func _run() -> void:
 	var button = app.get("save_button")
 	check(button != null and button.disabled, "save disabled after failed decode")
 
-	select(empty)
+	await select(empty)
 	check(app.has_decoded_payload and app.decoded_bytes.is_empty(), "empty payload is successful")
 	if app.has_decoded_payload:
 		var empty_target := directory.path_join("empty-save.bin")
@@ -102,7 +105,7 @@ func _run() -> void:
 		empty_dialog.file_selected.emit(empty_target)
 		check(FileAccess.file_exists(empty_target) and FileAccess.get_file_as_bytes(empty_target).is_empty(), "empty exact save")
 		empty_dialog.queue_free()
-	select(binary)
+	await select(binary)
 	check(app.has_decoded_payload and app.decoded_bytes == PackedByteArray([255, 0]), "binary recovered exactly")
 	if app.has_decoded_payload:
 		var before_save: String = app.decode_status.text
@@ -133,10 +136,10 @@ func _run() -> void:
 		existing_dialog.queue_free()
 		dismiss_messages()
 
-	select(first)
+	await select(first)
 	var stale_dialog = save_dialog()
 	stale_dialog.hide()
-	select(second)
+	await select(second)
 	var stale_target := directory.path_join("stale-save.bin")
 	files.append(stale_target)
 	stale_dialog.file_selected.emit(stale_target)
@@ -147,7 +150,7 @@ func _run() -> void:
 
 	var failed_dialog = save_dialog()
 	failed_dialog.hide()
-	select(invalid)
+	await select(invalid)
 	var failed_target := directory.path_join("failed-save.bin")
 	files.append(failed_target)
 	failed_dialog.file_selected.emit(failed_target)

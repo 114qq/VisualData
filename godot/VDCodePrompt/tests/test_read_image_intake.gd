@@ -1,6 +1,7 @@
 extends SceneTree
 
 const APP_SCENE := preload("res://scenes/main_redesign.tscn")
+const DecodeTestWaiter = preload("res://tests/decode_test_waiter.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -49,6 +50,7 @@ func _run() -> void:
 	for style in ["Professional", "Simple"]:
 		app._set_page("create")
 		root.files_dropped.emit(PackedStringArray([card]))
+		_check(await DecodeTestWaiter.wait_for_idle(app), style + " dropped decode finished")
 		_check(app.current_page == "decode" and app.has_decoded_payload
 			and app.decoded_bytes == payload and not app.save_button.disabled,
 			style + " dropped image opens Read and recovers exact bytes")
@@ -57,11 +59,13 @@ func _run() -> void:
 			style + " multiple files are rejected without replacing the result")
 		_dismiss(app)
 		root.files_dropped.emit(PackedStringArray([invalid]))
+		_check(await DecodeTestWaiter.wait_for_idle(app), style + " invalid dropped decode finished")
 		_check(not app.has_decoded_payload and app.decoded_preview.text.is_empty()
 			and app.save_button.disabled, style + " invalid dropped card clears stale output")
 		_dismiss(app)
 
 		app._decode_clipboard_image(image)
+		_check(await DecodeTestWaiter.wait_for_idle(app), style + " clipboard decode finished")
 		_check(app.has_decoded_payload and app.decoded_bytes == payload and not app.save_button.disabled,
 			style + " clipboard pixels recover exact BOM and CRLF bytes")
 		app._decode_clipboard_image(Image.new())
@@ -69,6 +73,7 @@ func _run() -> void:
 			style + " no clipboard image leaves the result intact")
 		_dismiss(app)
 		app._decode_clipboard_image(plain)
+		_check(await DecodeTestWaiter.wait_for_idle(app), style + " invalid clipboard decode finished")
 		_check(not app.has_decoded_payload and app.decoded_preview.text.is_empty()
 			and app.save_button.disabled, style + " invalid clipboard card clears stale output")
 		_dismiss(app)

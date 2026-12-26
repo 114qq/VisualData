@@ -1,6 +1,7 @@
 extends SceneTree
 
 const APP_SCENE := preload("res://scenes/main_redesign.tscn")
+const DecodeTestWaiter = preload("res://tests/decode_test_waiter.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -58,6 +59,7 @@ func _run() -> void:
 
 	app._set_page("decode")
 	app._decode_image_path(output)
+	_check(await DecodeTestWaiter.wait_for_idle(app), "Read page decoding finished")
 	var recovered: String = app.decoded_preview.text
 	_check(app.has_decoded_payload and app.decoded_bytes == raw
 		and app.decode_status.text.begins_with("已验证"), "Read page verifies in Simplified Chinese")
