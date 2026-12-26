@@ -11,6 +11,12 @@ When run from the Godot editor on desktop, the project uses the repository's Pyt
 
 ## Native GDScript codec and Web file workflow
 
+On Web, Generate opens an **Inspect** tab for the resulting PNG. Use Fit image,
+1:1, the zoom controls or the mouse wheel to inspect the source pixels, and
+drag to pan. The inspector shows the raster dimensions, current zoom and
+source-pixel RGB under the pointer. Download PNG exports the generated buffer
+shown by the inspector. The canvas uses Godot controls and an image texture.
+
 The experimental native M001 revision-0 implementation now provides byte, matrix, image, file and browser layers:
 
 - `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.

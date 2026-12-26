@@ -9,9 +9,11 @@ on:
     branches:
       - codex/p030-decode-error
       - chatgpt/p03-gdscript-m001-core-prototype
+      - codex/p039-web-picker
     paths:
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-native-gdscript.yml"
+      - ".github/scripts/vdcode_web_browser_smoke.py"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +37,10 @@ jobs:
         run: godot --version
       - name: Import project and parse scripts
         run: godot --headless --path godot/VDCodePrompt --editor --import --quit
+      - name: Verify inspector viewport controls
+        run: |
+          godot --headless --path godot/VDCodePrompt --script res://tests/test_card_image_inspector.gd | tee godot-card-inspector-test.log
+          grep -q "Card inspector failures: 0" godot-card-inspector-test.log
       - name: Run multi-resolution UI layout regression
         shell: bash
         run: |
@@ -589,6 +595,7 @@ jobs:
             web-server-smoke.log
             web-server-release.log
             web-browser-smoke.png
+            web-inspector-preview.png
             *-startup-failure.png
             web-recovered.bin
             web-empty.bin

@@ -85,19 +85,64 @@ def install_save_click(page) -> None:
     """)
 
 
-def click_canvas_save(page) -> None:
-    canvas = page.locator("canvas")
-    canvas.focus()
-    page.keyboard.press("Escape")  # Dismiss the earlier text-import note.
-    page.evaluate("window.__vdcodeRequestSaveForSmoke('canvas')")
+def canvas_control_position(page, action: str) -> tuple[float, float]:
+    page.evaluate("""
+    action => {
+        delete window.__vdcodeSmokeSaveX;
+        delete window.__vdcodeSmokeSaveY;
+        window.__vdcodeRequestSaveForSmoke(action);
+    }
+    """, action)
     page.wait_for_function(
         "Number.isFinite(window.__vdcodeSmokeSaveX) && Number.isFinite(window.__vdcodeSmokeSaveY)",
         timeout=10000,
     )
     x, y = page.evaluate("[window.__vdcodeSmokeSaveX, window.__vdcodeSmokeSaveY]")
-    box = canvas.bounding_box()
+    box = page.locator("canvas").bounding_box()
     assert box and 0 < x < 1 and 0 < y < 1
-    page.mouse.click(box["x"] + box["width"] * x, box["y"] + box["height"] * y)
+    return box["x"] + box["width"] * x, box["y"] + box["height"] * y
+
+
+def click_canvas_save(page) -> None:
+    canvas = page.locator("canvas")
+    canvas.focus()
+    page.keyboard.press("Escape")  # Dismiss the earlier text-import note.
+    page.mouse.click(*canvas_control_position(page, "canvas"))
+
+
+def check_card_inspector(page) -> None:
+    page.locator("canvas").focus()
+    page.keyboard.press("Escape")
+    download_at = canvas_control_position(page, "preview")
+    image_at = canvas_control_position(page, "preview-canvas")
+    initial_zoom = page.evaluate("window.__vdcodeSmokeInspectorZoom")
+    assert isinstance(initial_zoom, (int, float)) and initial_zoom > 0
+    page.mouse.move(*image_at)
+    page.mouse.wheel(0, -120)
+    page.wait_for_function("initial => window.__vdcodeSmokeInspectorZoom > initial", arg=initial_zoom, timeout=10000)
+    page.screenshot(path="web-inspector-preview.png", full_page=True)
+
+    with tempfile.TemporaryDirectory(prefix="vdcode-inspector-") as temporary:
+        card = Path(temporary) / "preview.png"
+        with page.expect_download(timeout=30000) as png_download:
+            page.mouse.click(*download_at)
+        assert png_download.value.suggested_filename == "vdcode.png"
+        png_download.value.save_as(str(card))
+        assert card.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+        with page.expect_file_chooser(timeout=30000) as image_chooser:
+            page.evaluate("window.__vdcodeRequestFile('decode_image')")
+        image_chooser.value.set_files(str(card))
+        page.wait_for_function(
+            "size => window.__vdcodeWebDecodeStatus === 'verified' && window.__vdcodeWebDecodedBytes === size",
+            arg=len(EXPECTED_TEXT), timeout=30000,
+        )
+        with page.expect_download(timeout=30000) as recovered_download:
+            click_canvas_save(page)
+        recovered = Path(temporary) / "recovered.bin"
+        recovered_download.value.save_as(str(recovered))
+        assert recovered.read_bytes() == EXPECTED_TEXT
+    print("Chromium card inspector: PASS (canvas zoom, PNG download, original bytes recovered)")
 
 
 def run_browser(browser_type, browser_name: str) -> None:
@@ -165,6 +210,8 @@ def run_browser(browser_type, browser_name: str) -> None:
             arg=len(EXPECTED_TEXT),
             timeout=30000,
         )
+        if browser_name == "chromium":
+            check_card_inspector(page)
 
         with page.expect_file_chooser(timeout=30000) as image_chooser:
             page.evaluate("window.__vdcodeRequestFile('decode_image')")

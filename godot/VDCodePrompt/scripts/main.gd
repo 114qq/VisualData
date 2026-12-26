@@ -2,6 +2,7 @@ extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
 const MAX_WEB_FILE_BYTES := 16000000
+const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
 var native_backend
 var prompt_edit: TextEdit
 var generate_button: Button
@@ -18,6 +19,11 @@ var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
 var web_file_adapter: Node
+var web_inspect_tabs: TabContainer
+var web_inspect_index := -1
+var web_inspector: CardImageInspector
+var web_download_png: Button
+var web_preview_png := PackedByteArray()
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
@@ -116,6 +122,8 @@ func _build_ui() -> void:
 	decode_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	decode_page.add_child(decode_status)
 	decode_status.text = "Ready. All processing stays on this device."
+	if OS.has_feature("web"):
+		_build_web_inspector(tabs)
 	if OS.has_feature("native-m001-smoke") and web_file_adapter != null:
 		web_file_adapter.install_smoke_hooks(_on_web_save_smoke_request.bind(tabs))
 
@@ -331,8 +339,8 @@ func _on_generate_pressed() -> void:
 		if native_result.get("status", "") != "verified":
 			_show_message("Generation failed", str(native_result.get("reason", "Native browser encoder failed.")))
 			return
-		if not web_file_adapter.download_buffer(native_result["png"], "vdcode.png", "image/png"):
-			_show_message("Generation failed", "The browser could not start the PNG download.")
+		if not _inspect_web_png(native_result["png"]):
+			_show_message("Generation failed", "The generated PNG could not be opened for inspection.")
 			return
 		status_label.text = "Created locally · %d bytes · SHA-256 %s" % [
 			int(native_result.get("input_bytes", 0)), str(native_result.get("input_sha256", ""))
@@ -365,6 +373,40 @@ func _on_generate_pressed() -> void:
 		_show_message("VDCode created", "PNG generated locally. No prompt content was uploaded.")
 	)
 	dialog.popup_centered_ratio()
+
+func _build_web_inspector(tabs: TabContainer) -> void:
+	web_inspect_tabs = tabs
+	web_inspect_index = tabs.get_tab_count()
+	var page := VBoxContainer.new()
+	page.name = "Inspect"
+	page.add_theme_constant_override("separation", 10)
+	tabs.add_child(page)
+
+	web_inspector = CardImageInspector.new()
+	web_inspector.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(web_inspector)
+	if OS.has_feature("native-m001-smoke") and web_file_adapter != null:
+		web_inspector.canvas.zoom_changed.connect(web_file_adapter.set_smoke_inspector_zoom)
+	web_download_png = Button.new()
+	web_download_png.text = "Download PNG"
+	web_download_png.size_flags_horizontal = Control.SIZE_SHRINK_END
+	web_download_png.pressed.connect(_download_web_preview)
+	page.add_child(web_download_png)
+	tabs.set_tab_hidden(web_inspect_index, true)
+
+func _inspect_web_png(png: PackedByteArray) -> bool:
+	var image := Image.new()
+	if image.load_png_from_buffer(png) != OK:
+		return false
+	web_preview_png = png
+	web_inspector.set_image(image)
+	web_inspect_tabs.set_tab_hidden(web_inspect_index, false)
+	web_inspect_tabs.current_tab = web_inspect_index
+	return true
+
+func _download_web_preview() -> void:
+	if web_preview_png.is_empty() or not web_file_adapter.download_buffer(web_preview_png, "vdcode.png", "image/png"):
+		_show_message("Download failed", "The browser could not start the PNG download.")
 
 func _clear_decoded_result() -> void:
 	decode_generation += 1
@@ -437,6 +479,19 @@ func _on_open_image_pressed() -> void:
 	dialog.popup_centered_ratio()
 
 func _on_web_save_smoke_request(args: Array, tabs: TabContainer) -> void:
+	if not args.is_empty() and str(args[0]) == "preview":
+		tabs.current_tab = 0
+		_on_generate_pressed()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if web_download_png.is_visible_in_tree():
+			var position := web_download_png.get_global_rect().get_center() / get_viewport_rect().size
+			web_file_adapter.set_smoke_save_position(position)
+		return
+	if not args.is_empty() and str(args[0]) == "preview-canvas" and web_inspector.is_visible_in_tree():
+		var position := web_inspector.canvas.get_global_rect().get_center() / get_viewport_rect().size
+		web_file_adapter.set_smoke_save_position(position)
+		return
 	if not args.is_empty() and str(args[0]) == "canvas":
 		tabs.current_tab = 1
 		await get_tree().process_frame
