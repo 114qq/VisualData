@@ -1,0 +1,9 @@
+{"status": "verified", "operation": "encode", "input_bytes": 10, "input_sha256": "455b4f0fb2c0ec05a9afc315b1c748b3b3a7cf89c59800059f8b2eefde51d0e8", "output_bytes": 6023}
+{"status": "verified", "operation": "save-png", "output_bytes": 6023}
+{"status": "verified", "operation": "decode", "output_bytes": 10, "output_sha256": "455b4f0fb2c0ec05a9afc315b1c748b3b3a7cf89c59800059f8b2eefde51d0e8", "utf8": true}
+5c5f03bcc86cbb1713673188d53156f4d773e905f8c6001cb1d0bfbe1b00b3dd  preview.png
+5c5f03bcc86cbb1713673188d53156f4d773e905f8c6001cb1d0bfbe1b00b3dd  saved.png
+455b4f0fb2c0ec05a9afc315b1c748b3b3a7cf89c59800059f8b2eefde51d0e8  source.bin
+455b4f0fb2c0ec05a9afc315b1c748b3b3a7cf89c59800059f8b2eefde51d0e8  recovered.bin
+{"status": "failure", "reason": "[WinError 183] \u5f53\u6587\u4ef6\u5df2\u5b58\u5728\u65f6\uff0c\u65e0\u6cd5\u521b\u5efa\u8be5\u6587\u4ef6\u3002: 'D:\\\\GodotGames\\\\VisualData-windows-candidate\\\\roundtrip\\\\.vdcode-57x3sb_d' -> 'D:\\\\GodotGames\\\\VisualData-windows-candidate\\\\roundtrip\\\\saved.png'"}
+PASS: PNG hash, decoded payload hash, and no-overwrite refusal
