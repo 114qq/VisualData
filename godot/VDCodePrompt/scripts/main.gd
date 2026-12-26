@@ -88,6 +88,8 @@ func _build_ui() -> void:
 	create_page.add_child(prompt_edit)
 
 	status_label = Label.new()
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	create_page.add_child(status_label)
 
 	var decode_page := VBoxContainer.new()
@@ -114,6 +116,8 @@ func _build_ui() -> void:
 	decode_page.add_child(decoded_preview)
 
 	decode_status = Label.new()
+	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	decode_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	decode_page.add_child(decode_status)
 	decode_status.text = "Ready. All processing stays on this device."
 
