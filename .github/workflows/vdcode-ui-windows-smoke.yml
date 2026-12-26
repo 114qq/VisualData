@@ -35,22 +35,25 @@ jobs:
       - name: Verify Godot version
         shell: pwsh
         run: |
-          godot --version
+          $console = Join-Path $env:USERPROFILE "godot/Godot_v4.6.3-stable_win64_console.exe"
+          if (-not (Test-Path -LiteralPath $console -PathType Leaf)) { throw "Missing Godot console executable" }
+          & $console --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "VDCODE_GODOT_CONSOLE=$console" | Add-Content -LiteralPath $env:GITHUB_ENV
       - name: Import project and parse scripts
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --editor --import --quit
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --editor --import --quit
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Launch configured UI scene
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --quit-after 3
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --quit-after 3
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Verify Tab and Shift-Tab focus traversal
         shell: pwsh
         run: |
-          godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd *> focus-text-edit-test.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd *> focus-text-edit-test.log
           $code = $LASTEXITCODE
           Get-Content focus-text-edit-test.log
           if ($code -ne 0) { exit $code }
@@ -60,7 +63,7 @@ jobs:
           $build = Join-Path $env:RUNNER_TEMP "vdcode-windows-candidate"
           New-Item -ItemType Directory -Force -Path $build | Out-Null
           $exe = Join-Path $build "VDCodePrompt.exe"
-          godot --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
           $result = $LASTEXITCODE
           Get-Content windows-release-export.log
           if ($result -ne 0) { throw "Windows export exited $result" }
