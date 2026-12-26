@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -16,9 +17,66 @@ def call(command, cwd, *args):
         cwd=cwd,
         capture_output=True,
         text=True,
+        timeout=60,
     )
     raw = p.stdout if p.returncode == 0 else p.stderr
     return p.returncode, json.loads(raw)
+
+
+def check_saved_bytes(command, cwd, root):
+    payloads = (b"publisher A\r\n", b"\xff\x00publisher B")
+    sources = (root / "publisher-a.bin", root / "publisher-b.bin")
+    for source, payload in zip(sources, payloads):
+        source.write_bytes(payload)
+
+    target = root / "shared.bin"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs = [
+            pool.submit(call, command, cwd, "save-bytes", "--input", source, "--output", target)
+            for source in sources
+        ]
+        outcomes = [job.result() for job in jobs]
+    assert sorted(code for code, _ in outcomes) == [0, 1], outcomes
+    winner = next(index for index, (code, _) in enumerate(outcomes) if code == 0)
+    assert outcomes[winner][1]["status"] == "verified", outcomes
+    assert outcomes[1 - winner][1]["code"] == "output_exists", outcomes
+    assert target.read_bytes() == payloads[winner]
+    assert not list(root.glob(".vdcode-*"))
+    print("Concurrent file export: one winner, exact bytes and no staging leftovers PASS")
+
+    empty_output = root / "saved-empty.bin"
+    code, result = call(command, cwd, "save-bytes", "--input", root / "in-0.bin", "--output", empty_output)
+    assert code == 0 and result["output_bytes"] == 0 and empty_output.read_bytes() == b"", result
+    print("Empty recovered file export: PASS")
+
+    preview = root / "card-1.png"
+    saved = root / "saved-preview.png"
+    code, result = call(command, cwd, "save-png", "--input", preview, "--output", saved)
+    assert code == 0 and saved.read_bytes() == preview.read_bytes(), result
+    code, result = call(command, cwd, "save-png", "--input", preview, "--output", saved)
+    assert code == 1 and result["code"] == "output_exists" and saved.read_bytes() == preview.read_bytes(), result
+    assert not list(root.glob(".vdcode-*"))
+    print("Preview PNG byte fidelity and existing destination refusal: PASS")
+
+
+def check_incomplete_write_cleanup(root):
+    from vdcode_codec_bridge import _publish_new_output
+
+    destination = root / "partial.bin"
+
+    def fail_after_write(staged):
+        staged.write_bytes(b"partial")
+        assert not destination.exists()
+        raise OSError("simulated write failure")
+
+    try:
+        _publish_new_output(destination, fail_after_write)
+    except OSError as exc:
+        assert str(exc) == "simulated write failure", exc
+    else:
+        raise AssertionError("write failure was suppressed")
+    assert not destination.exists() and not list(root.glob(".vdcode-*"))
+    print("Incomplete stage is invisible and is cleaned after write failure: PASS")
 
 
 def main():
@@ -53,10 +111,10 @@ def main():
             assert result["output_sha256"] == hashlib.sha256(data).hexdigest()
             image_bytes = image.read_bytes()
             code, result = call(command, cwd, "encode", "--input", source, "--output", image)
-            assert code != 0 and result["status"] == "failure", "existing image was overwritten"
+            assert code == 1 and result["code"] == "output_exists", result
             assert image.read_bytes() == image_bytes
             code, result = call(command, cwd, "decode", "--image", image, "--output", recovered)
-            assert code != 0 and result["status"] == "failure", "existing decoded output was overwritten"
+            assert code == 1 and result["code"] == "output_exists", result
             assert recovered.read_bytes() == data
             print(f"fixture {index}: {len(data)} bytes, sha256={hashlib.sha256(data).hexdigest()}, exact roundtrip + both overwrite refusals PASS")
         oversized = root / "oversized.bin"
@@ -65,6 +123,9 @@ def main():
         assert code != 0 and result["status"] == "failure", "oversized input was accepted"
         assert not (root / "oversized.png").exists()
         print("3314-byte oversized input refusal: PASS")
+        check_saved_bytes(command, cwd, root)
+        if not args.codec_exe:
+            check_incomplete_write_cleanup(root)
     print("codec bridge byte-exact and refusal tests passed")
 
 

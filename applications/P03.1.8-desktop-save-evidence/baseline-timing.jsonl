@@ -1,0 +1,9 @@
+{"codec_sha256": "7fc8f1f0f8af431934eb5463e0fd98508ff5d5be8db8def90dcbb94149a8a3d5", "runs": 3}
+{"bytes": 26, "trial": 1, "operations": {"encode": [447.32, [0]], "save_png": [376.8, []], "decode": [3245.95, []]}}
+{"bytes": 26, "trial": 2, "operations": {"encode": [388.75, [0]], "save_png": [358.39, []], "decode": [3223.82, []]}}
+{"bytes": 26, "trial": 3, "operations": {"encode": [385.18, [0]], "save_png": [367.65, []], "decode": [3358.99, []]}}
+{"bytes": 26, "median_ms": {"encode": 388.75, "save_png": 367.65, "decode": 3245.95}, "trials_with_incomplete_output": {"encode": 3, "save_png": 0, "decode": 0}}
+{"bytes": 3313, "trial": 1, "operations": {"encode": [690.26, [0]], "save_png": [361.15, []], "decode": [3368.21, []]}}
+{"bytes": 3313, "trial": 2, "operations": {"encode": [605.07, [0]], "save_png": [358.2, []], "decode": [3577.47, []]}}
+{"bytes": 3313, "trial": 3, "operations": {"encode": [613.22, [0]], "save_png": [357.15, []], "decode": [3361.7, []]}}
+{"bytes": 3313, "median_ms": {"encode": 613.22, "save_png": 358.2, "decode": 3368.21}, "trials_with_incomplete_output": {"encode": 3, "save_png": 0, "decode": 0}}

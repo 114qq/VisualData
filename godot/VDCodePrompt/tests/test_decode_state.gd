@@ -105,12 +105,23 @@ func _run() -> void:
 	select(binary)
 	check(app.has_decoded_payload and app.decoded_bytes == PackedByteArray([255, 0]), "binary recovered exactly")
 	if app.has_decoded_payload:
+		var before_save: String = app.decode_status.text
+		var unavailable_dialog = save_dialog()
+		check(not unavailable_dialog.overwrite_warning_enabled, "save picker does not offer overwrite")
+		unavailable_dialog.hide()
+		var unavailable_target := directory.path_join("absent-folder/binary-save.bin")
+		unavailable_dialog.file_selected.emit(unavailable_target)
+		var save_error = app.get_child(app.get_child_count() - 1)
+		check(save_error is AcceptDialog and not save_error is FileDialog and save_error.title == "Save failed"
+			and app.decode_status.text == before_save and not FileAccess.file_exists(unavailable_target),
+			"destination write failure leaves the verified result available for retry")
+		dismiss_messages()
 		var binary_target := directory.path_join("binary-save.bin")
 		files.append(binary_target)
 		var binary_dialog = save_dialog()
 		binary_dialog.hide()
 		binary_dialog.file_selected.emit(binary_target)
-		check(FileAccess.file_exists(binary_target) and FileAccess.get_file_as_bytes(binary_target) == PackedByteArray([255, 0]), "binary exact save")
+		check(FileAccess.file_exists(binary_target) and FileAccess.get_file_as_bytes(binary_target) == PackedByteArray([255, 0]), "binary exact save after retry")
 		binary_dialog.queue_free()
 		var existing_dialog = save_dialog()
 		existing_dialog.hide()

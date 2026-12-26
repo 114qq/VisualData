@@ -9,8 +9,10 @@ on:
     branches:
       - chatgpt/p03-godot-ui-visual-variants-v2
       - codex/p030-interface-language
+      - codex/p030-windows-candidate
     paths:
       - "godot/VDCodePrompt/**"
+      - "vdcode_codec_bridge.py"
       - ".github/workflows/vdcode-ui-windows-smoke.yml"
   workflow_dispatch:
 
@@ -26,6 +28,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - name: Install codec dependencies
+        run: python -m pip install -r requirements-decoder.txt
       - name: Install Godot 4.6.3
         uses: chickensoft-games/setup-godot@v2
         with:
@@ -61,6 +70,23 @@ jobs:
           $code = $LASTEXITCODE
           Get-Content focus-text-edit-test.log
           if ($code -ne 0) { exit $code }
+      - name: Verify desktop save behavior with the real codec
+        shell: pwsh
+        run: |
+          $env:VDCODE_PYTHON = (Get-Command python).Source
+          $tests = @{
+            test_decode_state = "Godot decode state failures: 0"
+            test_create_card_preview = "Create preview failures: 0"
+          }
+          foreach ($test in $tests.Keys) {
+            $log = "$test.log"
+            & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script "res://tests/$test.gd" *> $log
+            $result = $LASTEXITCODE
+            Get-Content $log
+            if ($result -ne 0 -or -not (Select-String -Quiet -Path $log -SimpleMatch $tests[$test])) {
+              throw "$test failed ($result)"
+            }
+          }
       - name: Verify exported Windows startup
         shell: pwsh
         run: |
@@ -87,6 +113,8 @@ jobs:
           name: vdcode-ui-windows-godot-4.6.3-logs
           path: |
             focus-text-edit-test.log
+            test_decode_state.log
+            test_create_card_preview.log
             windows-release-export.log
             windows-release-startup.log
           if-no-files-found: ignore

@@ -26,7 +26,7 @@ Open this folder with Godot 4.6.3 stable for development. Windows release uses t
 .\packaging\export-godot-windows.ps1 -GodotExe 'C:\path\Godot_v4.6.3-stable_win64_console.exe' -CodecDirectory 'dist/vdcode-codec' -OutputDirectory (Join-Path (Get-Location) 'dist/VDCode-Godot-Windows-x64')
 ```
 
-Distribute the complete directory containing `VDCodePrompt.exe`, `VDCodePrompt.pck`, optional console wrapper `VDCodePrompt.console.exe` and complete sibling `codec/` folder. Launch `VDCodePrompt.exe` normally. Do not copy only the codec EXE without its PyInstaller runtime files. The export preset does not embed the PCK or enable signing.
+Distribute the complete directory containing `VDCodePrompt.exe`, `VDCodePrompt.pck`, optional console wrapper `VDCodePrompt.console.exe` and complete sibling `codec/` folder. Build the bundled codec from the same revision as the Godot project so the app has compatible save commands. Launch `VDCodePrompt.exe` normally. The export preset does not embed the PCK or enable signing.
 
 For automated bundled-runtime acceptance, repeat the script with `-Acceptance` and a different output directory. This creates a separate QA-only exported PCK whose startup scene instantiates the same main UI and exercises its existing codec subprocess path with synthetic exact-byte fixtures. The normal release PCK excludes the QA scene. Run its console wrapper with `--headless`; a separate directory containing only the QA EXEs and PCK can run `--headless -- --missing-codec` to validate the repair error. Keep the acceptance package separate from the distributable app.
 
@@ -35,6 +35,6 @@ The actual Windows export and runtime results are recorded in [P03.5 Codex accep
 ## Fidelity and security notes
 
 - Valid UTF-8 imports retain an original byte snapshot, including BOM, CRLF/LF/mixed line endings and empty content. Generating without edits uses those exact bytes. An edit switches permanently to the editor text encoded as UTF-8, with its displayed line endings and no automatically added BOM; the byte counter reflects the bytes actually generated. Invalid UTF-8 imports clear stale state and disable generation until a valid import or new text.
-- Decoded bytes can be saved exactly.
+- The codec publishes complete generated PNGs and recovered files without replacing existing files. On POSIX, the destination filesystem must support hard links. Exported acceptance exercises the saved bytes through the same Read page handler as the release.
 - Processing is local. No encryption, cloud upload, telemetry, or automatic prompt execution is implemented.
 - Do not treat visual encoding as encryption or sender authentication.
