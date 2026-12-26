@@ -524,10 +524,10 @@ jobs:
           done
           ls -lh godot/VDCodePrompt/build/web-smoke/index.html godot/VDCodePrompt/build/web-smoke/index.js godot/VDCodePrompt/build/web-smoke/index.wasm godot/VDCodePrompt/build/web-smoke/index.pck
           ls -lh godot/VDCodePrompt/build/web-release/index.html godot/VDCodePrompt/build/web-release/index.js godot/VDCodePrompt/build/web-release/index.wasm godot/VDCodePrompt/build/web-release/index.pck
-      - name: Install Playwright Chromium
+      - name: Install Playwright Chromium, Firefox and WebKit
         run: |
           python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
       - name: Run browser file-picker callback smoke
         shell: bash
         run: |
@@ -565,109 +565,7 @@ jobs:
           else:
               raise SystemExit("Web export HTTP server did not become ready")
           PY
-          python - <<'PY'
-          import os
-          from pathlib import Path
-          from playwright.sync_api import sync_playwright
-
-          expected = bytes.fromhex("efbbbf") + "Browser file adapter / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
-          decoded_expected = bytes.fromhex("efbbbf") + "Browser decode / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
-          image_fixture = os.environ["WEB_BROWSER_FIXTURE"]
-          empty_image_fixture = os.environ["WEB_EMPTY_IMAGE_FIXTURE"]
-          errors = []
-          with sync_playwright() as playwright:
-              browser = playwright.chromium.launch(headless=True, args=["--use-gl=swiftshader", "--disable-dev-shm-usage"])
-              page = browser.new_page(viewport={"width": 1100, "height": 820})
-              page.on("pageerror", lambda error: errors.append(str(error)))
-              response = page.goto("http://127.0.0.1:8765/index.html", wait_until="domcontentloaded", timeout=120000)
-              assert response and response.status == 200
-              page.wait_for_function(
-                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function' && typeof window.__vdcodeRequestSaveForSmoke === 'function'",
-                  timeout=120000,
-              )
-              page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
-              with page.expect_file_chooser(timeout=30000) as chooser_info:
-                  page.evaluate("window.__vdcodeRequestFile('import_text')")
-              chooser_info.value.set_files({
-                  "name": "browser-smoke.txt",
-                  "mimeType": "text/plain",
-                  "buffer": expected,
-              })
-              page.wait_for_function(
-                  "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'import_text' && window.__vdcodeFileAdapterBytes === size",
-                  arg=len(expected),
-                  timeout=30000,
-              )
-              with page.expect_file_chooser(timeout=30000) as image_chooser_info:
-                  page.evaluate("window.__vdcodeRequestFile('decode_image')")
-              image_chooser_info.value.set_files(image_fixture)
-              page.wait_for_function(
-                  "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'decode_image' && window.__vdcodeFileAdapterBytes === size",
-                  arg=Path(image_fixture).stat().st_size,
-                  timeout=30000,
-              )
-              page.wait_for_function(
-                  "size => window.__vdcodeWebDecodeStatus === 'verified' && window.__vdcodeWebDecodedBytes === size",
-                  arg=len(decoded_expected),
-                  timeout=30000,
-              )
-              # Add a DOM button whose trusted click calls the same GDScript save handler as the UI.
-              page.evaluate("""
-              () => {
-                  const button = document.createElement("button");
-                  button.id = "vdcode-save-smoke";
-                  button.textContent = "Save exact bytes smoke";
-                  button.style.position = "fixed";
-                  button.style.top = "8px";
-                  button.style.right = "8px";
-                  button.style.zIndex = "99999";
-                  button.addEventListener("click", () => window.__vdcodeRequestSaveForSmoke());
-                  document.body.appendChild(button);
-              }
-              """)
-              with page.expect_download(timeout=30000) as download_info:
-                  page.locator("#vdcode-save-smoke").click()
-              download = download_info.value
-              download.save_as("web-recovered.bin")
-              assert Path("web-recovered.bin").read_bytes() == decoded_expected
-              # Decode a valid zero-byte M001 image, then press the same Godot Save button signal.
-              with page.expect_file_chooser(timeout=30000) as empty_image_chooser:
-                  page.evaluate("window.__vdcodeRequestFile('decode_image')")
-              empty_image_chooser.value.set_files(empty_image_fixture)
-              page.wait_for_function(
-                  "size => window.__vdcodeFileAdapterStatus === 'selected' && window.__vdcodeFileAdapterPurpose === 'decode_image' && window.__vdcodeFileAdapterBytes === size",
-                  arg=Path(empty_image_fixture).stat().st_size,
-                  timeout=30000,
-              )
-              page.wait_for_function(
-                  "window.__vdcodeWebDecodeStatus === 'verified' && window.__vdcodeWebDecodedBytes === 0",
-                  timeout=30000,
-              )
-              with page.expect_download(timeout=30000) as empty_download_info:
-                  page.locator("#vdcode-save-smoke").click()
-              empty_download = empty_download_info.value
-              empty_download.save_as("web-empty.bin")
-              assert Path("web-empty.bin").read_bytes() == b""
-              page.screenshot(path="web-browser-smoke.png", full_page=True)
-              # Also launch the non-smoke release preset and ensure test-only hooks are absent.
-              release_page = browser.new_page(viewport={"width": 1100, "height": 820})
-              release_page.on("pageerror", lambda error: errors.append(str(error)))
-              release_response = release_page.goto("http://127.0.0.1:8766/index.html", wait_until="domcontentloaded", timeout=120000)
-              assert release_response and release_response.status == 200
-              release_page.wait_for_function(
-                  "typeof window.__vdcodeRequestFile === 'function' && typeof window.__vdcodeFileCallback === 'function'",
-                  timeout=120000,
-              )
-              release_page.wait_for_function("document.querySelector('canvas') && document.querySelector('canvas').width > 0", timeout=120000)
-              assert release_page.evaluate("typeof window.__vdcodeRequestSaveForSmoke") == "undefined"
-              if errors:
-                  raise AssertionError("Browser JavaScript errors: " + "; ".join(errors))
-              print(f"Web browser text import: PASS ({len(expected)} bytes delivered to GDScript)")
-              print(f"Web browser native image decode: PASS ({len(decoded_expected)} exact bytes recovered)")
-              print(f"Web browser download_buffer: PASS ({len(decoded_expected)} exact bytes downloaded)")
-              print("Web browser zero-byte download: PASS (0 exact bytes downloaded)")
-              browser.close()
-          PY
+          python .github/scripts/vdcode_web_browser_smoke.py
       - name: Upload full Web export and browser evidence
         if: always()
         uses: actions/upload-artifact@v4
