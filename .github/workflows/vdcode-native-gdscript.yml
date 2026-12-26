@@ -1,0 +1,601 @@
+name: VDCode native GDScript M001 regression
+
+on:
+  push:
+    branches:
+      - chatgpt/p03-gdscript-m001-core-prototype
+  pull_request:
+    branches:
+      - codex/p030-decode-error
+    paths:
+      - "godot/VDCodePrompt/**"
+      - ".github/workflows/vdcode-native-gdscript.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-m001:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Verify Godot version
+        run: godot --version
+      - name: Import project and parse scripts
+        run: godot --headless --path godot/VDCodePrompt --editor --import --quit
+      - name: Run multi-resolution UI layout regression
+        shell: bash
+        run: |
+          set +e
+          godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_ui_layout.gd > ui-layout.log 2>&1
+          status=$?
+          cat ui-layout.log
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          grep -F "M001 UI layout regression: PASS" ui-layout.log
+          if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" ui-layout.log; then exit 1; fi
+      - name: Run native M001 golden vectors and correction tests
+        shell: bash
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd > godot-native-test.log 2>&1
+          status=$?
+          cat godot-native-test.log
+          exit $status
+      - name: Install Python reference decoder dependencies
+        run: python -m pip install -r requirements-decoder.txt
+      - name: Generate Python reference portrait card
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os
+          Path(os.environ["RUNNER_TEMP"], "payload.bin").write_bytes(b"VisualData image adapter")
+          PY
+          python make_vdcode.py "$RUNNER_TEMP/payload.bin" "$RUNNER_TEMP/python-card.png"
+      - name: Run native M001 image adapter tests
+        shell: bash
+        env:
+          NATIVE_M001_IMAGE_OUT: ${{ runner.temp }}/native-symbol.png
+          NATIVE_M001_CARD_OUT: ${{ runner.temp }}/native-card.png
+          NATIVE_M001_PYTHON_CARD: ${{ runner.temp }}/python-card.png
+        run: |
+          set +e
+          timeout 180s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd > godot-native-image-test.log 2>&1
+          status=$?
+          cat godot-native-image-test.log
+          exit $status
+      - name: Run native M001 file backend byte-fidelity tests
+        shell: bash
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd > godot-native-backend-test.log 2>&1
+          status=$?
+          cat godot-native-backend-test.log
+          if [ "$status" -ne 0 ]; then exit "$status"; fi
+          grep -F "M001 native file backend: PASS (31 assertions)" godot-native-backend-test.log
+          if grep -E "ERROR:|SCRIPT ERROR:|FAIL:" godot-native-backend-test.log; then exit 1; fi
+      - name: Run native M001 CLI encode/decode byte-exact smoke
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "native cli path"
+          root.mkdir(parents=True, exist_ok=True)
+          source = root / "native-cli-input.bin"
+          image = root / "native-cli-output.png"
+          recovered = root / "native-cli-recovered.bin"
+          source_arg = os.path.relpath(source, Path.cwd())
+          image_arg = os.path.relpath(image, Path.cwd())
+          recovered_arg = os.path.relpath(recovered, Path.cwd())
+          payload = b"\xef\xbb\xbfNative CLI / UTF-8 \xe2\x9c\x93\r\nsecond line\n"
+          source.write_bytes(payload)
+
+          def invoke(operation, *pairs):
+              command = [
+                  "godot", "--headless", "--path", "godot/VDCodePrompt",
+                  "--script", "res://scripts/m001_native_cli.gd", "--",
+                  operation, "--cwd", str(Path.cwd()), *pairs,
+              ]
+              result = subprocess.run(command, text=True, capture_output=True, timeout=90)
+              print("COMMAND:", " ".join(command))
+              print("STDOUT:", result.stdout)
+              if result.stderr:
+                  print("STDERR:", result.stderr)
+              if result.returncode != 0:
+                  raise SystemExit(f"{operation} CLI exited {result.returncode}")
+              lines = [line.strip() for line in result.stdout.splitlines() if line.strip().startswith("{")]
+              if not lines:
+                  raise SystemExit(f"{operation} CLI did not return JSON")
+              data = json.loads(lines[-1])
+              if data.get("status") != "verified":
+                  raise SystemExit(f"{operation} CLI did not verify: {data}")
+              return data
+
+          os.environ["VDCODE_CALLER_CWD"] = str(Path.cwd())
+          encoded = invoke("encode", "--output", image_arg, "--input", source_arg)
+          assert encoded["input_sha256"] == hashlib.sha256(payload).hexdigest()
+          decoded = invoke("decode", "--output", recovered_arg, "--image", image_arg)
+          assert decoded["output_sha256"] == hashlib.sha256(payload).hexdigest()
+          assert decoded["utf8"] is True
+          assert recovered.read_bytes() == payload
+          print("M001 native CLI: PASS (relative paths, UTF-8 metadata, exact bytes)")
+          PY
+      - name: Run clean native CLI wrapper contract
+        run: python -B godot/VDCodePrompt/tests/test_m001_native_cli_wrapper.py
+      - name: Generate multi-grid Python parity fixtures
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          import cv2
+          import numpy as np
+          sys.path.insert(0, "research/A0")
+          import verify as V
+          import experiment as E
+
+          root = Path(os.environ["RUNNER_TEMP"])
+          cases = []
+          for grid in (64, 96, 128, 192):
+              for profile in (1, 3):
+                  blocks, _, _ = V.params(grid, profile)
+                  capacity = 223 * blocks - 32
+                  fixtures = (
+                      ("empty", b""),
+                      ("short", bytes((i * 73 + grid * 10 + profile * 29 + i // 8) & 0xff for i in range(min(37, capacity)))),
+                      ("capacity", bytes((i * 73 + grid * 10 + profile * 29 + i // 8) & 0xff for i in range(capacity))),
+                  )
+                  for label, payload in fixtures:
+                      rows = V.encode(grid, profile, payload)["matrix"]
+                      matrix = np.asarray([list(map(int, row)) for row in rows], dtype=np.int8)
+                      image = E.render(matrix, 2)
+                      path = root / f"python-g{grid}-p{profile}-{label}.png"
+                      assert cv2.imwrite(str(path), image), f"failed to write {path}"
+                      cases.append({
+                          "path": str(path),
+                          "payload_hex": payload.hex(),
+                          "grid": grid,
+                          "profile": profile,
+                          "case": label,
+                          "length": len(payload),
+                      })
+          # Add controlled image-quality fixtures for the GDScript sampler.
+          grid, profile = 96, 3
+          payload = "VDCode image robustness / UTF-8 ✓".encode("utf-8")
+          rows = V.encode(grid, profile, payload)["matrix"]
+          matrix = np.asarray([list(map(int, row)) for row in rows], dtype=np.int8)
+          base = E.render(matrix, 8)
+          variants = []
+          for scale in (2, 3, 4):
+              variants.append((f"scale-{scale}", cv2.resize(base, ((grid + 8) * scale,) * 2, interpolation=cv2.INTER_AREA), "png"))
+          for sigma in (1, 2):
+              variants.append((f"gaussian-blur-{sigma}", cv2.GaussianBlur(base, (0, 0), sigma), "png"))
+          for quality in (70, 30):
+              encoded = cv2.imencode(".jpg", base, [cv2.IMWRITE_JPEG_QUALITY, quality])[1]
+              variants.append((f"jpeg-{quality}", cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE), "jpg"))
+          horizontal = np.linspace(0.72, 1.0, base.shape[1], dtype=np.float32)[None, :]
+          variants.append(("illumination-gradient", np.clip(base.astype(np.float32) * horizontal, 0, 255).astype(np.uint8), "png"))
+          rng = np.random.default_rng(20261225)
+          noise = rng.normal(0.0, 18.0, base.shape)
+          variants.append(("gaussian-noise-18", np.clip(base.astype(np.float32) + noise, 0, 255).astype(np.uint8), "png"))
+          for label, image, extension in variants:
+              assert E.read(image) == payload, f"Python reference failed robustness fixture {label}"
+              path = root / f"python-robust-{label}.{extension}"
+              assert cv2.imwrite(str(path), image), f"failed to write {path}"
+              cases.append({
+                  "path": str(path),
+                  "payload_hex": payload.hex(),
+                  "grid": grid,
+                  "profile": profile,
+                  "case": label,
+                  "length": len(payload),
+              })
+          (root / "python-parity.json").write_text(json.dumps(cases), encoding="utf-8")
+          print(f"Generated {len(cases)} Python reference PNG/JPEG fixtures")
+          PY
+      - name: Run multi-grid Python/GDScript image parity tests
+        shell: bash
+        env:
+          NATIVE_M001_PYTHON_MANIFEST: ${{ runner.temp }}/python-parity.json
+          NATIVE_M001_NATIVE_MANIFEST: ${{ runner.temp }}/native-parity.json
+          NATIVE_M001_NATIVE_DIR: ${{ runner.temp }}/native-parity
+        run: |
+          set +e
+          timeout 300s godot --headless --path godot/VDCodePrompt --script res://tests/test_m001_parity_native.gd > godot-native-parity-test.log 2>&1
+          status=$?
+          cat godot-native-parity-test.log
+          exit $status
+      - name: Cross-decode native Godot PNGs with Python reference
+        run: |
+          python decoder.py "$RUNNER_TEMP/native-symbol.png" --output "$RUNNER_TEMP/native-symbol.bin"
+          python decoder.py "$RUNNER_TEMP/native-card.png" --output "$RUNNER_TEMP/native-card.bin"
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          expected = b"VisualData image adapter"
+          for name in ("native-symbol", "native-card"):
+              actual = (root / f"{name}.bin").read_bytes()
+              assert actual == expected, f"{name} payload mismatch"
+          sys.path.insert(0, ".")
+          from decoder import decode_image
+          native_cases = json.loads((root / "native-parity.json").read_text(encoding="utf-8"))
+          for item in native_cases:
+              actual = decode_image(item["path"])
+              assert actual.hex() == item["payload_hex"], (
+                  f"native G{item['grid']}/P{item['profile']} payload mismatch"
+              )
+          print(f"PASS: Python reference decoder recovered exact bytes from {len(native_cases)} native GDScript PNGs plus the symbol/card fixtures")
+          PY
+      - name: Upload native M001 test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-m001-godot-4.6.3-logs
+          path: |
+            godot-import.log
+            godot-native-test.log
+            godot-native-image-test.log
+            godot-native-backend-test.log
+            ui-layout.log
+            godot-native-parity-test.log
+            native-cli-encode.log
+            native-cli-decode.log
+            windows-release-export.log
+            windows-release-startup.log
+          if-no-files-found: ignore
+
+  native-m001-windows:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Install Godot console binary
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-console.zip"
+          $directory = Join-Path $env:RUNNER_TEMP "godot-console"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_win64.exe.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+          $godot = Join-Path $directory "Godot_v4.6.3-stable_win64_console.exe"
+          if (-not (Test-Path $godot)) { throw "Godot 4.6.3 console binary was not found" }
+          "VDCODE_GODOT_CONSOLE=$godot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Verify Godot version
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Import project and parse scripts
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --editor --import --quit *> godot-import.log
+          $code = $LASTEXITCODE
+          Get-Content godot-import.log
+          if ($code -ne 0) { exit $code }
+          if ((Get-Content -Raw godot-import.log) -match "ERROR:|SCRIPT ERROR:") { throw "Godot import reported an error" }
+      - name: Run multi-resolution UI layout regression
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_ui_layout.gd 2>&1 | Tee-Object -FilePath ui-layout.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw ui-layout.log
+          if (-not $log.Contains("M001 UI layout regression: PASS")) { throw "UI layout test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "UI layout test reported an error" }
+      - name: Run native M001 golden vectors and correction tests
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_codec_native.gd 2>&1 | Tee-Object -FilePath godot-native-test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-test.log
+          if (-not $log.Contains("M001 native GDScript encoder vectors: PASS")) { throw "Native codec test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native codec log contains an error" }
+      - name: Run native M001 image adapter tests
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_image_native.gd 2>&1 | Tee-Object -FilePath godot-native-image-test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-image-test.log
+          if (-not $log.Contains("M001 native GDScript image adapter: PASS")) { throw "Native image test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native image log contains an error" }
+      - name: Run native M001 file backend byte-fidelity tests
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_m001_native_backend.gd 2>&1 | Tee-Object -FilePath godot-native-backend-test.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw godot-native-backend-test.log
+          if (-not $log.Contains("M001 native file backend: PASS (31 assertions)")) { throw "Native file backend test did not report its PASS sentinel" }
+          if ($log -match "ERROR:|SCRIPT ERROR:|FAIL:") { throw "Native file backend log contains an error" }
+      - name: Run native M001 CLI encode/decode byte-exact smoke
+        shell: pwsh
+        run: |
+          $cliRoot = Join-Path $env:RUNNER_TEMP "native cli path"
+          New-Item -ItemType Directory -Force -Path $cliRoot | Out-Null
+          $source = Join-Path $cliRoot "native-cli-input.bin"
+          $image = Join-Path $cliRoot "native-cli-output.png"
+          $recovered = Join-Path $cliRoot "native-cli-recovered.bin"
+          $env:VDCODE_CALLER_CWD = (Get-Location).Path
+          $sourceArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $source)
+          $imageArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $image)
+          $recoveredArg = [System.IO.Path]::GetRelativePath((Get-Location).Path, $recovered)
+          $payload = [byte[]](0xEF, 0xBB, 0xBF) + [System.Text.Encoding]::UTF8.GetBytes("Native CLI / UTF-8 ✓" + [char]13 + [char]10 + "second line" + [char]10)
+          [System.IO.File]::WriteAllBytes($source, $payload)
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --cwd $env:VDCODE_CALLER_CWD --output $imageArg --input $sourceArg 2>&1 | Tee-Object -FilePath native-cli-encode.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { throw "Native CLI encode exited $code" }
+          $encodeLine = Get-Content native-cli-encode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
+          if (-not $encodeLine) { throw "Native CLI encode returned no JSON" }
+          $encode = $encodeLine | ConvertFrom-Json
+          if ($encode.status -ne "verified") { throw "Native CLI encode did not verify: $encodeLine" }
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- decode --cwd $env:VDCODE_CALLER_CWD --output $recoveredArg --image $imageArg 2>&1 | Tee-Object -FilePath native-cli-decode.log
+          $code = $LASTEXITCODE
+          if ($code -ne 0) { throw "Native CLI decode exited $code" }
+          $decodeLine = Get-Content native-cli-decode.log | Where-Object { $_.Trim().StartsWith("{") } | Select-Object -Last 1
+          if (-not $decodeLine) { throw "Native CLI decode returned no JSON" }
+          $decode = $decodeLine | ConvertFrom-Json
+          if ($decode.status -ne "verified") { throw "Native CLI decode did not verify: $decodeLine" }
+          if (-not $decode.utf8) { throw "Native CLI lost UTF-8 metadata for BOM-prefixed payload" }
+          $expected = [Convert]::ToHexString($payload)
+          $actual = [Convert]::ToHexString([System.IO.File]::ReadAllBytes($recovered))
+          if ($actual -ne $expected) { throw "Native CLI recovered bytes do not match the original payload" }
+          Write-Output "M001 native CLI: PASS (encode/decode exact bytes)"
+      - name: Run clean native CLI wrapper contract
+        shell: pwsh
+        run: |
+          $env:VDCODE_GODOT = $env:VDCODE_GODOT_CONSOLE
+          python -B godot/VDCodePrompt/tests/test_m001_native_cli_wrapper.py
+      - name: Install official Godot 4.6.3 Windows export templates
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-4.6.3-export-templates.zip"
+          $extract = Join-Path $env:RUNNER_TEMP "godot-export-templates"
+          $templateDir = Join-Path $env:APPDATA "Godot/export_templates/4.6.3.stable"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract -Force
+          New-Item -ItemType Directory -Force -Path $templateDir | Out-Null
+          Copy-Item -Path (Join-Path $extract "templates/*") -Destination $templateDir -Recurse -Force
+          foreach ($template in @("windows_release_x86_64.exe", "windows_debug_x86_64.exe")) {
+            if (-not (Test-Path (Join-Path $templateDir $template))) { throw "Missing Windows export template: $template" }
+          }
+      - name: Export Windows x64 release EXE and PCK
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-native-windows-release"
+          New-Item -ItemType Directory -Force -Path $build | Out-Null
+          $exe = Join-Path $build "VDCodePrompt.exe"
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
+          $code = $LASTEXITCODE
+          Get-Content windows-release-export.log
+          if ($code -ne 0) { throw "Windows release export failed ($code)" }
+          foreach ($file in @("VDCodePrompt.exe", "VDCodePrompt.pck", "VDCodePrompt.console.exe")) {
+            if (-not (Test-Path (Join-Path $build $file) -PathType Leaf)) { throw "Missing Windows release output: $file" }
+          }
+          $pck = Join-Path $build "VDCodePrompt.pck"
+          if ((Get-Item $pck).Length -lt 1024) { throw "Windows release PCK is unexpectedly small" }
+          Write-Output "Windows release EXE/PCK export: PASS ($((Get-Item $pck).Length) PCK bytes)"
+          "VDCODE_WINDOWS_RELEASE_DIR=$build" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Boot exported Windows release and check startup log
+        shell: pwsh
+        run: |
+          $console = Join-Path $env:VDCODE_WINDOWS_RELEASE_DIR "VDCodePrompt.console.exe"
+          & $console --headless --quit-after 3 *> windows-release-startup.log
+          $code = $LASTEXITCODE
+          Get-Content windows-release-startup.log
+          if ($code -ne 0) { throw "Exported Windows app startup exited $code" }
+          $log = Get-Content -Raw windows-release-startup.log
+          if ($log -match "SCRIPT ERROR:|Parse Error:|ERROR:") { throw "Exported Windows app startup reported an engine/script error" }
+          Write-Output "Windows release startup: PASS (3 headless frames; no script/resource errors)"
+      - name: Launch Windows GUI and verify window geometry and DPI
+        shell: pwsh
+        run: |
+          Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class VdCodeWindowProbe {
+            [StructLayout(LayoutKind.Sequential)]
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+            [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern IntPtr GetWindowDpiAwarenessContext(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern int GetAwarenessFromDpiAwarenessContext(IntPtr value);
+          }
+          "@
+          $exe = Join-Path $env:VDCODE_WINDOWS_RELEASE_DIR "VDCodePrompt.exe"
+          $process = Start-Process -FilePath $exe -WorkingDirectory $env:VDCODE_WINDOWS_RELEASE_DIR -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(25)
+            $handle = [IntPtr]::Zero
+            do {
+              Start-Sleep -Milliseconds 250
+              $process.Refresh()
+              if ($process.HasExited) { throw "Windows GUI exited before creating its main window (exit $($process.ExitCode))" }
+              $handle = $process.MainWindowHandle
+            } while ($handle -eq [IntPtr]::Zero -and (Get-Date) -lt $deadline)
+            if ($handle -eq [IntPtr]::Zero) { throw "Windows GUI did not expose a main window within 25 seconds" }
+            $rect = [VdCodeWindowProbe+RECT]::new()
+            if (-not [VdCodeWindowProbe]::IsWindowVisible($handle)) { throw "Windows GUI main window is not visible" }
+            if (-not [VdCodeWindowProbe]::GetWindowRect($handle, [ref]$rect)) { throw "GetWindowRect failed" }
+            $width = $rect.Right - $rect.Left
+            $height = $rect.Bottom - $rect.Top
+            $dpi = [VdCodeWindowProbe]::GetDpiForWindow($handle)
+            $dpiContext = [VdCodeWindowProbe]::GetWindowDpiAwarenessContext($handle)
+            $dpiAwareness = [VdCodeWindowProbe]::GetAwarenessFromDpiAwarenessContext($dpiContext)
+            if ($width -lt 900 -or $height -lt 650) { throw "Unexpected GUI window geometry: ${width}x${height}" }
+            if ($dpi -lt 48 -or $dpi -gt 768) { throw "Unexpected Windows window DPI: $dpi" }
+            if ($dpiAwareness -lt 1 -or $dpiAwareness -gt 2) { throw "Windows GUI is not DPI aware (awareness=$dpiAwareness)" }
+            $dpiMode = if ($dpiAwareness -eq 2) { "per-monitor aware" } else { "system aware" }
+            "Windows GUI window: PASS ($($width)x$($height) physical pixels; $dpi DPI; $dpiMode)"
+            "WINDOW RECT: left=$($rect.Left) top=$($rect.Top) right=$($rect.Right) bottom=$($rect.Bottom)" | Out-File -FilePath windows-gui-window.log -Encoding utf8
+            "WINDOW DPI: $dpi" | Out-File -FilePath windows-gui-window.log -Append -Encoding utf8
+            "WINDOW DPI AWARENESS: $dpiAwareness ($dpiMode)" | Out-File -FilePath windows-gui-window.log -Append -Encoding utf8
+          }
+          finally {
+            if ($null -ne $process -and -not $process.HasExited) {
+              Stop-Process -Id $process.Id -Force
+              $process.WaitForExit()
+            }
+          }
+      - name: Upload Windows native M001 test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-m001-windows-godot-4.6.3-logs
+          path: |
+            godot-native-test.log
+            godot-native-image-test.log
+            godot-native-backend-test.log
+            ui-layout.log
+            windows-gui-window.log
+            native-cli-encode.log
+            native-cli-decode.log
+          if-no-files-found: ignore
+
+  native-m001-web-pack:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+      - name: Install official Godot 4.6.3 export templates
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/godot-4.6.3-export-templates.tpz"
+          mkdir -p "$RUNNER_TEMP/godot-templates" "$HOME/.local/share/godot/export_templates/4.6.3.stable"
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "https://github.com/godotengine/godot/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz" \
+            --output "$archive"
+          unzip -q "$archive" -d "$RUNNER_TEMP/godot-templates"
+          cp -a "$RUNNER_TEMP/godot-templates/templates/." "$HOME/.local/share/godot/export_templates/4.6.3.stable/"
+          test -s "$HOME/.local/share/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+          ls -lh "$HOME/.local/share/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+      - name: Verify Godot version and import project
+        run: |
+          godot --version
+          godot --headless --path godot/VDCodePrompt --editor --import --quit
+      - name: Export all native resources with Web preset
+        run: |
+          mkdir -p godot/VDCodePrompt/build/web-smoke godot/VDCodePrompt/build/web-release
+          godot --headless --path godot/VDCodePrompt --export-pack "Web Native M001 Smoke" build/web-smoke/native-m001-web.pck 2>&1 | tee web-pack-export.log
+          test -s godot/VDCodePrompt/build/web-smoke/native-m001-web.pck
+          python - <<'PY'
+          from pathlib import Path
+          pack = Path("godot/VDCodePrompt/build/web-smoke/native-m001-web.pck")
+          data = pack.read_bytes()
+          for resource in (
+              b"scripts/m001_codec_native.gd",
+              b"scripts/m001_image_native.gd",
+              b"scripts/m001_native_backend.gd",
+              b"scripts/m001_native_cli.gd",
+              b"scripts/m001_web_file_adapter.gd",
+          ):
+              assert resource in data, f"Web PCK omitted {resource.decode()}"
+          print(f"Web preset resource pack: PASS ({len(data)} bytes; native GDScript resources present)")
+          PY
+      - name: Export runnable Web application
+        run: |
+          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Smoke" build/web-smoke/index.html 2>&1 | tee web-smoke-export.log
+          godot --headless --path godot/VDCodePrompt --export-release "Web Native M001 Release" build/web-release/index.html 2>&1 | tee web-release-export.log
+          for directory in web-smoke web-release; do
+            for file in index.html index.js index.wasm index.pck; do
+              test -s "godot/VDCodePrompt/build/$directory/$file" || { echo "Missing Web export file: $directory/$file"; exit 1; }
+            done
+          done
+          ls -lh godot/VDCodePrompt/build/web-smoke/index.html godot/VDCodePrompt/build/web-smoke/index.js godot/VDCodePrompt/build/web-smoke/index.wasm godot/VDCodePrompt/build/web-smoke/index.pck
+          ls -lh godot/VDCodePrompt/build/web-release/index.html godot/VDCodePrompt/build/web-release/index.js godot/VDCodePrompt/build/web-release/index.wasm godot/VDCodePrompt/build/web-release/index.pck
+      - name: Install Playwright Chromium, Firefox, WebKit and Xvfb
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium firefox webkit
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0
+      - name: Run browser file-picker callback smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture_dir="$RUNNER_TEMP/web browser fixture"
+          mkdir -p "$fixture_dir"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          payload = bytes.fromhex("efbbbf") + "Browser decode / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+          Path(os.environ["RUNNER_TEMP"], "web browser fixture", "payload.bin").write_bytes(payload)
+          Path(os.environ["RUNNER_TEMP"], "web browser fixture", "empty.bin").write_bytes(b"")
+          PY
+          godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input "$fixture_dir/payload.bin" --output "$fixture_dir/vdcode.png"
+          godot --headless --path godot/VDCodePrompt --script res://scripts/m001_native_cli.gd -- encode --input "$fixture_dir/empty.bin" --output "$fixture_dir/vdcode-empty.png"
+          export WEB_BROWSER_FIXTURE="$fixture_dir/vdcode.png"
+          export WEB_EMPTY_IMAGE_FIXTURE="$fixture_dir/vdcode-empty.png"
+          python3 -m http.server 8765 --directory godot/VDCodePrompt/build/web-smoke > web-server-smoke.log 2>&1 &
+          smoke_server_pid=$!
+          python3 -m http.server 8766 --directory godot/VDCodePrompt/build/web-release > web-server-release.log 2>&1 &
+          release_server_pid=$!
+          trap 'kill "$smoke_server_pid" "$release_server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time
+          import urllib.request
+          for _ in range(60):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8765/index.html", timeout=2) as response:
+                      assert response.status == 200
+                  with urllib.request.urlopen("http://127.0.0.1:8766/index.html", timeout=2) as response:
+                      assert response.status == 200
+                  break
+              except Exception:
+                  time.sleep(1)
+          else:
+              raise SystemExit("Web export HTTP server did not become ready")
+          PY
+          xvfb-run -a python .github/scripts/vdcode_web_browser_smoke.py
+      - name: Upload full Web export and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-m001-web-browser-smoke
+          path: |
+            web-pack-export.log
+            web-smoke-export.log
+            web-release-export.log
+            web-server-smoke.log
+            web-server-release.log
+            web-browser-smoke.png
+            *-startup-failure.png
+            web-recovered.bin
+            web-empty.bin
+            godot/VDCodePrompt/build/web-smoke/index.html
+            godot/VDCodePrompt/build/web-smoke/index.js
+            godot/VDCodePrompt/build/web-smoke/index.wasm
+            godot/VDCodePrompt/build/web-smoke/index.pck
+            godot/VDCodePrompt/build/web-release/index.html
+            godot/VDCodePrompt/build/web-release/index.js
+            godot/VDCodePrompt/build/web-release/index.wasm
+            godot/VDCodePrompt/build/web-release/index.pck
+          if-no-files-found: ignore

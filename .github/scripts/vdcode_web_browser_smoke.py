@@ -1,0 +1,206 @@
+from __future__ import annotations
+
+import os
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+EXPECTED_TEXT = bytes.fromhex("efbbbf") + "Browser file adapter / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+DECODED_TEXT = bytes.fromhex("efbbbf") + "Browser decode / UTF-8 ✓\r\nsecond line\n".encode("utf-8")
+IMAGE_FIXTURE = os.environ["WEB_BROWSER_FIXTURE"]
+EMPTY_IMAGE_FIXTURE = os.environ["WEB_EMPTY_IMAGE_FIXTURE"]
+SMOKE_URL = "http://127.0.0.1:8765/index.html"
+RELEASE_URL = "http://127.0.0.1:8766/index.html"
+
+
+def wait_for_app(page, browser_name: str, errors: list[str]) -> None:
+    page.on("pageerror", lambda error: errors.append("pageerror: " + str(error)))
+    page.on("console", lambda message: errors.append("console error: " + message.text) if message.type == "error" else None)
+    page.on("requestfailed", lambda request: errors.append("request failed: " + request.url + " / " + str(request.failure)))
+    response = page.goto(SMOKE_URL, wait_until="domcontentloaded", timeout=120000)
+    assert response and response.status == 200
+    try:
+        page.wait_for_function(
+            "typeof window.__vdcodeRequestFile === 'function' && "
+            "typeof window.__vdcodeFileCallback === 'function' && "
+            "typeof window.__vdcodeRequestSaveForSmoke === 'function'",
+            timeout=60000,
+        )
+        page.wait_for_function(
+            "document.querySelector('canvas') && document.querySelector('canvas').width > 0",
+            timeout=60000,
+        )
+    except Exception:
+        page.screenshot(path=f"{browser_name}-startup-failure.png", full_page=True)
+        print(f"{browser_name} startup diagnostics: title={page.title()!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: canvas={page.locator('canvas').count()}", flush=True)
+        print(f"{browser_name} startup diagnostics: body={page.locator('body').inner_text()[:1200]!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: userAgent={page.evaluate('navigator.userAgent')!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: errors={errors!r}", flush=True)
+        raise
+
+
+def install_save_click(page) -> None:
+    page.evaluate("""
+    () => {
+        const button = document.createElement("button");
+        button.id = "vdcode-save-smoke";
+        button.textContent = "Save exact bytes smoke";
+        button.style.position = "fixed";
+        button.style.top = "8px";
+        button.style.right = "8px";
+        button.style.zIndex = "99999";
+        button.addEventListener("click", () => window.__vdcodeRequestSaveForSmoke());
+        document.body.appendChild(button);
+    }
+    """)
+
+
+def run_browser(browser_type, browser_name: str) -> None:
+    launch_args = ["--use-gl=swiftshader", "--disable-dev-shm-usage"] if browser_name == "chromium" else []
+    browser = None
+    context = None
+    firefox_profile = None
+    errors: list[str] = []
+    try:
+        if browser_name == "firefox":
+            firefox_profile = tempfile.TemporaryDirectory(prefix="vdcode-firefox-profile-")
+            context = browser_type.launch_persistent_context(
+                user_data_dir=firefox_profile.name,
+                headless=False,
+                viewport={"width": 1100, "height": 820},
+                accept_downloads=True,
+                env={
+                    **os.environ,
+                    "LIBGL_ALWAYS_SOFTWARE": "1",
+                    "MOZ_WEBRENDER": "1",
+                    "MOZ_WEBRENDER_SOFTWARE": "1",
+                },
+                firefox_user_prefs={
+                    "webgl.disabled": False,
+                    "webgl.force-enabled": True,
+                    "webgl.enable-webgl2": True,
+                    "webgl.disable-fail-if-major-performance-caveat": True,
+                    "gfx.webrender.all": True,
+                    "gfx.webrender.software": True,
+                    "layers.acceleration.force-enabled": True,
+                },
+            )
+        else:
+            browser = browser_type.launch(
+                headless=browser_name == "chromium",
+                args=launch_args,
+                env={**os.environ, "LIBGL_ALWAYS_SOFTWARE": "1"},
+            )
+            context = browser.new_context(
+                viewport={"width": 1100, "height": 820},
+                accept_downloads=True,
+            )
+        page = context.new_page()
+        wait_for_app(page, browser_name, errors)
+
+        with page.expect_file_chooser(timeout=30000) as chooser_info:
+            page.evaluate("window.__vdcodeRequestFile('import_text')")
+        chooser_info.value.set_files({
+            "name": "browser-smoke.txt",
+            "mimeType": "text/plain",
+            "buffer": EXPECTED_TEXT,
+        })
+        page.wait_for_function(
+            "size => window.__vdcodeFileAdapterStatus === 'selected' && "
+            "window.__vdcodeFileAdapterPurpose === 'import_text' && "
+            "window.__vdcodeFileAdapterBytes === size",
+            arg=len(EXPECTED_TEXT),
+            timeout=30000,
+        )
+
+        with page.expect_file_chooser(timeout=30000) as image_chooser:
+            page.evaluate("window.__vdcodeRequestFile('decode_image')")
+        image_chooser.value.set_files(IMAGE_FIXTURE)
+        page.wait_for_function(
+            "size => window.__vdcodeFileAdapterStatus === 'selected' && "
+            "window.__vdcodeFileAdapterPurpose === 'decode_image' && "
+            "window.__vdcodeFileAdapterBytes === size",
+            arg=Path(IMAGE_FIXTURE).stat().st_size,
+            timeout=30000,
+        )
+        page.wait_for_function(
+            "size => window.__vdcodeWebDecodeStatus === 'verified' && "
+            "window.__vdcodeWebDecodedBytes === size",
+            arg=len(DECODED_TEXT),
+            timeout=30000,
+        )
+
+        install_save_click(page)
+        with tempfile.TemporaryDirectory(prefix=f"vdcode-{browser_name}-") as temporary:
+            recovered_path = Path(temporary) / "recovered.bin"
+            with page.expect_download(timeout=30000) as download_info:
+                page.locator("#vdcode-save-smoke").click()
+            download_info.value.save_as(str(recovered_path))
+            assert recovered_path.read_bytes() == DECODED_TEXT
+
+            with page.expect_file_chooser(timeout=30000) as empty_image_chooser:
+                page.evaluate("window.__vdcodeRequestFile('decode_image')")
+            empty_image_chooser.value.set_files(EMPTY_IMAGE_FIXTURE)
+            page.wait_for_function(
+                "size => window.__vdcodeFileAdapterStatus === 'selected' && "
+                "window.__vdcodeFileAdapterPurpose === 'decode_image' && "
+                "window.__vdcodeFileAdapterBytes === size",
+                arg=Path(EMPTY_IMAGE_FIXTURE).stat().st_size,
+                timeout=30000,
+            )
+            page.wait_for_function(
+                "window.__vdcodeWebDecodeStatus === 'verified' && "
+                "window.__vdcodeWebDecodedBytes === 0",
+                timeout=30000,
+            )
+            empty_path = Path(temporary) / "empty.bin"
+            with page.expect_download(timeout=30000) as empty_download_info:
+                page.locator("#vdcode-save-smoke").click()
+            empty_download_info.value.save_as(str(empty_path))
+            assert empty_path.read_bytes() == b""
+
+        if browser_name == "chromium":
+            page.screenshot(path="web-browser-smoke.png", full_page=True)
+
+        release_page = context.new_page()
+        release_page.on("pageerror", lambda error: errors.append("release pageerror: " + str(error)))
+        release_page.on("console", lambda message: errors.append("release console error: " + message.text) if message.type == "error" else None)
+        release_response = release_page.goto(RELEASE_URL, wait_until="domcontentloaded", timeout=120000)
+        assert release_response and release_response.status == 200
+        release_page.wait_for_function(
+            "typeof window.__vdcodeRequestFile === 'function' && "
+            "typeof window.__vdcodeFileCallback === 'function'",
+            timeout=120000,
+        )
+        release_page.wait_for_function(
+            "document.querySelector('canvas') && document.querySelector('canvas').width > 0",
+            timeout=120000,
+        )
+        assert release_page.evaluate("typeof window.__vdcodeRequestSaveForSmoke") == "undefined"
+        if errors:
+            raise AssertionError(f"{browser_name} JavaScript errors: " + "; ".join(errors))
+
+        print(
+            f"Web browser {browser_name}: PASS "
+            f"(49-byte text import; {len(DECODED_TEXT)}-byte exact decode/download; zero-byte download; Release smoke hook absent)",
+            flush=True,
+        )
+    finally:
+        if context is not None:
+            context.close()
+        if browser is not None:
+            browser.close()
+        if firefox_profile is not None:
+            firefox_profile.cleanup()
+
+
+def main() -> None:
+    with sync_playwright() as playwright:
+        for browser_name in ("chromium", "firefox", "webkit"):
+            run_browser(getattr(playwright, browser_name), browser_name)
+
+
+if __name__ == "__main__":
+    main()
