@@ -14,19 +14,31 @@ SMOKE_URL = "http://127.0.0.1:8765/index.html"
 RELEASE_URL = "http://127.0.0.1:8766/index.html"
 
 
-def wait_for_app(page) -> None:
+def wait_for_app(page, browser_name: str, errors: list[str]) -> None:
+    page.on("pageerror", lambda error: errors.append("pageerror: " + str(error)))
+    page.on("console", lambda message: errors.append("console error: " + message.text) if message.type == "error" else None)
+    page.on("requestfailed", lambda request: errors.append("request failed: " + request.url + " / " + str(request.failure)))
     response = page.goto(SMOKE_URL, wait_until="domcontentloaded", timeout=120000)
     assert response and response.status == 200
-    page.wait_for_function(
-        "typeof window.__vdcodeRequestFile === 'function' && "
-        "typeof window.__vdcodeFileCallback === 'function' && "
-        "typeof window.__vdcodeRequestSaveForSmoke === 'function'",
-        timeout=120000,
-    )
-    page.wait_for_function(
-        "document.querySelector('canvas') && document.querySelector('canvas').width > 0",
-        timeout=120000,
-    )
+    try:
+        page.wait_for_function(
+            "typeof window.__vdcodeRequestFile === 'function' && "
+            "typeof window.__vdcodeFileCallback === 'function' && "
+            "typeof window.__vdcodeRequestSaveForSmoke === 'function'",
+            timeout=60000,
+        )
+        page.wait_for_function(
+            "document.querySelector('canvas') && document.querySelector('canvas').width > 0",
+            timeout=60000,
+        )
+    except Exception:
+        page.screenshot(path=f"{browser_name}-startup-failure.png", full_page=True)
+        print(f"{browser_name} startup diagnostics: title={page.title()!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: canvas={page.locator('canvas').count()}", flush=True)
+        print(f"{browser_name} startup diagnostics: body={page.locator('body').inner_text()[:1200]!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: userAgent={page.evaluate('navigator.userAgent')!r}", flush=True)
+        print(f"{browser_name} startup diagnostics: errors={errors!r}", flush=True)
+        raise
 
 
 def install_save_click(page) -> None:
@@ -55,8 +67,7 @@ def run_browser(browser_type, browser_name: str) -> None:
             accept_downloads=True,
         )
         page = context.new_page()
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        wait_for_app(page)
+        wait_for_app(page, browser_name, errors)
 
         with page.expect_file_chooser(timeout=30000) as chooser_info:
             page.evaluate("window.__vdcodeRequestFile('import_text')")
@@ -123,7 +134,8 @@ def run_browser(browser_type, browser_name: str) -> None:
             page.screenshot(path="web-browser-smoke.png", full_page=True)
 
         release_page = context.new_page()
-        release_page.on("pageerror", lambda error: errors.append(str(error)))
+        release_page.on("pageerror", lambda error: errors.append("release pageerror: " + str(error)))
+        release_page.on("console", lambda message: errors.append("release console error: " + message.text) if message.type == "error" else None)
         release_response = release_page.goto(RELEASE_URL, wait_until="domcontentloaded", timeout=120000)
         assert release_response and release_response.status == 200
         release_page.wait_for_function(
@@ -141,7 +153,8 @@ def run_browser(browser_type, browser_name: str) -> None:
 
         print(
             f"Web browser {browser_name}: PASS "
-            f"(49-byte text import; {len(DECODED_TEXT)}-byte exact decode/download; zero-byte download; Release smoke hook absent)"
+            f"(49-byte text import; {len(DECODED_TEXT)}-byte exact decode/download; zero-byte download; Release smoke hook absent)",
+            flush=True,
         )
     finally:
         browser.close()
