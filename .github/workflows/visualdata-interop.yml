@@ -61,7 +61,13 @@ jobs:
           pwsh -NoProfile -File ci/desktop-interop/build-windows.ps1 -OutputDirectory bundle *> build.log
           $code = $LASTEXITCODE
           Get-Content build.log -Tail 14
-          if ($code -ne 0 -or (Select-String -Quiet -Path build.log -Pattern 'ERROR:|FAIL:')) { throw 'Export failed' }
+          # Match diagnostic labels, not the suffix of ModuleNotFoundError
+          # inside a PyInstaller warning about optional NumPy test modules.
+          $errorsFound = Select-String -Path build.log -Pattern '\b(ERROR|FAIL):|^Traceback \(most recent call last\)'
+          if ($code -ne 0 -or $errorsFound) {
+            $errorsFound | ForEach-Object { Write-Output $_.Line }
+            throw "Export failed ($code)"
+          }
       - name: Build Linux tarball and test driver
         if: runner.os == 'Linux'
         run: |

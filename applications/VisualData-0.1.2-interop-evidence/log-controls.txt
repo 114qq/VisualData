@@ -1,0 +1,7 @@
+PASS first Windows build log warning matches before=1 after=0
+PASS rejected synthetic diagnostic ERROR: parse
+PASS rejected synthetic diagnostic SCRIPT ERROR: failure
+PASS rejected synthetic diagnostic  13 ERROR: build failed
+PASS rejected synthetic diagnostic FAIL: control
+PASS rejected synthetic diagnostic Traceback (most recent call last):
+PASS rejected synthetic diagnostic error: case
