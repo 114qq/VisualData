@@ -1,6 +1,7 @@
 extends Control
 
-const MAX_PAYLOAD_BYTES := 3313
+const CardProfile = preload("res://scripts/desktop_card_profile.gd")
+const MAX_PAYLOAD_BYTES := CardProfile.CAPACITY_BYTES
 const DesktopDecodeJob = preload("res://scripts/desktop_decode_job.gd")
 const ReadInspector = preload("res://scripts/read_inspector.gd")
 var prompt_edit: TextEdit
@@ -296,7 +297,7 @@ func _choose_source(as_file: bool) -> void:
 		var length := file.get_length()
 		if length > MAX_PAYLOAD_BYTES:
 			file.close()
-			_reject_import("File exceeds 3313 bytes. Choose a smaller file.")
+			_reject_import(tr("File exceeds %d bytes. Choose a smaller file.") % MAX_PAYLOAD_BYTES)
 			return
 		var raw := file.get_buffer(length)
 		var complete := raw.size() == length and file.get_length() == length
@@ -310,7 +311,7 @@ func _choose_source(as_file: bool) -> void:
 
 func _accept_source(raw: PackedByteArray, filename: String, as_file: bool) -> void:
 	if raw.size() > MAX_PAYLOAD_BYTES:
-		_reject_import("File exceeds 3313 bytes. Choose a smaller file.")
+		_reject_import(tr("File exceeds %d bytes. Choose a smaller file.") % MAX_PAYLOAD_BYTES)
 		return
 	if not as_file and not _is_valid_utf8(raw):
 		_reject_import("Selected file could not be read completely or is not valid UTF-8.")
@@ -460,9 +461,6 @@ func _complete_decode(result: Dictionary) -> void:
 	_active_decode = null
 	if generation != decode_generation or result.get("status") == "cancelled":
 		return
-	_apply_decode(result)
-
-func _apply_decode(result: Dictionary) -> void:
 	read_image = result.get("image")
 	read_details = result.get("inspection", {})
 	if result.get("status", "") != "verified":

@@ -151,6 +151,7 @@ def main():
             assert code == 0 and result["status"] == "verified", result
             assert result["input_bytes"] == len(data) and result["output_bytes"] == image.stat().st_size
             assert result["verified_sha256"] == result["input_sha256"] == hashlib.sha256(data).hexdigest(), result
+            assert result["output_sha256"] == hashlib.sha256(image.read_bytes()).hexdigest(), result
             code, result = call(command, cwd, "decode", "--image", image, "--output", recovered)
             assert code == 0 and result["status"] == "verified", result
             assert recovered.read_bytes() == data, f"byte mismatch for fixture {index}"

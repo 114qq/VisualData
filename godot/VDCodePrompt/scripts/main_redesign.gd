@@ -169,8 +169,9 @@ func _build_shell(root: Control, saved_prompt: String) -> void:
 		_build_decode_page(page_content, professional)
 	else:
 		_build_create_page(page_content, saved_prompt)
-	page_content.add_child(_make_label("M001 · Plain data · No encryption · Processed on this device", 12, Color("#83531F"), false))
-	page_content.add_child(_make_label("Maximum recovery · Corrects supported errors, then verifies the recovered bytes.", 12, COLOR_MUTED, false))
+	var carrier_note := CardProfile.CARRIER + " · " + tr(CardProfile.PROTECTION)
+	page_content.add_child(_make_label(carrier_note, 12, Color("#83531F"), false))
+	page_content.add_child(_make_label(CardProfile.RECOVERY, 12, COLOR_MUTED, false))
 
 func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
 	container.add_child(_make_label("Create a card", 23, COLOR_INK, true))
@@ -266,15 +267,10 @@ func _render_card_preview(raw: PackedByteArray) -> Dictionary:
 	DirAccess.remove_absolute(output_path)
 	DirAccess.remove_absolute(directory)
 	DirAccess.remove_absolute(reservation_path)
-	var digest := HashingContext.new()
-	digest.start(HashingContext.HASH_SHA256)
-	if not raw.is_empty():
-		digest.update(raw)
-	var expected := digest.finish().hex_encode()
-	if result.get("input_sha256") != expected or result.get("verified_sha256") != expected:
+	if not CardProfile.verified_preview(raw, png, result):
 		return {}
 	var image := Image.new()
-	if png.is_empty() or image.load_png_from_buffer(png) != OK:
+	if image.load_png_from_buffer(png) != OK:
 		return {}
 	return {"png": png, "image": image}
 
