@@ -153,7 +153,6 @@ func _check_sibling_overlap(container: Control, context: String) -> void:
 func _check(condition: bool, description: String) -> int:
 	if condition:
 		return 0
-	failures += 0
 	push_error("FAIL: " + description)
 	return 1
 
