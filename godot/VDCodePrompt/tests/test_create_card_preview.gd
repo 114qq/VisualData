@@ -76,6 +76,8 @@ func _run() -> void:
 	picker = app.get_child(-1) as FileDialog
 	picker.hide()
 	picker.file_selected.emit(output)
+	_check(app._active_save != null and save.disabled, "Save PNG submits once and disables duplicate requests")
+	_check(await Waiter.wait_for_idle(app), "PNG save completed")
 	await process_frame
 	await process_frame
 	_check(preview.visible, "Saving returns to the same preview")
@@ -83,10 +85,14 @@ func _run() -> void:
 		"Save writes the same PNG, with imported BOM and CRLF intact")
 	var distinct_png := expected_png.duplicate()
 	distinct_png.append_array("preview-only fixture bytes".to_utf8_buffer())
-	_check(not app._save_preview_png(distinct_png, output) and FileAccess.get_file_as_bytes(output) == expected_png,
+	app._start_save(app.SaveJob.PNG, distinct_png, output, app._create_generation)
+	_check(await Waiter.wait_for_idle(app) and app._preview_feedback.text == app.tr("The selected file already exists. Choose a new filename.")
+		and FileAccess.get_file_as_bytes(output) == expected_png,
 		"Saving a different PNG preserves the existing destination")
 	DirAccess.remove_absolute(output)
-	_check(app._save_preview_png(distinct_png, output) and FileAccess.get_file_as_bytes(output) == distinct_png,
+	app._start_save(app.SaveJob.PNG, distinct_png, output, app._create_generation)
+	_check(await Waiter.wait_for_idle(app) and app._preview_feedback.text == app.tr("VDCode PNG saved.")
+		and FileAccess.get_file_as_bytes(output) == distinct_png,
 		"Saving writes the supplied PNG bytes without re-encoding")
 	DirAccess.remove_absolute(output)
 	preview.hide()

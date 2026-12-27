@@ -5,6 +5,7 @@ on:
     branches:
       - codex/visualdata-01-workflow
       - codex/visualdata-01-linux
+      - codex/visualdata-012-interop
     paths:
       - "godot/VDCodePrompt/**"
       - "packaging/**"

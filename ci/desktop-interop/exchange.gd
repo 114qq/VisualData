@@ -91,7 +91,11 @@ func _select(path: String) -> bool:
 	if picker == null:
 		return false
 	picker.hide()
+	var before := Time.get_ticks_usec()
 	picker.file_selected.emit(path)
+	var elapsed := Time.get_ticks_usec() - before
+	if path.ends_with(".png") or path.ends_with(".recovered"):
+		print("SAVE_MEASURE ", path.get_file(), " handler_usec=", elapsed)
 	picker.queue_free()
 	return true
 
@@ -124,8 +128,8 @@ func _create(source: String, expected: PackedByteArray, card: String) -> String:
 			await get_tree().process_frame
 			if not _select(card):
 				return "missing PNG picker"
-			await get_tree().process_frame
-			await get_tree().process_frame
+			if app._active_save == null or not await _idle() or app._preview_feedback.text != app.tr("VDCode PNG saved."):
+				return "PNG save not confirmed"
 			preview.hide()
 			preview.confirmed.emit()
 			await get_tree().process_frame
@@ -142,7 +146,8 @@ func _read(card: String, expected: PackedByteArray, saved: String) -> String:
 	if not await _idle() or not app.has_decoded_payload or app.save_button.disabled or app.decoded_bytes != expected:
 		return "Read did not recover the expected bytes"
 	app.save_button.pressed.emit()
-	if not _select(saved) or not FileAccess.file_exists(saved):
+	if not _select(saved) or app._active_save == null or not await _idle() \
+			or not FileAccess.file_exists(saved) or app._has_open_dialog() or app.save_button.disabled:
 		return "could not save recovered bytes"
 	return ""
 

@@ -109,12 +109,22 @@ func _save_preview(path: String) -> void:
 		if button is Button and button.text == app.tr("Save PNG…"):
 			button.pressed.emit()
 			await get_tree().process_frame
-			_select(path)
-			await get_tree().process_frame
-			await get_tree().process_frame
+			await _save_selected(path)
+			_check(app._preview_feedback.text == app.tr("VDCode PNG saved."), "PNG save confirmed")
 			_dismiss()
 			return
 	_check(false, "verified preview has a Save PNG action")
+
+func _save_selected(path: String) -> void:
+	var start := Time.get_ticks_usec()
+	if not _select(path):
+		return
+	var elapsed := Time.get_ticks_usec() - start
+	_check(app._active_save != null, "save handler returned before the writer")
+	if path.get_file() == "binary.bin.recovered":
+		await _capture("saving")
+	_check(await DecodeTestWaiter.wait_for_idle(app), "save completed")
+	print("Save ", path.get_file(), " handler_usec=", elapsed, " total_usec=", Time.get_ticks_usec() - start)
 
 func _round_trip(name: String, expected: PackedByteArray, as_file: bool) -> void:
 	await _import(name, expected, as_file)
@@ -153,7 +163,7 @@ func _round_trip(name: String, expected: PackedByteArray, as_file: bool) -> void
 		await _layout("read")
 	var output := directory.path_join(name + ".recovered")
 	app._on_save_exact_pressed()
-	_select(output)
+	await _save_selected(output)
 	_check(FileAccess.file_exists(output) and FileAccess.get_file_as_bytes(output) == expected,
 		name + " exported file matches input including its exact length")
 	if name == "binary.bin":
@@ -163,7 +173,7 @@ func _round_trip(name: String, expected: PackedByteArray, as_file: bool) -> void
 				_check(DirAccess.copy_absolute(path, target.path_join(path.get_file())) == OK, "copied " + path.get_file())
 		var prior := FileAccess.get_file_as_bytes(card)
 		app._on_save_exact_pressed()
-		_select(card)
+		await _save_selected(card)
 		var refusal := app.get_child(-1) as AcceptDialog
 		_check(refusal != null and refusal.title == app.tr("Save refused")
 			and FileAccess.get_file_as_bytes(card) == prior, "existing destination refused and unchanged")

@@ -17,6 +17,8 @@ var cached_prompt_text := ""
 var interface_languages := InterfaceLanguages.new()
 var language_selector: OptionButton
 var cancel_button: Button
+var _preview_save: Button
+var _preview_feedback: Label
 var _source_buttons: Array[Button] = []
 var _create_generation := 0
 var _active_create: CreateJob
@@ -277,11 +279,10 @@ func _update_count() -> void:
 		status_label.text = tr("Finishing cancellation…")
 
 func _refresh_processing() -> void:
-	set_process(_active_decode != null or not _create_jobs.is_empty())
+	set_process(_active_decode != null or _active_save != null or not _create_jobs.is_empty())
 
 func _process(delta: float) -> void:
-	if _active_decode != null:
-		super._process(delta)
+	super._process(delta)
 	for job in _create_jobs.duplicate():
 		var previous_stage: int = job.stage
 		var result: Dictionary = job.poll()
@@ -374,13 +375,17 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 			else:
 				feedback.text = tr("Could not copy the image. You can still save it as a PNG.")
 		)
-	var save_button_for_card := dialog.add_button(tr("Save PNG…"), true)
-	save_button_for_card.pressed.connect(_choose_card_save.bind(dialog, feedback, png))
+	_preview_feedback = feedback
+	_preview_save = dialog.add_button(tr("Save PNG…"), true)
+	_preview_save.pressed.connect(_choose_card_save.bind(dialog, png, _create_generation))
+	_refresh_save_controls()
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.popup_centered_clamped(Vector2i(650, 590) if professional else Vector2i(430, 510), 0.92)
 
-func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteArray) -> void:
+func _choose_card_save(preview: AcceptDialog, png: PackedByteArray, revision: int) -> void:
+	if _active_save != null or revision != _create_generation:
+		return
 	var preview_size := preview.size
 	preview.hide()
 	var picker := FileDialog.new()
@@ -391,19 +396,41 @@ func _choose_card_save(preview: AcceptDialog, feedback: Label, png: PackedByteAr
 	picker.current_file = "vdcode.png"
 	add_child(picker)
 	picker.file_selected.connect(func(path: String):
-		feedback.text = tr("VDCode PNG saved.") if _save_preview_png(png, path) else tr("Could not save the PNG. Choose an unused filename and try again.")
 		picker.queue_free()
+		if revision != _create_generation or not is_instance_valid(preview) or not preview.is_inside_tree():
+			return
+		_preview_feedback.text = ""
 		preview.popup_centered_clamped.call_deferred(preview_size, 0.92)
-	)
+		_start_save(SaveJob.PNG, png, path, revision)
+	, CONNECT_ONE_SHOT)
 	picker.canceled.connect(func():
 		picker.queue_free()
 		preview.popup_centered_clamped.call_deferred(preview_size, 0.92)
 	)
 	picker.popup_centered_ratio.call_deferred()
 
-func _save_preview_png(png: PackedByteArray, path: String) -> bool:
-	var result := _run_bridge_with_bytes("save-png", png, path)
-	return result.get("status") == "verified"
+func _refresh_save_controls() -> void:
+	super._refresh_save_controls()
+	if is_instance_valid(_preview_save) and _preview_save.is_inside_tree():
+		_preview_save.disabled = _active_save != null
+		var current := _active_save != null and _active_save.operation == SaveJob.PNG \
+			and _active_save.generation == _create_generation
+		_preview_save.text = _save_progress() if current else tr("Save PNG…")
+
+func _report_save(job: SaveJob, status: String) -> void:
+	if job.operation != SaveJob.PNG or job.generation != _create_generation \
+			or not is_instance_valid(_preview_feedback) or not _preview_feedback.is_inside_tree():
+		super._report_save(job, status)
+		return
+	match status:
+		SaveJob.SAVED:
+			_preview_feedback.text = tr("VDCode PNG saved.")
+		SaveJob.EXISTS:
+			_preview_feedback.text = tr("The selected file already exists. Choose a new filename.")
+		SaveJob.UNCONFIRMED:
+			_preview_feedback.text = tr("Check the destination file before retrying.")
+		_:
+			_preview_feedback.text = tr("Could not save the PNG. Choose an unused filename and try again.")
 
 func _copy_card_to_clipboard(png: PackedByteArray) -> bool:
 	# Godot 4.6 can read clipboard pixels but has no bitmap clipboard setter.

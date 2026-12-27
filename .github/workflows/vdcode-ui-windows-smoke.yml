@@ -15,6 +15,7 @@ on:
       - codex/p03-pro-card-inspector
       - codex/p03-read-diagnostics
       - codex/visualdata-01-linux
+      - codex/visualdata-012-interop
     paths:
       - "godot/VDCodePrompt/**"
       - "packaging/**"
@@ -85,6 +86,7 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_background_save = "Background save failures: 0"
             test_background_create = "Background create failures: 0"
             test_product_workflow = "Product workflow failures: 0"
             test_read_image_intake = "Read image intake failures: 0"
@@ -162,6 +164,7 @@ jobs:
             test_read_inspection.log
             test_interface_language.log
             test_background_decode.log
+            test_background_save.log
             test_background_create.log
             test_decode_state.log
             test_create_card_preview.log

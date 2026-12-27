@@ -604,6 +604,30 @@
     "The card stores no filename. Choose the original extension when saving.": {
       "zh_CN": "卡片不保存文件名或扩展名，保存时请填写原扩展名。",
       "ja": "ファイル名と拡張子は保存されません。保存時に元の拡張子を指定してください。"
+    },
+    "Saving…": {
+      "zh_CN": "正在保存…",
+      "ja": "保存中…"
+    },
+    "Finishing save…": {
+      "zh_CN": "保存后退出…",
+      "ja": "保存後に終了…"
+    },
+    "Checking file…": {
+      "zh_CN": "正在核对…",
+      "ja": "ファイル確認中…"
+    },
+    "Save unconfirmed": {
+      "zh_CN": "无法确认是否保存成功",
+      "ja": "保存を確認できません"
+    },
+    "Check the destination file before retrying.": {
+      "zh_CN": "请先检查目标文件是否已保存，再决定是否重试。",
+      "ja": "再試行する前に保存先のファイルを確認してください。"
+    },
+    "Previous save": {
+      "zh_CN": "上一次保存",
+      "ja": "前回の保存"
     }
   }
 }
