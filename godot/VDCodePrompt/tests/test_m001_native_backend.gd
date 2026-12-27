@@ -42,6 +42,16 @@ func _run() -> void:
 	var binary_encoded := Backend.encode_bytes(binary_payload)
 	var binary_decoded := Backend.decode_image_bytes(binary_encoded.get("png", PackedByteArray()))
 	failures += _check(binary_decoded.get("status") == "verified" and not bool(binary_decoded.get("utf8", true)), "native backend reports arbitrary binary payload as non-UTF-8")
+	var malformed_utf8_sequences := [
+		PackedByteArray([0xc0, 0x80]), # overlong encoding
+		PackedByteArray([0xed, 0xa0, 0x80]), # UTF-16 surrogate
+		PackedByteArray([0xf4, 0x90, 0x80, 0x80]), # above U+10FFFF
+		PackedByteArray([0xe2, 0x82]), # truncated three-byte sequence
+	]
+	var rejects_malformed_utf8 := true
+	for sequence in malformed_utf8_sequences:
+		rejects_malformed_utf8 = rejects_malformed_utf8 and not Backend._is_valid_utf8(sequence)
+	failures += _check(rejects_malformed_utf8, "strict UTF-8 validator rejects overlong, surrogate, out-of-range and truncated sequences")
 
 	var memory_encoded := Backend.encode_bytes(text_payload)
 	var memory_png: PackedByteArray = memory_encoded.get("png", PackedByteArray())
@@ -178,7 +188,7 @@ func _cleanup() -> void:
 
 func _finish() -> void:
 	if failures == 0:
-		print("M001 native file backend: PASS (31 assertions)")
+		print("M001 native file backend: PASS (32 assertions)")
 		quit(0)
 	else:
 		push_error("M001 native file backend: %d failure(s)" % failures)
