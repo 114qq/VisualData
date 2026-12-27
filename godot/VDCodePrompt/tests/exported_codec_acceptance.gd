@@ -21,8 +21,12 @@ func _ready() -> void:
 	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	check(OS.has_feature("template") and not OS.has_feature("editor"), "official exported runtime (not editor)")
 	var codec_path: String = app._bundled_codec_executable()
-	var expected_path := OS.get_executable_path().get_base_dir().path_join("codec/vdcode-codec.exe")
-	check(codec_path == expected_path and OS.get_name() == "Windows", "install-relative Windows codec path")
+	var folder := OS.get_executable_path().get_base_dir()
+	if OS.get_name() == "Linux":
+		check(codec_path == folder.path_join("codec/vdcode-codec"), "install-relative Linux codec path")
+	else:
+		check(codec_path == folder.path_join("codec/vdcode-codec.exe") and OS.get_name() == "Windows",
+			"install-relative Windows codec path")
 	print("Runtime version: ", Engine.get_version_info().get("string", "unknown"))
 	if OS.get_cmdline_user_args().has("--missing-codec"):
 		check(not FileAccess.file_exists(codec_path), "codec intentionally absent in separate test copy")
