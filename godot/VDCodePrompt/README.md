@@ -26,10 +26,10 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `.github/scripts/vdcode_web_browser_smoke.py` — same byte-exact browser file import, image decode, normal/zero-byte download and Release-hook isolation tests on Chromium, Firefox and WebKit.
 - `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only Save-button test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium/Firefox/WebKit CI passed:** [run #52040913357](https://github.com/114qq/VisualData/actions/runs/52040913357), tested head `7b46b04981c1689f370148891090cb14312ab6a8`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium/Firefox/WebKit CI passed:** [run #52041280796](https://github.com/114qq/VisualData/actions/runs/52041280796), tested head `5a2de866c596b80764dc0b3ce92dc8e192a51d60`.
 
-- Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 31 file/buffer API assertions.
-- Windows: 124 PASS records, including the 31 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
+- Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 32 file/buffer API assertions.
+- Windows: 124 PASS records, including the 32 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
 - Windows Release: official Godot 4.6.3 templates exported EXE + PCK (17,296-byte PCK); the packaged console app booted for three headless frames without missing-resource, parse or runtime errors. The actual GUI process created a visible 1016×759 physical-pixel window at 96 DPI and reported system-DPI awareness.
 - Web resource pack: 104,720-byte PCK containing the native codec, image adapter, file backend, CLI, browser adapter and UI layout test.
 - Full Web exports: both Smoke and Release presets produce `index.html`, `index.js`, `index.wasm` (~36 MB) and `index.pck`.
