@@ -14,6 +14,16 @@ func _initialize() -> void:
 	var payload := "VisualData image adapter".to_utf8_buffer()
 	var encoded := Codec.encode(payload, 96, 3)
 	var failures := 0
+	# Same central two pixels as the reference sampler's 95.5 / 159.5 check.
+	var stripes := Image.create(288, 72, false, Image.FORMAT_L8)
+	for x in range(288):
+		var value: int = [0, 95, 96, 0, 0, 159, 160, 0][x % 8]
+		stripes.fill_rect(Rect2i(x, 0, 1, 72), Color8(value, value, value))
+	var threshold_row: Array = ImageCodec.sample_matrix(stripes, 64)[0]
+	print("Reference medians 95.5 and 159.5, native decisions ", threshold_row.slice(0, 2))
+	failures += _check(threshold_row[0] == 0 and threshold_row[1] == 1,
+		"even-size medians keep the half step at the Python reference thresholds")
+	var inspection := {}
 	failures += _check(encoded.get("ok", false), "G96/P3 image fixture encode")
 	if not encoded.get("ok", false):
 		push_error("Cannot run image tests without the encoded fixture.")
@@ -37,8 +47,11 @@ func _initialize() -> void:
 		var rotated := symbol_image.duplicate()
 		for rotation_index in range(3):
 			rotated.rotate_90(CLOCKWISE)
-			var rotated_decode := ImageCodec.decode_image(rotated)
+			var rotated_decode := ImageCodec.decode_image(rotated, inspection)
 			failures += _check(rotated_decode.get("ok", false) and rotated_decode.get("payload", PackedByteArray()) == payload, "decode rotated image %d" % (rotation_index + 1))
+			failures += _check(inspection.get("rotation_ccw") == (rotation_index + 1) * 90
+				and inspection.get("region") == [0, 0, 832, 832] and inspection.get("trials") == 16,
+				"report actual region and corrective rotation %d" % (rotation_index + 1))
 
 		var erased_image := symbol_image.duplicate()
 		var params: Dictionary = Codec._params(96, 3)
@@ -53,8 +66,18 @@ func _initialize() -> void:
 
 		var card_image := ImageCodec.render_card(matrix_rows, 8)
 		failures += _check(not card_image.is_empty() and card_image.get_height() == int(float(card_image.get_width() * 5) / 4.0), "render self-describing portrait card")
-		var card_decode := ImageCodec.decode_image(card_image)
+		var card_decode := ImageCodec.decode_image(card_image, inspection)
 		failures += _check(card_decode.get("ok", false) and card_decode.get("payload", PackedByteArray()) == payload, "decode card via reference crop geometry")
+		failures += _check(inspection.get("region") == [104, 208, 832, 832] and inspection.get("grid") == 96
+			and inspection.get("trials") == 32 and inspection.get("image") == card_image,
+			"portrait geometry uses source coordinates and counts direct and crop trials")
+		var cropped := symbol_image.get_region(Rect2i(0, 0, 590, 832))
+		var rejected := ImageCodec.decode_image(cropped, inspection)
+		failures += _check(not rejected.get("ok", false) and inspection.get("image") == cropped
+			and inspection.get("trials") == 16 and not inspection.has("region") and not inspection.has("grid"),
+			"rejected crop retains only current pixels and trials")
+		ImageCodec.decode_image_bytes(PackedByteArray([1, 2]), inspection)
+		failures += _check(inspection.is_empty(), "invalid file clears previous inspection")
 
 		var test_path := OS.get_environment("NATIVE_M001_IMAGE_OUT")
 		var card_path := OS.get_environment("NATIVE_M001_CARD_OUT")

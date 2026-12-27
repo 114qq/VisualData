@@ -17,6 +17,13 @@ drag to pan. The inspector shows the raster dimensions, current zoom and
 source-pixel RGB under the pointer. Download PNG exports the generated buffer
 shown by the inspector. The canvas uses Godot controls and an image texture.
 
+On Decode, the source image appears next to the recovered content. Grid toggles
+the verified sampling area. Zoom in for cell boundaries and move the pointer
+to see the central sampling patch. The angle reports the counterclockwise
+correction applied to the sampled matrix. Each trial checks one grid size and
+orientation in one region. A rejected raster stays visible with its trial count.
+Selecting new input clears the previous text, geometry and Save action.
+
 The experimental native M001 revision-0 implementation now provides byte, matrix, image, file and browser layers:
 
 - `scripts/m001_codec_native.gd` — byte framing, GF(256), RS(255,223) encoding and error/erasure correction, header CRC, matrix layout, profile interleaving/permutation and known-grid matrix decoding.

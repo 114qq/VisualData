@@ -106,6 +106,16 @@ func set_smoke_inspector_zoom(zoom: float) -> void:
 	if OS.has_feature("native-m001-smoke") and _window != null:
 		_window.__vdcodeSmokeInspectorZoom = zoom
 
+func set_smoke_read_state(view: Control, save_disabled: bool, text_empty: bool) -> void:
+	if OS.has_feature("native-m001-smoke") and _window != null:
+		_window.__vdcodeSmokeReadState = JSON.stringify({
+			"visible": view.is_visible_in_tree(),
+			"grid": view.grid,
+			"overlay": view.grid_toggle.button_pressed,
+			"save_disabled": save_disabled,
+			"text_empty": text_empty,
+		})
+
 func set_decode_status(status: String, byte_count: int) -> void:
 	if _window == null:
 		return
@@ -204,3 +214,4 @@ func _exit_tree() -> void:
 			_window.__vdcodeSmokeSaveX = null
 			_window.__vdcodeSmokeSaveY = null
 			_window.__vdcodeSmokeInspectorZoom = null
+			_window.__vdcodeSmokeReadState = null

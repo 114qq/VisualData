@@ -46,10 +46,11 @@ static func encode_bytes(payload: PackedByteArray, grid: int = 0, profile: int =
 		"image_height": image.get_height()
 	}
 
-static func decode_image_bytes(image_bytes: PackedByteArray) -> Dictionary:
+static func decode_image_bytes(image_bytes: PackedByteArray, inspection: Dictionary = {}) -> Dictionary:
+	inspection.clear()
 	if image_bytes.is_empty() or image_bytes.size() > MAX_IMAGE_FILE_BYTES:
 		return _failure("image file size limit", "decode")
-	var decoded := ImageCodec.decode_image_bytes(image_bytes)
+	var decoded := ImageCodec.decode_image_bytes(image_bytes, inspection)
 	if not decoded.get("ok", false):
 		return _failure(str(decoded.get("error", "image decode failed")), "decode")
 	var payload: PackedByteArray = decoded["payload"]

@@ -76,12 +76,15 @@ static func sample_matrix(image: Image, grid: int) -> Array:
 		result.append(row)
 	return result
 
-static func decode_image(image: Image) -> Dictionary:
+static func decode_image(image: Image, inspection: Dictionary = {}) -> Dictionary:
+	inspection.clear()
 	if image == null or image.is_empty():
 		return {"ok": false, "error": "invalid image"}
 	if image.get_width() * image.get_height() > MAX_IMAGE_PIXELS:
 		return {"ok": false, "error": "image pixel limit"}
-	var direct := _read_symbol_region(image)
+	inspection["image"] = image
+	inspection["trials"] = 0
+	var direct := _read_symbol_region(image, Vector2i.ZERO, inspection)
 	if direct.get("ok", false):
 		return direct
 
@@ -90,9 +93,10 @@ static func decode_image(image: Image) -> Dictionary:
 	var expected_card_height := int(float(width * 5) / 4.0)
 	if height == expected_card_height and width % 10 == 0:
 		var symbol_side := int(width * 8 / 10)
-		var crop := image.get_region(Rect2i(int(width / 10.0), int(width / 5.0), symbol_side, symbol_side))
+		var origin := Vector2i(int(width / 10.0), int(width / 5.0))
+		var crop := image.get_region(Rect2i(origin, Vector2i(symbol_side, symbol_side)))
 		if not crop.is_empty():
-			var cropped_result := _read_symbol_region(crop)
+			var cropped_result := _read_symbol_region(crop, origin, inspection)
 			if cropped_result.get("ok", false):
 				return cropped_result
 	return direct
@@ -114,7 +118,8 @@ static func load_and_decode(path: String) -> Dictionary:
 		return {"ok": false, "error": "file read failed"}
 	return decode_image_bytes(image_bytes)
 
-static func decode_image_bytes(image_bytes: PackedByteArray) -> Dictionary:
+static func decode_image_bytes(image_bytes: PackedByteArray, inspection: Dictionary = {}) -> Dictionary:
+	inspection.clear()
 	if image_bytes.is_empty() or image_bytes.size() > MAX_FILE_BYTES:
 		return {"ok": false, "error": "image file size limit"}
 	var preflight := _preflight_image_dimensions(image_bytes)
@@ -135,7 +140,7 @@ static func decode_image_bytes(image_bytes: PackedByteArray) -> Dictionary:
 		return {"ok": false, "error": "image dimensions do not match header"}
 	if image.get_width() * image.get_height() > MAX_IMAGE_PIXELS:
 		return {"ok": false, "error": "image pixel limit"}
-	return decode_image(image)
+	return decode_image(image, inspection)
 
 static func _preflight_image_dimensions(image_bytes: PackedByteArray) -> Dictionary:
 	# Reject oversized raster dimensions before asking the decoder to allocate pixels.
@@ -203,8 +208,9 @@ static func save_png(image: Image, path: String) -> int:
 		return ERR_INVALID_PARAMETER
 	return image.save_png(path)
 
-static func _read_symbol_region(image: Image) -> Dictionary:
+static func _read_symbol_region(image: Image, origin: Vector2i, inspection: Dictionary) -> Dictionary:
 	var found: Array[Dictionary] = []
+	var correction := 0
 	var width := image.get_width()
 	var height := image.get_height()
 	for grid in GRID_SIZES:
@@ -215,12 +221,18 @@ static func _read_symbol_region(image: Image) -> Dictionary:
 			continue
 		var rotated := sampled
 		for rotation_index in range(4):
+			inspection["trials"] += 1
 			var decoded := Codec.decode_matrix(rotated)
 			if decoded.get("ok", false):
 				found.append(decoded)
-			rotated = _rotate_matrix_ccw(rotated)
+				correction = rotation_index * 90
+			if rotation_index < 3:
+				rotated = _rotate_matrix_ccw(rotated)
 	if found.size() != 1:
 		return {"ok": false, "error": "no unique valid VDCode matrix"}
+	inspection["grid"] = found[0]["grid"]
+	inspection["region"] = [origin.x, origin.y, width, height]
+	inspection["rotation_ccw"] = correction
 	return found[0]
 
 static func _rotate_matrix_ccw(matrix: Array) -> Array:
@@ -233,7 +245,7 @@ static func _rotate_matrix_ccw(matrix: Array) -> Array:
 		rotated.append(row)
 	return rotated
 
-static func _median_gray(image: Image, x0: int, y0: int, x1: int, y1: int) -> int:
+static func _median_gray(image: Image, x0: int, y0: int, x1: int, y1: int) -> float:
 	var values: Array[int] = []
 	for pixel_y in range(y0, y1):
 		for pixel_x in range(x0, x1):
@@ -245,5 +257,5 @@ static func _median_gray(image: Image, x0: int, y0: int, x1: int, y1: int) -> in
 		return 128
 	var middle: int = int(values.size() / 2.0)
 	if values.size() % 2 == 0:
-		return int((values[middle - 1] + values[middle]) / 2.0)
+		return (values[middle - 1] + values[middle]) / 2.0
 	return values[middle]
