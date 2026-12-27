@@ -1,0 +1,5 @@
+PASS: 1318 files matched after extraction
+VisualData-0.1.2-windows-x64.zip 118427061 bytes SHA256 376f03874249acb473cd2fc22088a1f8a218a03e98a82b7ac66f42f63eced883
+codec/vdcode-codec.exe SHA256 e638e11e6607178f85b8d74b7510cac84d350a4e3737aa9441fc16cb0eb4e717
+VDCodePrompt.pck SHA256 1f5ca36cd5723a82e91e7871b8be81e6fc32352d97d13e2592d1e9702c0f2aa8
+VDCodePrompt.exe SHA256 91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6

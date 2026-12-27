@@ -1,0 +1,98 @@
+{
+  "issue": 63,
+  "state": "executed-with-artifacts",
+  "head_under_test": "55dc223c8feb586d2c7211dd46f97df457aa1575",
+  "base": "b6fa7e2392ff7095bc241e8b3c820a37e0b94f36",
+  "host": "Windows 10 19045 x64, Godot 4.6.3 stable, Python 3.10.11",
+  "review": "pending",
+  "timings": {
+    "baseline": {
+      "samples": 16,
+      "handler_us": {
+        "min": 167518,
+        "median": 172852.5,
+        "max": 187103
+      },
+      "peak_gap_us": {
+        "min": 170255,
+        "median": 175315.5,
+        "max": 191371
+      },
+      "elapsed_us": {
+        "min": 170271,
+        "median": 175329,
+        "max": 191395
+      },
+      "frames": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      }
+    },
+    "candidate": {
+      "samples": 16,
+      "handler_us": {
+        "min": 1838,
+        "median": 2191.5,
+        "max": 2576
+      },
+      "peak_gap_us": {
+        "min": 6916,
+        "median": 6926.5,
+        "max": 6982
+      },
+      "elapsed_us": {
+        "min": 183729,
+        "median": 188435.5,
+        "max": 200101
+      },
+      "frames": {
+        "min": 28,
+        "median": 28,
+        "max": 30
+      }
+    }
+  },
+  "notes": "Timing summaries are based on 16 operations per version. Failures are retained under negative.",
+  "file_digest": "SHA-256 of Git blobs (LF text)",
+  "files": {
+    "frames/exchange.gd": "aa3fc4a8909706f33a02fb4d992030460716f3a6885dcdf7b2ea3706e965f9c1",
+    "frames/probe-1-baseline-consume.txt": "813e709c8cc0d187270ddd8a4a29fc2c8c71b1e048c21e6ca785aaf912408291",
+    "frames/probe-1-baseline-produce.txt": "e9e28a69bd2d1f200ce52a07092407757128abf91ecc9c9fb5fde7ff875cc286",
+    "frames/probe-2-candidate-consume.txt": "42645e36a11d897248f3a19552f0d7c81f209d76f6a4a8940b1845642984e023",
+    "frames/probe-2-candidate-produce.txt": "f7c835096ceff6850ad8efc7572b4f71d445c1d430e70c3fd0766ad4f31ea722",
+    "frames/probe-3-candidate-consume.txt": "ce64ebb36aa2ecf84ebbcbc9eefaf5b5eedb48504fffad978a8973f4e2eabb52",
+    "frames/probe-3-candidate-produce.txt": "7a6feda9805137f26b65f67f3773d5ee3634c5f407f83e6af602f8725d08769f",
+    "frames/probe-4-baseline-consume.txt": "379060eefa3212b413726164ebf6c60aa6598e7980644b1eafd4949702cecca1",
+    "frames/probe-4-baseline-produce.txt": "f9a5f616138e220d3a4f6e6341d948fd4d0778737405a01d89d3eb0350d68cbb",
+    "frames/probe-info.txt": "f78bff6ab4e55a239fb2d7fd8d8de604b953d95799941cebab3c3e4d1caa6b6a",
+    "negative/background_save-first.txt": "781760a52387795d3e58c3862b9290bdaec40834aeb7cb489678f60b1cbae720",
+    "negative/background_save-second.txt": "4383aa26da40c38bf98b50708d36a1b22a111a2a718917fcf3925f7453679079",
+    "negative/fixture-double-reply.txt": "c34d682cf7ba2f20a918e0793da9924a8c5f2f0617b076e2f8bab43c372b1cb2",
+    "negative/interface_language-integrated.txt": "ae5ba0f43287c43af14938b292cc4f11c095bd3516e343b8de5e20ad969642c7",
+    "package/archive.txt": "78c517363dc4e5b6e5ad3269967bbb1f879fb6b9a5ac0c3450909fcd1da7d64b",
+    "package/export-qa.txt": "cf96f220c601fae06cf030e9fd0b3e9363a301719abdf078771be94694e15061",
+    "package/export.txt": "6fe613bf68fd9ec63fb28e7931ed1db6cc3d4444ce340a69bb584ffb82d791ed",
+    "package/gui-save.txt": "79a346dc62e66d5dd50fb3f0b6507e0d9c854a5b3dec6570d04e01d67331f653",
+    "package/package-test.txt": "87420fc9bb16af3833287f0cbc12b329c04106aa4c6789a4f92687836e4fdfa9",
+    "package/preview-640x480.png": "5f29c7cb0484beaa14e1c1c6b8fb8062feb666981ca4a767a898553e432dada4",
+    "package/saving-1000x720.png": "021d5a82395cd03204eae26f7126e012e564bb4b341e5572b1ee231f8425e662",
+    "README.md": "1f29643f647ca82840653b03c388ab2bb2542148cfa5a585851fbf0e3d2ff01a",
+    "recheck/interface_language-alone-1.txt": "08139698de10ed30653762ad4336594f6860b681d2ef1d7631c2a14caba3d864",
+    "recheck/interface_language-alone-2.txt": "08139698de10ed30653762ad4336594f6860b681d2ef1d7631c2a14caba3d864",
+    "recheck/interface_language-alone-3.txt": "08139698de10ed30653762ad4336594f6860b681d2ef1d7631c2a14caba3d864",
+    "summarize.py": "bbe8f33267396f058ff77be43d45b485cb440c6250995b09143d923e13d09c92",
+    "tests/background_create-final.txt": "9a4767ae722a6aafda02fca3a13479e6ed8707b8afb0d8784d543689912e6e40",
+    "tests/background_decode-final.txt": "64bb3d69716f849aa73ee8c002e37704c8a18117214bfac2a846b5a728ea55cc",
+    "tests/background_save-final.txt": "deedffe54e793324e36ba34485e7517f7c32385eb756d9c69e50a60a930b4091",
+    "tests/card_image_inspector-final.txt": "bc2615e2d925de6d0e28725fbeb75993f4ae66ff5605cb94c894616d763a9ec0",
+    "tests/create_card_preview-final.txt": "282d8cacd17d1d7117e79cde84be4b822096934a781eff33d1457cff32dea159",
+    "tests/decode_state-final.txt": "bce891cef78e5d0dae500792601a4059d59ed026904f9b5fd01a9e45c1a6f423",
+    "tests/focus_traversal-final.txt": "6a4be51703c0453975a750f686da07841f31af16547159a70dd750fd65956ee2",
+    "tests/interface_language-final.txt": "08139698de10ed30653762ad4336594f6860b681d2ef1d7631c2a14caba3d864",
+    "tests/product_workflow-final.txt": "21a4e0a95f8c1dc91b43ad383182d9b1d58ba305c34a6f065fbc941b296269ad",
+    "tests/read_image_intake-final.txt": "64ea041844c04999d1f5760aefe2bed82e13ddb48e652cdbec7b72b24098a47b",
+    "tests/read_inspection-final.txt": "f3179ae69455fb2b92ac9301cfe141e4475b7b8dc567238073448bd184ba9ee9",
+    "tests/utf8_import-final.txt": "393105397c0ded6d57033298cc03603214b5de0324b3e43957fb48720c3126a2"
+  }
+}

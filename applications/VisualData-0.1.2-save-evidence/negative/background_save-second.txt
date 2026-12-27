@@ -1,0 +1,30 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: busy until receipt
+PASS: duplicate command ignored
+PASS: language and layout preserve the active job
+slow save elapsed_ms=1676 submit_ms=22 frames=235 max_gap_ms=53
+PASS: slow save leaves the UI responsive
+PASS: exact snapshot, one output
+PASS: controls restored, workspace and process gone
+PASS: published bytes exist before acknowledgement
+FAIL: late receipt confirmed, never reported cancelled
+PASS: old save cannot change the new Read result
+PASS: denied preserves retry without reporting success
+PASS: lost preserves retry without reporting success
+PASS: lost receipt leaves the published file intact and cancels the pending quit
+PASS: bad_length preserves retry without reporting success
+PASS: wrong_operation preserves retry without reporting success
+PASS: lie preserves retry without reporting success
+PASS: absent preserves retry without reporting success
+PASS: oversize preserves retry without reporting success
+PASS: oversized reply rejected without killing the publisher
+PASS: two real publishers targeting one name yield exactly one intact winner
+PASS: both competing writers reaped
+PASS: published bytes exist before acknowledgement
+PASS: window close deferred while writer active
+FAIL: late receipt confirmed, never reported cancelled
+FAIL: quit requested exactly once after confirmation
+PASS: no staging directories left
+Background save failures: 3
+Exit code: 1
