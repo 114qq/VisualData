@@ -1,0 +1,37 @@
+{
+  "issue": 56,
+  "pr": 59,
+  "base": "b16915316da7f58b9713c81491d6cf06e5861d7b",
+  "tested_code": "5c1d53781b851779b0a174887c12577b0d3ebc90",
+  "status": "executed-with-artifacts",
+  "kind": "headless Ubuntu 24.04 desktop package checks",
+  "workflow_run": 52085636244,
+  "actions_artifacts": [
+    {
+      "id": 17966482823,
+      "name": "VisualData-linux-desktop-logs",
+      "size_in_bytes": 8677,
+      "digest": "sha256:3aa1bba4dcd6e61521d0b786b7f3dd165384a21ee04f33245675aa7b7d28bd65"
+    },
+    {
+      "id": 17965714837,
+      "name": "VisualData-0.1-linux-x86_64",
+      "size_in_bytes": 142018928,
+      "digest": "sha256:f5196d254243e13fa4051701fee075a19f4633e6d1e99276b106b956b1e4fd8d"
+    }
+  ],
+  "linux_archive": {
+    "name": "VisualData-0.1-linux-x86_64.tar.gz",
+    "bytes": 142018471,
+    "sha256": "26dfdf2942c9fea2319c7408c447e774c058a6e346e4c72ce3a7f1b9443c0a54"
+  },
+  "artifacts": {
+    ".github/workflows/visualdata-linux-desktop.yml": "e6f00d4b3c8011f8bc665bc5818d74fe62f0f5b73d27974f890832f9f924a6db",
+    "applications/VisualData-0.1-linux-evidence/README.md": "60fa9cf61c75b25b581585cd7532238dd6286cc17d3f89b155dcc01128469f50",
+    "applications/VisualData-0.1-linux-evidence/runtime.txt": "5c0d8cb44155b8497bd122e7efe6a862fb914e26ba3b9e02c8d5657b8f40dc70",
+    "applications/VisualData-0.1-linux-evidence/windows.txt": "ea99b5a13d45d8a9a7ec2806635cc92764b9d55f8022695a5141e4da936aceb8",
+    "packaging/build-linux-desktop.sh": "83ecfd4e4660e25021d27a3b8671ec1e511c68a5baf31aada635658164fd7877",
+    "packaging/test-linux-desktop.sh": "c620fd242ec8c6abbc5f6103f08fa72300adcb77b3cedd99408b7e40402c0f51",
+    "packaging/VisualData-Linux.txt": "cbadcbc5ddf7061a94f8e9833f5e29a1e7a8ffb4bc9e3063439620c819cc30da"
+  }
+}

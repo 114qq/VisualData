@@ -1,0 +1,75 @@
+name: VisualData Linux desktop package
+
+on:
+  pull_request:
+    branches:
+      - codex/visualdata-01-workflow
+      - codex/visualdata-01-linux
+    paths:
+      - "godot/VDCodePrompt/**"
+      - "packaging/**"
+      - ".github/workflows/visualdata-linux-desktop.yml"
+      - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "make_vdcode.py"
+      - "requirements-decoder.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-desktop:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name == 'workflow_dispatch' && github.actor == '114qq')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: true
+      - name: Build the release and QA scene from the checked-out commit
+        run: |
+          set -euo pipefail
+          mkdir logs
+          git rev-parse HEAD | tee logs/commit.txt
+          python -m pip install -r requirements-decoder.txt "pyinstaller>=6,<7"
+          python -m pip freeze > logs/build-requirements.txt
+          bash packaging/build-linux-desktop.sh "$RUNNER_TEMP/linux-build" 2>&1 | tee logs/build.log
+          if grep -E 'SCRIPT ERROR:|Parse Error:|ERROR:' logs/build.log; then exit 1; fi
+      - name: Verify the extracted release in an offline container without Python
+        run: |
+          set -euo pipefail
+          docker pull ubuntu:24.04
+          docker image inspect ubuntu:24.04 --format '{{index .RepoDigests 0}}' | tee logs/runtime-image.txt
+          docker run -i --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --user 1000:1000 \
+            --tmpfs /tmp:exec,rw,nosuid,nodev,mode=1777,size=1024m \
+            --mount "type=bind,src=$RUNNER_TEMP/linux-build/runtime,dst=/input,readonly" \
+            ubuntu:24.04 bash -s < packaging/test-linux-desktop.sh 2>&1 | tee logs/runtime.log
+          grep -Fq "PASS: Linux offline desktop acceptance" logs/runtime.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VisualData-0.1-linux-x86_64
+          path: ${{ runner.temp }}/linux-build/runtime/*.tar.gz*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VisualData-linux-desktop-logs
+          path: logs
+          if-no-files-found: warn
