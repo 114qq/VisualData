@@ -1,0 +1,153 @@
+Matched VDCodePrompt.exe SHA256 91724F15024A3A545E28CCD83134403D31CE2323A38E51C95E4DFA282F732AB6
+Matched VDCodePrompt.console.exe SHA256 8C0D228F34DB4D6A191B9A2247EC8CB595AC33357AC20C985484F21DC845F69C
+Matched codec/vdcode-codec.exe SHA256 FB9AF4AD97991C8D653D117378F434401B50B5EB42A9DEE8A4B4BAE1AB5D0291
+PATH=C:\WINDOWS\System32. No python.exe, python3.exe or py.exe found. Fresh APPDATA.
+PASS: production PCK started
+{"status": "verified", "operation": "encode", "input_bytes": 7, "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "verified_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "output_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f", "output_bytes": 6010}
+{"status": "verified", "operation": "decode", "output_bytes": 7, "output_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "utf8": false}
+PASS: byte-exact recovery of new card.png
+{"status": "verified", "operation": "decode", "output_bytes": 7, "output_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "utf8": false}
+PASS: byte-exact recovery of binary.bin.png
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: official exported runtime (not editor)
+PASS: install-relative Windows codec path
+Runtime version: 4.6.3-stable (official)
+PASS: bundled sibling codec present
+PASS: fresh installation-local fixture directory
+PASS: empty bundled encode
+PASS: empty bundled decode, exact bytes and SHA-256
+fixture empty bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS: binary bundled encode
+PASS: binary bundled decode, exact bytes and SHA-256
+fixture binary bytes=7 sha256=ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS: bom bundled encode
+PASS: bom bundled decode, exact bytes and SHA-256
+fixture bom bytes=11 sha256=568850d76a2d22677b6dba25e80ef65d53b150938e9174ebf45f4a9859607d18
+PASS: crlf-lf bundled encode
+PASS: crlf-lf bundled decode, exact bytes and SHA-256
+fixture crlf-lf bytes=14 sha256=cf2b70bd33e3007efe8ac0c66ab14a6adfd2e90a1335bc4bc336cfbe5066c3e5
+exported decode elapsed_ms=651 processed_frames=95 max_frame_gap_ms=16
+PASS: exported Read page continued processing frames during codec work
+PASS: exported Read page recovered exact bytes
+PASS: exported Read page exposes verified card geometry and actual sampler input
+PASS: exported Read page opened the Save dialog
+PASS: exported Save dialog published recovered bytes using the bundled codec
+PASS: exported Create started the bundled process
+exported cancel_to_exit_and_cleanup_ms=7
+PASS: exported cancellation removed the process and workspace
+PASS: exported cancellation allows retry without a stale preview
+PASS: exported Create job completed
+PASS: exported Professional preview contains a native inspector and the source raster
+PASS: exported inspector can switch to actual pixels
+PASS: chinese bundled encode
+PASS: chinese bundled decode, exact bytes and SHA-256
+fixture chinese bytes=15 sha256=8fcf8e5b1edaf2187de4fc704a2fed647a2d833a742ade16f2d74bf8cd92890a
+PASS: emoji bundled encode
+PASS: emoji bundled decode, exact bytes and SHA-256
+fixture emoji bytes=10 sha256=7bc2d2259ba3b048ec345f9fea15069ff667c9fb2ce66ba0e8fe3adcf07d930a
+PASS: combining bundled encode
+PASS: combining bundled decode, exact bytes and SHA-256
+fixture combining bytes=3 sha256=bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6
+PASS: release template has a bundled codec
+PASS: export resolves the installation-relative codec
+PASS: first run opens the simple desktop view
+PASS: actual bridge output matches both SHA-256 checks
+PASS: a modified PNG cannot be previewed even when the payload digest matches
+PASS: an unverified codec response cannot enable Save
+PASS: typed UTF-8 over capacity stays intact and cannot be generated
+PASS: explicit new text resets the editor and permits an empty source
+PASS: utf8.txt fixture written
+PASS: utf8.txt exact source bytes
+PASS: utf8.txt capacity and remaining bytes: 34 / 3313  ·  3279 bytes left
+PASS: Create submitted without waiting for the codec
+Create utf8.txt.png elapsed_ms=718 frames=105 max_gap_ms=7
+PASS: Create completed while frames continued
+PASS: generation opens a preview
+PASS: utf8.txt PNG saved
+PASS: utf8.txt new read invalidates the previous result immediately
+PASS: utf8.txt read completed
+PASS: utf8.txt verified and recovered exactly
+PASS: utf8.txt exported file matches input including its exact length
+PASS: empty.bin fixture written
+PASS: empty.bin exact source bytes
+PASS: empty.bin capacity and remaining bytes: 0 / 3313  ·  3313 bytes left
+PASS: empty.bin kept outside the text editor
+PASS: empty.bin survives switching layout
+PASS: Create submitted without waiting for the codec
+Create empty.bin.png elapsed_ms=710 frames=104 max_gap_ms=7
+PASS: Create completed while frames continued
+PASS: generation opens a preview
+PASS: empty.bin PNG saved
+PASS: empty.bin new read invalidates the previous result immediately
+PASS: empty.bin read completed
+PASS: empty.bin verified and recovered exactly
+PASS: empty.bin exported file matches input including its exact length
+PASS: maximum.bin fixture written
+PASS: maximum.bin exact source bytes
+PASS: maximum.bin capacity and remaining bytes: 3313 / 3313  ·  0 bytes left
+PASS: maximum.bin kept outside the text editor
+PASS: maximum.bin survives switching layout
+PASS: Create submitted without waiting for the codec
+Create maximum.bin.png elapsed_ms=1055 frames=154 max_gap_ms=7
+PASS: Create completed while frames continued
+PASS: generation opens a preview
+PASS: maximum.bin PNG saved
+PASS: maximum.bin new read invalidates the previous result immediately
+PASS: maximum.bin read completed
+PASS: maximum.bin verified and recovered exactly
+PASS: maximum.bin exported file matches input including its exact length
+PASS: oversized.bin starts with a verified result
+PASS: oversized.bin fixture written
+PASS: oversized.bin invalid input clears the previous source and blocks generation
+PASS: oversized.bin clears stale Read output
+PASS: binary.bin fixture written
+PASS: binary.bin exact source bytes
+PASS: binary.bin capacity and remaining bytes: 7 / 3313  ·  3306 bytes left
+PASS: binary.bin kept outside the text editor
+PASS: binary.bin survives switching layout
+PASS: create OptionButton in (1000, 720)
+PASS: create Button in (1000, 720)
+PASS: create Label in (1000, 720)
+PASS: create Label in (1000, 720)
+PASS: create Label in (1000, 720)
+PASS: create OptionButton in (640, 480)
+PASS: create Button in (640, 480)
+PASS: create Label in (640, 480)
+PASS: create Label in (640, 480)
+PASS: create Label in (640, 480)
+PASS: Create submitted without waiting for the codec
+Create narrow-binary.bin.png elapsed_ms=738 frames=107 max_gap_ms=7
+PASS: Create completed while frames continued
+PASS: generation opens a preview
+PASS: verified card preview fits (640, 480)
+PASS: Create submitted without waiting for the codec
+Create binary.bin.png elapsed_ms=733 frames=106 max_gap_ms=9
+PASS: Create completed while frames continued
+PASS: generation opens a preview
+PASS: verified card preview fits (1000, 720)
+PASS: binary.bin PNG saved
+PASS: binary.bin new read invalidates the previous result immediately
+PASS: binary.bin read completed
+PASS: binary.bin verified and recovered exactly
+PASS: read OptionButton in (1000, 720)
+PASS: read Button in (1000, 720)
+PASS: read TextEdit in (1000, 720)
+PASS: read Label in (1000, 720)
+PASS: read TextureRect in (1000, 720)
+PASS: read OptionButton in (640, 480)
+PASS: read Button in (640, 480)
+PASS: read TextEdit in (640, 480)
+PASS: read Label in (640, 480)
+PASS: read TextureRect in (640, 480)
+PASS: binary.bin exported file matches input including its exact length
+PASS: existing destination refused and unchanged
+PASS: invalid.txt starts with a verified result
+PASS: invalid.txt fixture written
+PASS: invalid.txt invalid input clears the previous source and blocks generation
+PASS: invalid.txt clears stale Read output
+PASS: text import with a NUL stays outside the editor
+PASS: new text after file import cannot reuse file bytes
+Product workflow failures: 0
+Export acceptance failures: 0
+Exit code: 0

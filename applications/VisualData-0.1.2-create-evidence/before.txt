@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+bytes=0 peak_gap_us=1541008 frames=2 elapsed_us=1547916 preview=true
+bytes=7 peak_gap_us=1145209 frames=2 elapsed_us=1152117 preview=true
+bytes=3313 peak_gap_us=1858210 frames=2 elapsed_us=1865137 preview=true
+bytes=7 peak_gap_us=1117176 frames=2 elapsed_us=1124114 preview=true
+bytes=3313 peak_gap_us=1663102 frames=2 elapsed_us=1670020 preview=true
+Exit code: 0
