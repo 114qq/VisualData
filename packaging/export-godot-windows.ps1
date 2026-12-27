@@ -38,6 +38,10 @@ if ($Acceptance) {
     $exportedScenes = [regex] '(?m)^export_files=PackedStringArray\(([^\r\n)]*)\)'
     if (-not $exportedScenes.IsMatch($presetText)) { throw 'Acceptance export preset has no scene list.' }
     $presetText = $exportedScenes.Replace($presetText, ('export_files=PackedStringArray($1, "' + $acceptanceScene + '")'), 1)
+    # The scenes-only export does not follow every transitive GDScript preload.
+    $includeFilter = [regex] '(?m)^include_filter="([^"\r\n]*)"'
+    if (-not $includeFilter.IsMatch($presetText)) { throw 'Acceptance export preset has no include filter.' }
+    $presetText = $includeFilter.Replace($presetText, 'include_filter="$1,tests/desktop_workflow_checks.gd,tests/decode_test_waiter.gd"', 1)
     Set-Content -LiteralPath $presetFile -Value $presetText -Encoding utf8 -NoNewline
     $project = $staging
     Write-Output "Acceptance source retained at $staging"
@@ -51,4 +55,6 @@ foreach ($filename in @('VDCodePrompt.exe', 'VDCodePrompt.pck', 'VDCodePrompt.co
     if (!(Test-Path -LiteralPath (Join-Path $destination $filename) -PathType Leaf)) { throw "Expected export output missing: $filename" }
 }
 Copy-Item -LiteralPath $codec -Destination (Join-Path $destination 'codec') -Recurse
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'VisualData-QUICKSTART.txt') -Destination $destination
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'samples') -Destination $destination -Recurse
 Write-Output "Windows x64 export created at $destination"

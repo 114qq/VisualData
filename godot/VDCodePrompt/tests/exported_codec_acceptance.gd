@@ -1,5 +1,6 @@
 extends Node
 
+const DesktopWorkflowChecks := preload("res://tests/desktop_workflow_checks.gd")
 const UI_SCENE := preload("res://scenes/main_redesign.tscn")
 const CardImageInspector := preload("res://scripts/card_image_inspector.gd")
 var failures := 0
@@ -66,6 +67,10 @@ func _ready() -> void:
 		if name == "crlf-lf":
 			await check_recovered_file_save(app, card, expected)
 			await check_professional_preview(app)
+	app.free()
+	var checks := DesktopWorkflowChecks.new()
+	add_child(checks)
+	failures += await checks.run()
 	_finish()
 
 func check_recovered_file_save(app: Control, card: String, expected: PackedByteArray) -> void:
