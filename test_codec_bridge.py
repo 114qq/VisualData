@@ -6,6 +6,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent
 BRIDGE = ROOT / "vdcode_codec_bridge.py"
@@ -94,6 +95,32 @@ def check_incomplete_write_cleanup(root):
     print("Incomplete stage is invisible and is cleaned after write failure: PASS")
 
 
+def check_failed_card_verification(root):
+    from make_vdcode import make_card
+    from vdcode_codec_bridge import encode
+
+    source = root / "verify-source.bin"
+    source.write_bytes(b"first")
+    destination = root / "rejected.png"
+
+    def wrong_payload(raw, staged):
+        make_card(b"other", staged)
+
+    def invalid_image(raw, staged):
+        staged.write_bytes(b"not a PNG")
+
+    for render in (wrong_payload, invalid_image):
+        with patch("make_vdcode.make_card", side_effect=render):
+            try:
+                encode(source, destination)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError(f"{render.__name__} passed verification")
+        assert not destination.exists() and not list(root.glob(".vdcode-*"))
+        print(f"Failed card verification ({render.__name__}) leaves no output or temporary stage: PASS")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--codec-exe", type=Path, help="test the built standalone codec instead of source")
@@ -110,6 +137,8 @@ def main():
         "中文提示词".encode("utf-8"),
         b"\xef\xbb\xbfBOM",
         "emoji 🚀 and combining e\u0301".encode("utf-8"),
+        b"\x00\xff\x80\x00",
+        bytes(i % 256 for i in range(3313)),
     ]
     with tempfile.TemporaryDirectory(prefix="VDCode space \u4e2d\u6587 ") as directory:
         root = Path(directory)
@@ -120,6 +149,8 @@ def main():
             source.write_bytes(data)
             code, result = call(command, cwd, "encode", "--input", source, "--output", image)
             assert code == 0 and result["status"] == "verified", result
+            assert result["input_bytes"] == len(data) and result["output_bytes"] == image.stat().st_size
+            assert result["verified_sha256"] == result["input_sha256"] == hashlib.sha256(data).hexdigest(), result
             code, result = call(command, cwd, "decode", "--image", image, "--output", recovered)
             assert code == 0 and result["status"] == "verified", result
             assert recovered.read_bytes() == data, f"byte mismatch for fixture {index}"
@@ -142,6 +173,7 @@ def main():
         check_read_inspection(command, cwd, root)
         if not args.codec_exe:
             check_incomplete_write_cleanup(root)
+            check_failed_card_verification(root)
     print("codec bridge byte-exact and refusal tests passed")
 
 
