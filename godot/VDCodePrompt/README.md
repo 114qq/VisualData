@@ -26,7 +26,7 @@ The experimental native M001 revision-0 implementation now provides byte, matrix
 - `.github/scripts/vdcode_web_browser_smoke.py` — same byte-exact browser file import, image decode, normal/zero-byte download and Release-hook isolation tests on Chromium, Firefox and WebKit.
 - `export_presets.cfg` — separate `Web Native M001 Smoke` and `Web Native M001 Release` presets. The smoke-only Save-button test callback is not included in the release preset.
 
-**Latest Godot 4.6.3 Linux + Windows + Web + Chromium/Firefox/WebKit CI passed:** [run #52042218554](https://github.com/114qq/VisualData/actions/runs/52042218554), tested head `2b5c4f8dbb7dca3b951e778b0304a62c9923375e`.
+**Latest Godot 4.6.3 Linux + Windows + Web + Chromium/Firefox/WebKit CI passed:** [run #52042579973](https://github.com/114qq/VisualData/actions/runs/52042579973), tested head `95776601c4cc4e60f2edccb5316006493e3ecd65`.
 
 - Linux: 168 PASS records, including 33 Python-generated PNG/JPEG fixtures decoded by GDScript, 8 native GDScript PNGs decoded by Python, and 32 file/buffer API assertions.
 - Windows: 124 PASS records, including the 32 file/buffer API assertions and native JSON CLI byte-exact round trip with relative paths, reordered flags, explicit caller CWD and BOM-aware UTF-8 metadata.
