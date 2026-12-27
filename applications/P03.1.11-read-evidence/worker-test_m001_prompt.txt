@@ -1,0 +1,2 @@
+prompt byte-preservation tests passed, including UTF-8 BOM
+Exit code: 0

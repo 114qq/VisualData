@@ -7,7 +7,18 @@ Godot 4.x UI client for the shared M001 implementation. The UI has Create and De
 When run from the Godot editor, the project falls back to the repository's Python bridge:
 - Python interpreter: `VDCODE_PYTHON` if set, otherwise `python` on Windows or `python3` on macOS/Linux.
 - Repository dependencies: install `requirements-decoder.txt`.
-- The bridge calls the existing `make_card` and `decode_image` functions; M001 is not reimplemented in GDScript.
+- The bridge uses `make_card` and the application decoder's `load_raster` and `decode_raster` functions. Build the sidecar from this revision for the optional `--inspect-raster` argument used by the Read page.
+
+## Inspect a read
+
+Professional Read shows the grayscale raster consumed by the decoder beside the
+recovered bytes. Drag the divider to resize the panels. Grid toggles the verified
+region. Zoom in to see cell boundaries, then hover to highlight the actual
+central sampling patch. The grid label counts the symbol modules, with four
+additional border modules per edge in the sampled area. The angle describes the
+counterclockwise correction applied to the matrix. Each trial checks one grid
+size and orientation within one region. A failed search leaves the current image
+available for inspection and disables Save.
 
 ## Exported application mode
 

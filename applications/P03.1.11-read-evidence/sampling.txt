@@ -1,0 +1,11 @@
+Seed 30111: 303168 exact reference cell decisions including threshold cases
+Portrait {'width': 720, 'height': 900, 'trials': 32, 'grid': 64, 'rotation_ccw': 0, 'region': [72, 144, 576, 576]}
+Direct {'width': 576, 'height': 576, 'trials': 16, 'grid': 64, 'rotation_ccw': 0, 'region': [0, 0, 576, 576]}
+Direct {'width': 576, 'height': 576, 'trials': 16, 'grid': 64, 'rotation_ccw': 90, 'region': [0, 0, 576, 576]}
+Direct {'width': 576, 'height': 576, 'trials': 16, 'grid': 64, 'rotation_ccw': 180, 'region': [0, 0, 576, 576]}
+Direct {'width': 576, 'height': 576, 'trials': 16, 'grid': 64, 'rotation_ccw': 270, 'region': [0, 0, 576, 576]}
+Rejected {'width': 576, 'height': 576, 'trials': 16}
+Rejected {'width': 400, 'height': 576, 'trials': 16}
+Rejected {'width': 20, 'height': 20, 'trials': 0}
+Read sampling regression passed
+Exit code: 0

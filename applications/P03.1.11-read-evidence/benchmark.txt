@@ -1,0 +1,18 @@
+base f4b0e72f34b6f1a5f7d08674665e949dc24b7fe0
+portrait sha256 06d9ef5229fb2267e098b55a49630daf8a03c5bf3afdfae8e97ff07009918e0c
+baseline 0 3614.0 ms exact
+candidate 0 471.7 ms exact
+candidate 1 510.4 ms exact
+baseline 1 3534.2 ms exact
+baseline 2 3468.4 ms exact
+candidate 2 526.7 ms exact
+candidate 3 473.9 ms exact
+baseline 3 3525.1 ms exact
+baseline 4 3626.4 ms exact
+candidate 4 520.6 ms exact
+candidate 5 512.4 ms exact
+baseline 5 3918.0 ms exact
+baseline median of 5 fresh CLI processes after one warm-up 3534.2 ms
+candidate median of 5 fresh CLI processes after one warm-up 512.4 ms
+observed ratio 6.9
+Exit code: 0

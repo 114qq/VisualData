@@ -1,0 +1,28 @@
+# P03.1.11 Professional Read and faster desktop sampling
+
+Codex handoff for [Issue #30](https://github.com/114qq/VisualData/issues/30) based on [PR #50](https://github.com/114qq/VisualData/pull/50) at `f4b0e72f34b6f1a5f7d08674665e949dc24b7fe0`. The Web branch [PR #51](https://github.com/114qq/VisualData/pull/51) has the same Godot inspector scripts. Evidence status is executed-with-artifacts, awaiting independent review. All fixtures are synthetic software inputs.
+
+## Reading a card
+
+The Professional view places the decoder's grayscale input alongside recovered content. It shows the uniquely verified sampling region, orientation correction, number of grid-orientation trials, and the central sampling patch under the cursor. The 64-module case samples 72 cells per axis including the border. The inspector uses the job's actual input raster. It never reopens the user's file after decoding. An unreadable file clears the view. A readable but rejected crop has its own preview, no verified coordinates and disabled Save. Switching views or languages retains an existing result. Selecting a new input invalidates the old result immediately.
+
+The PNGs are Godot viewport captures from the Windows source scene with automated interaction using OpenGL on an RTX 2060. They cover the [normal card](read-card.png), [zoomed patch](read-zoom.png), [rotated symbol](read-rotated.png) and [rejected crop](read-rejected.png) at 1000×720 and 800×600. The separate exported QA run exercised the bundled codec headlessly. Hardware camera, printing, touch and high-DPI checks remain open.
+
+## Comparison
+
+Run `python applications/P03.1.11-read-evidence/benchmark.py <path-to-PR-50-worktree>` from this checkout. It generates one 720×900 CRLF/LF portrait in the baseline tree. It starts fresh bridge processes, alternates execution order, excludes one warm-up per version and compares exact recovered bytes every time. The candidate also writes the inspection raster. Local command-line medians were 3534.2 ms and 512.4 ms across five measured calls each, an observed 6.90× ratio on this fixture. See [raw timings](benchmark.txt). The exported QA run after moving launch to a worker took 647 ms on one read, with 94 headless frames and a 19 ms maximum observed gap. No display frame-rate claim follows from this measurement.
+
+The Python application groups equal-sized central windows for NumPy median reduction, then uses the reference matrix decoder and the existing uniqueness and crop rules. `python test_read_sampling.py` compared 303168 decisions with `research/A0/experiment.py` using seed 30111 and the four grid sizes. It also checked all quarter turns, crop coordinates and rejection of a damaged marker, a truncated symbol and a tiny input. Raw [sampler log](sampling.txt) and [Web median regression](https://github.com/114qq/VisualData/pull/51).
+
+## Negative results and checks
+
+An initial concurrent batch of 10 Godot and three Python suites exposed a [1030 ms submission and 1041 ms frame gap](first-background-load.txt) against the 1000 ms ceiling. An earlier lower-load attempt had passed. The contribution of individual OS operations to the original pause was not measured. Starting a non-blocking pipe still requires process creation. The job now starts it on a worker, collects handles before cancellation or shutdown and cleans the job directory. The added regression injects a 1200 ms launcher delay. The same concurrent suite batch then passed the original limits, with 116 ms submission and a 117 ms maximum gap for the three-second fixture. See [concurrent run](test_background_decode.txt) and [lighter run](worker-launch.txt). Closing during process creation joins the launcher and may wait for the OS. The original keyboard fixture also logged an anchor warning. Sizing the test window instead of its full-rect child removed it.
+
+Windows 10 x64 build 19045, Godot 4.6.3 stable, Python 3.10.11, NumPy 2.2.6, OpenCV 5.1.0 and PyInstaller 6.22.3. Each final suite exited 0. The SHA256SUMS file covers the committed logs and images, including prior failures. Text logs use LF and trimmed trailing spaces.
+
+- Source tests used `Godot --headless --path godot/VDCodePrompt --script res://tests/<name>.gd` with `VDCODE_PYTHON` pointing at the interpreter. The rendered run used `--rendering-driver opengl3` with `VDCODE_INSPECTION_SCREENSHOTS` pointing at a fresh output directory.
+- Python tests used `python test_decoder.py`, `python test_m001_capacity.py`, `python test_m001_prompt.py`, `python test_desktop_decode_state.py`, `python test_read_sampling.py` and `python test_codec_bridge.py`.
+- Built via `python -m PyInstaller --clean --noconfirm --distpath <dist> --workpath <work> packaging/vdcode-codec.spec`. PyInstaller warned about optional NumPy f2py tests lacking pytest. Ran `python test_codec_bridge.py --codec-exe <exe>` and `python test_packaged_codec.py --exe <exe>` with the built helper.
+- Used `packaging/export-godot-windows.ps1 -GodotExe <Godot> -CodecDirectory <dist>/vdcode-codec -OutputDirectory <new-directory>` for the normal package and a separate `-Acceptance` build. Ran the QA console with `--headless` and the release with `--headless --quit-after 6`. The [ZIP and executable checksums](release-sha256.txt) describe the local candidate. Checked ZIP CRC, unpacked it, booted the extracted release and reran the packaged helper test.
+
+Please review the sampling decisions at fractional medians and non-integral cell widths, process-start cancellation and clipping of the grid after panning. Next proposed product step is local, reversible crop-and-retry with original-image coordinates, explicit retry and input/result isolation.

@@ -12,9 +12,12 @@ on:
       - codex/p030-windows-candidate
       - codex/p030-atomic-desktop-save
       - codex/p030-background-decode
+      - codex/p03-pro-card-inspector
     paths:
       - "godot/VDCodePrompt/**"
       - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "test_read_sampling.py"
       - ".github/workflows/vdcode-ui-windows-smoke.yml"
   workflow_dispatch:
 
@@ -37,6 +40,8 @@ jobs:
           cache-dependency-path: requirements-decoder.txt
       - name: Install codec dependencies
         run: python -m pip install -r requirements-decoder.txt
+      - name: Check the sampler against the reference
+        run: python test_read_sampling.py
       - name: Install Godot 4.6.3
         uses: chickensoft-games/setup-godot@v2
         with:
@@ -77,6 +82,8 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_read_inspection = "Read inspection failures: 0"
+            test_interface_language = "Interface language failures: 0"
             test_card_image_inspector = "Card inspector failures: 0"
             test_background_decode = "Background decode failures: 0"
             test_decode_state = "Godot decode state failures: 0"
@@ -118,6 +125,8 @@ jobs:
           path: |
             focus-text-edit-test.log
             test_card_image_inspector.log
+            test_read_inspection.log
+            test_interface_language.log
             test_background_decode.log
             test_decode_state.log
             test_create_card_preview.log

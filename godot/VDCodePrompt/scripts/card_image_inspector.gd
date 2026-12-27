@@ -106,12 +106,14 @@ class ImageCanvas extends Control:
 			accept_event()
 
 var canvas: ImageCanvas
+var toolbar: HFlowContainer
+var frame: PanelContainer
 var metadata: Label
 var pixel_readout: Label
 
 func _ready() -> void:
 	add_theme_constant_override("separation", 6)
-	var toolbar := HFlowContainer.new()
+	toolbar = HFlowContainer.new()
 	toolbar.add_theme_constant_override("h_separation", 6)
 	toolbar.add_theme_constant_override("v_separation", 6)
 	add_child(toolbar)
@@ -130,7 +132,7 @@ func _ready() -> void:
 	metadata.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	toolbar.add_child(metadata)
 
-	var frame := PanelContainer.new()
+	frame = PanelContainer.new()
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_child(frame)
 	canvas = ImageCanvas.new()

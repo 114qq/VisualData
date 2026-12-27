@@ -59,6 +59,21 @@ def check_saved_bytes(command, cwd, root):
     print("Preview PNG byte fidelity and existing destination refusal: PASS")
 
 
+def check_read_inspection(command, cwd, root):
+    image = root / "card-1.png"
+    raster = root / "sampler.l8"
+    output = root / "inspected.bin"
+    code, result = call(command, cwd, "decode", "--image", image, "--output", output, "--inspect-raster", raster)
+    assert code == 0 and output.read_bytes() == (root / "in-1.bin").read_bytes(), result
+    assert result["inspection"] == dict(width=720, height=900, grid=64, rotation_ccw=0,
+                                        region=[72, 144, 576, 576], trials=32)
+    assert raster.stat().st_size == 720 * 900
+    code, result = call(command, cwd, "decode", "--image", image, "--output", root / "other.bin",
+                        "--inspect-raster", raster)
+    assert code == 1 and result["code"] == "output_exists" and not (root / "other.bin").exists()
+    print("Inspect: exact output, sampler input, verified region and refusal to replace a raster PASS")
+
+
 def check_incomplete_write_cleanup(root):
     from vdcode_codec_bridge import _publish_new_output
 
@@ -124,6 +139,7 @@ def main():
         assert not (root / "oversized.png").exists()
         print("3314-byte oversized input refusal: PASS")
         check_saved_bytes(command, cwd, root)
+        check_read_inspection(command, cwd, root)
         if not args.codec_exe:
             check_incomplete_write_cleanup(root)
     print("codec bridge byte-exact and refusal tests passed")

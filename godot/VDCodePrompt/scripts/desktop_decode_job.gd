@@ -10,6 +10,7 @@ var _path: String
 var _image: Image
 var _command: Dictionary
 var _preparation: Thread
+var _launcher: Thread
 var _pipes: Dictionary = {}
 var _stdout := PackedByteArray()
 var _stderr := PackedByteArray()
@@ -48,6 +49,8 @@ func cancel() -> void:
 		OS.kill(process_id)
 
 func close() -> void:
+	if _launcher != null:
+		_collect_launch()
 	cancel()
 	if _preparation != null:
 		_preparation.wait_to_finish()
@@ -73,6 +76,15 @@ func poll() -> Dictionary:
 			return _finish(_failure(message))
 		return _launch(workspace.path_join("clipboard.png"))
 
+	if _launcher != null:
+		if _launcher.is_alive():
+			return {}
+		_collect_launch()
+		if _pipes.is_empty():
+			return _finish(_failure("Could not start the local VDCode codec."))
+		if _cancelled:
+			cancel()
+
 	_drain_pipes()
 	if OS.is_process_running(process_id):
 		return {}
@@ -86,18 +98,51 @@ func poll() -> Dictionary:
 	if json.parse(reply.get_string_from_utf8()) != OK or not json.data is Dictionary:
 		return _finish(_failure("Could not verify this VDCode image. Try the original VDCode PNG."))
 	var result: Dictionary = json.data
+	var reply_result: Dictionary
 	if exit_code != 0 or result.get("status") != "verified":
-		return _finish({"status": "failure", "reason": str(result.get("reason", ""))})
-	return _finish(_read_payload(result))
+		reply_result = {"status": "failure", "reason": str(result.get("reason", ""))}
+	else:
+		reply_result = _read_payload(result)
+	if result.has("inspection") and not reply_result.has("message"):
+		_attach_inspection(result["inspection"], reply_result)
+	return _finish(reply_result)
+
+func _attach_inspection(details: Dictionary, result: Dictionary) -> void:
+	# These bytes come from the same grayscale array the codec sampled. Never
+	# reopen the selected path, which may have changed while the job ran.
+	var width := int(details.get("width", 0))
+	var height := int(details.get("height", 0))
+	if width < 1 or height < 1 or width > 16384 or height > 16384 or width * height > 16000000:
+		return
+	var file := FileAccess.open(workspace.path_join("sampler.l8"), FileAccess.READ)
+	if file == null or file.get_length() != width * height:
+		return
+	var pixels := file.get_buffer(width * height)
+	file.close()
+	if pixels.size() != width * height:
+		return
+	result["image"] = Image.create_from_data(width, height, false, Image.FORMAT_L8, pixels)
+	result["inspection"] = details if result["status"] == "verified" else {"trials": details.get("trials", 0)}
 
 func _launch(path: String) -> Dictionary:
 	var arguments: PackedStringArray = _command["arguments"].duplicate()
 	arguments.append_array(["decode", "--image", path, "--output", workspace.path_join("decoded.bin")])
-	_pipes = OS.execute_with_pipe(_command["executable"], arguments, false)
-	if _pipes.is_empty():
+	arguments.append_array(["--inspect-raster", workspace.path_join("sampler.l8")])
+	# Non-blocking pipes only cover I/O. Windows process creation can itself
+	# stall under load, so collect the handles on the main thread once ready.
+	_launcher = Thread.new()
+	if _launcher.start(_open_pipes.bind(_command["executable"], arguments)) != OK:
+		_launcher = null
 		return _finish(_failure("Could not start the local VDCode codec."))
-	process_id = _pipes["pid"]
 	return {}
+
+func _open_pipes(executable: String, arguments: PackedStringArray) -> Dictionary:
+	return OS.execute_with_pipe(executable, arguments, false)
+
+func _collect_launch() -> void:
+	_pipes = _launcher.wait_to_finish()
+	_launcher = null
+	process_id = _pipes.get("pid", -1)
 
 func _drain_pipes() -> void:
 	for channel in ["stdio", "stderr"]:

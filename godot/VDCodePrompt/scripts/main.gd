@@ -2,6 +2,7 @@ extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
 const DesktopDecodeJob = preload("res://scripts/desktop_decode_job.gd")
+const ReadInspector = preload("res://scripts/read_inspector.gd")
 var prompt_edit: TextEdit
 var generate_button: Button
 var imported_bytes := PackedByteArray()
@@ -17,6 +18,9 @@ var save_button: Button
 var decode_generation := 0
 var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
+var read_inspector: ReadInspector
+var read_image: Image
+var read_details := {}
 var temp_dir := ""
 var _active_decode: DesktopDecodeJob
 var _next_decode: DesktopDecodeJob
@@ -318,6 +322,8 @@ func _clear_decoded_result() -> void:
 		_active_decode.cancel()
 	has_decoded_payload = false
 	decoded_bytes = PackedByteArray()
+	read_image = null
+	read_details = {}
 	_refresh_decoded_controls()
 	_set_decode_status("Decoding image…")
 
@@ -373,7 +379,10 @@ func _complete_decode(result: Dictionary) -> void:
 	_active_decode = null
 	if generation != decode_generation or result.get("status") == "cancelled":
 		return
+	read_image = result.get("image")
+	read_details = result.get("inspection", {})
 	if result.get("status", "") != "verified":
+		_refresh_decoded_controls()
 		var message := str(result.get("message", ""))
 		if message.is_empty():
 			message = _decode_failure_message(str(result.get("reason", "")))
@@ -390,6 +399,8 @@ func _complete_decode(result: Dictionary) -> void:
 func _refresh_decoded_controls() -> void:
 	if save_button == null or decoded_preview == null:
 		return
+	if read_inspector != null:
+		read_inspector.show_result(read_image, read_details)
 	save_button.disabled = not has_decoded_payload
 	if not has_decoded_payload:
 		decoded_preview.text = ""
@@ -399,6 +410,9 @@ func _refresh_decoded_controls() -> void:
 		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
 
 func _show_decode_failure(message: String) -> void:
+	if read_inspector != null and read_inspector.visible and not has_decoded_payload:
+		_set_decode_status("Decode failed. No current payload to save.")
+		return
 	if decode_status == null or _has_open_dialog():
 		_set_decode_status(message)
 		return
