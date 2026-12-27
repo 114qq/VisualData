@@ -1,0 +1,2 @@
+all four M001 profile-3 source boundaries round-trip and reject +1 byte
+Exit code: 0

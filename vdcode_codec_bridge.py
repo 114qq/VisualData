@@ -54,10 +54,24 @@ def encode(input_path: Path, output_path: Path):
     })
 
 
-def decode(image_path: Path, output_path: Path):
-    from decoder import decode_image
+def decode(image_path: Path, output_path: Path, inspect_raster=None):
+    from decoder import decode_raster, load_raster
 
-    raw = decode_image(image_path)
+    image = load_raster(image_path)
+    inspection = {}
+    details = {}
+    if inspect_raster is not None:
+        if inspect_raster.resolve() == output_path.resolve():
+            raise ValueError("inspection and output paths must differ")
+        _publish_new_output(inspect_raster, lambda staged: staged.write_bytes(image.tobytes()))
+        details["inspection"] = inspection
+    try:
+        raw = decode_raster(image, inspection)
+    except ValueError as exc:
+        if inspect_raster is None:
+            raise
+        emit({"status": "failure", "reason": str(exc), **details}, sys.stderr)
+        return 1
     _publish_new_output(output_path, lambda staged: staged.write_bytes(raw))
     emit({
         "status": "verified",
@@ -65,6 +79,7 @@ def decode(image_path: Path, output_path: Path):
         "output_bytes": len(raw),
         "output_sha256": hashlib.sha256(raw).hexdigest(),
         "utf8": _is_utf8(raw),
+        **details,
     })
 
 
@@ -102,6 +117,8 @@ def main():
         command = sub.add_parser(name)
         command.add_argument(input_option, required=True, type=Path, dest="source")
         command.add_argument("--output", required=True, type=Path)
+        if name == "decode":
+            command.add_argument("--inspect-raster", type=Path, help="write the grayscale sampler input for inspection")
         command.set_defaults(handler=handler)
     args = parser.parse_args()
 
@@ -112,6 +129,8 @@ def main():
         errors += (cv2.error,)
 
     try:
+        if args.command == "decode":
+            return decode(args.source, args.output, args.inspect_raster) or 0
         args.handler(args.source, args.output)
         return 0
     except FileExistsError as exc:

@@ -82,6 +82,10 @@ func check_recovered_file_save(app: Control, card: String, expected: PackedByteA
 	print("exported decode elapsed_ms=", Time.get_ticks_msec() - started, " processed_frames=", frames, " max_frame_gap_ms=", max_gap)
 	check(not app.is_processing() and frames > 10, "exported Read page continued processing frames during codec work")
 	check(app.has_decoded_payload and app.decoded_bytes == expected, "exported Read page recovered exact bytes")
+	check(app.read_inspector.visible and app.read_inspector.grid == 64
+		and app.read_inspector.region == Rect2i(72, 144, 576, 576)
+		and app.read_inspector.canvas.image.get_size() == Vector2i(720, 900),
+		"exported Read page exposes verified card geometry and actual sampler input")
 	app._on_save_exact_pressed()
 	var picker := app.get_child(-1) as FileDialog
 	check(picker != null, "exported Read page opened the Save dialog")

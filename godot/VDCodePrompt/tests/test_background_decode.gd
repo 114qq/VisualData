@@ -2,6 +2,11 @@ extends SceneTree
 
 const DecodeTestWaiter = preload("res://tests/decode_test_waiter.gd")
 
+class DelayedLaunch extends "res://scripts/desktop_decode_job.gd":
+	func _open_pipes(executable: String, arguments: PackedStringArray) -> Dictionary:
+		OS.delay_msec(1200)
+		return super._open_pipes(executable, arguments)
+
 class FixtureApp extends "res://scripts/main_redesign.gd":
 	func _bridge_command(arguments: PackedStringArray) -> Dictionary:
 		if not arguments.is_empty():
@@ -34,6 +39,7 @@ func _run() -> void:
 	await process_frame
 	app.prompt_edit.text = "Synthetic draft"
 	app._set_page("decode")
+	await _check_launch_cancellation(app)
 	var started := Time.get_ticks_msec()
 	root.files_dropped.emit(PackedStringArray(["slow.png"]))
 	var handler_msec := Time.get_ticks_msec() - started
@@ -107,3 +113,29 @@ func _run() -> void:
 		and not DirAccess.dir_exists_absolute(closing_job.workspace), "closing stops the active process and removes its workspace")
 	print("Background decode failures: ", failures)
 	quit(0 if failures == 0 else 1)
+
+func _check_launch_cancellation(app: FixtureApp) -> void:
+	var job := DelayedLaunch.new(1, "closing.png", null)
+	var started := Time.get_ticks_msec()
+	var result := job.start(app._bridge_command(PackedStringArray()))
+	var submitted := Time.get_ticks_msec() - started
+	job.cancel()
+	var frames := 0
+	while result.is_empty() and Time.get_ticks_msec() - started < 10000:
+		await process_frame
+		frames += 1
+		result = job.poll()
+	print("delayed launch handler_ms=", submitted, " frames=", frames)
+	_check(submitted < 1000 and frames > 10, "a 1200 ms process launch runs off the UI thread")
+	_check(result.get("status") == "cancelled" and job.process_id > 0
+		and not OS.is_process_running(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
+		"cancelling during startup reaps the new process and its workspace")
+	if result.is_empty():
+		job.close()
+
+	var closing := DelayedLaunch.new(2, "closing.png", null)
+	closing.start(app._bridge_command(PackedStringArray()))
+	closing.close()
+	_check(closing.process_id > 0 and not OS.is_process_running(closing.process_id)
+		and not DirAccess.dir_exists_absolute(closing.workspace),
+		"closing during startup joins the launcher and removes the subprocess")

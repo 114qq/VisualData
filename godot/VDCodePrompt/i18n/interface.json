@@ -5,6 +5,34 @@
     "ja": "日本語"
   },
   "messages": {
+    "Grid": {
+      "zh_CN": "网格",
+      "ja": "グリッド"
+    },
+    "Show the sampled region. Zoom in to see individual cells.": {
+      "zh_CN": "显示采样区域。放大后可以查看每个格子。",
+      "ja": "サンプリング領域を表示します。拡大すると各セルを確認できます。"
+    },
+    "Grayscale input · Scroll to zoom · Drag to pan": {
+      "zh_CN": "解码灰度图 · 滚轮缩放 · 拖动平移",
+      "ja": "入力グレースケール · スクロールで拡大縮小 · ドラッグで移動"
+    },
+    "Pixel (%d, %d) · Gray %d/255": {
+      "zh_CN": "像素 (%d, %d) · 灰度 %d/255",
+      "ja": "画素 (%d, %d) · 濃度 %d/255"
+    },
+    "%d × %d · %d° CCW · %d trials": {
+      "zh_CN": "%d × %d · 逆时针 %d° · 尝试 %d 次",
+      "ja": "%d × %d · 反時計回り %d° · 試行 %d 回"
+    },
+    "Too small to sample. Use a larger image.": {
+      "zh_CN": "图片过小，无法采样。请使用更大的图片。",
+      "ja": "画像が小さすぎます。大きな画像を使用してください。"
+    },
+    "No unique grid after %d trials. Check the crop and margins.": {
+      "zh_CN": "已尝试 %d 次，未能确定唯一网格。请检查裁剪范围和留白。",
+      "ja": "%d 回の試行でグリッドを特定できませんでした。切り抜き範囲と余白を確認してください。"
+    },
     "Interface language": {
       "zh_CN": "界面语言",
       "ja": "表示言語"

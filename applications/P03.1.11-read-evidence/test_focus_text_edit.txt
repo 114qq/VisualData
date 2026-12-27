@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: editor can receive keyboard focus
+PASS: Tab moves focus from editor to Generate
+PASS: Tab does not insert indentation
+PASS: Shift+Tab moves focus from editor to Import
+PASS: Shift+Tab does not insert indentation
+FocusTextEdit keyboard traversal: PASS
+Exit code: 0

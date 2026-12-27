@@ -107,6 +107,7 @@ func _build_ui() -> void:
 	generate_button = null
 	status_label = null
 	decoded_preview = null
+	read_inspector = null
 	decode_status = null
 	save_button = null
 
@@ -473,9 +474,9 @@ try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Disp
 	return exit_code == 0
 
 func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
-	var heading := _make_label("Read a VDCode card", 26 if professional else 23, COLOR_INK, true)
-	container.add_child(heading)
-	container.add_child(_make_label("Open a card image to check it and view its recovered content.", 13, COLOR_MUTED, false))
+	if not professional:
+		container.add_child(_make_label("Read a VDCode card", 23, COLOR_INK, true))
+		container.add_child(_make_label("Open a card image to check it and view its recovered content.", 13, COLOR_MUTED, false))
 
 	var action_card := PanelContainer.new()
 	action_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
@@ -508,19 +509,33 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 		paste_button.pressed.connect(_on_paste_image_pressed)
 		action_content.add_child(paste_button)
 
+	var results: Container = container
+	if professional:
+		var split := HSplitContainer.new()
+		split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		split.add_theme_constant_override("separation", 12)
+		container.add_child(split)
+		read_inspector = ReadInspector.new()
+		split.add_child(read_inspector)
+		_style_read_inspector()
+		read_inspector.size_flags_stretch_ratio = 1.15
+		results = split
+
 	var result_card := PanelContainer.new()
+	result_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	result_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	result_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
-	container.add_child(result_card)
+	results.add_child(result_card)
 
 	var result_content := VBoxContainer.new()
 	result_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	result_content.add_theme_constant_override("separation", 10)
 	result_card.add_child(result_content)
 
-	var result_header := HBoxContainer.new()
+	var result_header := HFlowContainer.new()
 	result_content.add_child(result_header)
 	var result_title := _make_label("Recovered content", 15, COLOR_INK, true)
+	result_title.custom_minimum_size.x = 118
 	result_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	result_header.add_child(result_title)
 
@@ -534,6 +549,7 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	decoded_preview = FocusTextEdit.new()
 	decoded_preview.editable = false
 	decoded_preview.placeholder_text = tr("Verified content will appear here.")
+	decoded_preview.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	decoded_preview.custom_minimum_size = Vector2(0, 170)
 	_style_text_edit(decoded_preview)
@@ -544,6 +560,20 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	_refresh_decode_status()
 	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result_content.add_child(decode_status)
+
+func _style_read_inspector() -> void:
+	read_inspector.summary.add_theme_color_override("font_color", COLOR_INK)
+	read_inspector.metadata.add_theme_color_override("font_color", COLOR_MUTED)
+	read_inspector.pixel_readout.add_theme_color_override("font_color", COLOR_INK)
+	read_inspector.frame.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SIDEBAR, COLOR_BORDER, 10, 6))
+	for control in read_inspector.toolbar.get_children():
+		if control is Button:
+			_style_button(control, "secondary")
+	var toggle := read_inspector.grid_toggle
+	_style_button(toggle, "secondary")
+	toggle.add_theme_stylebox_override("pressed", _make_panel_style(COLOR_ACCENT, COLOR_ACCENT, 9, 10))
+	toggle.add_theme_color_override("font_pressed_color", Color.WHITE)
+	toggle.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
 
 func _build_about_page(container: VBoxContainer, professional: bool) -> void:
 	container.add_child(_make_label("About VDCode", 26 if professional else 23, COLOR_INK, true))
@@ -677,6 +707,7 @@ func _style_button(button: Button, kind: String) -> void:
 
 func _style_text_edit(edit: TextEdit) -> void:
 	edit.add_theme_stylebox_override("normal", _make_panel_style(Color("#FBFCFD"), COLOR_BORDER, 10, 12))
+	edit.add_theme_stylebox_override("read_only", _make_panel_style(Color("#F6F9FA"), COLOR_BORDER, 10, 12))
 	var focus_style := _make_panel_style(Color("#FBFCFD"), COLOR_ACCENT, 10, 12)
 	focus_style.set_border_width_all(2)
 	edit.add_theme_stylebox_override("focus", focus_style)

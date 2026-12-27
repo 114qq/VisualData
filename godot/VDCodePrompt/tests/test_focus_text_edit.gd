@@ -8,9 +8,9 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	get_root().size = Vector2i(800, 600)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.size = Vector2(800, 600)
 	get_root().add_child(root)
 
 	var layout := VBoxContainer.new()

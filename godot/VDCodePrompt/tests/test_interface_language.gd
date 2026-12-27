@@ -64,6 +64,8 @@ func _run() -> void:
 	var recovered: String = app.decoded_preview.text
 	_check(app.has_decoded_payload and app.decoded_bytes == raw
 		and app.decode_status.text.begins_with("已验证"), "Read page verifies in Simplified Chinese")
+	_check(app.read_inspector.grid_toggle.text == "网格" and app.read_inspector.summary.text.contains("逆时针"),
+		"Simplified Chinese inspection uses the verified result")
 	_choose(app, "ja")
 	await process_frame
 	_check(app.current_page == "decode" and app.save_button.text == "復元バイト列を保存"
@@ -71,6 +73,8 @@ func _run() -> void:
 		"Japanese re-renders the existing Read page and verification status")
 	_check(app.decoded_preview.text == recovered and app.decoded_bytes == raw,
 		"Language change preserves verified text and exact bytes")
+	_check(app.read_inspector.grid_toggle.text == "グリッド" and app.read_inspector.grid == 64,
+		"Japanese inspection preserves the verified grid")
 	app._toggle_visual_style()
 	_check(app.save_button.text == "復元バイト列を保存" and app.language_selector.text == "日本語",
 		"Simple layout also reflects the selected language")
