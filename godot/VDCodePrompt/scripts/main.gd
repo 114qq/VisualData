@@ -1,6 +1,8 @@
 extends Control
 
 const MAX_PAYLOAD_BYTES := 3313
+const MAX_WEB_FILE_BYTES := 16000000
+var native_backend
 var prompt_edit: TextEdit
 var generate_button: Button
 var imported_bytes := PackedByteArray()
@@ -15,10 +17,28 @@ var decode_generation := 0
 var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
+var web_file_adapter: Node
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
 	DirAccess.make_dir_recursive_absolute(temp_dir)
+	if OS.has_feature("web"):
+		# These modules are loaded only by Web exports. Desktop release exports use
+		# the existing Python/bundled codec path and do not depend on browser scripts.
+		native_backend = load("res://scripts/m001_native_backend.gd")
+		var web_adapter_script = load("res://scripts/m001_web_file_adapter.gd")
+		if native_backend == null or web_adapter_script == null:
+			push_error("Native Web codec resources are missing from this export.")
+		else:
+			web_file_adapter = web_adapter_script.new()
+			add_child(web_file_adapter)
+			web_file_adapter.file_selected.connect(_on_web_file_selected)
+			web_file_adapter.file_failed.connect(_on_web_file_failed)
+			web_file_adapter.file_cancelled.connect(_on_web_file_cancelled)
+			if OS.has_feature("native-m001-smoke"):
+				web_file_adapter.install_smoke_hooks(
+					Callable(self, "_on_web_save_smoke_request")
+				)
 	_build_ui()
 	_update_count()
 
@@ -38,7 +58,7 @@ func _build_ui() -> void:
 	root.add_child(title)
 
 	var subtitle := Label.new()
-	subtitle.text = "Local-first · Plain mode · M001 · Python codec bridge"
+	subtitle.text = "Local-first · Plain mode · M001 · Native browser codec" if OS.has_feature("web") else "Local-first · Plain mode · M001 · Python codec bridge"
 	root.add_child(subtitle)
 
 	var tabs := TabContainer.new()
@@ -68,6 +88,8 @@ func _build_ui() -> void:
 	create_page.add_child(prompt_edit)
 
 	status_label = Label.new()
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	create_page.add_child(status_label)
 
 	var decode_page := VBoxContainer.new()
@@ -94,6 +116,8 @@ func _build_ui() -> void:
 	decode_page.add_child(decoded_preview)
 
 	decode_status = Label.new()
+	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	decode_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	decode_page.add_child(decode_status)
 	decode_status.text = "Ready. All processing stays on this device."
 
@@ -212,6 +236,10 @@ func _new_temp_path(suffix: String) -> String:
 	return temp_dir.path_join("%d_%s" % [Time.get_ticks_usec(), suffix])
 
 func _on_import_pressed() -> void:
+	if OS.has_feature("web"):
+		if not web_file_adapter.pick_file("import_text", ".txt,text/plain", MAX_WEB_FILE_BYTES):
+			_show_message("Import unavailable", "The browser file picker is not available.")
+		return
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -225,19 +253,71 @@ func _on_import_pressed() -> void:
 		var length := file.get_length()
 		var raw := file.get_buffer(length)
 		file.close()
-		if raw.size() != length or not _is_valid_utf8(raw):
-			_reject_import("Selected file could not be read completely or is not valid UTF-8.")
+		if raw.size() != length:
+			_reject_import("Selected file could not be read completely.")
 			return
-		has_import_snapshot = false
-		import_failed = false
-		prompt_edit.text = raw.get_string_from_utf8()
-		imported_display = prompt_edit.text
-		imported_bytes = raw
-		has_import_snapshot = true
-		_update_count()
-		_show_message("Import note", "Unedited imports generate the exact original bytes, including BOM and line endings. Editing switches to the editor's UTF-8 text and line endings; no BOM is added.")
+		_accept_import_bytes(raw)
 	)
 	dialog.popup_centered_ratio()
+
+func _accept_import_bytes(raw: PackedByteArray) -> void:
+	if not _is_valid_utf8(raw):
+		_reject_import("Selected file is not valid UTF-8.")
+		return
+	has_import_snapshot = false
+	import_failed = false
+	prompt_edit.text = raw.get_string_from_utf8()
+	imported_display = prompt_edit.text
+	imported_bytes = raw
+	has_import_snapshot = true
+	_update_count()
+	_show_message("Import note", "Unedited imports generate the exact original bytes, including BOM and line endings. Editing switches to the editor's UTF-8 text and line endings; no BOM is added.")
+
+func _on_web_file_selected(purpose: String, file_name: String, raw: PackedByteArray) -> void:
+	match purpose:
+		"import_text":
+			_accept_import_bytes(raw)
+		"decode_image":
+			_decode_web_image_bytes(raw)
+
+func _on_web_file_failed(purpose: String, reason: String) -> void:
+	if purpose == "import_text":
+		_reject_import(reason)
+	elif purpose == "decode_image":
+		has_decoded_payload = false
+		decoded_bytes = PackedByteArray()
+		save_button.disabled = true
+		decode_status.text = "Decode failed. No current payload to save."
+		_show_message("Decode failed", _decode_failure_message(reason))
+
+func _on_web_file_cancelled(purpose: String) -> void:
+	if purpose == "decode_image" and not has_decoded_payload:
+		decode_status.text = "Ready. All processing stays on this device."
+
+func _decode_web_image_bytes(raw: PackedByteArray) -> void:
+	var result: Dictionary = native_backend.decode_image_bytes(raw)
+	if result.get("status", "") != "verified":
+		web_file_adapter.set_decode_status("failed", 0)
+		has_decoded_payload = false
+		decoded_bytes = PackedByteArray()
+		save_button.disabled = true
+		decode_status.text = "Decode failed. No current payload to save."
+		_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
+		return
+	decoded_bytes = result["payload"]
+	web_file_adapter.set_decode_status("verified", decoded_bytes.size())
+	has_decoded_payload = true
+	save_button.disabled = false
+	if _is_valid_utf8(decoded_bytes):
+		decoded_preview.text = decoded_bytes.get_string_from_utf8()
+		decode_status.text = "Verified · %d bytes · SHA-256 %s" % [
+			decoded_bytes.size(), str(result.get("output_sha256", ""))
+		]
+	else:
+		decoded_preview.text = "[Payload is not valid UTF-8. Use Save exact recovered bytes.]"
+		decode_status.text = "Verified binary payload · %d bytes · SHA-256 %s" % [
+			decoded_bytes.size(), str(result.get("output_sha256", ""))
+		]
 
 func _on_generate_pressed() -> void:
 	_update_count()
@@ -247,6 +327,18 @@ func _on_generate_pressed() -> void:
 	var raw := _prompt_bytes()
 	if raw.size() > MAX_PAYLOAD_BYTES:
 		_show_message("Prompt too large", "This single-image source limit is %d bytes. Nothing was truncated." % MAX_PAYLOAD_BYTES)
+		return
+	if OS.has_feature("web"):
+		var native_result: Dictionary = native_backend.encode_bytes(raw)
+		if native_result.get("status", "") != "verified":
+			_show_message("Generation failed", str(native_result.get("reason", "Native browser encoder failed.")))
+			return
+		if not web_file_adapter.download_buffer(native_result["png"], "vdcode.png", "image/png"):
+			_show_message("Generation failed", "The browser could not start the PNG download.")
+			return
+		status_label.text = "Created locally · %d bytes · SHA-256 %s" % [
+			int(native_result.get("input_bytes", 0)), str(native_result.get("input_sha256", ""))
+		]
 		return
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
@@ -301,6 +393,11 @@ func _decode_failure_message(reason: String) -> String:
 			return "Could not verify this VDCode image. Try the original VDCode PNG."
 
 func _on_open_image_pressed() -> void:
+	if OS.has_feature("web"):
+		_clear_decoded_result()
+		if not web_file_adapter.pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_WEB_FILE_BYTES):
+			decode_status.text = "Browser file picker is not available."
+		return
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
@@ -340,9 +437,21 @@ func _on_open_image_pressed() -> void:
 	)
 	dialog.popup_centered_ratio()
 
+func _on_web_save_smoke_request(_args: Array) -> void:
+	# Test-preset-only DOM bridge presses the actual Godot Save button signal.
+	# The connected production handler performs the download.
+	if save_button != null and not save_button.disabled:
+		save_button.emit_signal("pressed")
+
 func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
 		_show_message("Nothing to save", "Decode an image first.")
+		return
+	if OS.has_feature("web"):
+		if not web_file_adapter.download_buffer(decoded_bytes, "vdcode-recovered.bin", "application/octet-stream"):
+			_show_message("Save failed", "The browser could not start the recovered-byte download.")
+			return
+		decode_status.text = "Exact recovered bytes downloaded · %d bytes" % decoded_bytes.size()
 		return
 	var generation := decode_generation
 	var dialog := FileDialog.new()
