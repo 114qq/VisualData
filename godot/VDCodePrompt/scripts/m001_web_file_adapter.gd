@@ -11,6 +11,8 @@ var _callback_ref: JavaScriptObject
 var _request_callback_ref: JavaScriptObject
 var _save_smoke_callback_ref: JavaScriptObject
 var _pending_purpose := ""
+var _pending_request := ""
+var _request_number := 0
 var _pending_max_bytes := 0
 const MAX_BROWSER_FILE_BYTES := 16000000
 
@@ -31,7 +33,7 @@ func _ready() -> void:
 	_window.__vdcodeLastDownloadStatus = "idle"
 	_window.__vdcodeLastDownloadBytes = 0
 	JavaScriptBridge.eval("""
-window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
+window.__vdcodeOpenFile = function(purpose, accept, maxBytes, request) {
 	const input = document.createElement("input");
 	input.type = "file";
 	input.accept = accept;
@@ -44,7 +46,7 @@ window.__vdcodeOpenFile = function(purpose, accept, maxBytes) {
 		completed = true;
 		try {
 			if (typeof window.__vdcodeFileCallback === "function") {
-				window.__vdcodeFileCallback(state, purpose, fileName || "", reason || "", buffer || null);
+				window.__vdcodeFileCallback(state, purpose, fileName || "", reason || "", buffer || null, request);
 			}
 		} finally {
 			input.remove();
@@ -95,6 +97,11 @@ func install_smoke_hooks(save_callback: Callable) -> void:
 	_save_smoke_callback_ref = JavaScriptBridge.create_callback(save_callback)
 	_window.__vdcodeRequestSaveForSmoke = _save_smoke_callback_ref
 
+func set_smoke_save_position(position: Vector2) -> void:
+	if OS.has_feature("native-m001-smoke") and _window != null:
+		_window.__vdcodeSmokeSaveX = position.x
+		_window.__vdcodeSmokeSaveY = position.y
+
 func set_decode_status(status: String, byte_count: int) -> void:
 	if _window == null:
 		return
@@ -104,11 +111,15 @@ func set_decode_status(status: String, byte_count: int) -> void:
 func pick_file(purpose: String, accept: String, max_bytes: int) -> bool:
 	if not OS.has_feature("web") or _window == null or purpose.is_empty() or max_bytes <= 0:
 		return false
+	if not _pending_request.is_empty():
+		return false
+	_request_number += 1
+	_pending_request = "%d:%d" % [get_instance_id(), _request_number]
 	_pending_purpose = purpose
 	_pending_max_bytes = max_bytes
 	# This call must remain synchronous with the button press so the browser
 	# considers input.click() to be part of the user's activation.
-	_window.__vdcodeOpenFile(purpose, accept, max_bytes)
+	_window.__vdcodeOpenFile(purpose, accept, max_bytes, _pending_request)
 	return true
 
 func download_buffer(bytes: PackedByteArray, file_name: String, mime_type: String) -> bool:
@@ -134,15 +145,18 @@ func _on_browser_pick_request(args: Array) -> void:
 			pick_file("decode_image", ".png,.jpg,.jpeg,.bmp,image/png,image/jpeg,image/bmp", MAX_BROWSER_FILE_BYTES)
 
 func _on_browser_file_result(args: Array) -> void:
-	if args.size() < 5:
+	if args.size() < 6 or _pending_request.is_empty():
 		return
 	var state := str(args[0])
 	var purpose := str(args[1])
 	var file_name := str(args[2])
 	var reason := str(args[3])
-	if purpose != _pending_purpose:
+	if str(args[5]) != _pending_request or purpose != _pending_purpose:
 		return
+	var max_bytes := _pending_max_bytes
+	_pending_request = ""
 	_pending_purpose = ""
+	_pending_max_bytes = 0
 	match state:
 		"cancelled":
 			_window.__vdcodeFileAdapterStatus = "cancelled"
@@ -159,7 +173,7 @@ func _on_browser_file_result(args: Array) -> void:
 				file_failed.emit(purpose, "Browser returned an invalid file buffer.")
 				return
 			var bytes := JavaScriptBridge.js_buffer_to_packed_byte_array(args[4])
-			if (bytes.size() > _pending_max_bytes or (bytes.is_empty() and purpose != "import_text")):
+			if bytes.size() > max_bytes or (bytes.is_empty() and purpose != "import_text"):
 				_window.__vdcodeFileAdapterStatus = "failed"
 				_window.__vdcodeFileAdapterPurpose = purpose
 				_window.__vdcodeFileAdapterBytes = 0
@@ -182,3 +196,6 @@ func _exit_tree() -> void:
 		_window.__vdcodeOpenFile = null
 		_window.__vdcodeDownloadEmpty = null
 		_window.__vdcodeRequestSaveForSmoke = null
+		if OS.has_feature("native-m001-smoke"):
+			_window.__vdcodeSmokeSaveX = null
+			_window.__vdcodeSmokeSaveY = null
