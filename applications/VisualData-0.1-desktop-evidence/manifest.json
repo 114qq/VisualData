@@ -1,0 +1,42 @@
+{
+  "issue": 53,
+  "pr": 55,
+  "base": "b432eb20d3c21d658c05ad2bd5a5761e5b564ea7",
+  "tested_code": "65409d0ed52ab7dfe1295f582ee45d7f305c7754",
+  "status": "executed-with-artifacts",
+  "kind": "synthetic desktop application checks",
+  "local_zip": {
+    "name": "VisualData-0.1-windows-x64.zip",
+    "bytes": 115958930,
+    "sha256": "e9c983de36786e43248c00c37407ccbfcf16eeea3c694ca6f7d6560a3c27f548"
+  },
+  "artifacts": {
+    "applications/VisualData-0.1-desktop-evidence/logs/bridge-final.txt": "cb0be31669d923ea5bad41f947a4224177767843b32616d5ed3b018c6601ea16",
+    "applications/VisualData-0.1-desktop-evidence/logs/bridge.txt": "c89aaece305d2e139a5bf3eb02e84eeed677f8c14e432f3b95a545fcf8c00c45",
+    "applications/VisualData-0.1-desktop-evidence/logs/clean-try.txt": "1bfe3bfea55f2aa5f7208da107c1365abf7412f182f7e165121d56e0cbb75ba7",
+    "applications/VisualData-0.1-desktop-evidence/logs/codec-release.txt": "b777972c719f15fdc896b7c7f38ca8f193822cc10faa7a7e438bd31103d11d16",
+    "applications/VisualData-0.1-desktop-evidence/logs/export-candidate-qa2.txt": "042f63d2d5b03e4869c5c80ed3c6862ea0eed73dce8f3c2838f86839c749654a",
+    "applications/VisualData-0.1-desktop-evidence/logs/export-candidate.txt": "20538af611969a4b19c21670108279e66115955fcbe29a805634623a0563049e",
+    "applications/VisualData-0.1-desktop-evidence/logs/gui-acceptance-stderr.txt": "7e7eb81e8227ecae680f72f21ad3e9563b0f2fad9d98cee60bab57bf01ce43b9",
+    "applications/VisualData-0.1-desktop-evidence/logs/gui-acceptance.txt": "04b3fe473bd0d09532771e845484953351dcf8e3bbbf102426f7844135bd2d79",
+    "applications/VisualData-0.1-desktop-evidence/logs/gui-release-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "applications/VisualData-0.1-desktop-evidence/logs/gui-release.txt": "88f00211d50818d5913daed8986817ebd765b03b3b1f32c51abb9620ed5aef0f",
+    "applications/VisualData-0.1-desktop-evidence/logs/local-codec.txt": "d74e367e1ba04ae7a27e71fb9312e98d8237767c7a44425c7cab14eccd6ae305",
+    "applications/VisualData-0.1-desktop-evidence/logs/product-v1.txt": "f9832a186ddaa49bd8fa3a1dde1f362fd0907953e9e3a8d1d089c4588de803ca",
+    "applications/VisualData-0.1-desktop-evidence/logs/product_workflow.txt": "92c7ea13843d3fc0b06d8f7064f9d379cc56d975b6919a5018e0d25859b02ccd",
+    "applications/VisualData-0.1-desktop-evidence/logs/release-zip.txt": "5a9be643e15560e9b1109157ffaf35eb1506856cb77286c9e8e043994a1bfe65",
+    "applications/VisualData-0.1-desktop-evidence/logs/source-release.txt": "98d2fbcba9d6f9b6b801d140172a55c33ddde9fbc03282eb813949051aed0a8a",
+    "applications/VisualData-0.1-desktop-evidence/logs/windows-sanitized.txt": "616717ff73f97bebce723b36732f88a2db81b70f7119def6b6f1110ccba692c3",
+    "applications/VisualData-0.1-desktop-evidence/README.md": "8923d265e0768898c3a5ade3800d568ea4e87b0bbb569ee68ab1904fb9c20d91",
+    "applications/VisualData-0.1-desktop-evidence/recovered.bin": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+    "applications/VisualData-0.1-desktop-evidence/screens/create-1000x720.png": "7edb95434ec8c8ff91cbebf7476d76106ca4a13b835dcd9466ace2cff277e395",
+    "applications/VisualData-0.1-desktop-evidence/screens/create-640x480.png": "373f873af5b8b0601010efe0900059b062d045ec1653f5164b62537cf620fb8b",
+    "applications/VisualData-0.1-desktop-evidence/screens/preview-1000x720.png": "095ed766541c53aa47a8fd609a835d79502112cdeb44075e31ccbde57d82fa51",
+    "applications/VisualData-0.1-desktop-evidence/screens/preview-640x480.png": "5f29c7cb0484beaa14e1c1c6b8fb8062feb666981ca4a767a898553e432dada4",
+    "applications/VisualData-0.1-desktop-evidence/screens/read-1000x720.png": "ab66086483d865c9dfbd942613096522ad7813ca44293ecb68be06080dd50807",
+    "applications/VisualData-0.1-desktop-evidence/screens/read-640x480.png": "59a19362b28eea223e5e1996b710fb9b57ddbc7e8d48ba065825d17eaad50bf7",
+    "packaging/samples/binary.bin": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+    "packaging/samples/binary.bin.png": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+    "packaging/VisualData-QUICKSTART.txt": "54f90652dc45c09ac280e322fc3757982352e76459444950a3b366fb16911d53"
+  }
+}

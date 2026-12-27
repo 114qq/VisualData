@@ -12,6 +12,7 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
+MAX_PAYLOAD_BYTES = 3313
 MAX_PREVIEW_PNG_BYTES = 16_000_000
 
 
@@ -37,19 +38,38 @@ def _publish_new_output(output_path: Path, write_staged):
 
 
 def encode(input_path: Path, output_path: Path):
+    from decoder import decode_image
     from make_vdcode import make_card
 
     if output_path.exists():
         raise FileExistsError("output already exists; refusing to overwrite")
-    raw = input_path.read_bytes()
-    if len(raw) > 3313:
-        raise ValueError(f"payload is {len(raw)} bytes; current M001 source limit is 3313")
-    output_bytes = _publish_new_output(output_path, lambda staged: make_card(raw, staged))
+    with input_path.open("rb") as source:
+        size = os.fstat(source.fileno()).st_size
+        if size > MAX_PAYLOAD_BYTES:
+            raise ValueError(f"payload is {size} bytes; current M001 source limit is {MAX_PAYLOAD_BYTES}")
+        raw = source.read(MAX_PAYLOAD_BYTES + 1)
+    if len(raw) != size:
+        raise ValueError("source file size changed while reading")
+
+    recovered = None
+    png_digest = None
+
+    def write_verified_card(staged):
+        nonlocal recovered, png_digest
+        make_card(raw, staged)
+        recovered = decode_image(staged)
+        if recovered != raw:
+            raise ValueError("generated card failed byte-exact verification")
+        png_digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+
+    output_bytes = _publish_new_output(output_path, write_verified_card)
     emit({
         "status": "verified",
         "operation": "encode",
         "input_bytes": len(raw),
         "input_sha256": hashlib.sha256(raw).hexdigest(),
+        "verified_sha256": hashlib.sha256(recovered).hexdigest(),
+        "output_sha256": png_digest,
         "output_bytes": output_bytes,
     })
 

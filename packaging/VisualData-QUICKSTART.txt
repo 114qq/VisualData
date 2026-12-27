@@ -1,0 +1,39 @@
+VisualData 0.1  |  Windows x64  |  试用版 / Preview
+
+快速上手
+
+1. 完整解压到一个新文件夹，双击 VDCodePrompt.exe。请保留同目录的
+   VDCodePrompt.pck 和 codec 文件夹。无需另装 Python。右上角可以切换语言。
+2. 选择“生成”，输入文字或选择“导入任意文件”。要保留文件原始字节，
+   请用“导入任意文件”。“导入文本文件”仅用于 UTF-8，编辑会改变原始字节。
+3. 点击“生成卡片”。程序会回读 PNG 并验证字节和 SHA-256。通过后，
+   在预览窗口点“保存 PNG…”，使用新文件名。也可在 Windows 上复制图片。
+4. 选择“读取”，打开或拖入完整卡片图片，也可粘贴完整截图。验证通过后
+   点击“保存原始字节”，使用新文件名和原来的扩展名。程序不覆盖现有文件。
+5. 可用 samples/binary.bin 或 samples/binary.bin.png 试用。
+   样例的 7 个字节为 00 FF 80 0D 0A 41 00。未确认恢复无误前，请保留原件。
+
+限制
+仅支持 M001 第 0 版单卡，最多 3313 字节，可为空。卡片保存内容，不保存原文件名。
+明文，未加密，请勿放入秘密信息。最大恢复模式会先纠正可修复的错误，再验证恢复出的字节。
+没有只检测不纠错模式。生成期间窗口可能短暂没有响应。仅打开可信来源的恢复文件。
+
+Quick start
+
+1. Extract the entire archive to a fresh folder. Run VDCodePrompt.exe beside
+   VDCodePrompt.pck and the codec folder. No external Python installation is needed.
+2. In Create, type text or choose Import file for exact bytes. Import text file
+   accepts UTF-8 and preserves the source until you edit the text.
+3. Generate card checks a decode of the actual PNG against the source bytes and
+   SHA-256. Choose Save PNG in the verified preview and use a new filename.
+4. In Read, open or drop the complete image, or paste a full screenshot.
+   After verification, choose Save exact bytes. Supply a new filename with the
+   original extension. Keep the original file until you have checked the result.
+5. Try samples/binary.bin or open samples/binary.bin.png. Expect seven bytes
+   in this order, in hexadecimal, 00 FF 80 0D 0A 41 00.
+
+Limits
+M001 revision 0 only. Each card stores 0 to 3313 bytes without the original filename.
+Data is plain and unencrypted. Keep secrets out. Maximum recovery corrects supported
+errors and then verifies the recovered bytes. Detect-only mode is unavailable.
+Creating a card may pause the UI briefly. Only open recovered files you trust.

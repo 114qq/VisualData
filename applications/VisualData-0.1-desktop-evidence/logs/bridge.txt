@@ -1,0 +1,29 @@
+Issue 53 | Original #52 source b432eb20d3c21d658c05ad2bd5a5761e5b564ea7 with new regression case, before fix
+{"status": "verified", "operation": "encode", "input_bytes": 5, "input_sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e", "output_bytes": 6014}
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "[WORKSPACE]\vd53-bridge\test_codec_bridge.py", line 119, in check_failed_card_verification
+    raise AssertionError(f"{render.__name__} passed verification")
+AssertionError: wrong_payload passed verification
+Exit code: 1
+After staging fix | python -B test_codec_bridge.py
+3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)] 5.1.0 2.2.6 12.3.0
+--help: PASS
+fixture 0: 0 bytes, sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, exact roundtrip + both overwrite refusals PASS
+fixture 1: 18 bytes, sha256=4f0a285e347164525363b01d847abd57d6e86f765cc3227cc16885ea257b4826, exact roundtrip + both overwrite refusals PASS
+fixture 2: 14 bytes, sha256=cf2b70bd33e3007efe8ac0c66ab14a6adfd2e90a1335bc4bc336cfbe5066c3e5, exact roundtrip + both overwrite refusals PASS
+fixture 3: 15 bytes, sha256=8fcf8e5b1edaf2187de4fc704a2fed647a2d833a742ade16f2d74bf8cd92890a, exact roundtrip + both overwrite refusals PASS
+fixture 4: 6 bytes, sha256=406d008687852286e4c09baca4e9bda5b15dde205daf4261eae81d2f0ad98ca6, exact roundtrip + both overwrite refusals PASS
+fixture 5: 28 bytes, sha256=82d4638c4cd24ef3bac2ab001f93c1163d82bd880b50002e908cb6c06c674990, exact roundtrip + both overwrite refusals PASS
+fixture 6: 4 bytes, sha256=f11b18659845b5c27e6040a28586bbe79db7c24d4eda7930381151bd4602490d, exact roundtrip + both overwrite refusals PASS
+fixture 7: 3313 bytes, sha256=73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8, exact roundtrip + both overwrite refusals PASS
+3314-byte oversized input refusal: PASS
+Concurrent file export: one winner, exact bytes and no staging leftovers PASS
+Empty recovered file export: PASS
+Preview PNG byte fidelity and existing destination refusal: PASS
+Inspect: exact output, sampler input, verified region and refusal to replace a raster PASS
+Incomplete stage is invisible and is cleaned after write failure: PASS
+Failed card verification (wrong_payload) leaves no output or temporary stage: PASS
+Failed card verification (invalid_image) leaves no output or temporary stage: PASS
+codec bridge byte-exact and refusal tests passed
+Exit code: 0

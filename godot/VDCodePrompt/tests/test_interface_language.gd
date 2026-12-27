@@ -27,6 +27,7 @@ func _run() -> void:
 	var app = APP_SCENE.instantiate()
 	app.interface_languages.preferences_path = preferences
 	root.add_child(app)
+	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	await process_frame
 	_check(TranslationServer.get_locale() == "en" and app.generate_button.text == "Generate card",
 		"English is the default with no saved preference")

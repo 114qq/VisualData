@@ -20,6 +20,7 @@ func _dismiss(app: Control) -> void:
 func _run() -> void:
 	var app = APP_SCENE.instantiate()
 	root.add_child(app)
+	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	await process_frame
 	var directory: String = app.temp_dir.path_join("image-intake-" + str(Time.get_ticks_usec()))
 	if DirAccess.make_dir_recursive_absolute(directory) != OK:
