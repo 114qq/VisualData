@@ -1,0 +1,8 @@
+SCRIPT ERROR: Parse Error: Preload file "res://tests/desktop_workflow_checks.gd" does not exist.
+   at: GDScript::reload (res://tests/exported_codec_acceptance.gd:3)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "DesktopWorkflowChecks" constant because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/exported_codec_acceptance.gd:3)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "checks" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://tests/exported_codec_acceptance.gd:71)
+ERROR: Failed to load script "res://tests/exported_codec_acceptance.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)
