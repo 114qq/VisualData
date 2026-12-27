@@ -1,0 +1,17 @@
+{
+  "issue": 60,
+  "status": "local Windows tests only",
+  "branch_base": "b2918b555e150fe5508fa0c45c80b0a2c3a058df",
+  "local_package_commit": "4fa86f076f0d8b9bacec88a701666f51d86e3b89",
+  "local_package_sha256": "c7f9118f130c110f60330946d7de126c7f9f5c31aaf8bf0bc20751d1fc97eacb",
+  "file_digest": "SHA-256 of Git blobs",
+  "cross_platform_evidence": "See exchange-report for the Actions run linked on issue #60",
+  "files": {
+    "audit.txt": "448a859f411aa6a44ea530ef25c0b6ad9e434a1fdedeecbce0840faeabd25028",
+    "native1-consume.txt": "6f7f129563854495060a4520a04215dc510f44e067b986d4220e2cc018cc180e",
+    "native1-produce.txt": "1eb690b0d70a184a6dfc07990279ac840a9191816d495e25e2a4ba16876976da",
+    "README.md": "d0ab7f645b35a5a43c41a3b665acc0b41fff11e47aa3071dec405a1e84a31a8f",
+    "secondprobe.txt": "5fdf1ac4ef510d86e73f909d56d78dc65ee65cccbcf123e641ce0db5b0a04e5d",
+    "smallprobe.txt": "35526177e51607bdfd17bfcf0a7fa38372860059a86433b5ac9fc054996e5c22"
+  }
+}

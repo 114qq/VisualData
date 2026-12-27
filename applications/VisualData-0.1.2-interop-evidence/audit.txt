@@ -1,0 +1,9 @@
+Windows only, real local archive and separate extracted copies. No Linux result inferred.
+PASS empty
+PASS binary
+PASS bom-mixed
+PASS maximum
+PASS oversize
+PASS damaged saved payload rejected in a disposable copy
+PASS injected stale oversize output rejected in a disposable copy
+PASS missing Linux evidence cannot pass, all ten positions still reported

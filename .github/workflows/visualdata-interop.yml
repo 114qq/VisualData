@@ -1,0 +1,159 @@
+name: VisualData desktop interchange
+
+on:
+  pull_request:
+    branches: [codex/visualdata-012-create, main]
+    paths:
+      - "ci/desktop-interop/**"
+      - ".github/workflows/visualdata-interop.yml"
+      - "godot/VDCodePrompt/**"
+      - "packaging/**"
+      - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "make_vdcode.py"
+      - "requirements-decoder.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  produce:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.actor == '114qq')
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: true
+      - name: Check revision and prepare the build environment
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_SHA) { throw 'Incorrect source commit' }
+          Write-Output $env:SOURCE_SHA
+          New-Item -ItemType Directory -Path bundle | Out-Null
+          python -m pip install -r requirements-decoder.txt "pyinstaller>=6,<7"
+      - name: Build Windows ZIP and test driver
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File ci/desktop-interop/build-windows.ps1 -OutputDirectory bundle *> build.log
+          $code = $LASTEXITCODE
+          Get-Content build.log -Tail 14
+          if ($code -ne 0 -or (Select-String -Quiet -Path build.log -Pattern 'ERROR:|FAIL:')) { throw 'Export failed' }
+      - name: Build Linux tarball and test driver
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          bash packaging/build-linux-desktop.sh "$RUNNER_TEMP/build" 2>&1 | tee build.log
+          cp "$RUNNER_TEMP/build/runtime/"*.tar.gz* bundle/
+          godot --headless --path ci/desktop-interop --script res://pack.gd -- "$PWD/bundle/driver.pck" 2>&1 | tee -a build.log
+          if grep -E 'ERROR:|FAIL:' build.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          path: bundle
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Create cards in a fresh extraction
+        shell: pwsh
+        run: pwsh -NoProfile -File ci/desktop-interop/run.ps1 -Role produce -Commit $env:SOURCE_SHA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-produce-${{ runner.os }}
+          path: results
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log-${{ runner.os }}
+          path: build.log
+          if-no-files-found: warn
+
+  consume:
+    needs: produce
+    if: ${{ !cancelled() && needs.produce.result != 'skipped' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            producer: Linux
+          - runner: ubuntu-24.04
+            producer: Windows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ci/desktop-interop
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-produce-${{ matrix.producer }}
+          path: incoming
+      - name: Read the other system's PNGs in a new extraction and save original bytes
+        shell: pwsh
+        run: pwsh -NoProfile -File ci/desktop-interop/run.ps1 -Role consume -Commit $env:SOURCE_SHA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-consume-${{ runner.os }}
+          path: results
+          if-no-files-found: warn
+
+  audit:
+    needs: [produce, consume]
+    if: ${{ !cancelled() && needs.produce.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ci/desktop-interop
+      - uses: actions/download-artifact@v4
+        with:
+          path: evidence
+      - name: Compare both archives, source files and saved payloads
+        if: always()
+        run: |
+          python3 ci/desktop-interop/audit.py evidence report "$SOURCE_SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Publish the full matrix including failed rows
+        if: always()
+        run: cat report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-report
+          path: report
+          if-no-files-found: error
