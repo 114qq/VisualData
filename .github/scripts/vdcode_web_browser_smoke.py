@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import os
 import tempfile
 from pathlib import Path
@@ -110,6 +111,43 @@ def click_canvas_save(page) -> None:
     page.mouse.click(*canvas_control_position(page, "canvas"))
 
 
+def read_state(page) -> dict:
+    return page.evaluate("""() => {
+        window.__vdcodeRequestSaveForSmoke("read-state");
+        return JSON.parse(window.__vdcodeSmokeReadState);
+    }""")
+
+
+def check_read_inspector(page) -> None:
+    grid_position = canvas_control_position(page, "read-grid")
+    assert read_state(page) == dict(visible=True, grid=64, overlay=True, save_disabled=False, text_empty=False)
+    page.screenshot(path="web-read-grid.png", full_page=True)
+    page.mouse.click(*grid_position)
+    page.wait_for_function("""() => {
+        window.__vdcodeRequestSaveForSmoke("read-state");
+        return !JSON.parse(window.__vdcodeSmokeReadState).overlay;
+    }""", timeout=10000)
+    print("Chromium Read: PASS (verified G64 region, real canvas Grid toggle)")
+
+
+def check_rejected_read(page) -> None:
+    blank_png = page.evaluate("""() => {
+        const image = document.createElement("canvas");
+        image.width = image.height = 160;
+        const ctx = image.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 160, 160);
+        return image.toDataURL("image/png").split(",")[1];
+    }""")
+    with page.expect_file_chooser(timeout=30000) as chooser:
+        page.evaluate("window.__vdcodeRequestFile('decode_image')")
+    chooser.value.set_files({"name": "blank.png", "mimeType": "image/png", "buffer": base64.b64decode(blank_png)})
+    page.wait_for_function("window.__vdcodeWebDecodeStatus === 'failed'", timeout=30000)
+    assert read_state(page) == dict(visible=True, grid=0, overlay=False, save_disabled=True, text_empty=True)
+    page.screenshot(path="web-read-rejected.png", full_page=True)
+    print("Chromium Read: PASS (blank raster retained, previous text, grid and Save cleared)")
+
+
 def check_card_inspector(page) -> None:
     page.locator("canvas").focus()
     page.keyboard.press("Escape")
@@ -137,11 +175,13 @@ def check_card_inspector(page) -> None:
             "size => window.__vdcodeWebDecodeStatus === 'verified' && window.__vdcodeWebDecodedBytes === size",
             arg=len(EXPECTED_TEXT), timeout=30000,
         )
+        check_read_inspector(page)
         with page.expect_download(timeout=30000) as recovered_download:
             click_canvas_save(page)
         recovered = Path(temporary) / "recovered.bin"
         recovered_download.value.save_as(str(recovered))
         assert recovered.read_bytes() == EXPECTED_TEXT
+        check_rejected_read(page)
     print("Chromium card inspector: PASS (canvas zoom, PNG download, original bytes recovered)")
 
 

@@ -3,6 +3,7 @@ extends Control
 const MAX_PAYLOAD_BYTES := 3313
 const MAX_WEB_FILE_BYTES := 16000000
 const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
+const ReadInspector = preload("res://scripts/read_inspector.gd")
 var native_backend
 var prompt_edit: TextEdit
 var generate_button: Button
@@ -22,6 +23,7 @@ var web_file_adapter: Node
 var web_inspect_tabs: TabContainer
 var web_inspect_index := -1
 var web_inspector: CardImageInspector
+var read_inspector: ReadInspector
 var web_download_png: Button
 var web_preview_png := PackedByteArray()
 
@@ -111,11 +113,23 @@ func _build_ui() -> void:
 	save_button.pressed.connect(_on_save_exact_pressed)
 	decode_actions.add_child(save_button)
 
+	var read_area: Container = decode_page
+	if OS.has_feature("web"):
+		var split := HSplitContainer.new()
+		split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		split.add_theme_constant_override("separation", 12)
+		decode_page.add_child(split)
+		read_inspector = ReadInspector.new()
+		split.add_child(read_inspector)
+		read_area = split
+
 	decoded_preview = TextEdit.new()
 	decoded_preview.editable = false
+	decoded_preview.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	decoded_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	decoded_preview.placeholder_text = "Decoded text appears here."
-	decode_page.add_child(decoded_preview)
+	read_area.add_child(decoded_preview)
 
 	decode_status = Label.new()
 	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -290,9 +304,8 @@ func _on_web_file_failed(purpose: String, reason: String) -> void:
 	if purpose == "import_text":
 		_reject_import(reason)
 	elif purpose == "decode_image":
-		has_decoded_payload = false
-		decoded_bytes = PackedByteArray()
-		save_button.disabled = true
+		_clear_decoded_result()
+		web_file_adapter.set_decode_status("failed", 0)
 		decode_status.text = "Decode failed. No current payload to save."
 		_show_message("Decode failed", _decode_failure_message(reason))
 
@@ -301,15 +314,20 @@ func _on_web_file_cancelled(purpose: String) -> void:
 		decode_status.text = "Ready. All processing stays on this device."
 
 func _decode_web_image_bytes(raw: PackedByteArray) -> void:
-	var result: Dictionary = native_backend.decode_image_bytes(raw)
+	# The host page can open the file picker directly, bypassing the UI button.
+	_clear_decoded_result()
+	var inspection := {}
+	var result: Dictionary = native_backend.decode_image_bytes(raw, inspection)
+	var image: Image = inspection.get("image")
 	if result.get("status", "") != "verified":
 		web_file_adapter.set_decode_status("failed", 0)
-		has_decoded_payload = false
-		decoded_bytes = PackedByteArray()
-		save_button.disabled = true
 		decode_status.text = "Decode failed. No current payload to save."
-		_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
+		if image != null:
+			read_inspector.show_result(image, {"trials": inspection["trials"]})
+		else:
+			_show_message("Decode failed", _decode_failure_message(str(result.get("reason", ""))))
 		return
+	read_inspector.show_result(image, inspection)
 	decoded_bytes = result["payload"]
 	web_file_adapter.set_decode_status("verified", decoded_bytes.size())
 	has_decoded_payload = true
@@ -413,6 +431,8 @@ func _clear_decoded_result() -> void:
 	has_decoded_payload = false
 	decoded_bytes = PackedByteArray()
 	decoded_preview.text = ""
+	if read_inspector != null:
+		read_inspector.clear_result()
 	save_button.disabled = true
 	decode_status.text = "Decoding image…"
 
@@ -479,6 +499,17 @@ func _on_open_image_pressed() -> void:
 	dialog.popup_centered_ratio()
 
 func _on_web_save_smoke_request(args: Array, tabs: TabContainer) -> void:
+	if not args.is_empty() and str(args[0]) == "read-state":
+		web_file_adapter.set_smoke_read_state(read_inspector, save_button.disabled, decoded_preview.text.is_empty())
+		return
+	if not args.is_empty() and str(args[0]) == "read-grid":
+		tabs.current_tab = 1
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if read_inspector.grid_toggle.is_visible_in_tree():
+			var position := read_inspector.grid_toggle.get_global_rect().get_center() / get_viewport_rect().size
+			web_file_adapter.set_smoke_save_position(position)
+		return
 	if not args.is_empty() and str(args[0]) == "preview":
 		tabs.current_tab = 0
 		_on_generate_pressed()

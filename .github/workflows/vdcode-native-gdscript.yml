@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - codex/p030-decode-error
+      - codex/p03-web-image-inspector
       - chatgpt/p03-gdscript-m001-core-prototype
       - codex/p039-web-picker
     paths:
@@ -596,6 +597,8 @@ jobs:
             web-server-release.log
             web-browser-smoke.png
             web-inspector-preview.png
+            web-read-grid.png
+            web-read-rejected.png
             *-startup-failure.png
             web-recovered.bin
             web-empty.bin
