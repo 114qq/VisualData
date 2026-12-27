@@ -143,7 +143,7 @@ func check_create_cancel(app: Control) -> void:
 	app.cancel_button.pressed.emit()
 	var idle := await Waiter.wait_for_idle(app, 5000)
 	print("exported cancel_to_exit_and_cleanup_ms=", Time.get_ticks_msec() - start)
-	check(idle and not OS.is_process_running(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
+	check(idle and Waiter.process_has_exited(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
 		"exported cancellation removed the process and workspace")
 	check(not app._has_open_dialog() and not app.generate_button.disabled, "exported cancellation allows retry without a stale preview")
 

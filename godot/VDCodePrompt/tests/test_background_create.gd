@@ -67,7 +67,7 @@ func _until(condition: Callable, timeout_ms := 12000) -> bool:
 	return condition.call()
 
 func _clean(job: Job) -> bool:
-	return not DirAccess.dir_exists_absolute(job.workspace) and (job.process_id <= 0 or not OS.is_process_running(job.process_id))
+	return not DirAccess.dir_exists_absolute(job.workspace) and (job.process_id <= 0 or Waiter.process_has_exited(job.process_id))
 
 func _dismiss() -> void:
 	for child in app.get_children():

@@ -19,6 +19,7 @@ var _stdout := PackedByteArray()
 var _stderr := PackedByteArray()
 var _cancelled := false
 var _overflow := false
+var _reaped_on_kill := false
 
 func start(command: Dictionary) -> Dictionary:
 	if not command.has("executable"):
@@ -47,8 +48,13 @@ func cancel() -> void:
 	_stop_process()
 
 func _stop_process() -> void:
-	if not _pipes.is_empty() and process_id > 0 and OS.is_process_running(process_id):
-		OS.kill(process_id)
+	if _running() and OS.kill(process_id) == OK:
+		# Godot 4.6.3 OS_Unix::kill waits for this child. Querying the PID
+		# again calls waitpid on a reaped child and reports ECHILD.
+		_reaped_on_kill = OS.get_name() == "Linux"
+
+func _running() -> bool:
+	return not _reaped_on_kill and not _pipes.is_empty() and process_id > 0 and OS.is_process_running(process_id)
 
 func close() -> void:
 	if _launcher != null:
@@ -62,7 +68,7 @@ func close() -> void:
 		_verification = null
 	# Shutdown only. Normal cancellation is reaped by poll without blocking.
 	var deadline := Time.get_ticks_msec() + 2000
-	while not _pipes.is_empty() and process_id > 0 and OS.is_process_running(process_id):
+	while _running():
 		if Time.get_ticks_msec() >= deadline:
 			push_warning("Codec still running at shutdown. Workspace retained.")
 			return
@@ -100,18 +106,18 @@ func poll() -> Dictionary:
 			_stop_process()
 
 	_drain_pipes()
-	if OS.is_process_running(process_id):
+	if _running():
 		if _overflow:
 			_stop_process()
 		return {}
 	_drain_pipes()
-	var exit_code := OS.get_process_exit_code(process_id)
-	_pipes.clear()
 	if _cancelled:
 		return _finish({"status": "cancelled"})
 	if _overflow:
 		return _finish(_failure("Codec response exceeded the size limit."))
 
+	var exit_code := OS.get_process_exit_code(process_id)
+	_pipes.clear()
 	var json := JSON.new()
 	var reply := _stdout if exit_code == 0 else _stderr
 	if json.parse(reply.get_string_from_utf8()) != OK or not json.data is Dictionary:
