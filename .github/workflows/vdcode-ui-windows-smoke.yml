@@ -13,6 +13,7 @@ on:
       - codex/p030-atomic-desktop-save
       - codex/p030-background-decode
       - codex/p03-pro-card-inspector
+      - codex/p03-read-diagnostics
     paths:
       - "godot/VDCodePrompt/**"
       - "vdcode_codec_bridge.py"
@@ -82,6 +83,10 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_product_workflow = "Product workflow failures: 0"
+            test_read_image_intake = "Read image intake failures: 0"
+            test_utf8_import = "UTF-8 import failures: 0"
+            test_focus_traversal = "Focus traversal regression: PASS"
             test_read_inspection = "Read inspection failures: 0"
             test_interface_language = "Interface language failures: 0"
             test_card_image_inspector = "Card inspector failures: 0"
@@ -117,6 +122,29 @@ jobs:
           if ($result -ne 0 -or (Select-String -Quiet -Path windows-release-startup.log -Pattern "SCRIPT ERROR:|Parse Error:|ERROR:")) {
             throw "Exported Windows application failed startup ($result)"
           }
+      - name: Bundle the production codec and exercise a separate acceptance export
+        shell: pwsh
+        run: |
+          python -m pip install "pyinstaller>=6,<7"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m PyInstaller --clean --noconfirm packaging/vdcode-codec.spec
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-windows-candidate"
+          Copy-Item -LiteralPath dist/vdcode-codec -Destination (Join-Path $build "codec") -Recurse
+          $qa = Join-Path $env:RUNNER_TEMP "visualdata-acceptance"
+          ./packaging/export-godot-windows.ps1 -GodotExe $env:VDCODE_GODOT_CONSOLE -CodecDirectory dist/vdcode-codec -OutputDirectory $qa -Acceptance
+          & (Join-Path $qa "VDCodePrompt.console.exe") --headless *> windows-acceptance.log
+          $result = $LASTEXITCODE
+          Get-Content windows-acceptance.log
+          if ($result -ne 0 -or !(Select-String -Quiet -Path windows-acceptance.log -SimpleMatch "Export acceptance failures: 0") -or (Select-String -Quiet -Path windows-acceptance.log -Pattern "ERROR:|FAIL:")) {
+            throw "Exported Windows acceptance failed ($result)"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VisualData-0.1-windows-x64
+          path: ${{ runner.temp }}/vdcode-windows-candidate
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload Windows UI smoke logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -124,6 +152,11 @@ jobs:
           name: vdcode-ui-windows-godot-4.6.3-logs
           path: |
             focus-text-edit-test.log
+            test_product_workflow.log
+            test_read_image_intake.log
+            test_utf8_import.log
+            test_focus_traversal.log
+            windows-acceptance.log
             test_card_image_inspector.log
             test_read_inspection.log
             test_interface_language.log

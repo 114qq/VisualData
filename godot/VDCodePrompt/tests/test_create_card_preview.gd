@@ -16,6 +16,7 @@ func _run() -> void:
 	root.size = Vector2i(800, 600)
 	var app = APP_SCENE.instantiate()
 	root.add_child(app)
+	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	await process_frame
 	var payload := PackedByteArray([239, 187, 191])
 	payload.append_array("Synthetic preview café\r\n".to_utf8_buffer())

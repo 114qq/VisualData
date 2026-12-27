@@ -27,6 +27,7 @@ func _press(keycode: Key, shift := false, unicode := 0) -> void:
 func _run() -> void:
 	var app = APP_SCENE.instantiate()
 	root.add_child(app)
+	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	for style in ["Professional", "Simple"]:
 		app._set_page("create")
 		await process_frame

@@ -10,7 +10,7 @@ const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
 const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
 const MAX_CLIPBOARD_PIXELS := 16000000
 
-var visual_style = VisualStyle.PROFESSIONAL
+var visual_style = VisualStyle.SIMPLE
 var current_page := "create"
 var cached_prompt_text := ""
 var interface_languages := InterfaceLanguages.new()
@@ -104,6 +104,9 @@ func _build_ui() -> void:
 		child.queue_free()
 
 	prompt_edit = null
+	capacity_meter = null
+	file_summary = null
+	read_thumbnail = null
 	generate_button = null
 	status_label = null
 	decoded_preview = null
@@ -115,233 +118,124 @@ func _build_ui() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 
-	if visual_style == VisualStyle.PROFESSIONAL:
-		_build_professional_shell(root, saved_prompt)
-	else:
-		_build_simple_shell(root, saved_prompt)
-
+	_build_shell(root, saved_prompt)
 	_update_count()
 
-func _build_professional_shell(root: Control, saved_prompt: String) -> void:
+func _action(parent: Container, caption: String, callback: Callable, kind := "secondary") -> Button:
+	var button := Button.new()
+	button.text = tr(caption)
+	_style_button(button, kind)
+	button.pressed.connect(callback)
+	parent.add_child(button)
+	return button
+
+func _build_shell(root: Control, saved_prompt: String) -> void:
 	_add_canvas_background(root)
-
-	var frame := HBoxContainer.new()
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	frame.add_theme_constant_override("separation", 0)
-	root.add_child(frame)
-
-	var sidebar := PanelContainer.new()
-	sidebar.custom_minimum_size = Vector2(208, 0)
-	sidebar.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SIDEBAR, COLOR_SIDEBAR, 0, 0))
-	frame.add_child(sidebar)
-
-	var sidebar_margin := MarginContainer.new()
-	sidebar_margin.add_theme_constant_override("margin_left", 20)
-	sidebar_margin.add_theme_constant_override("margin_right", 16)
-	sidebar_margin.add_theme_constant_override("margin_top", 24)
-	sidebar_margin.add_theme_constant_override("margin_bottom", 18)
-	sidebar.add_child(sidebar_margin)
-
-	var sidebar_content := VBoxContainer.new()
-	sidebar_content.add_theme_constant_override("separation", 12)
-	sidebar_margin.add_child(sidebar_content)
-
-	var brand := _make_label("VDCode", 28, Color("#FFFFFF"), true)
-	sidebar_content.add_child(brand)
-	var brand_subtitle := _make_label("VISUAL DATA CODE", 10, Color("#9DB4BE"), true)
-	sidebar_content.add_child(brand_subtitle)
-
-	var brand_rule := HSeparator.new()
-	sidebar_content.add_child(brand_rule)
-
-	sidebar_content.add_child(_make_label("WORKSPACE", 10, Color("#8FA9B4"), true))
-	_add_professional_nav(sidebar_content, "Create a card", "create")
-	_add_professional_nav(sidebar_content, "Read a card", "decode")
-	_add_professional_nav(sidebar_content, "About VDCode", "about")
-
-	var sidebar_spacer := Control.new()
-	sidebar_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sidebar_content.add_child(sidebar_spacer)
-	sidebar_content.add_child(_make_label("PRIVATE BY DESIGN", 10, Color("#9DB4BE"), true))
-	sidebar_content.add_child(_make_label("Files are processed locally.\nNothing is uploaded.", 12, COLOR_SIDEBAR_TEXT, false))
-
-	var main_column := VBoxContainer.new()
-	main_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	main_column.add_theme_constant_override("separation", 0)
-	frame.add_child(main_column)
-
-	var top_bar := HBoxContainer.new()
-	top_bar.custom_minimum_size = Vector2(0, 68)
-	top_bar.add_theme_constant_override("separation", 12)
-	main_column.add_child(top_bar)
-
-	var top_margin := MarginContainer.new()
-	top_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_margin.add_theme_constant_override("margin_left", 28)
-	top_margin.add_theme_constant_override("margin_right", 28)
-	top_margin.add_theme_constant_override("margin_top", 12)
-	top_margin.add_theme_constant_override("margin_bottom", 8)
-	top_bar.add_child(top_margin)
-
-	var top_content := HBoxContainer.new()
-	top_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_content.alignment = BoxContainer.ALIGNMENT_CENTER
-	top_margin.add_child(top_content)
-
-	var location_label := _make_label("VDCode  /  " + _page_title(), 13, COLOR_MUTED, false)
-	location_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_content.add_child(location_label)
-	_add_language_selector(top_content)
-
-	var style_button := Button.new()
-	style_button.text = tr("Switch to simple")
-	style_button.custom_minimum_size = Vector2(142, 40)
-	_style_button(style_button, "secondary")
-	style_button.pressed.connect(_toggle_visual_style)
-	top_content.add_child(style_button)
-
-	var content_margin := MarginContainer.new()
-	content_margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	content_margin.add_theme_constant_override("margin_left", 28)
-	content_margin.add_theme_constant_override("margin_right", 28)
-	content_margin.add_theme_constant_override("margin_top", 12)
-	content_margin.add_theme_constant_override("margin_bottom", 24)
-	main_column.add_child(content_margin)
-
-	var page_content := VBoxContainer.new()
-	page_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	page_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page_content.add_theme_constant_override("separation", 16)
-	content_margin.add_child(page_content)
-
-	_build_current_page(page_content, saved_prompt, true)
-
-func _build_simple_shell(root: Control, saved_prompt: String) -> void:
-	_add_canvas_background(root)
-
-	var outer_margin := MarginContainer.new()
-	outer_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	outer_margin.add_theme_constant_override("margin_left", 26)
-	outer_margin.add_theme_constant_override("margin_right", 26)
-	outer_margin.add_theme_constant_override("margin_top", 20)
-	outer_margin.add_theme_constant_override("margin_bottom", 20)
-	root.add_child(outer_margin)
-
 	var layout := VBoxContainer.new()
-	layout.add_theme_constant_override("separation", 14)
-	outer_margin.add_child(layout)
+	layout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layout.add_theme_constant_override("separation", 0)
+	root.add_child(layout)
 
+	var bar := PanelContainer.new()
+	bar.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SIDEBAR, Color.TRANSPARENT, 0, 12))
+	layout.add_child(bar)
 	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 12)
-	layout.add_child(header)
-
-	var brand_stack := VBoxContainer.new()
-	brand_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	brand_stack.add_theme_constant_override("separation", 0)
-	header.add_child(brand_stack)
+	header.add_theme_constant_override("separation", 8)
+	bar.add_child(header)
+	var brand := _make_label("VisualData  0.1", 18, Color.WHITE, true)
+	brand.autowrap_mode = TextServer.AUTOWRAP_OFF
+	brand.custom_minimum_size.x = 148
+	header.add_child(brand)
+	for page in ["create", "decode"]:
+		var label := "Create" if page == "create" else "Read"
+		var tab := _action(header, label, _set_page.bind(page), "primary" if page == current_page else "nav")
+		tab.custom_minimum_size.x = 84
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(spacer)
+	var professional: bool = visual_style == VisualStyle.PROFESSIONAL
+	_action(header, "Simple" if professional else "Advanced inspection", _toggle_visual_style, "nav_active")
 	_add_language_selector(header)
-	brand_stack.add_child(_make_label("VDCode", 26, COLOR_INK, true))
-	brand_stack.add_child(_make_label("Visual Data Code · Local file tool", 12, COLOR_MUTED, false))
 
-	var style_button := Button.new()
-	style_button.text = tr("Switch to professional")
-	style_button.custom_minimum_size = Vector2(176, 40)
-	_style_button(style_button, "secondary")
-	style_button.pressed.connect(_toggle_visual_style)
-	header.add_child(style_button)
-
-	var navigation := HBoxContainer.new()
-	navigation.add_theme_constant_override("separation", 8)
-	layout.add_child(navigation)
-	_add_simple_nav(navigation, "Create", "create")
-	_add_simple_nav(navigation, "Read", "decode")
-	_add_simple_nav(navigation, "About", "about")
-
-	var divider := HSeparator.new()
-	layout.add_child(divider)
-
+	var margin := MarginContainer.new()
+	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 16)
+	layout.add_child(margin)
 	var page_content := VBoxContainer.new()
-	page_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	page_content.add_theme_constant_override("separation", 14)
-	layout.add_child(page_content)
+	page_content.add_theme_constant_override("separation", 10)
+	margin.add_child(page_content)
+	if current_page == "decode":
+		_build_decode_page(page_content, professional)
+	else:
+		_build_create_page(page_content, saved_prompt)
+	page_content.add_child(_make_label("M001 · Plain data · No encryption · Processed on this device", 12, Color("#83531F"), false))
+	page_content.add_child(_make_label("Maximum recovery · Corrects supported errors, then verifies the recovered bytes.", 12, COLOR_MUTED, false))
 
-	_build_current_page(page_content, saved_prompt, false)
-
-	var footer := _make_label("Local processing · No account · No upload", 11, COLOR_MUTED, false)
-	layout.add_child(footer)
-
-func _build_current_page(container: VBoxContainer, saved_prompt: String, professional: bool) -> void:
-	match current_page:
-		"create":
-			_build_create_page(container, saved_prompt, professional)
-		"decode":
-			_build_decode_page(container, professional)
-		_:
-			_build_about_page(container, professional)
-
-func _build_create_page(container: VBoxContainer, saved_prompt: String, professional: bool) -> void:
-	var heading := _make_label("Create a prompt card", 26 if professional else 23, COLOR_INK, true)
-	container.add_child(heading)
-	container.add_child(_make_label("Turn text into a visual card that can be saved and shared.", 13, COLOR_MUTED, false))
-
-	var editor_card := PanelContainer.new()
-	editor_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	editor_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
-	container.add_child(editor_card)
-
-	var editor_content := VBoxContainer.new()
-	editor_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	editor_content.add_theme_constant_override("separation", 12)
-	editor_card.add_child(editor_content)
-
-	var editor_header := HBoxContainer.new()
-	editor_content.add_child(editor_header)
-	var editor_title := _make_label("Your content", 16, COLOR_INK, true)
-	editor_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	editor_header.add_child(editor_title)
-
-	var import_button := Button.new()
-	import_button.text = tr("Import text file")
-	import_button.custom_minimum_size = Vector2(142, 38)
-	_style_button(import_button, "secondary")
-	import_button.pressed.connect(_on_import_pressed)
-	editor_header.add_child(import_button)
+func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
+	container.add_child(_make_label("Create a card", 23, COLOR_INK, true))
+	var panel := PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 14))
+	container.add_child(panel)
+	var editor := VBoxContainer.new()
+	editor.add_theme_constant_override("separation", 10)
+	panel.add_child(editor)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 8)
+	editor.add_child(header)
+	source_title = _make_label("", 15, COLOR_INK, true)
+	source_title.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	source_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	source_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	source_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(source_title)
+	edit_text_button = _action(header, "New text", _new_text)
+	_action(header, "Import file", _on_file_import_pressed)
+	_action(header, "Import text file", _on_import_pressed)
 
 	prompt_edit = FocusTextEdit.new()
-	prompt_edit.placeholder_text = tr("Paste or type your prompt here…")
+	prompt_edit.placeholder_text = tr("Type text here or import a file of any type.")
 	prompt_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	prompt_edit.custom_minimum_size = Vector2(0, 220 if professional else 190)
+	prompt_edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	prompt_edit.text = saved_prompt
 	_style_text_edit(prompt_edit)
 	prompt_edit.text_changed.connect(_update_count)
-	editor_content.add_child(prompt_edit)
+	editor.add_child(prompt_edit)
+	file_summary = _make_label("", 14, COLOR_INK, false)
+	file_summary.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	file_summary.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	file_summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	editor.add_child(file_summary)
 
+	capacity_meter = ProgressBar.new()
+	capacity_meter.show_percentage = false
+	capacity_meter.max_value = MAX_PAYLOAD_BYTES
+	capacity_meter.custom_minimum_size.y = 6
+	capacity_meter.add_theme_stylebox_override("background", _make_panel_style(COLOR_BORDER, Color.TRANSPARENT, 3, 0))
+	capacity_meter.add_theme_stylebox_override("fill", _make_panel_style(COLOR_ACCENT, Color.TRANSPARENT, 3, 0))
+	editor.add_child(capacity_meter)
 	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 14)
-	editor_content.add_child(footer)
-
+	footer.add_theme_constant_override("separation", 12)
+	editor.add_child(footer)
+	var labels := VBoxContainer.new()
+	labels.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(labels)
+	capacity_label = _make_label("", 14, COLOR_ACCENT, true)
+	labels.add_child(capacity_label)
 	status_label = _make_label("", 12, COLOR_MUTED, false)
-	status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	footer.add_child(status_label)
+	labels.add_child(status_label)
+	generate_button = _action(footer, "Generate card", _generate_with_progress, "primary")
+	generate_button.custom_minimum_size = Vector2(148, 42)
 
-	generate_button = Button.new()
-	generate_button.text = tr("Generate card")
-	generate_button.custom_minimum_size = Vector2(160, 44)
-	_style_button(generate_button, "primary")
-	generate_button.pressed.connect(_on_generate_pressed)
-	footer.add_child(generate_button)
-
-	if professional:
-		var note := PanelContainer.new()
-		note.add_theme_stylebox_override("panel", _make_panel_style(Color("#EAF3F5"), Color("#D4E5E9"), 12, 14))
-		container.add_child(note)
-		var note_text := _make_label("Plain mode is not encrypted. Anyone with the card may be able to read its contents.", 12, Color("#315866"), false)
-		note_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		note.add_child(note_text)
-	else:
-		var plain_note := _make_label("Plain mode is not encrypted. Do not put secrets in a plain card.", 11, Color("#8A5B27"), false)
-		container.add_child(plain_note)
+func _generate_with_progress() -> void:
+	var requested := generate_button
+	requested.disabled = true
+	status_label.text = tr("Generating and verifying the PNG…")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(requested) and requested == generate_button and not _has_open_dialog():
+		_on_generate_pressed()
 
 func _on_generate_pressed() -> void:
 	_update_count()
@@ -372,6 +266,13 @@ func _render_card_preview(raw: PackedByteArray) -> Dictionary:
 	DirAccess.remove_absolute(output_path)
 	DirAccess.remove_absolute(directory)
 	DirAccess.remove_absolute(reservation_path)
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	if not raw.is_empty():
+		digest.update(raw)
+	var expected := digest.finish().hex_encode()
+	if result.get("input_sha256") != expected or result.get("verified_sha256") != expected:
+		return {}
 	var image := Image.new()
 	if png.is_empty() or image.load_png_from_buffer(png) != OK:
 		return {}
@@ -386,7 +287,7 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	var content := VBoxContainer.new()
 	dialog.add_child(content)
 	var info := Label.new()
-	info.text = tr("Generated locally · %d UTF-8 bytes") % raw.size()
+	info.text = tr("Verified PNG · %d bytes · SHA-256 matched") % raw.size()
 	content.add_child(info)
 	var professional: bool = visual_style == VisualStyle.PROFESSIONAL
 	if professional:
@@ -474,12 +375,9 @@ try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Disp
 	return exit_code == 0
 
 func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
-	if not professional:
-		container.add_child(_make_label("Read a VDCode card", 23, COLOR_INK, true))
-		container.add_child(_make_label("Open a card image to check it and view its recovered content.", 13, COLOR_MUTED, false))
-
+	container.add_child(_make_label("Read a card", 23, COLOR_INK, true))
 	var action_card := PanelContainer.new()
-	action_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
+	action_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 12))
 	container.add_child(action_card)
 
 	var action_content := HBoxContainer.new()
@@ -509,23 +407,27 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 		paste_button.pressed.connect(_on_paste_image_pressed)
 		action_content.add_child(paste_button)
 
-	var results: Container = container
+	var split := HSplitContainer.new()
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_theme_constant_override("separation", 12)
+	container.add_child(split)
 	if professional:
-		var split := HSplitContainer.new()
-		split.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		split.add_theme_constant_override("separation", 12)
-		container.add_child(split)
 		read_inspector = ReadInspector.new()
 		split.add_child(read_inspector)
 		_style_read_inspector()
 		read_inspector.size_flags_stretch_ratio = 1.15
-		results = split
-
+	else:
+		read_thumbnail = TextureRect.new()
+		read_thumbnail.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		read_thumbnail.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		read_thumbnail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		read_thumbnail.size_flags_stretch_ratio = 0.66
+		split.add_child(read_thumbnail)
 	var result_card := PanelContainer.new()
 	result_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	result_card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	result_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
-	results.add_child(result_card)
+	result_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 12))
+	split.add_child(result_card)
 
 	var result_content := VBoxContainer.new()
 	result_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -551,7 +453,7 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	decoded_preview.placeholder_text = tr("Verified content will appear here.")
 	decoded_preview.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	decoded_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	decoded_preview.custom_minimum_size = Vector2(0, 170)
+	decoded_preview.custom_minimum_size = Vector2(0, 54)
 	_style_text_edit(decoded_preview)
 	result_content.add_child(decoded_preview)
 	_refresh_decoded_controls()
@@ -575,63 +477,13 @@ func _style_read_inspector() -> void:
 	toggle.add_theme_color_override("font_pressed_color", Color.WHITE)
 	toggle.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
 
-func _build_about_page(container: VBoxContainer, professional: bool) -> void:
-	container.add_child(_make_label("About VDCode", 26 if professional else 23, COLOR_INK, true))
-	container.add_child(_make_label("A local-first visual data tool.", 13, COLOR_MUTED, false))
-
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 16, 18))
-	container.add_child(card)
-
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 12)
-	card.add_child(content)
-	content.add_child(_make_label("Create", 16, COLOR_INK, true))
-	content.add_child(_make_label("Convert text into a VDCode image, then save the image locally.", 13, COLOR_MUTED, false))
-	content.add_child(_make_label("Read", 16, COLOR_INK, true))
-	content.add_child(_make_label("Open a compatible image, verify it and view or save the recovered bytes.", 13, COLOR_MUTED, false))
-	content.add_child(_make_label("Privacy", 16, COLOR_INK, true))
-	content.add_child(_make_label("Processing happens on this device. Plain-mode cards are not encrypted. Do not put secrets in a plain card.", 13, COLOR_MUTED, false))
-	content.add_child(_make_label("Safety", 16, COLOR_INK, true))
-	content.add_child(_make_label("Recovered text is displayed as inert text. VDCode does not execute prompts or automatically open links.", 13, COLOR_MUTED, false))
-
-func _add_professional_nav(parent: VBoxContainer, caption: String, page: String) -> void:
-	var button := Button.new()
-	button.text = tr(caption)
-	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(0, 44)
-	button.toggle_mode = true
-	button.button_pressed = current_page == page
-	_style_button(button, "nav_active" if current_page == page else "nav")
-	button.pressed.connect(_set_page.bind(page))
-	parent.add_child(button)
-
-func _add_simple_nav(parent: HBoxContainer, caption: String, page: String) -> void:
-	var button := Button.new()
-	button.text = tr(caption)
-	button.custom_minimum_size = Vector2(112, 38)
-	button.toggle_mode = true
-	button.button_pressed = current_page == page
-	_style_button(button, "primary" if current_page == page else "secondary")
-	button.pressed.connect(_set_page.bind(page))
-	parent.add_child(button)
-
 func _set_page(page: String) -> void:
-	current_page = page
+	current_page = "decode" if page == "decode" else "create"
 	_build_ui()
 
 func _toggle_visual_style() -> void:
 	visual_style = VisualStyle.SIMPLE if visual_style == VisualStyle.PROFESSIONAL else VisualStyle.PROFESSIONAL
 	_build_ui()
-
-func _page_title() -> String:
-	match current_page:
-		"create":
-			return tr("Create")
-		"decode":
-			return tr("Read")
-		_:
-			return tr("About")
 
 func _add_canvas_background(root: Control) -> void:
 	var background := ColorRect.new()

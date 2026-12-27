@@ -62,7 +62,7 @@ func _run() -> void:
 			app._toggle_visual_style()
 			_check(app.save_button.disabled and app.decode_status.text == app.tr("Decoding image…"),
 				"layout can switch while a decode is pending")
-			app._set_page("about")
+			app._set_page("create")
 	print("slow fixture handler_ms=", handler_msec, " frames=", frames, " max_frame_gap_ms=", max_gap)
 	_check(not app.is_processing() and handler_msec < 1000 and frames > 60 and max_gap < 1000,
 		"three-second codec work leaves the event loop running")

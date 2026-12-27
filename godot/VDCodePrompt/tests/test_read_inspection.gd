@@ -24,6 +24,7 @@ func _run() -> void:
 	root.size = Vector2i(1000, 720)
 	var app = APP_SCENE.instantiate()
 	root.add_child(app)
+	app._toggle_visual_style() # Explicitly open the existing professional inspector.
 	TranslationServer.set_locale("zh_CN")
 	app._set_page("decode")
 	await process_frame

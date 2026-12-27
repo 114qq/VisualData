@@ -9,6 +9,14 @@ var imported_bytes := PackedByteArray()
 var imported_display := ""
 var has_import_snapshot := false
 var import_failed := false
+var is_file_source := false
+var source_filename := ""
+var source_title: Label
+var edit_text_button: Button
+var capacity_label: Label
+var capacity_meter: ProgressBar
+var file_summary: Label
+var read_thumbnail: TextureRect
 var status_label: Label
 var decoded_preview: TextEdit
 var decode_status: Label
@@ -87,6 +95,7 @@ func _build_ui() -> void:
 	create_page.add_child(prompt_edit)
 
 	status_label = Label.new()
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	create_page.add_child(status_label)
 
 	var decode_page := VBoxContainer.new()
@@ -113,6 +122,7 @@ func _build_ui() -> void:
 	decode_page.add_child(decoded_preview)
 
 	decode_status = Label.new()
+	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	decode_page.add_child(decode_status)
 	_refresh_decode_status()
 
@@ -121,24 +131,45 @@ func _update_count() -> void:
 		return
 	# TextEdit may emit text_changed after programmatic assignment; compare the
 	# actual displayed snapshot so an untouched import keeps its original bytes.
-	if has_import_snapshot and prompt_edit.text != imported_display:
+	if has_import_snapshot and not is_file_source and prompt_edit.text != imported_display:
 		has_import_snapshot = false
 		imported_bytes = PackedByteArray()
+		source_filename = ""
 	if import_failed and not prompt_edit.text.is_empty():
 		import_failed = false
-	generate_button.disabled = import_failed
+	var byte_count := _prompt_bytes().size()
+	var remaining := MAX_PAYLOAD_BYTES - byte_count
+	generate_button.disabled = import_failed or remaining < 0
+	if capacity_meter != null:
+		capacity_meter.value = byte_count
+		var available := tr("%d bytes left") % remaining if remaining >= 0 else tr("%d bytes over limit") % -remaining
+		capacity_label.text = "%d / %d  ·  %s" % [byte_count, MAX_PAYLOAD_BYTES, available]
+		capacity_label.add_theme_color_override("font_color", Color("#A73328") if remaining < 0 else Color("#126A7B"))
+		edit_text_button.visible = is_file_source or import_failed
+		prompt_edit.visible = not is_file_source
+		file_summary.visible = is_file_source
+		file_summary.text = _hex_preview(imported_bytes) if is_file_source else ""
+		source_title.text = source_filename if not source_filename.is_empty() else tr("Text")
+		source_title.tooltip_text = source_filename
+		prompt_edit.editable = not is_file_source
 	if import_failed:
 		status_label.text = tr("Import failed. No current prompt to generate. Import a valid file or enter new text.")
 		return
-	var byte_count := _prompt_bytes().size()
-	var fits := byte_count <= MAX_PAYLOAD_BYTES
+	if is_file_source:
+		status_label.text = tr("File bytes preserved · Hex preview")
+		return
 	var mode := tr("Original imported bytes (BOM/line endings preserved)") if has_import_snapshot else tr("Editor UTF-8 bytes (no BOM added)")
+	if capacity_meter != null:
+		status_label.text = mode
+		return
 	var count_template := "%d UTF-8 bytes · within single-image source limit (%d bytes) · %s"
-	if not fits:
+	if remaining < 0:
 		count_template = "%d UTF-8 bytes · over single-image source limit (%d bytes) · %s"
 	status_label.text = tr(count_template) % [byte_count, MAX_PAYLOAD_BYTES, mode]
 
 func _prompt_bytes() -> PackedByteArray:
+	if is_file_source:
+		return imported_bytes
 	if has_import_snapshot and prompt_edit.text == imported_display:
 		return imported_bytes
 	return prompt_edit.text.to_utf8_buffer()
@@ -182,6 +213,9 @@ func _is_valid_utf8(raw: PackedByteArray) -> bool:
 	return true
 
 func _reject_import(reason: String) -> void:
+	is_file_source = false
+	source_filename = ""
+	prompt_edit.editable = true
 	has_import_snapshot = false
 	imported_bytes = PackedByteArray()
 	imported_display = ""
@@ -239,33 +273,80 @@ func _run_bridge(arguments: PackedStringArray) -> Dictionary:
 	return parsed
 
 func _on_import_pressed() -> void:
+	_choose_source(false)
+
+func _on_file_import_pressed() -> void:
+	_choose_source(true)
+
+func _choose_source(as_file: bool) -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
-	dialog.add_filter("*.txt", tr("UTF-8 text"))
-	_localize_file_dialog(dialog, "Import text file")
+	if not as_file:
+		dialog.add_filter("*.txt", tr("UTF-8 text"))
+	_localize_file_dialog(dialog, "Import file" if as_file else "Import text file")
 	add_child(dialog)
+	dialog.canceled.connect(dialog.queue_free)
 	dialog.file_selected.connect(func(path: String):
+		dialog.queue_free()
 		var file := FileAccess.open(path, FileAccess.READ)
 		if file == null:
 			_reject_import("Could not read selected file.")
 			return
 		var length := file.get_length()
-		var raw := file.get_buffer(length)
-		file.close()
-		if raw.size() != length or not _is_valid_utf8(raw):
-			_reject_import("Selected file could not be read completely or is not valid UTF-8.")
+		if length > MAX_PAYLOAD_BYTES:
+			file.close()
+			_reject_import("File exceeds 3313 bytes. Choose a smaller file.")
 			return
-		has_import_snapshot = false
-		import_failed = false
-		prompt_edit.text = raw.get_string_from_utf8()
-		imported_display = prompt_edit.text
-		imported_bytes = raw
-		has_import_snapshot = true
-		_update_count()
-		_show_message("Import note", "Unedited imports generate the exact original bytes, including BOM and line endings. Editing switches to the editor's UTF-8 text and line endings; no BOM is added.")
+		var raw := file.get_buffer(length)
+		var complete := raw.size() == length and file.get_length() == length
+		file.close()
+		if not complete:
+			_reject_import("Could not read selected file.")
+			return
+		_accept_source(raw, path.get_file(), as_file)
 	)
 	dialog.popup_centered_ratio()
+
+func _accept_source(raw: PackedByteArray, filename: String, as_file: bool) -> void:
+	if raw.size() > MAX_PAYLOAD_BYTES:
+		_reject_import("File exceeds 3313 bytes. Choose a smaller file.")
+		return
+	if not as_file and not _is_valid_utf8(raw):
+		_reject_import("Selected file could not be read completely or is not valid UTF-8.")
+		return
+	import_failed = false
+	is_file_source = as_file or raw.has(0)
+	source_filename = filename.get_file()
+	imported_bytes = raw
+	has_import_snapshot = true
+	prompt_edit.editable = not is_file_source
+	prompt_edit.text = "" if is_file_source else raw.get_string_from_utf8()
+	imported_display = prompt_edit.text
+	_update_count()
+
+func _new_text() -> void:
+	is_file_source = false
+	has_import_snapshot = false
+	import_failed = false
+	source_filename = ""
+	imported_display = ""
+	imported_bytes = PackedByteArray()
+	prompt_edit.text = ""
+	prompt_edit.editable = true
+	_update_count()
+	prompt_edit.grab_focus()
+
+func _hex_preview(raw: PackedByteArray) -> String:
+	if raw.is_empty():
+		return tr("Empty file · 0 bytes")
+	var rows := PackedStringArray()
+	for offset in range(0, mini(raw.size(), 64), 16):
+		var values := PackedStringArray()
+		for index in range(offset, mini(offset + 16, raw.size())):
+			values.append("%02X" % raw[index])
+		rows.append("%04X    %s" % [offset, " ".join(values)])
+	return "\n".join(rows) + ("\n…" if raw.size() > 64 else "")
 
 func _can_generate(raw: PackedByteArray) -> bool:
 	if import_failed:
@@ -379,6 +460,9 @@ func _complete_decode(result: Dictionary) -> void:
 	_active_decode = null
 	if generation != decode_generation or result.get("status") == "cancelled":
 		return
+	_apply_decode(result)
+
+func _apply_decode(result: Dictionary) -> void:
 	read_image = result.get("image")
 	read_details = result.get("inspection", {})
 	if result.get("status", "") != "verified":
@@ -391,7 +475,7 @@ func _complete_decode(result: Dictionary) -> void:
 	decoded_bytes = result["bytes"]
 	has_decoded_payload = true
 	_refresh_decoded_controls()
-	if _is_valid_utf8(decoded_bytes):
+	if not decoded_bytes.has(0) and _is_valid_utf8(decoded_bytes):
 		_set_decode_status("Verified · %d bytes · SHA-256 %s", [decoded_bytes.size(), result["sha256"]])
 	else:
 		_set_decode_status("Verified binary payload · %d bytes · SHA-256 %s", [decoded_bytes.size(), result["sha256"]])
@@ -399,18 +483,22 @@ func _complete_decode(result: Dictionary) -> void:
 func _refresh_decoded_controls() -> void:
 	if save_button == null or decoded_preview == null:
 		return
+	if read_thumbnail != null:
+		read_thumbnail.texture = ImageTexture.create_from_image(read_image) if read_image != null else null
+		read_thumbnail.visible = read_image != null
 	if read_inspector != null:
 		read_inspector.show_result(read_image, read_details)
 	save_button.disabled = not has_decoded_payload
+	decoded_preview.placeholder_text = tr("Empty file · 0 bytes") if has_decoded_payload else tr("Verified content will appear here.")
 	if not has_decoded_payload:
 		decoded_preview.text = ""
-	elif _is_valid_utf8(decoded_bytes):
+	elif not decoded_bytes.has(0) and _is_valid_utf8(decoded_bytes):
 		decoded_preview.text = decoded_bytes.get_string_from_utf8()
 	else:
-		decoded_preview.text = tr("[Payload is not valid UTF-8. Use Save exact recovered bytes.]")
+		decoded_preview.text = tr("Binary data · Save exact bytes to recover the file.")
 
 func _show_decode_failure(message: String) -> void:
-	if read_inspector != null and read_inspector.visible and not has_decoded_payload:
+	if read_image != null and not has_decoded_payload and (read_inspector != null or read_thumbnail != null):
 		_set_decode_status("Decode failed. No current payload to save.")
 		return
 	if decode_status == null or _has_open_dialog():
@@ -435,6 +523,7 @@ func _on_save_exact_pressed() -> void:
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.*", tr("All files"))
 	_localize_file_dialog(dialog, "Save exact bytes")
+	dialog.current_file = "vdcode-recovered.bin"
 	add_child(dialog)
 	dialog.canceled.connect(dialog.queue_free)
 	dialog.file_selected.connect(func(path: String):
@@ -449,7 +538,7 @@ func _on_save_exact_pressed() -> void:
 		if result.get("status") != "verified":
 			_show_message("Save failed", "Could not create output file.")
 			return
-		_set_decode_status("Exact recovered bytes saved · %d bytes", [decoded_bytes.size()])
+		_set_decode_status("Saved %d bytes to %s", [decoded_bytes.size(), path])
 	)
 	dialog.popup_centered_ratio()
 

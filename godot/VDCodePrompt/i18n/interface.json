@@ -496,6 +496,74 @@
     "File:": {
       "zh_CN": "文件：",
       "ja": "ファイル："
+    },
+    "Text": {
+      "zh_CN": "文本",
+      "ja": "テキスト"
+    },
+    "New text": {
+      "zh_CN": "新建文本",
+      "ja": "新規テキスト"
+    },
+    "Import file": {
+      "zh_CN": "导入任意文件",
+      "ja": "ファイルを読み込む"
+    },
+    "%d bytes left": {
+      "zh_CN": "剩余 %d 字节",
+      "ja": "残り %d バイト"
+    },
+    "%d bytes over limit": {
+      "zh_CN": "超出 %d 字节",
+      "ja": "%d バイト超過"
+    },
+    "File bytes preserved · Hex preview": {
+      "zh_CN": "原始字节已保留 · 十六进制预览",
+      "ja": "元のバイト列を保持 · 16 進プレビュー"
+    },
+    "File exceeds 3313 bytes. Choose a smaller file.": {
+      "zh_CN": "文件超过 3313 字节，请选择更小的文件。",
+      "ja": "ファイルが 3313 バイトを超えています。小さいファイルを選んでください。"
+    },
+    "Empty file · 0 bytes": {
+      "zh_CN": "空文件 · 0 字节",
+      "ja": "空のファイル · 0 バイト"
+    },
+    "Binary data · Save exact bytes to recover the file.": {
+      "zh_CN": "二进制数据 · 保存原始字节即可还原文件。",
+      "ja": "バイナリデータです。復元バイト列を保存してください。"
+    },
+    "Simple": {
+      "zh_CN": "简洁模式",
+      "ja": "シンプル"
+    },
+    "Advanced inspection": {
+      "zh_CN": "高级检查",
+      "ja": "詳細な検査"
+    },
+    "M001 · Plain data · No encryption · Processed on this device": {
+      "zh_CN": "M001 · 明文未加密 · 在本机处理",
+      "ja": "M001 · 平文（暗号化なし）· 端末内で処理"
+    },
+    "Maximum recovery · Corrects supported errors, then verifies the recovered bytes.": {
+      "zh_CN": "最大恢复 · 先纠正可修复的错误，再验证恢复出的字节。",
+      "ja": "最大限の復元 · 訂正可能なエラーを修復してから復元バイト列を検証します。"
+    },
+    "Type text here or import a file of any type.": {
+      "zh_CN": "在这里输入文本，或导入任意类型的文件。",
+      "ja": "ここにテキストを入力するか、任意のファイルを読み込んでください。"
+    },
+    "Generating and verifying the PNG…": {
+      "zh_CN": "正在生成并回读校验 PNG…",
+      "ja": "PNG を生成して検証しています…"
+    },
+    "Verified PNG · %d bytes · SHA-256 matched": {
+      "zh_CN": "PNG 回读验证通过 · %d 字节 · SHA-256 一致",
+      "ja": "PNG 検証済み · %d バイト · SHA-256 一致"
+    },
+    "Saved %d bytes to %s": {
+      "zh_CN": "已保存 %d 字节到 %s",
+      "ja": "%d バイトを %s に保存しました"
     }
   }
 }

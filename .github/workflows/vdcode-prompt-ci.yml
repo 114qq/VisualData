@@ -10,6 +10,7 @@ on:
       - codex/p035-godot-export
       - ai/chatgpt/p03-application-theory
       - codex/p030-windows-candidate
+      - codex/p03-read-diagnostics
     paths:
       - "vdcode_prompt_app.py"
       - "test_desktop_decode_state.py"
@@ -48,6 +49,29 @@ jobs:
         run: python test_codec_bridge.py
       - name: Run M001 capacity boundary regression
         run: python test_m001_capacity.py
+      - name: Install Godot for the Linux desktop workflow
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: false
+      - name: Run Linux Create, Read and exact export
+        run: |
+          set -euo pipefail
+          export VDCODE_PYTHON="$(command -v python)"
+          godot --headless --path godot/VDCodePrompt --editor --import --quit
+          godot --headless --path godot/VDCodePrompt --quit-after 4
+          for test in product_workflow read_image_intake utf8_import; do
+            timeout 180s godot --headless --path godot/VDCodePrompt --script "res://tests/test_$test.gd" 2>&1 | tee "$test.log"
+            grep -q 'failures: 0' "$test.log"
+            if grep -E 'ERROR:|FAIL:' "$test.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visualdata-linux-desktop-logs
+          path: "*.log"
+          if-no-files-found: warn
 
   windows-desktop-state-regression:
     if: >-
