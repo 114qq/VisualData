@@ -1,5 +1,6 @@
 extends Node
 
+const Waiter = preload("res://tests/decode_test_waiter.gd")
 const DesktopWorkflowChecks := preload("res://tests/desktop_workflow_checks.gd")
 const UI_SCENE := preload("res://scenes/main_redesign.tscn")
 const CardImageInspector := preload("res://scripts/card_image_inspector.gd")
@@ -112,7 +113,9 @@ func check_recovered_file_save(app: Control, card: String, expected: PackedByteA
 func check_professional_preview(app: Control) -> void:
 	app._set_page("create")
 	app.prompt_edit.text = "Professional inspector fixture"
+	await check_create_cancel(app)
 	app._on_generate_pressed()
+	check(await Waiter.wait_for_idle(app), "exported Create job completed")
 	await get_tree().process_frame
 	var preview := app.get_child(-1) as AcceptDialog
 	var inspector: CardImageInspector
@@ -125,6 +128,24 @@ func check_professional_preview(app: Control) -> void:
 		check(is_equal_approx(inspector.canvas.zoom, 1.0), "exported inspector can switch to actual pixels")
 	if preview != null:
 		preview.hide()
+
+func check_create_cancel(app: Control) -> void:
+	app.generate_button.pressed.emit()
+	var job = app._active_create
+	var deadline := Time.get_ticks_msec() + 10000
+	while job != null and job.process_id < 0 and app.is_processing() and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	var live: bool = job != null and job.process_id > 0 and OS.is_process_running(job.process_id)
+	check(live, "exported Create started the bundled process")
+	if not live:
+		return
+	var start := Time.get_ticks_msec()
+	app.cancel_button.pressed.emit()
+	var idle := await Waiter.wait_for_idle(app, 5000)
+	print("exported cancel_to_exit_and_cleanup_ms=", Time.get_ticks_msec() - start)
+	check(idle and not OS.is_process_running(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
+		"exported cancellation removed the process and workspace")
+	check(not app._has_open_dialog() and not app.generate_button.disabled, "exported cancellation allows retry without a stale preview")
 
 func _finish() -> void:
 	for path in files:

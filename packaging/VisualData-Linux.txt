@@ -20,7 +20,8 @@ in hexadecimal order 00 FF 80 0D 0A 41 00.
 M001 revision 0 stores 0–3313 bytes per card. The original filename is
 not stored. Data is plain and unencrypted. Keep secrets out. Maximum
 recovery corrects supported errors and then verifies the recovered bytes.
-Detect-only mode is unavailable. Generation can briefly pause the UI.
+Detect-only mode is unavailable. Use Cancel to stop generation.
+Opening Read cancels generation. Changing language keeps it running.
 
 解压后保留整个目录，运行 ./VisualData.x86_64。右上角可切换语言。
 用“读取”打开 samples/binary.bin.png，保存原始字节后可与 binary.bin 对比。

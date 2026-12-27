@@ -2,6 +2,7 @@ extends SceneTree
 
 const APP_SCENE := preload("res://scenes/main_redesign.tscn")
 const CardImageInspector := preload("res://scripts/card_image_inspector.gd")
+const Waiter := preload("res://tests/decode_test_waiter.gd")
 var failures := 0
 
 func _initialize() -> void:
@@ -25,17 +26,21 @@ func _run() -> void:
 	app.imported_bytes = payload
 	app.has_import_snapshot = true
 
-	var generated: Dictionary = app._render_card_preview(payload)
-	var expected_png: PackedByteArray = generated.get("png", PackedByteArray())
+	var reference: String = app.temp_dir.path_join("reference-%d.png" % Time.get_ticks_usec())
+	var generated: Dictionary = app._encode_card(payload, reference)
+	var expected_png := FileAccess.get_file_as_bytes(reference)
+	_check(generated.get("status") == "verified", "independent synchronous reference succeeded")
+	DirAccess.remove_absolute(reference)
 	_check(not expected_png.is_empty(), "Real codec produced a preview PNG")
 	app._on_generate_pressed()
+	_check(await Waiter.wait_for_idle(app), "background generation completed")
 	await process_frame
 	var preview := app.get_child(-1) as AcceptDialog
 	if preview == null or not preview.visible:
-		_check(false, "Generate opens the card preview immediately")
+		_check(false, "Generate opens the verified card preview automatically")
 		quit(1)
 		return
-	_check(true, "Generate opens the card preview immediately")
+	_check(true, "Generate opens the verified card preview automatically")
 	_check(Rect2i(Vector2i.ZERO, root.size).encloses(Rect2i(preview.position, preview.size)),
 		"Professional preview fits a smaller desktop viewport")
 	var inspector := preview.get_child(-1).get_child(1) as CardImageInspector
@@ -87,6 +92,7 @@ func _run() -> void:
 	preview.hide()
 	app._toggle_visual_style()
 	app._on_generate_pressed()
+	_check(await Waiter.wait_for_idle(app), "background generation completed")
 	await process_frame
 	var simple_preview := app.get_child(-1) as AcceptDialog
 	_check(simple_preview != null and simple_preview.get_child(-1).get_child(1) is TextureRect,

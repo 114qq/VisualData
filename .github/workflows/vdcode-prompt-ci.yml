@@ -11,6 +11,7 @@ on:
       - ai/chatgpt/p03-application-theory
       - codex/p030-windows-candidate
       - codex/p03-read-diagnostics
+      - codex/visualdata-01-linux
     paths:
       - "vdcode_prompt_app.py"
       - "test_desktop_decode_state.py"
@@ -61,7 +62,7 @@ jobs:
           export VDCODE_PYTHON="$(command -v python)"
           godot --headless --path godot/VDCodePrompt --editor --import --quit
           godot --headless --path godot/VDCodePrompt --quit-after 4
-          for test in product_workflow read_image_intake utf8_import; do
+          for test in product_workflow background_create background_decode create_card_preview interface_language read_image_intake utf8_import; do
             timeout 180s godot --headless --path godot/VDCodePrompt --script "res://tests/test_$test.gd" 2>&1 | tee "$test.log"
             grep -q 'failures: 0' "$test.log"
             if grep -E 'ERROR:|FAIL:' "$test.log"; then exit 1; fi
