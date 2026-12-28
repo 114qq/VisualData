@@ -1,0 +1,8 @@
+Design consistency checks for #70 on CPython 3.10.11 Windows
+PASS 4 documents, fenced block counts and simple table widths
+PASS existence of 11 local Markdown link targets, no remote link check
+PASS planned D0/D1/D2 total fields ['00 2c', '00 33', '0c f1'] = [44, 51, 3313]
+PASS refuse 3270 by capacity arithmetic only
+PASS candidate capacity rows at names of 0, 8 and 255 bytes
+PASS UTF-8 byte counts for the two explicit spellings repeated 512 times
+No normalization implementation, KDF, checksum vector, encryption, parser, product or platform acceptance executed.

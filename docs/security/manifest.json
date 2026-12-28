@@ -1,0 +1,18 @@
+{
+  "issue": 70,
+  "base": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "reviewed_from": "3992082fdcd0c90ec6557edf90a1e82f9d4e6d6b",
+  "product_reference": "fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e",
+  "scope": "Design and arithmetic only. No security implementation or profile approval.",
+  "handoff": "GPT and owner to review Mode 1 utility, close and publish rules, Unicode data, resource and platform evidence before any implementation.",
+  "files": {
+    "CRYPTO-PLATFORM-MATRIX.md": "0c10b0481c9db5cc08a77143a553f78f68f47e87621099458f4669e7102b7cb0",
+    "ENVELOPE-TEST-PLAN.md": "2f26c6421dffd0d5f78bd63f2010959a6df83f3e856a27380b00d7ea2742f259",
+    "ENVELOPE-V1-RFC.md": "2d1c5b36d4d4da5d5b6b46b1f79652337fc25f6dcc1216290a00fd89ba1b7d3e",
+    "evidence/capacity.txt": "df58a479c659e069bf1ab95ced510dd136ab4688295c11f7226cf0eb34283eb7",
+    "evidence/host.txt": "70ede4874d95ee216c2dcc166a6b82460040178c522c2cb9f3cd051d191f22e8",
+    "evidence/probe.txt": "12d52c48714b174d9cd8b61e237f5dba1d5a61ca7f5d9c1ac7ec6481bd24b03b",
+    "evidence/review-checks.txt": "8d299ea11309c2841b315c0d99f165f706e362efc4a3c83f8ab928449bf05333",
+    "THREAT-MODEL.md": "234890963c65412c215ade77ef515d3e90706c3aa02224d05195132b25e164d7"
+  }
+}

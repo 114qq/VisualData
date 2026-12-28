@@ -1,0 +1,7 @@
+extends SceneTree
+func _initialize() -> void:
+	print(Engine.get_version_info().string, " OS=", OS.get_name(), " arch=", Engine.get_architecture_name())
+	print("GDExtensionManager present=", Engine.has_singleton("GDExtensionManager"), " JSBridge present=", Engine.has_singleton("JavaScriptBridge"))
+	var sample := PackedByteArray([0, 255, 128, 13, 10, 65, 0])
+	print("preserved byte count=",sample.duplicate().size(), " NUL=",sample[0])
+	quit(0 if sample.duplicate() == sample else 1)

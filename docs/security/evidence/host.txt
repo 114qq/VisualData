@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+4.6.3-stable (official) OS=Windows arch=x86_64
+GDExtensionManager present=true JSBridge present=true
+preserved byte count=7 NUL=0
+Exit code: 0
