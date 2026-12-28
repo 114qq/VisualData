@@ -4,6 +4,7 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
+const CompareJob = preload("res://scripts/desktop_compare_job.gd")
 const CreateJob = preload("res://scripts/desktop_create_job.gd")
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
 const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
@@ -17,6 +18,11 @@ var cached_prompt_text := ""
 var interface_languages := InterfaceLanguages.new()
 var language_selector: OptionButton
 var cancel_button: Button
+var compare_button: Button
+var copy_digest_button: Button
+var compare_note: Label
+var _compare_job: CompareJob
+var _comparison := {}
 var _preview_save: Button
 var _preview_feedback: Label
 var _source_buttons: Array[Button] = []
@@ -43,6 +49,9 @@ func _ready() -> void:
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
 func _exit_tree() -> void:
+	if _compare_job != null:
+		_compare_job.close()
+		_compare_job = null
 	_create_generation += 1
 	_active_create = null
 	for job in _create_jobs:
@@ -135,6 +144,9 @@ func _build_ui() -> void:
 	status_label = null
 	decoded_preview = null
 	read_inspector = null
+	compare_button = null
+	copy_digest_button = null
+	compare_note = null
 	decode_status = null
 	save_button = null
 
@@ -190,12 +202,21 @@ func _build_shell(root: Control, saved_prompt: String) -> void:
 	page_content.add_theme_constant_override("separation", 10)
 	margin.add_child(page_content)
 	if current_page == "decode":
-		_build_decode_page(page_content, professional)
+		_build_decode_page(page_content, professional, root, margin)
 	else:
 		_build_create_page(page_content, saved_prompt)
 	var carrier_note := CardProfile.CARRIER + " · " + tr(CardProfile.PROTECTION)
 	page_content.add_child(_make_label(carrier_note, 12, Color("#83531F"), false))
 	page_content.add_child(_make_label(CardProfile.RECOVERY, 12, COLOR_MUTED, false))
+
+func _fit_reader(root: Control, margin: MarginContainer, page: VBoxContainer, title: Label, prompt: Label) -> void:
+	# Keep the file extension, plaintext warning and recovery note in view.
+	var compact := root.size.y < 580
+	title.visible = not compact
+	prompt.visible = not compact
+	page.add_theme_constant_override("separation", 4 if compact else 10)
+	for side in ["top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 5 if compact else 16)
 
 func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
 	container.add_child(_make_label("Create a card", 23, COLOR_INK, true))
@@ -279,10 +300,12 @@ func _update_count() -> void:
 		status_label.text = tr("Finishing cancellation…")
 
 func _refresh_processing() -> void:
-	set_process(_active_decode != null or _active_save != null or not _create_jobs.is_empty())
+	set_process(_active_decode != null or _active_save != null or _compare_job != null or not _create_jobs.is_empty())
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if _compare_job != null:
+		_advance_comparison()
 	for job in _create_jobs.duplicate():
 		var previous_stage: int = job.stage
 		var result: Dictionary = job.poll()
@@ -460,10 +483,11 @@ try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Disp
 	DirAccess.remove_absolute(path)
 	return exit_code == 0
 
-func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
-	container.add_child(_make_label("Read a card", 23, COLOR_INK, true))
+func _build_decode_page(container: VBoxContainer, professional: bool, root: Control, margin: MarginContainer) -> void:
+	var title := _make_label("Read a card", 23, COLOR_INK, true)
+	container.add_child(title)
 	var action_card := PanelContainer.new()
-	action_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 12))
+	action_card.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 8 if professional else 12))
 	container.add_child(action_card)
 
 	var action_content := HBoxContainer.new()
@@ -474,7 +498,12 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	action_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	action_text.add_theme_constant_override("separation", 4)
 	action_content.add_child(action_text)
-	action_text.add_child(_make_label("Choose a card image", 15, COLOR_INK, true))
+	var prompt := _make_label("Choose a card image", 15, COLOR_INK, true)
+	action_text.add_child(prompt)
+	if professional:
+		var fit := _fit_reader.bind(root, margin, container, title, prompt)
+		root.resized.connect(fit)
+		fit.call()
 	var formats := _make_label("Drop a PNG, JPG or BMP, or paste a screenshot.", 12, COLOR_MUTED, false)
 	action_text.add_child(formats)
 
@@ -517,13 +546,13 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 
 	var result_content := VBoxContainer.new()
 	result_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	result_content.add_theme_constant_override("separation", 10)
+	result_content.add_theme_constant_override("separation", 5 if professional else 10)
 	result_card.add_child(result_content)
 
 	var result_header := HFlowContainer.new()
 	result_content.add_child(result_header)
 	var result_title := _make_label("Recovered content", 15, COLOR_INK, true)
-	result_title.custom_minimum_size.x = 118
+	result_title.custom_minimum_size.x = 90 if professional else 118
 	result_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	result_header.add_child(result_title)
 
@@ -544,12 +573,146 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	decoded_preview.custom_minimum_size = Vector2(0, 54)
 	_style_text_edit(decoded_preview)
 	result_content.add_child(decoded_preview)
-	_refresh_decoded_controls()
 
 	decode_status = _make_label("", 12, COLOR_MUTED, false)
 	_refresh_decode_status()
 	decode_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result_content.add_child(decode_status)
+	if professional:
+		decode_status.max_lines_visible = 3
+		decode_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_build_byte_tools(result_content)
+	_refresh_decoded_controls()
+
+func _refresh_decode_status() -> void:
+	super._refresh_decode_status()
+	if decode_status == null or visual_style != VisualStyle.PROFESSIONAL:
+		return
+	decode_status.tooltip_text = decode_status.text
+	if has_decoded_payload and decode_status_source.ends_with("SHA-256 %s") and decode_status_args.size() == 2:
+		var digest := str(decode_status_args[1])
+		decode_status.text = tr(decode_status_source) % [decode_status_args[0],
+			"\n" + digest.left(32) + "\n" + digest.substr(32)]
+
+func _build_byte_tools(parent: VBoxContainer) -> void:
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 6)
+	parent.add_child(actions)
+	compare_button = _action(actions, "Compare file…", _choose_reference_file)
+	copy_digest_button = _action(actions, "Copy SHA-256", _copy_digest)
+	var reset := Timer.new()
+	reset.name = "ResetCaption"
+	reset.one_shot = true
+	copy_digest_button.add_child(reset)
+	reset.timeout.connect(_reset_copy_caption)
+	for button in [compare_button, copy_digest_button]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	compare_note = _make_label("", 12, COLOR_INK, false)
+	compare_note.autowrap_mode = TextServer.AUTOWRAP_OFF
+	compare_note.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	compare_note.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	parent.add_child(compare_note)
+
+func _refresh_decoded_controls() -> void:
+	super._refresh_decoded_controls()
+	if not has_decoded_payload:
+		_comparison = {}
+	_refresh_byte_tools()
+
+func _refresh_byte_tools() -> void:
+	if compare_button == null:
+		return
+	compare_button.disabled = not has_decoded_payload or _compare_job != null
+	copy_digest_button.disabled = not has_decoded_payload
+	copy_digest_button.text = tr("Copy SHA-256")
+	compare_note.visible = has_decoded_payload and not _comparison.is_empty()
+	if not compare_note.visible:
+		compare_note.text = ""
+		compare_note.tooltip_text = ""
+		return
+	var message: String
+	var color := COLOR_MUTED
+	match _comparison.status:
+		"pending":
+			message = tr("Comparing…")
+		"match":
+			message = tr("Identical · %d bytes") % decoded_bytes.size()
+			color = Color("#08664D")
+		"length":
+			message = tr("File %d B · card %d B") % [_comparison.length, decoded_bytes.size()]
+			color = Color("#983919")
+		"difference":
+			message = tr("First difference at byte %d") % _comparison.byte
+			color = Color("#983919")
+		_:
+			message = tr("Could not read file. Try again.")
+			color = Color("#983919")
+	compare_note.text = message + " · " + _comparison.filename
+	compare_note.tooltip_text = compare_note.text
+	compare_note.add_theme_color_override("font_color", color)
+
+func _can_check_bytes() -> bool:
+	return current_page == "decode" and visual_style == VisualStyle.PROFESSIONAL \
+		and has_decoded_payload and not _has_open_dialog()
+
+func _choose_reference_file() -> void:
+	if not _can_check_bytes() or _compare_job != null:
+		return
+	var generation := decode_generation
+	var dialog := FileDialog.new()
+	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	_localize_file_dialog(dialog, "Compare file…")
+	add_child(dialog)
+	_comparison = {}
+	_refresh_byte_tools()
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.file_selected.connect(func(path: String):
+		dialog.hide()
+		dialog.queue_free()
+		if generation != decode_generation or not _can_check_bytes() or _compare_job != null:
+			return
+		_compare_job = CompareJob.new()
+		_comparison = {"status": "pending", "filename": path.get_file()}
+		if _compare_job.start(path, decoded_bytes, generation) != OK:
+			_compare_job = null
+			_comparison.status = "error"
+		_refresh_byte_tools()
+		_refresh_processing()
+	, CONNECT_ONE_SHOT)
+	dialog.popup_centered_ratio()
+
+func _advance_comparison() -> void:
+	var result := _compare_job.poll()
+	if result.is_empty():
+		return
+	if _compare_job.generation == decode_generation and has_decoded_payload:
+		_comparison = result
+		_comparison.filename = _compare_job.filename
+	_compare_job = null
+	_refresh_byte_tools()
+	_refresh_processing()
+
+func _reset_copy_caption() -> void:
+	if copy_digest_button != null:
+		copy_digest_button.text = tr("Copy SHA-256")
+
+func _copy_digest() -> void:
+	if not _can_check_bytes():
+		return
+	var digest := CardProfile._digest(decoded_bytes)
+	if not _write_digest(digest):
+		_reset_copy_caption()
+		_show_message("Copy SHA-256", "Could not confirm clipboard copy.")
+		return
+	copy_digest_button.text = tr("Copied")
+	copy_digest_button.get_node("ResetCaption").start(1.8)
+
+func _write_digest(digest: String) -> bool:
+	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+		return false
+	DisplayServer.clipboard_set(digest)
+	return DisplayServer.clipboard_get() == digest
 
 func _style_read_inspector() -> void:
 	read_inspector.summary.add_theme_color_override("font_color", COLOR_INK)

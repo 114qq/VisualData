@@ -628,6 +628,42 @@
     "Previous save": {
       "zh_CN": "上一次保存",
       "ja": "前回の保存"
+    },
+    "Compare file…": {
+      "zh_CN": "比对原文件…",
+      "ja": "元ファイルと比較…"
+    },
+    "Copy SHA-256": {
+      "zh_CN": "复制 SHA-256",
+      "ja": "SHA-256 をコピー"
+    },
+    "Comparing…": {
+      "zh_CN": "正在比对…",
+      "ja": "比較中…"
+    },
+    "Identical · %d bytes": {
+      "zh_CN": "完全一致 · %d 字节",
+      "ja": "完全一致 · %d バイト"
+    },
+    "File %d B · card %d B": {
+      "zh_CN": "文件 %d B · 卡片 %d B",
+      "ja": "ファイル %d B · カード %d B"
+    },
+    "First difference at byte %d": {
+      "zh_CN": "第 %d 个字节起不同",
+      "ja": "最初の相違は %d バイト目"
+    },
+    "Could not read file. Try again.": {
+      "zh_CN": "无法读取文件，请重试。",
+      "ja": "ファイルを読み取れません。再試行してください。"
+    },
+    "Could not confirm clipboard copy.": {
+      "zh_CN": "无法确认是否已复制到剪贴板。",
+      "ja": "クリップボードへのコピーを確認できません。"
+    },
+    "Copied": {
+      "zh_CN": "已复制",
+      "ja": "コピーしました"
     }
   }
 }

@@ -16,6 +16,7 @@ on:
       - codex/p03-read-diagnostics
       - codex/visualdata-01-linux
       - codex/visualdata-012-interop
+      - codex/visualdata-012-save
     paths:
       - "godot/VDCodePrompt/**"
       - "packaging/**"
@@ -86,6 +87,7 @@ jobs:
         run: |
           $env:VDCODE_PYTHON = (Get-Command python).Source
           $tests = @{
+            test_byte_tools = "Byte tools failures: 0"
             test_background_save = "Background save failures: 0"
             test_background_create = "Background create failures: 0"
             test_product_workflow = "Product workflow failures: 0"
@@ -164,6 +166,7 @@ jobs:
             test_read_inspection.log
             test_interface_language.log
             test_background_decode.log
+            test_byte_tools.log
             test_background_save.log
             test_background_create.log
             test_decode_state.log

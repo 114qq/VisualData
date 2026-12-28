@@ -64,7 +64,7 @@ func _ready() -> void:
 			elif role == "produce":
 				row.reason = await _create(source, expected, card)
 			else:
-				row.reason = await _read(card, expected, saved)
+				row.reason = await _read(card, source, expected, saved)
 				if FileAccess.file_exists(saved):
 					var actual := FileAccess.get_file_as_bytes(saved)
 					row.recovered_bytes = actual.size()
@@ -136,7 +136,7 @@ func _create(source: String, expected: PackedByteArray, card: String) -> String:
 			return "" if FileAccess.file_exists(card) else "PNG was not saved"
 	return "missing preview Save action"
 
-func _read(card: String, expected: PackedByteArray, saved: String) -> String:
+func _read(card: String, source: String, expected: PackedByteArray, saved: String) -> String:
 	if not FileAccess.file_exists(card):
 		return "missing producer card"
 	app._set_page("decode")
@@ -149,6 +149,15 @@ func _read(card: String, expected: PackedByteArray, saved: String) -> String:
 	if not _select(saved) or app._active_save == null or not await _idle() \
 			or not FileAccess.file_exists(saved) or app._has_open_dialog() or app.save_button.disabled:
 		return "could not save recovered bytes"
+	app._toggle_visual_style()
+	if app.compare_button == null or app.compare_button.disabled or app.copy_digest_button.disabled:
+		return "professional tools unavailable after save"
+	app.compare_button.pressed.emit()
+	if not _select(source) or not await _idle() or app._comparison.get("status") != "match" \
+			or not app.compare_note.visible or FileAccess.get_file_as_bytes(source) != expected:
+		return "professional comparison failed or changed the original"
+	print("FILE_COMPARE ", source.get_file(), " match")
+	app._toggle_visual_style()
 	return ""
 
 func _reject_oversize(source: String, card: String, saved: String) -> String:

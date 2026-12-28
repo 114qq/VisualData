@@ -6,6 +6,7 @@ on:
       - codex/visualdata-01-workflow
       - codex/visualdata-01-linux
       - codex/visualdata-012-interop
+      - codex/visualdata-012-save
     paths:
       - "godot/VDCodePrompt/**"
       - "packaging/**"

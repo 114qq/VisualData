@@ -4,6 +4,8 @@ Run [the workflow](../../.github/workflows/visualdata-interop.yml) on a single p
 
 The test starts the normal executable with its shipping PCK first. In that temporary extraction only, the original pack is renamed to `Product.pck`. The [driver pack](pack.gd) has a minimal test entry point, an empty class cache and no product scenes or scripts. It checks the product scene is absent, mounts the release PCK and drives the real Godot Create, preview Save PNG, Read and Save controls. A separate audit verifies the mounted pack and sidecar hashes against the downloaded archives. No test driver goes into a release.
 
+For each saved file the consumer opens Advanced inspection and compares the recovered payload with the producer's original file. It requires a match, checks that the selected file stayed intact and records `FILE_COMPARE` in the consumer log. The separate audit still compares the actual saved file. This check leaves the system clipboard untouched.
+
 | Input | Expected outcome |
 | --- | --- |
 | Empty | A real zero-length saved file |
