@@ -26,3 +26,12 @@ Append-only summary of durable project-state changes. This is not a chat transcr
 - File-creation commits: AI-HANDOFF `65254518bf7c63383eb708834f7c2ae909257ca4`; TASKS `9087e581377a49d9c8ef6e242c42b28e3bd09fb0`; CHANGELOG initial file `a266bfed9b553f2599d3159489b063f291dadcb3`; provider adapter sketch `5e5e2f2703ef54d5edf5748e67b0176e3ea5158d`; takeover test plan `dc9438d32eff73278467740d330d658f93c86cc9`.
 - No fresh-provider experiment has been run. No API, credential broker, encryption code, M001 change or P0 product change was made.
 - Next: validate final JSON and all new files, inspect PR diff, request independent review and then run the read-only fresh-provider test with a genuinely clean second AI session.
+
+
+## 2026-12-28 — Finalize handoff entrypoint and security wording
+
+- Added the root `AI-HANDOFF.md` as the mandatory compact entrypoint; startup order now points to it before detailed project/task documents.
+- Added explicit links from the project handoff to the task/evidence index, adapter sketch and takeover test plan; prompt library now includes quick resume, workstream takeover, code-review takeover and full-project takeover.
+- Tightened wording: Envelope V1 must receive independent review and explicit owner approval before use; it is not currently an approved encryption profile.
+- Snapshot refs are still non-live; the receiving AI must fetch the current PR #92 head rather than trust the last-verified checkpoint.
+- Validation status: documentation design only; fresh-provider test remains proposed/not run. P0 remains the delivery priority.
