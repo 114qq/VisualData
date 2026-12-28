@@ -1,0 +1,71 @@
+extends Node
+
+const UI_SCENE := preload("res://scenes/main.tscn")
+var failures := 0
+var directory: String
+var files: Array[String] = []
+
+func check(condition: bool, label: String) -> void:
+	if condition:
+		print("PASS: ", label)
+	else:
+		failures += 1
+		printerr("FAIL: ", label)
+
+func _ready() -> void:
+	var app = UI_SCENE.instantiate()
+	add_child(app)
+	check(OS.has_feature("template") and not OS.has_feature("editor"), "official exported runtime (not editor)")
+	var codec_path: String = app._bundled_codec_executable()
+	var expected_path := OS.get_executable_path().get_base_dir().path_join("codec/vdcode-codec.exe")
+	check(codec_path == expected_path and OS.get_name() == "Windows", "install-relative Windows codec path")
+	print("Runtime version: ", Engine.get_version_info().get("string", "unknown"))
+	if OS.get_cmdline_user_args().has("--missing-codec"):
+		check(not FileAccess.file_exists(codec_path), "codec intentionally absent in separate test copy")
+		var result: Dictionary = app._run_bridge(PackedStringArray(["--help"]))
+		check(result.get("status") == "failure" and "repair or reinstall" in str(result.get("reason", "")), "missing codec repair message and no Python fallback")
+		_finish()
+		return
+	check(FileAccess.file_exists(codec_path), "bundled sibling codec present")
+	directory = OS.get_executable_path().get_base_dir().path_join("acceptance " + str(Time.get_ticks_usec()))
+	check(DirAccess.make_dir_recursive_absolute(directory) == OK, "fresh installation-local fixture directory")
+	var samples := {
+		"empty": PackedByteArray(),
+		"bom": PackedByteArray([239, 187, 191]) + "with BOM".to_utf8_buffer(),
+		"crlf-lf": "line1\r\nline2\n\n".to_utf8_buffer(),
+		"chinese": "中文提示词".to_utf8_buffer(),
+		"emoji": "emoji 🚀".to_utf8_buffer(),
+		"combining": "e\u0301".to_utf8_buffer(),
+	}
+	for name in samples:
+		var expected: PackedByteArray = samples[name]
+		var input := directory.path_join(name + " 输入.bin")
+		var card := directory.path_join(name + " 图.png")
+		var output := directory.path_join(name + " 输出.bin")
+		files.append_array([input, card, output])
+		var f := FileAccess.open(input, FileAccess.WRITE)
+		if f == null:
+			check(false, name + " fixture write")
+			continue
+		f.store_buffer(expected)
+		f.close()
+		var enc: Dictionary = app._run_bridge(PackedStringArray(["encode", "--input", input, "--output", card]))
+		check(enc.get("status") == "verified" and int(enc.get("input_bytes", -1)) == expected.size(), name + " bundled encode")
+		var dec: Dictionary = app._run_bridge(PackedStringArray(["decode", "--image", card, "--output", output]))
+		var hash_context := HashingContext.new()
+		hash_context.start(HashingContext.HASH_SHA256)
+		if not expected.is_empty():
+			hash_context.update(expected)
+		var expected_hash := hash_context.finish().hex_encode()
+		check(dec.get("status") == "verified" and FileAccess.file_exists(output) and FileAccess.get_file_as_bytes(output) == expected and dec.get("output_sha256") == expected_hash, name + " bundled decode, exact bytes and SHA-256")
+		print("fixture ", name, " bytes=", expected.size(), " sha256=", expected_hash)
+	_finish()
+
+func _finish() -> void:
+	for path in files:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	if not directory.is_empty():
+		DirAccess.remove_absolute(directory)
+	print("Export acceptance failures: ", failures)
+	get_tree().quit(0 if failures == 0 else 1)

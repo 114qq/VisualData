@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: official exported runtime (not editor)
+PASS: install-relative Windows codec path
+Runtime version: 4.6.3-stable (official)
+PASS: codec intentionally absent in separate test copy
+PASS: missing codec repair message and no Python fallback
+Export acceptance failures: 0

@@ -1,0 +1,321 @@
+192 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+192 INFO: Python: 3.10.11
+204 INFO: Platform: Windows-10-10.0.19045-SP0
+204 INFO: Python environment: <user-profile>\.codex\worktrees\p034-windows-acceptance\VisualData\.venv-p034
+207 INFO: Removing temporary files and cleaning cache in <user-profile>\AppData\Local\pyinstaller
+341 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'
+2945 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\Scripts\\pyinstaller.exe',
+ 'D:\\Program Files\\python310.zip',
+ 'D:\\Program Files\\DLLs',
+ 'D:\\Program Files\\lib',
+ 'D:\\Program Files',
+ 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034',
+ 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages',
+ '<checkout>',
+ '<checkout>\\research\\A0']
+3346 INFO: Appending 'binaries' from .spec
+3347 INFO: Appending 'datas' from .spec
+3576 INFO: checking Analysis
+3576 INFO: Building Analysis because Analysis-00.toc is non existent
+3576 INFO: Looking for Python shared library...
+3585 INFO: Using Python shared library: D:\Program Files\python310.dll
+3585 INFO: Running Analysis Analysis-00.toc
+3585 INFO: Target bytecode optimization level: 0
+3585 INFO: Initializing module dependency graph...
+3587 INFO: Initializing module graph hook caches...
+3630 INFO: Analyzing modules for base_library.zip ...
+4313 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+4393 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+4887 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+5616 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+6793 INFO: Caching module dependency graph...
+6833 INFO: Analyzing <checkout>\vdcode_codec_bridge.py
+6886 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+7349 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+7613 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+7736 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+7977 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+8562 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+8733 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+8800 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+8992 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+9790 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+9792 INFO: SetuptoolsInfo: initializing cached setuptools info...
+10879 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+10952 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+11316 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+11445 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+11679 INFO: Analyzing hidden import 'cv2.config'
+11680 INFO: Analyzing hidden import 'cv2.config-3'
+11682 INFO: Analyzing hidden import 'cv2.cv2'
+11683 INFO: Analyzing hidden import 'cv2.data'
+11684 INFO: Analyzing hidden import 'cv2.load_config_py2'
+11686 INFO: Analyzing hidden import 'cv2.mat_wrapper'
+11688 INFO: Analyzing hidden import 'cv2.misc'
+11690 INFO: Analyzing hidden import 'cv2.typing'
+11695 INFO: Analyzing hidden import 'cv2.utils'
+11697 INFO: Analyzing hidden import 'numpy._configtool'
+11699 INFO: Analyzing hidden import 'numpy._core._multiarray_tests'
+11700 INFO: Analyzing hidden import 'numpy._core._operand_flag_tests'
+11700 INFO: Analyzing hidden import 'numpy._core._rational_tests'
+11701 INFO: Analyzing hidden import 'numpy._core._simd'
+11703 INFO: Analyzing hidden import 'numpy._core._struct_ufunc_tests'
+11703 INFO: Analyzing hidden import 'numpy._core._umath_tests'
+11704 INFO: Analyzing hidden import 'numpy._core.cversions'
+11706 INFO: Analyzing hidden import 'numpy._pyinstaller'
+11707 INFO: Analyzing hidden import 'numpy._pyinstaller.hook-numpy'
+11751 INFO: Processing pre-safe-import-module hook 'hook-importlib_metadata.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11753 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+11783 INFO: Processing standard module hook 'hook-win32ctypes.core.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+12676 INFO: Analyzing hidden import 'numpy._typing._extended_precision'
+12678 INFO: Analyzing hidden import 'numpy._utils._pep440'
+12686 INFO: Analyzing hidden import 'numpy.compat'
+12692 INFO: Analyzing hidden import 'numpy.compat.tests'
+12693 INFO: Analyzing hidden import 'numpy.conftest'
+12704 INFO: Analyzing hidden import 'numpy.core._dtype'
+12705 INFO: Analyzing hidden import 'numpy.core._dtype_ctypes'
+12706 INFO: Analyzing hidden import 'numpy.core._internal'
+12708 INFO: Analyzing hidden import 'numpy.core._multiarray_umath'
+12711 INFO: Analyzing hidden import 'numpy.core.arrayprint'
+12712 INFO: Analyzing hidden import 'numpy.core.defchararray'
+12713 INFO: Analyzing hidden import 'numpy.core.einsumfunc'
+12714 INFO: Analyzing hidden import 'numpy.core.fromnumeric'
+12716 INFO: Analyzing hidden import 'numpy.core.function_base'
+12717 INFO: Analyzing hidden import 'numpy.core.getlimits'
+12718 INFO: Analyzing hidden import 'numpy.core.numeric'
+12719 INFO: Analyzing hidden import 'numpy.core.numerictypes'
+12720 INFO: Analyzing hidden import 'numpy.core.overrides'
+12721 INFO: Analyzing hidden import 'numpy.core.records'
+12722 INFO: Analyzing hidden import 'numpy.core.shape_base'
+12724 INFO: Analyzing hidden import 'numpy.core.umath'
+12725 INFO: Analyzing hidden import 'numpy.distutils'
+13139 INFO: Analyzing hidden import 'numpy.distutils.armccompiler'
+13141 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.absoft'
+13145 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.arm'
+13148 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.compaq'
+13153 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.fujitsu'
+13156 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.g95'
+13158 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.gnu'
+13172 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.hpux'
+13175 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.ibm'
+13178 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.intel'
+13183 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.lahey'
+13185 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.mips'
+13188 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.nag'
+13191 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.none'
+13193 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.nv'
+13196 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.pathf95'
+13198 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.pg'
+13201 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.sun'
+13204 INFO: Analyzing hidden import 'numpy.distutils.fcompiler.vast'
+13206 INFO: Analyzing hidden import 'numpy.distutils.fujitsuccompiler'
+13208 INFO: Analyzing hidden import 'numpy.distutils.intelccompiler'
+13212 INFO: Analyzing hidden import 'numpy.distutils.line_endings'
+13215 INFO: Analyzing hidden import 'numpy.distutils.pathccompiler'
+13216 INFO: Analyzing hidden import 'numpy.distutils.tests'
+13217 INFO: Analyzing hidden import 'numpy.distutils.tests.test_build_ext'
+13223 INFO: Analyzing hidden import 'numpy.distutils.tests.test_ccompiler_opt'
+13236 INFO: Analyzing hidden import 'numpy.distutils.tests.test_ccompiler_opt_conf'
+13241 INFO: Analyzing hidden import 'numpy.distutils.tests.test_exec_command'
+13248 INFO: Analyzing hidden import 'numpy.distutils.tests.test_fcompiler'
+13250 INFO: Analyzing hidden import 'numpy.distutils.tests.test_fcompiler_gnu'
+13253 INFO: Analyzing hidden import 'numpy.distutils.tests.test_fcompiler_intel'
+13258 INFO: Analyzing hidden import 'numpy.distutils.tests.test_fcompiler_nagfor'
+13259 INFO: Analyzing hidden import 'numpy.distutils.tests.test_from_template'
+13261 INFO: Analyzing hidden import 'numpy.distutils.tests.test_log'
+13264 INFO: Analyzing hidden import 'numpy.distutils.tests.test_mingw32ccompiler'
+13265 INFO: Analyzing hidden import 'numpy.distutils.tests.test_misc_util'
+13269 INFO: Analyzing hidden import 'numpy.distutils.tests.test_npy_pkg_config'
+13272 INFO: Analyzing hidden import 'numpy.distutils.tests.test_shell_utils'
+13275 INFO: Analyzing hidden import 'numpy.distutils.tests.test_system_info'
+13283 INFO: Analyzing hidden import 'numpy.f2py.__main__'
+13284 INFO: Analyzing hidden import 'numpy.f2py._src_pyf'
+13291 INFO: Analyzing hidden import 'numpy.fft.tests'
+13292 INFO: Analyzing hidden import 'numpy.fft.tests.test_helper'
+13298 INFO: Analyzing hidden import 'numpy.fft.tests.test_pocketfft'
+13320 INFO: Analyzing hidden import 'numpy.lib._user_array_impl'
+13328 INFO: Analyzing hidden import 'numpy.lib.tests'
+13329 INFO: Analyzing hidden import 'numpy.lib.tests.test__datasource'
+13339 INFO: Analyzing hidden import 'numpy.lib.tests.test__iotools'
+13348 INFO: Analyzing hidden import 'numpy.lib.tests.test__version'
+13351 INFO: Analyzing hidden import 'numpy.lib.tests.test_array_utils'
+13354 INFO: Analyzing hidden import 'numpy.lib.tests.test_arraypad'
+13395 INFO: Analyzing hidden import 'numpy.lib.tests.test_arraysetops'
+13437 INFO: Analyzing hidden import 'numpy.lib.tests.test_arrayterator'
+13440 INFO: Analyzing hidden import 'numpy.lib.tests.test_format'
+13468 INFO: Analyzing hidden import 'numpy.lib.tests.test_function_base'
+13646 INFO: Analyzing hidden import 'numpy.lib.tests.test_histograms'
+13673 INFO: Analyzing hidden import 'numpy.lib.tests.test_index_tricks'
+13691 INFO: Analyzing hidden import 'numpy.lib.tests.test_io'
+13802 INFO: Analyzing hidden import 'numpy.lib.tests.test_loadtxt'
+13831 INFO: Analyzing hidden import 'numpy.lib.tests.test_mixins'
+13837 INFO: Analyzing hidden import 'numpy.lib.tests.test_nanfunctions'
+13900 INFO: Analyzing hidden import 'numpy.lib.tests.test_packbits'
+13914 INFO: Analyzing hidden import 'numpy.lib.tests.test_polynomial'
+13925 INFO: Analyzing hidden import 'numpy.lib.tests.test_recfunctions'
+13964 INFO: Analyzing hidden import 'numpy.lib.tests.test_regression'
+13972 INFO: Analyzing hidden import 'numpy.lib.tests.test_shape_base'
+14001 INFO: Analyzing hidden import 'numpy.lib.tests.test_stride_tricks'
+14022 INFO: Analyzing hidden import 'numpy.lib.tests.test_twodim_base'
+14042 INFO: Analyzing hidden import 'numpy.lib.tests.test_type_check'
+14059 INFO: Analyzing hidden import 'numpy.lib.tests.test_ufunclike'
+14063 INFO: Analyzing hidden import 'numpy.lib.tests.test_utils'
+14066 INFO: Analyzing hidden import 'numpy.lib.user_array'
+14067 INFO: Analyzing hidden import 'numpy.linalg.lapack_lite'
+14071 INFO: Analyzing hidden import 'numpy.linalg.tests'
+14072 INFO: Analyzing hidden import 'numpy.linalg.tests.test_deprecations'
+14074 INFO: Analyzing hidden import 'numpy.linalg.tests.test_linalg'
+14160 INFO: Analyzing hidden import 'numpy.linalg.tests.test_regression'
+14167 INFO: Analyzing hidden import 'numpy.ma.tests'
+14168 INFO: Analyzing hidden import 'numpy.ma.tests.test_arrayobject'
+14171 INFO: Analyzing hidden import 'numpy.ma.tests.test_core'
+14377 INFO: Analyzing hidden import 'numpy.ma.tests.test_deprecations'
+14381 INFO: Analyzing hidden import 'numpy.ma.tests.test_extras'
+14450 INFO: Analyzing hidden import 'numpy.ma.tests.test_mrecords'
+14467 INFO: Analyzing hidden import 'numpy.ma.tests.test_old_ma'
+14512 INFO: Analyzing hidden import 'numpy.ma.tests.test_regression'
+14517 INFO: Analyzing hidden import 'numpy.ma.tests.test_subclassing'
+14530 INFO: Analyzing hidden import 'numpy.ma.timer_comparison'
+14563 INFO: Analyzing hidden import 'numpy.matrixlib.tests'
+14564 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_defmatrix'
+14582 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_interaction'
+14594 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_masked_matrix'
+14602 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_matrix_linalg'
+14605 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_multiarray'
+14607 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_numeric'
+14608 INFO: Analyzing hidden import 'numpy.matrixlib.tests.test_regression'
+14610 INFO: Analyzing hidden import 'numpy.polynomial.tests'
+14612 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_chebyshev'
+14632 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_classes'
+14651 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_hermite'
+14669 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_hermite_e'
+14687 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_laguerre'
+14704 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_legendre'
+14723 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_polynomial'
+14746 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_polyutils'
+14751 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_printing'
+14762 INFO: Analyzing hidden import 'numpy.polynomial.tests.test_symbol'
+14769 INFO: Analyzing hidden import 'numpy.random.tests'
+14770 INFO: Analyzing hidden import 'numpy.random.tests.data'
+14771 INFO: Analyzing hidden import 'numpy.random.tests.test_direct'
+14789 INFO: Analyzing hidden import 'numpy.random.tests.test_extending'
+14806 INFO: Analyzing hidden import 'numpy.random.tests.test_generator_mt19937'
+14903 INFO: Analyzing hidden import 'numpy.random.tests.test_generator_mt19937_regressions'
+14910 INFO: Analyzing hidden import 'numpy.random.tests.test_random'
+14962 INFO: Analyzing hidden import 'numpy.random.tests.test_randomstate'
+15042 INFO: Analyzing hidden import 'numpy.random.tests.test_randomstate_regression'
+15049 INFO: Analyzing hidden import 'numpy.random.tests.test_regression'
+15055 INFO: Analyzing hidden import 'numpy.random.tests.test_seed_sequence'
+15058 INFO: Analyzing hidden import 'numpy.random.tests.test_smoke'
+15083 INFO: Analyzing hidden import 'numpy.testing.print_coercion_tables'
+15089 INFO: Analyzing hidden import 'numpy.testing.tests'
+15090 INFO: Analyzing hidden import 'numpy.testing.tests.test_utils'
+15142 INFO: Analyzing hidden import 'numpy.tests'
+15143 INFO: Analyzing hidden import 'numpy.tests.test__all__'
+15144 INFO: Analyzing hidden import 'numpy.tests.test_configtool'
+15147 INFO: Analyzing hidden import 'numpy.tests.test_ctypeslib'
+15158 INFO: Analyzing hidden import 'numpy.tests.test_lazyloading'
+15160 INFO: Analyzing hidden import 'numpy.tests.test_matlib'
+15163 INFO: Analyzing hidden import 'numpy.tests.test_numpy_config'
+15217 INFO: Analyzing hidden import 'numpy.tests.test_numpy_version'
+15219 INFO: Analyzing hidden import 'numpy.tests.test_public_api'
+15230 INFO: Analyzing hidden import 'numpy.tests.test_reloading'
+15234 INFO: Analyzing hidden import 'numpy.tests.test_scripts'
+15236 INFO: Analyzing hidden import 'numpy.tests.test_warnings'
+15239 INFO: Analyzing hidden import 'numpy.typing.mypy_plugin'
+15244 INFO: Analyzing hidden import 'numpy.typing.tests'
+15245 INFO: Analyzing hidden import 'numpy.typing.tests.test_isfile'
+15247 INFO: Analyzing hidden import 'numpy.typing.tests.test_runtime'
+15251 INFO: Analyzing hidden import 'numpy.typing.tests.test_typing'
+15258 INFO: Analyzing hidden import 'PIL.AvifImagePlugin'
+15266 INFO: Analyzing hidden import 'PIL.BdfFontFile'
+15273 INFO: Analyzing hidden import 'PIL.BlpImagePlugin'
+15286 INFO: Analyzing hidden import 'PIL.BufrStubImagePlugin'
+15289 INFO: Analyzing hidden import 'PIL.ContainerIO'
+15292 INFO: Analyzing hidden import 'PIL.CurImagePlugin'
+15295 INFO: Analyzing hidden import 'PIL.DcxImagePlugin'
+15303 INFO: Analyzing hidden import 'PIL.DdsImagePlugin'
+15328 INFO: Analyzing hidden import 'PIL.EpsImagePlugin'
+15338 INFO: Analyzing hidden import 'PIL.FitsImagePlugin'
+15342 INFO: Analyzing hidden import 'PIL.FliImagePlugin'
+15347 INFO: Analyzing hidden import 'PIL.FpxImagePlugin'
+15353 INFO: Analyzing hidden import 'PIL.FtexImagePlugin'
+15356 INFO: Analyzing hidden import 'PIL.GbrImagePlugin'
+15358 INFO: Analyzing hidden import 'PIL.GdImageFile'
+15361 INFO: Analyzing hidden import 'PIL.GribStubImagePlugin'
+15363 INFO: Analyzing hidden import 'PIL.Hdf5StubImagePlugin'
+15365 INFO: Analyzing hidden import 'PIL.IcnsImagePlugin'
+15392 INFO: Analyzing hidden import 'PIL.IcoImagePlugin'
+15400 INFO: Analyzing hidden import 'PIL.ImImagePlugin'
+15409 INFO: Analyzing hidden import 'PIL.ImageEnhance'
+15415 INFO: Analyzing hidden import 'PIL.ImageGrab'
+15421 INFO: Analyzing hidden import 'PIL.ImageMorph'
+15428 INFO: Analyzing hidden import 'PIL.ImageTk'
+15434 INFO: Analyzing hidden import 'PIL.ImageTransform'
+15436 INFO: Analyzing hidden import 'PIL.ImtImagePlugin'
+15437 INFO: Analyzing hidden import 'PIL.IptcImagePlugin'
+15443 INFO: Analyzing hidden import 'PIL.McIdasImagePlugin'
+15445 INFO: Analyzing hidden import 'PIL.MicImagePlugin'
+15447 INFO: Analyzing hidden import 'PIL.MpegImagePlugin'
+15450 INFO: Analyzing hidden import 'PIL.MspImagePlugin'
+15454 INFO: Analyzing hidden import 'PIL.PSDraw'
+15458 INFO: Analyzing hidden import 'PIL.PalmImagePlugin'
+15466 INFO: Analyzing hidden import 'PIL.PcdImagePlugin'
+15468 INFO: Analyzing hidden import 'PIL.PcfFontFile'
+15475 INFO: Analyzing hidden import 'PIL.PdfImagePlugin'
+15507 INFO: Analyzing hidden import 'PIL.PixarImagePlugin'
+15509 INFO: Analyzing hidden import 'PIL.PsdImagePlugin'
+15517 INFO: Analyzing hidden import 'PIL.QoiImagePlugin'
+15524 INFO: Analyzing hidden import 'PIL.SgiImagePlugin'
+15529 INFO: Analyzing hidden import 'PIL.SpiderImagePlugin'
+15536 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks'
+15537 INFO: Analyzing hidden import 'PIL.SunImagePlugin'
+15540 INFO: Analyzing hidden import 'PIL.TarIO'
+15542 INFO: Analyzing hidden import 'PIL.TgaImagePlugin'
+15548 INFO: Analyzing hidden import 'PIL.WalImageFile'
+15550 INFO: Analyzing hidden import 'PIL.WebPImagePlugin'
+15559 INFO: Analyzing hidden import 'PIL.WmfImagePlugin'
+15563 INFO: Analyzing hidden import 'PIL.XVThumbImagePlugin'
+15565 INFO: Analyzing hidden import 'PIL.XbmImagePlugin'
+15568 INFO: Analyzing hidden import 'PIL.XpmImagePlugin'
+15572 INFO: Analyzing hidden import 'PIL.__main__'
+15574 INFO: Analyzing hidden import 'PIL._tkinter_finder'
+15575 INFO: Analyzing hidden import 'PIL.report'
+15576 INFO: Processing module hooks (post-graph stage)...
+15653 INFO: Performing binary vs. data reclassification (1162 entries)
+15987 INFO: Looking for ctypes DLLs
+16028 INFO: Analyzing run-time hooks ...
+16047 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+16050 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+16053 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+16104 INFO: Creating base_library.zip...
+16125 INFO: Looking for dynamic libraries
+16861 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\lib\\site-packages\\numpy.libs', 'C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+16861 INFO: Extra DLL search directories (PATH): ['C:\\Users\\Administrator\\.codex\\worktrees\\p034-windows-acceptance\\VisualData\\.venv-p034\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+18669 INFO: Warnings written to <checkout>\build\vdcode-codec\warn-vdcode-codec.txt
+18765 INFO: Graph cross-reference written to <checkout>\build\vdcode-codec\xref-vdcode-codec.html
+18855 INFO: checking PYZ
+18855 INFO: Building PYZ because PYZ-00.toc is non existent
+18855 INFO: Building PYZ (ZlibArchive) <checkout>\build\vdcode-codec\PYZ-00.pyz
+19361 INFO: Building PYZ (ZlibArchive) <checkout>\build\vdcode-codec\PYZ-00.pyz completed successfully.
+19386 INFO: checking PKG
+19386 INFO: Building PKG because PKG-00.toc is non existent
+19386 INFO: Building PKG (CArchive) vdcode-codec.pkg
+19404 INFO: Building PKG (CArchive) vdcode-codec.pkg completed successfully.
+19406 INFO: Bootloader <user-profile>\.codex\worktrees\p034-windows-acceptance\VisualData\.venv-p034\lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+19406 INFO: checking EXE
+19406 INFO: Building EXE because EXE-00.toc is non existent
+19406 INFO: Building EXE from EXE-00.toc
+19407 INFO: Copying bootloader EXE to <checkout>\build\vdcode-codec\vdcode-codec.exe
+19417 INFO: Copying icon to EXE
+19425 INFO: Copying 0 resources to EXE
+19425 INFO: Embedding manifest in EXE
+19435 INFO: Appending PKG archive to EXE
+19440 INFO: Fixing EXE headers
+19530 INFO: Building EXE from EXE-00.toc completed successfully.
+19545 INFO: checking COLLECT
+19546 INFO: Building COLLECT because COLLECT-00.toc is non existent
+19546 INFO: Building COLLECT COLLECT-00.toc
+21990 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+22020 INFO: Build complete! The results are available in: <checkout>\dist
