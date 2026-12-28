@@ -23,7 +23,6 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     env:
-      VD_HOSTED_ENV: ${{ runner.environment }}
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
@@ -35,12 +34,15 @@ jobs:
             ci/desktop-interop
       - name: Read fixed artifact run
         shell: pwsh
+        env:
+          VD_HOSTED_ENV: ${{ runner.environment }}
         run: |
           $pin = Get-Content ci/desktop-clipboard/candidate.json -Raw | ConvertFrom-Json
           if ($pin.source_commit -ne '${{ github.event.pull_request.base.sha }}' -or $env:VD_HOSTED_ENV -ne 'github-hosted') {
             throw 'Requires hosted runners and matching pinned PR base'
           }
           "CANDIDATE_RUN=$($pin.run_id)" | Add-Content $env:GITHUB_ENV
+          "VD_HOSTED_ENV=$env:VD_HOSTED_ENV" | Add-Content $env:GITHUB_ENV
       - uses: actions/download-artifact@v4
         with:
           name: bundle-${{ runner.os }}
