@@ -80,5 +80,7 @@
     "Every AI must recheck live GitHub state before acting",
     "Keep research branches separate from P0 product delivery",
     "No broad encryption work before P0 acceptance"
-  ]
+  ],
+  "governance_pr": 92,
+  "governance_branch": "gpt/ai-continuity-governance-p0-20261228"
 }
