@@ -1,0 +1,13 @@
+{
+  "issue": 63,
+  "test_base": "8bc2a47066e784e8a8affd295dfce5835bc65a09",
+  "changes": [
+    "save_job_fixture.py",
+    "test_background_save.gd"
+  ],
+  "scope": "Windows headless plus listed test changes, no product edits",
+  "files": {
+    "README.md": "8739643b5934a30b0722d8177174b68b24a1db1bec5336b83e471a300f510b23",
+    "run.txt": "20489f39787375d84b95ad7d7769a4ff4db9a8cab12e8a12dafd82a014194a02"
+  }
+}
