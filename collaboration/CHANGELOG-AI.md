@@ -14,3 +14,15 @@ Append-only summary of durable project-state changes. This is not a chat transcr
 - P0 state rechecked: [PR #73](https://github.com/114qq/VisualData/pull/73) remains Draft at `fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e`; five fetched workflow runs at that commit were completed successfully. Owner manual acceptance remains pending.
 - No product source, M001 format, encryption code, provider API or credentials changed.
 - Next: complete the missing #91 handoff variants/provider sketch/test plan; separately review the P0 acceptance kit; request a fresh second-provider takeover test. Do not let P1 delay P0.
+
+
+## 2026-12-28 — Complete the Layer 1 design requirements
+
+- Extended the governance branch with `AI-HANDOFF.md`, `collaboration/TASKS.md`, and an append-only `collaboration/CHANGELOG-AI.md`.
+- Added a proposed provider-neutral adapter contract in `collaboration/PROVIDER-ADAPTER-DESIGN.md`; no API, authentication or credential handling was implemented.
+- Added a fresh-provider acceptance experiment in `collaboration/HANDOFF-TEST-PLAN.md`; status remains proposed/not run.
+- Expanded `SWITCH-AI-PROMPT.md` to cover quick resume, workstream takeover, code-review takeover and full-project takeover.
+- Updated `AGENTS.md`, `PROTOCOL.md`, `PROJECT-HANDOFF.md` and `AI-TASK-TEMPLATE.md` to use the new start-here entrypoint and evidence index.
+- File-creation commits: AI-HANDOFF `65254518bf7c63383eb708834f7c2ae909257ca4`; TASKS `9087e581377a49d9c8ef6e242c42b28e3bd09fb0`; CHANGELOG initial file `a266bfed9b553f2599d3159489b063f291dadcb3`; provider adapter sketch `5e5e2f2703ef54d5edf5748e67b0176e3ea5158d`; takeover test plan `dc9438d32eff73278467740d330d658f93c86cc9`.
+- No fresh-provider experiment has been run. No API, credential broker, encryption code, M001 change or P0 product change was made.
+- Next: validate final JSON and all new files, inspect PR diff, request independent review and then run the read-only fresh-provider test with a genuinely clean second AI session.
