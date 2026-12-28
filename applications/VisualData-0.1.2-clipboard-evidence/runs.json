@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "missing-editor",
+    "run": 52194461208,
+    "sha": "532417e90d31d5b086e025268660d78cbc3a737b",
+    "artifacts": [
+      {
+        "name": "clipboard-Windows",
+        "file": "52194461208-clipboard-Windows.zip",
+        "len": 697,
+        "id": 18010575030,
+        "sha256": "35cfae78ec6e1652e19a439dc3ce1e3940ce64f0d2d66205399ce91357afd054"
+      },
+      {
+        "name": "clipboard-Linux",
+        "file": "52194461208-clipboard-Linux.zip",
+        "len": 1273,
+        "id": 18010221226,
+        "sha256": "26af194609ca0f2ce2c96d102ea91edf1dd2250ce3ca558f490d5b077e8573a8"
+      }
+    ]
+  },
+  {
+    "kind": "omitted-console",
+    "run": 52194623408,
+    "sha": "89595490a3372cbc53f3547771c6fb955e0f72a2",
+    "artifacts": [
+      {
+        "name": "clipboard-Linux",
+        "file": "52194623408-clipboard-Linux.zip",
+        "len": 1273,
+        "id": 18009512166,
+        "sha256": "ff8405e48bc501c509e4358e0285e54b7d68e61b2082f287dbedce3e43ac45d1"
+      },
+      {
+        "name": "clipboard-Windows",
+        "file": "52194623408-clipboard-Windows.zip",
+        "len": 695,
+        "id": 18008509065,
+        "sha256": "c1efd1aeadb2e97b2be2d57b0e38f76782731be0a0e5e12429c1c9d155139e8e"
+      }
+    ]
+  },
+  {
+    "kind": "text-verified",
+    "run": 52194799422,
+    "sha": "4da46eef8dd8348eb83a00a1f75b6e7c866ae021",
+    "artifacts": [
+      {
+        "name": "clipboard-Linux",
+        "file": "52194799422-clipboard-Linux.zip",
+        "len": 1273,
+        "id": 18010495255,
+        "sha256": "77240780c160ff4ac3c6ad3ed4d605f31c230ec07659e297e7a166f418db2744"
+      },
+      {
+        "name": "clipboard-Windows",
+        "file": "52194799422-clipboard-Windows.zip",
+        "len": 863,
+        "id": 18009359282,
+        "sha256": "0357a6d9d0c3a192657ccc6f36a9a262c2c7b278f0b37ed0266f519614d45c12"
+      }
+    ]
+  },
+  {
+    "kind": "image-verified",
+    "run": 52195153575,
+    "sha": "1561e28fb7bedbfca802ed56dd26602f94e03822",
+    "artifacts": [
+      {
+        "name": "clipboard-Windows",
+        "file": "52195153575-clipboard-Windows.zip",
+        "len": 989,
+        "id": 18010660496,
+        "sha256": "e6981a3c8f0daa7d51710f288185352bd93877d2291e48ff2c1984b33b07ed6e"
+      },
+      {
+        "name": "clipboard-Linux",
+        "file": "52195153575-clipboard-Linux.zip",
+        "len": 1340,
+        "id": 18010480660,
+        "sha256": "18ac509f2c5c2334df1e7fb16af595c43dcfbc4bdcb81f7bb6d69abf971cafb8"
+      }
+    ]
+  }
+]

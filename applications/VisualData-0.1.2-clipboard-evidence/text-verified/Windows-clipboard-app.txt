@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Display Windows · PCK 49e73e9c8a08bfe6a8ce70fb7456e86ba3c18c03e8f540782939db88103bb2ea
+PASS binary confirmed by another process
+PASS empty confirmed by another process
+Clipboard trial completed

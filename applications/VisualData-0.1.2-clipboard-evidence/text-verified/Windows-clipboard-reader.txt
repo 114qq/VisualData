@@ -1,0 +1,9 @@
+Windows 68c71a1aa49a3321f78990c839dc33fc1000ba8f archive df21648e1e49b55f221c9b20a51dac316be7938bd63f38bd2e564420623da3e9
+PASS Windows binary 64 exact bytes ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS Windows empty 64 exact bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Display Windows · PCK 49e73e9c8a08bfe6a8ce70fb7456e86ba3c18c03e8f540782939db88103bb2ea
+PASS binary confirmed by another process
+PASS empty confirmed by another process
+Clipboard trial completed
