@@ -16,7 +16,7 @@ VisualData 0.1  |  Windows x64  |  试用版 / Preview
 限制
 仅支持 M001 第 0 版单卡，最多 3313 字节，可为空。卡片保存内容，不保存原文件名。
 明文，未加密，请勿放入秘密信息。最大恢复模式会先纠正可修复的错误，再验证恢复出的字节。
-没有只检测不纠错模式。生成期间窗口可能短暂没有响应。仅打开可信来源的恢复文件。
+没有只检测不纠错模式。生成时可以取消。切换到“读取”会取消生成，切换语言不会。仅打开可信来源的恢复文件。
 
 Quick start
 
@@ -36,4 +36,5 @@ Limits
 M001 revision 0 only. Each card stores 0 to 3313 bytes without the original filename.
 Data is plain and unencrypted. Keep secrets out. Maximum recovery corrects supported
 errors and then verifies the recovered bytes. Detect-only mode is unavailable.
-Creating a card may pause the UI briefly. Only open recovered files you trust.
+Choose Cancel to stop generation. Switching to Read also cancels generation.
+Changing the language keeps it running. Only open recovered files you trust.

@@ -4,6 +4,7 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
+const CreateJob = preload("res://scripts/desktop_create_job.gd")
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
 const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
 const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
@@ -15,6 +16,13 @@ var current_page := "create"
 var cached_prompt_text := ""
 var interface_languages := InterfaceLanguages.new()
 var language_selector: OptionButton
+var cancel_button: Button
+var _source_buttons: Array[Button] = []
+var _create_generation := 0
+var _active_create: CreateJob
+# A cancelled launcher can return after the next request. Keep polling it
+# until its child exits. Cap overlapping work at two jobs.
+var _create_jobs: Array[CreateJob] = []
 
 const COLOR_CANVAS := Color("#F3F6F8")
 const COLOR_SURFACE := Color("#FFFFFF")
@@ -33,6 +41,13 @@ func _ready() -> void:
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
 func _exit_tree() -> void:
+	_create_generation += 1
+	_active_create = null
+	for job in _create_jobs:
+		job.cancel()
+	for job in _create_jobs:
+		job.close()
+	_create_jobs.clear()
 	super._exit_tree()
 	interface_languages.unload_catalog()
 
@@ -59,7 +74,12 @@ func _select_interface_language(index: int) -> void:
 	if interface_languages.save_locale(locale) != OK:
 		push_warning("Could not save the interface language preference.")
 	_build_ui()
-	language_selector.grab_focus.call_deferred()
+	_focus_language_selector.call_deferred()
+
+func _focus_language_selector() -> void:
+	# Switching density can rebuild the controls again before the next frame.
+	if is_instance_valid(language_selector) and language_selector.is_inside_tree():
+		language_selector.grab_focus()
 
 func _input(event: InputEvent) -> void:
 	if current_page != "decode" or _has_open_dialog() or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
@@ -103,6 +123,8 @@ func _build_ui() -> void:
 		remove_child(child)
 		child.queue_free()
 
+	_source_buttons.clear()
+	cancel_button = null
 	prompt_edit = null
 	capacity_meter = null
 	file_summary = null
@@ -192,8 +214,9 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
 	source_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(source_title)
 	edit_text_button = _action(header, "New text", _new_text)
-	_action(header, "Import file", _on_file_import_pressed)
-	_action(header, "Import text file", _on_import_pressed)
+	_source_buttons.append(edit_text_button)
+	_source_buttons.append(_action(header, "Import file", _on_file_import_pressed))
+	_source_buttons.append(_action(header, "Import text file", _on_import_pressed))
 
 	prompt_edit = FocusTextEdit.new()
 	prompt_edit.placeholder_text = tr("Type text here or import a file of any type.")
@@ -226,53 +249,93 @@ func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
 	labels.add_child(capacity_label)
 	status_label = _make_label("", 12, COLOR_MUTED, false)
 	labels.add_child(status_label)
-	generate_button = _action(footer, "Generate card", _generate_with_progress, "primary")
+	generate_button = _action(footer, "Generate card", _on_generate_pressed, "primary")
 	generate_button.custom_minimum_size = Vector2(148, 42)
+	cancel_button = _action(footer, "Cancel", _cancel_create)
+	cancel_button.custom_minimum_size = generate_button.custom_minimum_size
 
-func _generate_with_progress() -> void:
-	var requested := generate_button
-	requested.disabled = true
-	status_label.text = tr("Generating and verifying the PNG…")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if is_instance_valid(requested) and requested == generate_button and not _has_open_dialog():
-		_on_generate_pressed()
+func _update_count() -> void:
+	super._update_count()
+	if generate_button == null or cancel_button == null:
+		return
+	var busy := _active_create != null
+	prompt_edit.editable = not busy and not is_file_source
+	for button in _source_buttons:
+		button.disabled = busy
+	cancel_button.visible = busy
+	generate_button.visible = not busy
+	generate_button.disabled = generate_button.disabled or busy or _create_jobs.size() >= 2
+	if busy:
+		match _active_create.stage:
+			CreateJob.Stage.PREPARING:
+				status_label.text = tr("Preparing source bytes…")
+			CreateJob.Stage.RUNNING:
+				status_label.text = tr("Generating and reading back the PNG…")
+			CreateJob.Stage.VERIFYING:
+				status_label.text = tr("Checking bytes and SHA-256…")
+	elif _create_jobs.size() >= 2:
+		status_label.text = tr("Finishing cancellation…")
+
+func _refresh_processing() -> void:
+	set_process(_active_decode != null or not _create_jobs.is_empty())
+
+func _process(delta: float) -> void:
+	if _active_decode != null:
+		super._process(delta)
+	for job in _create_jobs.duplicate():
+		var previous_stage: int = job.stage
+		var result: Dictionary = job.poll()
+		if not result.is_empty():
+			_complete_create(job, result)
+		elif job == _active_create and previous_stage != job.stage:
+			_update_count()
+
+func _make_create_job(request_id: int, raw: PackedByteArray) -> CreateJob:
+	return CreateJob.new(request_id, raw)
 
 func _on_generate_pressed() -> void:
+	if current_page != "create" or _active_create != null or _create_jobs.size() >= 2 or _has_open_dialog():
+		return
 	_update_count()
 	var raw := _prompt_bytes()
 	if not _can_generate(raw):
 		return
-	var generated := _render_card_preview(raw)
-	if generated.is_empty():
-		_show_message("Generation failed", "Could not generate a VDCode card. Check the local codec and try again.")
-		return
-	_show_card_preview(raw, generated["png"], generated["image"])
+	_create_generation += 1
+	var job := _make_create_job(_create_generation, raw)
+	_active_create = job
+	_create_jobs.append(job)
+	_update_count()
+	_refresh_processing()
+	var result := job.start(_bridge_command(PackedStringArray()))
+	if not result.is_empty():
+		_complete_create(job, result)
 
-func _render_card_preview(raw: PackedByteArray) -> Dictionary:
-	# Keep the intermediate PNG inside a uniquely named directory. The codec
-	# refuses existing output files, so its output path must start absent.
-	var reservation := FileAccess.create_temp(FileAccess.WRITE, "vdcode-preview", "tmp", true)
-	if reservation == null:
-		return {}
-	var reservation_path := reservation.get_path_absolute()
-	reservation.close()
-	var directory := reservation_path + ".preview"
-	if DirAccess.make_dir_absolute(directory) != OK:
-		DirAccess.remove_absolute(reservation_path)
-		return {}
-	var output_path := directory.path_join("card.png")
-	var result := _encode_card(raw, output_path)
-	var png := FileAccess.get_file_as_bytes(output_path) if result.get("status") == "verified" else PackedByteArray()
-	DirAccess.remove_absolute(output_path)
-	DirAccess.remove_absolute(directory)
-	DirAccess.remove_absolute(reservation_path)
-	if not CardProfile.verified_preview(raw, png, result):
-		return {}
-	var image := Image.new()
-	if image.load_png_from_buffer(png) != OK:
-		return {}
-	return {"png": png, "image": image}
+func _cancel_create() -> void:
+	if _active_create == null:
+		return
+	_create_generation += 1
+	var job := _active_create
+	_active_create = null
+	job.cancel()
+	_update_count()
+	if _create_jobs.size() < 2:
+		status_label.text = tr("Generation cancelled.")
+
+func _complete_create(job: CreateJob, result: Dictionary) -> void:
+	var at_limit := _create_jobs.size() >= 2
+	_create_jobs.erase(job)
+	_refresh_processing()
+	if job != _active_create or job.generation != _create_generation:
+		if at_limit and _active_create == null:
+			_update_count()
+		return
+	_active_create = null
+	_update_count()
+	if result.get("status") != "verified":
+		status_label.text = tr("Generation failed")
+		_show_message("Generation failed", result.get("message", "Could not generate a VDCode card. Check the local codec and try again."))
+		return
+	_show_card_preview(job.source, result["png"], result["image"])
 
 func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image) -> void:
 	var dialog := AcceptDialog.new()
@@ -443,6 +506,8 @@ func _build_decode_page(container: VBoxContainer, professional: bool) -> void:
 	_style_button(save_button, "secondary")
 	save_button.pressed.connect(_on_save_exact_pressed)
 	result_header.add_child(save_button)
+	var reminder := _make_label("The card stores no filename. Choose the original extension when saving.", 12, COLOR_MUTED, false)
+	result_content.add_child(reminder)
 
 	decoded_preview = FocusTextEdit.new()
 	decoded_preview.editable = false
@@ -474,6 +539,8 @@ func _style_read_inspector() -> void:
 	toggle.add_theme_color_override("font_hover_pressed_color", Color.WHITE)
 
 func _set_page(page: String) -> void:
+	if page == "decode":
+		_cancel_create()
 	current_page = "decode" if page == "decode" else "create"
 	_build_ui()
 

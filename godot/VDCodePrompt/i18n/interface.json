@@ -553,10 +553,6 @@
       "zh_CN": "在这里输入文本，或导入任意类型的文件。",
       "ja": "ここにテキストを入力するか、任意のファイルを読み込んでください。"
     },
-    "Generating and verifying the PNG…": {
-      "zh_CN": "正在生成并回读校验 PNG…",
-      "ja": "PNG を生成して検証しています…"
-    },
     "Verified PNG · %d bytes · SHA-256 matched": {
       "zh_CN": "PNG 回读验证通过 · %d 字节 · SHA-256 一致",
       "ja": "PNG 検証済み · %d バイト · SHA-256 一致"
@@ -564,6 +560,50 @@
     "Saved %d bytes to %s": {
       "zh_CN": "已保存 %d 字节到 %s",
       "ja": "%d バイトを %s に保存しました"
+    },
+    "Preparing source bytes…": {
+      "zh_CN": "正在准备原始字节…",
+      "ja": "元のバイト列を準備しています…"
+    },
+    "Generating and reading back the PNG…": {
+      "zh_CN": "正在生成并回读 PNG…",
+      "ja": "PNG を生成して読み戻しています…"
+    },
+    "Checking bytes and SHA-256…": {
+      "zh_CN": "正在核对字节和 SHA-256…",
+      "ja": "バイト列と SHA-256 を確認しています…"
+    },
+    "Finishing cancellation…": {
+      "zh_CN": "正在清理已取消的任务…",
+      "ja": "キャンセル処理を完了しています…"
+    },
+    "Generation cancelled.": {
+      "zh_CN": "已取消生成。",
+      "ja": "生成をキャンセルしました。"
+    },
+    "Could not prepare the source file.": {
+      "zh_CN": "无法准备源文件。",
+      "ja": "元のファイルを準備できませんでした。"
+    },
+    "Could not verify the generated PNG.": {
+      "zh_CN": "生成的 PNG 未通过校验，请重新生成。",
+      "ja": "生成した PNG を検証できませんでした。"
+    },
+    "Could not create a temporary workspace.": {
+      "zh_CN": "无法创建临时工作目录。",
+      "ja": "一時作業フォルダーを作成できませんでした。"
+    },
+    "Invalid codec response.": {
+      "zh_CN": "编解码器返回了无效结果。",
+      "ja": "コーデックの応答が無効です。"
+    },
+    "Codec response exceeded the size limit.": {
+      "zh_CN": "编解码器的响应超过大小限制。",
+      "ja": "コーデックの応答がサイズ制限を超えました。"
+    },
+    "The card stores no filename. Choose the original extension when saving.": {
+      "zh_CN": "卡片不保存文件名或扩展名，保存时请填写原扩展名。",
+      "ja": "ファイル名と拡張子は保存されません。保存時に元の拡張子を指定してください。"
     }
   }
 }

@@ -48,6 +48,7 @@ func _run() -> void:
 		"Language changes preserve the editor and original imported bytes")
 
 	app._on_generate_pressed()
+	_check(await DecodeTestWaiter.wait_for_idle(app), "generation finished before localized preview")
 	var preview := app.get_child(-1) as AcceptDialog
 	_check(preview != null and preview.title == "VDCode 卡片预览" and preview.ok_button_text == "关闭",
 		"Card preview uses the selected language")

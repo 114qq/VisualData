@@ -454,6 +454,9 @@ func _advance_decode() -> void:
 		var result := _active_decode.start(_bridge_command(PackedStringArray()))
 		if not result.is_empty():
 			_complete_decode(result)
+	_refresh_processing()
+
+func _refresh_processing() -> void:
 	set_process(_active_decode != null)
 
 func _complete_decode(result: Dictionary) -> void:

@@ -1,0 +1,30 @@
+https://github.com/114qq/VisualData/actions/runs/52119080083/job/161159508887
+2026-12-27T13:58:28.1123352Z ERROR: Thread 2999 exited with errno: 10
+2026-12-27T13:58:28.1123915Z    at: _check_pid_is_running (drivers/unix/os_unix.cpp:862)
+2026-12-27T13:58:28.1124393Z    GDScript backtrace (most recent call first):
+2026-12-27T13:58:28.1124861Z        [0] poll (res://scripts/desktop_codec_job.gd:103)
+2026-12-27T13:58:28.1125320Z        [1] _process (res://scripts/main_redesign.gd:287)
+2026-12-27T13:58:28.1125872Z ERROR: Thread 2999 exited with errno: 10
+2026-12-27T13:58:28.1126337Z    at: _check_pid_is_running (drivers/unix/os_unix.cpp:862)
+2026-12-27T13:58:28.1126672Z    GDScript backtrace (most recent call first):
+2026-12-27T13:58:28.1126970Z        [0] poll (res://scripts/desktop_codec_job.gd:108)
+2026-12-27T13:58:28.1127278Z        [1] _process (res://scripts/main_redesign.gd:287)
+2026-12-27T13:58:28.1182973Z PASS: launch cancellation finishes
+2026-12-27T13:58:29.2763805Z Background create failures: 0
+2026-12-27T13:58:29.3103501Z ##[error]Process completed with exit code 1.
+
+https://github.com/114qq/VisualData/actions/runs/52119080144/job/161159508792
+2026-12-27T13:59:37.1973855Z ERROR: Thread 158 exited with errno: 10
+2026-12-27T13:59:37.1974345Z    at: _check_pid_is_running (drivers/unix/os_unix.cpp:862)
+2026-12-27T13:59:37.1974928Z ERROR: Thread 158 exited with errno: 10
+2026-12-27T13:59:37.1975304Z    at: _check_pid_is_running (drivers/unix/os_unix.cpp:862)
+2026-12-27T13:59:37.2027195Z ERROR: Thread 158 exited with errno: 10
+2026-12-27T13:59:37.2027853Z    at: _check_pid_is_running (drivers/unix/os_unix.cpp:862)
+2026-12-27T13:59:44.6378919Z Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+2026-12-27T13:59:44.6379518Z
+2026-12-27T13:59:44.6379771Z PASS: official exported runtime (not editor)
+2026-12-27T13:59:44.6380312Z PASS: install-relative Linux codec path
+2026-12-27T13:59:44.6380816Z Runtime version: 4.6.3-stable (official)
+2026-12-27T13:59:49.1039190Z Product workflow failures: 0
+2026-12-27T13:59:49.1039439Z Export acceptance failures: 0
+2026-12-27T13:59:49.2377203Z ##[error]Process completed with exit code 1.

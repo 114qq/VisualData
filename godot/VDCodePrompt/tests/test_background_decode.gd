@@ -80,7 +80,7 @@ func _run() -> void:
 	_check(await DecodeTestWaiter.wait_for_idle(app), "latest decode completed")
 	_check(app.decoded_bytes == "latest\r\n".to_utf8_buffer() and not app.save_button.disabled,
 		"new selection wins after an earlier selection")
-	_check(not OS.is_process_running(previous_job.process_id)
+	_check(DecodeTestWaiter.process_has_exited(previous_job.process_id)
 		and not DirAccess.dir_exists_absolute(previous_job.workspace),
 		"superseded process and partial stage were removed")
 
@@ -109,7 +109,7 @@ func _run() -> void:
 	await process_frame
 	var close_msec := Time.get_ticks_msec() - close_started
 	print("close fixture elapsed_ms=", close_msec)
-	_check(close_msec < 1000 and not OS.is_process_running(closing_job.process_id)
+	_check(close_msec < 1000 and DecodeTestWaiter.process_has_exited(closing_job.process_id)
 		and not DirAccess.dir_exists_absolute(closing_job.workspace), "closing stops the active process and removes its workspace")
 	print("Background decode failures: ", failures)
 	quit(0 if failures == 0 else 1)
@@ -128,7 +128,7 @@ func _check_launch_cancellation(app: FixtureApp) -> void:
 	print("delayed launch handler_ms=", submitted, " frames=", frames)
 	_check(submitted < 1000 and frames > 10, "a 1200 ms process launch runs off the UI thread")
 	_check(result.get("status") == "cancelled" and job.process_id > 0
-		and not OS.is_process_running(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
+		and DecodeTestWaiter.process_has_exited(job.process_id) and not DirAccess.dir_exists_absolute(job.workspace),
 		"cancelling during startup reaps the new process and its workspace")
 	if result.is_empty():
 		job.close()
@@ -136,6 +136,6 @@ func _check_launch_cancellation(app: FixtureApp) -> void:
 	var closing := DelayedLaunch.new(2, "closing.png", null)
 	closing.start(app._bridge_command(PackedStringArray()))
 	closing.close()
-	_check(closing.process_id > 0 and not OS.is_process_running(closing.process_id)
+	_check(closing.process_id > 0 and DecodeTestWaiter.process_has_exited(closing.process_id)
 		and not DirAccess.dir_exists_absolute(closing.workspace),
 		"closing during startup joins the launcher and removes the subprocess")

@@ -79,14 +79,28 @@ func _layout(page: String) -> void:
 
 func _save_preview(path: String) -> void:
 	var start := Time.get_ticks_msec()
+	var previous := start
+	var gap := 0
+	var frames := 0
 	app.generate_button.pressed.emit()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await get_tree().process_frame
+	if not _check(app._active_create != null and app.generate_button.disabled and app.cancel_button.visible,
+			"Create submitted without waiting for the codec"):
+		return
+	if path.ends_with("binary.bin.png") and not OS.get_environment("VDCODE_WORKFLOW_SCREENSHOTS").is_empty():
+		await _capture("creating")
+	while app.is_processing() and Time.get_ticks_msec() - start < 30000:
+		await get_tree().process_frame
+		var now := Time.get_ticks_msec()
+		gap = maxi(gap, now - previous)
+		previous = now
+		frames += 1
+	print("Create ", path.get_file(), " elapsed_ms=", Time.get_ticks_msec() - start, " frames=", frames, " max_gap_ms=", gap)
+	if not _check(not app.is_processing() and frames > 1 and not app.generate_button.disabled,
+			"Create completed while frames continued"):
+		return
 	var preview := app.get_child(-1) as AcceptDialog
 	if not _check(preview != null and preview.visible, "generation opens a preview"):
 		return
-	print("Create %s including two progress frames: %d ms" % [path.get_file(), Time.get_ticks_msec() - start])
 	if path.ends_with("binary.bin.png"):
 		_check(Rect2i(Vector2i.ZERO, root.size).encloses(Rect2i(preview.position, preview.size)),
 			"verified card preview fits " + str(root.size))
