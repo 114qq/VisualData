@@ -128,7 +128,7 @@
     },
     "next_gate": "independent review of PR #92, then fresh second-provider takeover test; no API integration before owner review",
     "governance_pr_base_sha": "71940589dad9eb58b82ce35c24534aff9ed3f761",
-    "governance_pr_head_sha_last_verified_before_this_update": "22b2247093c8ab521c67edea095048e6f70f9185",
+    "governance_pr_head_sha_last_verified_before_this_update": "df1d0b8056cb6e0c8b098cc43eaa6562480d6cdf",
     "snapshot_is_live": false
   }
 }
