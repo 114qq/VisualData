@@ -77,10 +77,9 @@ Do not modify, retarget, rebase, force-push, close or merge any existing PR as p
 
 | PR | Classification | Reason |
 |---:|---|---|
-| #39 | Separate native GDScript M001/Web backend experiment | Current desktop package uses the bundled codec bridge; this alternative backend is not a P0 dependency. |
-| #45 | Web file-picker request handling | Web-specific branch based on the native GDScript experiment. |
-| #49 | Web card inspector | Web-specific; not used by the current desktop package. |
-| #51 | Web read diagnostics | Web-specific; not used by the current desktop package. |
+| #39 / #45 | Separate native GDScript M001 and Web file-picker experiments | #45 is not a clean descendant of current #39 head: its base is an older snapshot (`48aa759`) of the #39 branch; branch compare shows #45 ahead 4 / behind 17. Both remain outside P0. |
+| #49 | Web card inspector | Web-specific; cleanly based on #45 head; not used by the current desktop package. |
+| #51 | Web read diagnostics | Web-specific; cleanly based on #49 head; not used by the current desktop package. |
 | #23 | Earlier Windows codec packaging QA | Not in the current #55/#59 product chain; rely on the current product package workflows and verify any still-relevant packaging fix separately. |
 | #27 | Earlier stale decoded-output state fix | Not an ancestor of the current product stack. Its `test_decode_state.gd` blob SHA `af29a6ebda4d769994d78d858f01c30950867696` appears in #32, but do not merge the old branch wholesale. |
 | #68 | Independent clipboard QA | QA-only branch based on #73; re-pin after final package build. |
