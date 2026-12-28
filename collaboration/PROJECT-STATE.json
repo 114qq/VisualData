@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-28",
+  "repository": {
+    "name": "114qq/VisualData",
+    "visibility": "public",
+    "default_branch": "main",
+    "snapshot_main_sha": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+    "snapshot_is_live": false,
+    "live_recheck_required_before_action": true
+  },
+  "owner_priorities": [
+    {
+      "id": "P0",
+      "name": "VisualData 0.1 original PNG workflow",
+      "issue": 53,
+      "status": "candidate_pending_owner_manual_acceptance",
+      "product_pr": 73,
+      "product_branch": "codex/visualdata-012-copy-product",
+      "product_head_sha_at_snapshot": "fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e",
+      "documentation_pr": 87,
+      "m001_revision": 0,
+      "single_card_payload_limit_bytes": 3313,
+      "last_recorded_ci": {
+        "pr_73_checks": "10/10 success",
+        "pr_68_clipboard_jobs": "2/2 success",
+        "pr_82_offline_jobs": "2/2 success",
+        "must_recheck_live": true
+      },
+      "remaining_gates": [
+        "owner clean-machine Windows GUI acceptance",
+        "owner clean-machine Linux GUI acceptance",
+        "real DPI checks at 100%, 125%, 150%",
+        "real original-PNG file transfer between two physical devices or accounts",
+        "owner explicit release approval"
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "AI Continuity cross-provider and cross-account handoff",
+      "issue": 91,
+      "status": "governance_and_manual_handoff_mvp",
+      "first_mvp": "provider-neutral Markdown and JSON handoff; copy/paste into any AI account",
+      "provider_api_integrations": "deferred_until_manual_handoff_validated"
+    },
+    {
+      "id": "P2",
+      "name": "GitHub encrypted-artifact pilot",
+      "issue": 90,
+      "security_research_issue": 70,
+      "security_rfc_pr": 72,
+      "status": "design_only_not_implemented",
+      "first_use_case": "small non-credential project artifacts encoded as encrypted VDCode PNGs after P0 acceptance",
+      "candidate_profile_1": "Argon2id plus XChaCha20-Poly1305-IETF; proposal only, not approved",
+      "one_card_plaintext_capacity_bytes": {
+        "no_encrypted_filename": 3235,
+        "with_255_byte_filename": 2980,
+        "status": "design arithmetic only"
+      },
+      "security_rules": [
+        "never commit passwords, API keys, tokens, recovery codes or private keys",
+        "public repository ciphertext and metadata remain public",
+        "keep decryption passphrase separate from ciphertext",
+        "no crypto implementation before independent review and owner authorization"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "R017 natural environment information carrier research",
+      "issue": 88,
+      "research_pr": 89,
+      "status": "research_only"
+    }
+  ],
+  "global_constraints": [
+    "Human owner controls priority, scope, merges, releases and security-sensitive decisions",
+    "M001 rev-0 wire format must remain unchanged",
+    "Never claim tests passed without accessible evidence",
+    "Never store secrets or private prompts in this public repository",
+    "Every AI must recheck live GitHub state before acting",
+    "Keep research branches separate from P0 product delivery",
+    "No broad encryption work before P0 acceptance"
+  ]
+}
