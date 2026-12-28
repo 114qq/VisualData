@@ -1,6 +1,6 @@
 # AI task template
 
-Use one bounded task per issue/PR. Copy this template into a GitHub issue or the task handoff.
+Use one bounded task per issue/PR. Copy this template into a GitHub issue or task handoff.
 
 ## Task identity
 
@@ -10,6 +10,7 @@ Use one bounded task per issue/PR. Copy this template into a GitHub issue or the
 - Provider / model / version (or unknown):
 - Base branch and exact base SHA:
 - Target branch:
+- Current PR head SHA (for review tasks):
 
 ## Goal
 
@@ -26,6 +27,7 @@ One sentence describing the intended result.
 - No unrelated refactors.
 - No secrets, private prompts, credentials, tokens or session cookies.
 - No merge, release, destructive operation or security-sensitive implementation without owner approval.
+- Reviewers must not silently edit or overwrite the implementer's branch.
 
 ## Acceptance criteria
 
@@ -50,11 +52,12 @@ One sentence describing the intended result.
 ## Return format
 
 1. Summary.
-2. Exact branch and head SHA.
-3. Changed files.
-4. Tests actually executed and results.
+2. Exact branch, base SHA and head SHA.
+3. Changed files or reviewed file/line references.
+4. Tests actually executed/inspected and results.
 5. CI/artifact links and hashes.
 6. Risks, unresolved questions and deviations.
-7. Next smallest task.
+7. Evidence state.
+8. Next smallest task.
 
 Do not write “passed” for a planned or unexecuted test. The reviewer must verify evidence independently.
