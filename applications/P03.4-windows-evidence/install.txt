@@ -1,0 +1,31 @@
+Collecting pyinstaller<7,>=6
+  Downloading pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+     ---------------------------------------- 1.5/1.5 MB 1.3 MB/s eta 0:00:00
+Collecting numpy
+  Downloading numpy-2.2.6-cp310-cp310-win_amd64.whl (12.9 MB)
+     ---------------------------------------- 12.9/12.9 MB 2.6 MB/s eta 0:00:00
+Collecting opencv-python-headless
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl (47.8 MB)
+     ---------------------------------------- 47.8/47.8 MB 3.6 MB/s eta 0:00:00
+Collecting Pillow
+  Downloading pillow-12.3.0-cp310-cp310-win_amd64.whl (7.2 MB)
+     ---------------------------------------- 7.2/7.2 MB 2.4 MB/s eta 0:00:00
+Requirement already satisfied: setuptools>=42.0.0 in <user-profile>\.codex\worktrees\p034-windows-acceptance\visualdata\.venv-p034\lib\site-packages (from pyinstaller<7,>=6) (65.5.0)
+Collecting pefile>=2022.5.30
+  Downloading pefile-2024.8.26-py3-none-any.whl (74 kB)
+     ---------------------------------------- 74.8/74.8 kB 4.3 MB/s eta 0:00:00
+Collecting pyinstaller-hooks-contrib>=2026.7
+  Downloading pyinstaller_hooks_contrib-2026.11-py3-none-any.whl (469 kB)
+     -------------------------------------- 469.4/469.4 kB 4.9 MB/s eta 0:00:00
+Collecting packaging>=22.0
+  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+     -------------------------------------- 140.0/140.0 kB 8.1 MB/s eta 0:00:00
+Collecting pywin32-ctypes>=0.2.1
+  Downloading pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Collecting altgraph
+  Downloading altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Installing collected packages: altgraph, pywin32-ctypes, Pillow, pefile, packaging, numpy, pyinstaller-hooks-contrib, opencv-python-headless, pyinstaller
+Successfully installed Pillow-12.3.0 altgraph-0.17.5 numpy-2.2.6 opencv-python-headless-5.1.0.95 packaging-26.4 pefile-2024.8.26 pyinstaller-6.22.3 pyinstaller-hooks-contrib-2026.11 pywin32-ctypes-0.2.3
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3.1
+[notice] To update, run: <checkout>\.venv-p034\Scripts\python.exe -m pip install --upgrade pip

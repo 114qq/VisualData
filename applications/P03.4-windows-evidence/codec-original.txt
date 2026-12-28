@@ -1,0 +1,7 @@
+863 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+863 INFO: Python: 3.10.11
+883 INFO: Platform: Windows-10-10.0.19045-SP0
+883 INFO: Python environment: <checkout>\.venv-p034
+892 INFO: Removing temporary files and cleaning cache in <user-profile>\AppData\Local\pyinstaller
+1005 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'
+ERROR: script '<user-profile>\.codex\worktrees\p034-windows-acceptance\vdcode_codec_bridge.py' not found

@@ -1,0 +1,17 @@
+# SHA-256 of committed Git blob bytes (LF), from evidence commit 52389dd72e2bd2568b202bd8bc79f4a695d92241.
+ed50ab3f6b891e21f37f74c5205f39d45720cb20ad3257f4c72e6377fd60b34f  applications/P03.4-codex-windows-acceptance-v0.1.md
+4b2f97b3862a899fac1d2b4eab63553244f8d3d3ae7b5be6f384c2dab5de34cc  applications/P03.4-windows-evidence/build-manifest.json
+af1c286c0753a0b5a930f9ea07a74d19fe7049325ae4b23d4ef71e00d52d94de  applications/P03.4-windows-evidence/codec-build.txt
+a3aebde7d31149f466ac864e52eaeac4ae508e572cc7bd64d48e1704c87ab57b  applications/P03.4-windows-evidence/codec-original.txt
+3acc8c053c1f5cbb3b358db0557f2d800ba527451a95d17457b9a686baccbe1f  applications/P03.4-windows-evidence/freeze.txt
+a47277207d3c43a3c5ae2dba061d30080541b4bb923e2f765a7ba8140bf2481c  applications/P03.4-windows-evidence/godot-import.txt
+a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da  applications/P03.4-windows-evidence/godot-source.txt
+50b850d6594f5ea2556245475118fda1cbcefea7ee8171a10eda5bf658280c7d  applications/P03.4-windows-evidence/gui-build.txt
+03e5f848aece6fd76071fbfc96888a9318d62fe71f50fd5e6d71c0978c0d013b  applications/P03.4-windows-evidence/gui-original.txt
+79dfd0e9cb6febc42277f94561b1271e2186147eadf858d9aed15f6e7923151b  applications/P03.4-windows-evidence/gui-startup.txt
+129492b2d562870778986f8f68a51fa9685acad1128651e0bbc5aa48d6011919  applications/P03.4-windows-evidence/install.txt
+1bfa5b6693aa4b8a89286e8fda2cd527c0455d1e4a99b193853c26e2515a3bb0  applications/P03.4-windows-evidence/packaged-isolated-test.txt
+1bfa5b6693aa4b8a89286e8fda2cd527c0455d1e4a99b193853c26e2515a3bb0  applications/P03.4-windows-evidence/packaged-test.txt
+1da780716745a2bb6f60fbae3d5538a58a00164d28085a156d12b4288ae524c3  applications/P03.4-windows-evidence/source-regressions.txt
+1bfa5b6693aa4b8a89286e8fda2cd527c0455d1e4a99b193853c26e2515a3bb0  applications/P03.4-windows-evidence/source-test.txt
+24d43e220e437cb1644313cf71054ee97305ed5fa4976385feddc5665047afea  applications/P03.4-windows-evidence/upstream-packaged-test.txt
