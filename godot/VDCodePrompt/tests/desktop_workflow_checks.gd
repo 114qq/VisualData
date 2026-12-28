@@ -102,6 +102,7 @@ func _save_preview(path: String) -> void:
 	if not _check(preview != null and preview.visible, "generation opens a preview"):
 		return
 	if path.ends_with("binary.bin.png"):
+		print("Preview viewport=", root.size, " position=", preview.position, " size=", preview.size)
 		_check(Rect2i(Vector2i.ZERO, root.size).encloses(Rect2i(preview.position, preview.size)),
 			"verified card preview fits " + str(root.size))
 		await _capture("preview")
@@ -152,6 +153,18 @@ func _round_trip(name: String, expected: PackedByteArray, as_file: bool) -> void
 		return
 	app._set_page("decode")
 	app._decode_image_path(card)
+	if not _check(await DecodeTestWaiter.wait_for_idle(app) and app.has_decoded_payload
+			and app.decoded_bytes == expected, name + " saved PNG reopens locally"):
+		return
+	# Transfer only the saved PNG. The receiver has a new, unrelated filename.
+	# No network or third-party platform is exercised here.
+	var received := directory.path_join("受信-%d.png" % Time.get_ticks_usec())
+	if not _check(DirAccess.copy_absolute(card, received) == OK
+			and FileAccess.get_file_as_bytes(received) == FileAccess.get_file_as_bytes(card),
+			name + " original PNG attachment copied unchanged"):
+		return
+	app._on_image_files_dropped(PackedStringArray([received]))
+	_check(app.current_page == "decode" and app._active_decode != null, name + " dropped attachment starts Read")
 	_check(app.save_button.disabled and app.decoded_bytes.is_empty() and app.decoded_preview.text.is_empty(),
 		name + " new read invalidates the previous result immediately")
 	if not _check(await DecodeTestWaiter.wait_for_idle(app), name + " read completed"):

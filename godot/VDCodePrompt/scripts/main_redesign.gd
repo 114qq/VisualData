@@ -12,6 +12,7 @@ const InterfaceLanguages = preload("res://scripts/interface_languages.gd")
 const CardImageInspector = preload("res://scripts/card_image_inspector.gd")
 const CARD_IMAGE_EXTENSIONS := ["png", "jpg", "jpeg", "bmp"]
 const MAX_CLIPBOARD_PIXELS := 16000000
+const COPY_CLOSE_GRACE_MS := 2000
 
 var visual_style = VisualStyle.SIMPLE
 var current_page := "create"
@@ -25,6 +26,8 @@ var compare_note: Label
 var _compare_job: CompareJob
 var _comparison := {}
 var _active_copy: CopyJob
+var _auto_quit_before_copy := false
+var _copy_close_until := 0
 var _preview_copy: Button
 var _preview_save: Button
 var _preview_feedback: Label
@@ -51,8 +54,27 @@ func _ready() -> void:
 	super._ready()
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_CLOSE_REQUEST or _active_copy == null or not _auto_quit_before_copy:
+		return
+	# A launcher may still be inside OS.execute_with_pipe. Keep polling until
+	# we own its handles and can reap its child, even after closing the preview.
+	if _copy_close_until == 0:
+		_copy_close_until = Time.get_ticks_msec() + COPY_CLOSE_GRACE_MS
+		_active_copy.cancel()
+		_copy_close_message("Stopping image copy…")
+
+func _copy_close_message(message: String) -> void:
+	if is_instance_valid(_preview_feedback) and _active_copy.generation == _create_generation \
+			and _preview_feedback.is_visible_in_tree():
+		_preview_feedback.text = tr(message)
+	elif is_instance_valid(status_label):
+		status_label.text = tr(message)
+
 func _exit_tree() -> void:
 	if _active_copy != null:
+		# Forced scene removal cannot poll another frame. Join before freeing.
+		get_tree().auto_accept_quit = _auto_quit_before_copy
 		_active_copy.close()
 		_active_copy = null
 	if _compare_job != null:
@@ -317,6 +339,9 @@ func _refresh_processing() -> void:
 func _process(delta: float) -> void:
 	super._process(delta)
 	if _active_copy != null:
+		if _copy_close_until > 0 and Time.get_ticks_msec() >= _copy_close_until:
+			_copy_close_until = 0
+			_copy_close_message("Copy is still stopping. Close again when it finishes.")
 		var copied := _active_copy.poll()
 		if not copied.is_empty():
 			_complete_image_copy(copied)
@@ -393,6 +418,9 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 		var inspector := CardImageInspector.new()
 		inspector.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content.add_child(inspector)
+		# Allow a second toolbar row and feedback on a 480px-tall display.
+		# The expanding canvas still fills the rest of a larger preview.
+		inspector.canvas.custom_minimum_size.y = 165
 		inspector.set_image(image)
 	else:
 		var picture := TextureRect.new()
@@ -400,8 +428,18 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		picture.custom_minimum_size = Vector2(0, 290)
+		picture.custom_minimum_size = Vector2(0, 250)
 		content.add_child(picture)
+	var share_hint := Label.new()
+	share_hint.text = tr("Send the original PNG as a file attachment.")
+	share_hint.add_theme_font_size_override("font_size", 14)
+	share_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	share_hint.name = "ShareHint"
+	share_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# AcceptDialog measures the wrapped label before the first container
+	# layout. Seed a usable width so it doesn't reserve one line per glyph.
+	share_hint.size.x = 320
+	content.add_child(share_hint)
 	var feedback := Label.new()
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(feedback)
@@ -420,7 +458,7 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	dialog.popup_centered_clamped(Vector2i(650, 590) if professional else Vector2i(430, 510), 0.92)
 
 func _choose_card_save(preview: AcceptDialog, png: PackedByteArray, revision: int) -> void:
-	if _active_save != null or _active_copy != null or revision != _create_generation:
+	if _save_busy() or revision != _create_generation:
 		return
 	var preview_size := preview.size
 	preview.hide()
@@ -445,9 +483,14 @@ func _choose_card_save(preview: AcceptDialog, png: PackedByteArray, revision: in
 	)
 	picker.popup_centered_ratio.call_deferred()
 
+func _save_busy() -> bool:
+	# Only one publisher can own the window's close policy, even when
+	# switching to Read while the old preview is still being cancelled.
+	return super._save_busy() or _active_copy != null
+
 func _refresh_save_controls() -> void:
 	super._refresh_save_controls()
-	var busy := _active_save != null or _active_copy != null
+	var busy := _save_busy()
 	if is_instance_valid(_preview_copy) and _preview_copy.is_inside_tree():
 		_preview_copy.disabled = busy
 		var copying := _active_copy != null and _active_copy.generation == _create_generation
@@ -484,12 +527,17 @@ func _image_copy_command() -> Dictionary:
 		return {"status": "failure"}
 	return {"executable": powershell, "arguments": PackedStringArray()}
 
+func _make_copy_job(revision: int, png: PackedByteArray) -> CopyJob:
+	return CopyJob.new(revision, png)
+
 func _start_image_copy(preview: AcceptDialog, png: PackedByteArray, revision: int) -> void:
-	if _active_copy != null or _active_save != null or revision != _create_generation \
+	if _save_busy() or revision != _create_generation \
 			or not preview.visible or not preview.is_inside_tree():
 		return
 	_preview_feedback.text = tr("Keep the preview open until the image is copied.")
-	_active_copy = CopyJob.new(revision, png)
+	_active_copy = _make_copy_job(revision, png)
+	_auto_quit_before_copy = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
 	_refresh_save_controls()
 	_refresh_processing()
 	var result := _active_copy.start(_image_copy_command())
@@ -502,9 +550,18 @@ func _cancel_hidden_copy(preview: AcceptDialog, revision: int) -> void:
 
 func _complete_image_copy(result: Dictionary) -> void:
 	var revision := _active_copy.generation
+	var close_requested := Time.get_ticks_msec() < _copy_close_until
+	_copy_close_until = 0
+	get_tree().auto_accept_quit = _auto_quit_before_copy
 	_active_copy = null
 	_refresh_save_controls()
 	_refresh_processing()
+	if is_instance_valid(status_label) and status_label.text in [tr("Stopping image copy…"),
+			tr("Copy is still stopping. Close again when it finishes.")]:
+		_update_count()
+	if close_requested and not is_processing():
+		_quit_after_copy_cleanup()
+		return
 	if revision != _create_generation or not is_instance_valid(_preview_feedback) \
 			or not _preview_feedback.is_visible_in_tree():
 		return
@@ -512,6 +569,9 @@ func _complete_image_copy(result: Dictionary) -> void:
 		_preview_feedback.text = tr("Image copied to clipboard.")
 	else:
 		_preview_feedback.text = tr("Could not confirm image copy. Try again or save as PNG.")
+
+func _quit_after_copy_cleanup() -> void:
+	get_tree().quit()
 
 func _build_decode_page(container: VBoxContainer, professional: bool, root: Control, margin: MarginContainer) -> void:
 	var title := _make_label("Read a card", 23, COLOR_INK, true)
@@ -534,7 +594,9 @@ func _build_decode_page(container: VBoxContainer, professional: bool, root: Cont
 		var fit := _fit_reader.bind(root, margin, container, title, prompt)
 		root.resized.connect(fit)
 		fit.call()
-	var formats := _make_label("Drop a PNG, JPG or BMP, or paste a screenshot.", 12, COLOR_MUTED, false)
+	var formats := _make_label("Open or drop the original PNG. Compressed photos may fail.", 12, COLOR_MUTED, false)
+	formats.name = "ReadHint"
+	formats.tooltip_text = tr("Drop a PNG, JPG or BMP, or paste a screenshot.")
 	action_text.add_child(formats)
 
 	var open_button := Button.new()
