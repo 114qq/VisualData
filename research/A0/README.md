@@ -22,3 +22,15 @@ See vectors.json for deterministic reconstruction inputs and expected stage dige
 
 ## A1.1 update
 Known-boundary corrective matrix integration and fixed structure checks executed: 24/24 clean matrices, 6/6 within-radius cases, 2 fixed rejection cases, 32/36 digital image cases. See [A1.1 pilot](A1.1.md). Independent complete decoder and arbitrary scene geometry pending; gate partial.
+
+## A1.2 pilot
+[Scene geometry](A1.2.md): 14/16 exact synthetic scene recoveries; blur failures retained. Partial gate; natural backgrounds, robust fitting and local calibration pending.
+
+## A1.3 pilot
+[Robust channel development](A1.3.md): A12 6/8, revised A13 7/8, QR 7/8. Eight synthetic scenes used during development; not held-out validation or physical evidence. A1.3 remains partial.
+
+## A1.4 pilot
+[A1.4 ablation](A1.4-pilot.md): six test cases per method; A12 2/6, A13 full 4/6, no-subpixel 4/6, hard-decision 4/6, global-normalization 4/6, Wiener 4/6. The small pilot did not show a Wiener gain; fixed-pattern rejection persisted at blur sigma 3. Not a population reliability estimate.
+
+## A1.5 research proposal
+[Joint geometry–photometry–ECC inference](A1.5-joint-geometry-soft-ecc.md) proposes a bounded receiver-side hypothesis loop using marker/pilot likelihood, calibrated soft bit/byte reliability and RS candidate lists. Theory only: no implementation or new measurements. M001/H0 unchanged; incomplete search must return SEARCH_INCOMPLETE and expose no payload.
