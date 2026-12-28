@@ -24,7 +24,7 @@ Build VisualData / VDCode as a reliable, offline-first visual data encoding and 
 | P0 acceptance docs | [PR #87](https://github.com/114qq/VisualData/pull/87), branch `gpt/visualdata-p0-acceptance-docs-20261228`, head `8ff15eede0af9cb5aace3f7a9adc0fcc0b246f28`, Draft |
 | P0 clipboard QA | [PR #68](https://github.com/114qq/VisualData/pull/68), head `ca22ae603852e2d2f4b50a5b829a32e18e97a94d`, Draft |
 | P0 offline self-check | [PR #82](https://github.com/114qq/VisualData/pull/82), head `6ecc9b8ba43befebb544980d10338b602e7b1a64`, Draft |
-| AI Continuity | [Issue #91](https://github.com/114qq/VisualData/issues/91), design PR [#92](https://github.com/114qq/VisualData/pull/92), Draft |
+| AI Continuity | [Issue #91](https://github.com/114qq/VisualData/issues/91), [PR #92](https://github.com/114qq/VisualData/pull/92), branch `gpt/ai-continuity-governance-p0-20261228`, last-verified head `df1d0b8056cb6e0c8b098cc43eaa6562480d6cdf`, Draft; verify live |
 | GitHub encrypted artifacts | [Issue #90](https://github.com/114qq/VisualData/issues/90), security research [#70](https://github.com/114qq/VisualData/issues/70), Draft RFC [#72](https://github.com/114qq/VisualData/pull/72) |
 | R017 | [Issue #88](https://github.com/114qq/VisualData/issues/88), research PR [#89](https://github.com/114qq/VisualData/pull/89) |
 
