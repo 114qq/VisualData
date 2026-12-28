@@ -1,0 +1,14 @@
+{
+  "issue": 69,
+  "base": "66d2b06bcdffbe6589fdb2f448be946f6dbc5c02",
+  "product_source": "2e64ef42104bfd8656097a3a57c1446aa40438e2",
+  "scope": "headless software only",
+  "files": {
+    "background_copy-split.txt": "858ff8645cc5ee2f6d73dd8c59135b41b6afa0a947b89917738c406f5fa371ef",
+    "background_create-split.txt": "bead2faeefc026e8ce8e8a6c630d69bd645eacf0efeae397a46a9df75e7e1e61",
+    "background_decode-split.txt": "dbe773de303ca771721e153f0b294870a5cb42db22ec37349c51954a1f452bdc",
+    "background_save-split.txt": "d03e941904606aa3250af130b386ae22eaa3355cf95f2ba6471f8da7742c0bab",
+    "byte_tools-split.txt": "296d0624343ef4126b80334762e1208bdea549de6e71a9b5fc7facf219683d28",
+    "README.md": "f4160d4fdc4740766af0f40792343eceebd99460b7b124969735da3def614d99"
+  }
+}

@@ -5,6 +5,14 @@
     "ja": "日本語"
   },
   "messages": {
+    "Stopping image copy…": {
+      "zh_CN": "正在停止复制图片…",
+      "ja": "画像のコピーを停止しています…"
+    },
+    "Copy is still stopping. Close again when it finishes.": {
+      "zh_CN": "复制仍在停止中。结束后请再次关闭窗口。",
+      "ja": "コピーの停止を待っています。完了後にもう一度閉じてください。"
+    },
     "Grid": {
       "zh_CN": "网格",
       "ja": "グリッド"
@@ -216,6 +224,14 @@
     "Drop a PNG, JPG or BMP, or paste a screenshot.": {
       "zh_CN": "拖入 PNG、JPG 或 BMP，或粘贴截图。",
       "ja": "PNG、JPG、BMP をドロップするか、スクリーンショットを貼り付けてください。"
+    },
+    "Open or drop the original PNG. Compressed photos may fail.": {
+      "zh_CN": "打开或拖入原始 PNG。压缩过的照片可能无法读取。",
+      "ja": "元の PNG を開くかドロップしてください。圧縮された写真は読み取れない場合があります。"
+    },
+    "Send the original PNG as a file attachment.": {
+      "zh_CN": "分享时请把原始 PNG 作为文件附件发送。",
+      "ja": "元の PNG をファイルとして添付して送信してください。"
     },
     "Open image": {
       "zh_CN": "打开图片",
@@ -664,6 +680,18 @@
     "Copied": {
       "zh_CN": "已复制",
       "ja": "コピーしました"
+    },
+    "Copying image…": {
+      "zh_CN": "正在复制图片…",
+      "ja": "画像をコピー中…"
+    },
+    "Could not confirm image copy. Try again or save as PNG.": {
+      "zh_CN": "无法确认图片是否已复制。请重试或保存为 PNG。",
+      "ja": "画像のコピーを確認できません。再試行するか PNG で保存してください。"
+    },
+    "Keep the preview open until the image is copied.": {
+      "zh_CN": "复制完成前请保持预览窗口打开。",
+      "ja": "コピーが完了するまでプレビューを開いたままにしてください。"
     }
   }
 }

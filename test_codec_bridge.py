@@ -75,6 +75,33 @@ def check_read_inspection(command, cwd, root):
     print("Inspect: exact output, sampler input, verified region and refusal to replace a raster PASS")
 
 
+def check_png_transport(command, cwd, root):
+    """Compare the decoder's actual input raster independently of PNG bytes."""
+    from PIL import Image
+
+    original = root / "card-1.png"
+    expected = (root / "in-1.bin").read_bytes()
+    raster = (root / "sampler.l8").read_bytes()
+    with Image.open(original) as image:
+        assert image.mode == "L" and image.tobytes() == raster
+        for level in (0, 9):
+            received = root / f"attachment-{level}.png"
+            image.save(received, compress_level=level)
+            output = root / f"attachment-{level}.bin"
+            inspected = root / f"attachment-{level}.l8"
+            code, result = call(command, cwd, "decode", "--image", received,
+                                "--output", output, "--inspect-raster", inspected)
+            assert code == 0 and result["status"] == "verified", result
+            assert inspected.read_bytes() == raster and output.read_bytes() == expected
+            same_file = original.read_bytes() == received.read_bytes()
+            if level == 0:
+                assert not same_file, "expected a distinct uncompressed PNG stream"
+            print(f"PNG level={level} file_equal={same_file} raster_equal=True payload_equal=True "
+                  f"png_sha256={hashlib.sha256(received.read_bytes()).hexdigest()} "
+                  f"raster_sha256={hashlib.sha256(raster).hexdigest()}")
+    print("Original PNG and two lossless rewrites recovered the same bytes: PASS")
+
+
 def check_incomplete_write_cleanup(root):
     from vdcode_codec_bridge import _publish_new_output
 
@@ -173,6 +200,7 @@ def main():
         check_saved_bytes(command, cwd, root)
         check_read_inspection(command, cwd, root)
         if not args.codec_exe:
+            check_png_transport(command, cwd, root)
             check_incomplete_write_cleanup(root)
             check_failed_card_verification(root)
     print("codec bridge byte-exact and refusal tests passed")

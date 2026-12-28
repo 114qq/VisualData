@@ -21,6 +21,29 @@ func _choose(app: Control, locale: String) -> void:
 			return
 	_check(false, "Language is available: " + locale)
 
+func _check_share_layouts(app: Control) -> void:
+	var original := root.size
+	root.size = Vector2i(640, 480)
+	var image := Image.create(720, 900, false, Image.FORMAT_L8)
+	for locale in app.interface_languages.names:
+		_choose(app, locale)
+		for layout in ["simple", "advanced"]:
+			await process_frame
+			app._show_card_preview(PackedByteArray(), PackedByteArray(), image)
+			var preview := app.get_child(-1) as AcceptDialog
+			await process_frame
+			await process_frame
+			var hint := preview.find_child("ShareHint", true, false) as Label
+			print("Share preview ", locale, " ", layout, " ", preview.position, " ", preview.size)
+			_check(hint != null and hint.is_visible_in_tree() and hint.text.contains("PNG")
+				and Rect2i(Vector2i.ZERO, root.size).encloses(Rect2i(preview.position, preview.size)),
+				"%s %s sharing guidance fits the small viewport" % [locale, layout])
+			preview.hide()
+			preview.queue_free()
+			app._toggle_visual_style()
+	root.size = original
+	await process_frame
+
 func _run() -> void:
 	root.size = Vector2i(1000, 720)
 	var preferences := "user://language-test-%d.cfg" % Time.get_ticks_usec()
@@ -55,6 +78,8 @@ func _run() -> void:
 	if preview == null:
 		quit(1)
 		return
+	var hint := preview.find_child("ShareHint", true, false) as Label
+	_check(hint != null and hint.text.contains("文件附件"), "Preview recommends the original PNG attachment")
 	preview.hide()
 	var output: String = app.temp_dir.path_join("language-card-%d.png" % Time.get_ticks_usec())
 	var result: Dictionary = app._encode_card(raw, output)
@@ -70,6 +95,9 @@ func _run() -> void:
 		"Simplified Chinese inspection uses the verified result")
 	_choose(app, "ja")
 	await process_frame
+	var read_hint := app.find_child("ReadHint", true, false) as Label
+	_check(read_hint != null and read_hint.text.contains("元の PNG") and read_hint.text.contains("圧縮"),
+		"Japanese Read distinguishes original PNG files from compressed photos")
 	_check(app.current_page == "decode" and app.save_button.text == "復元バイト列を保存"
 		and app.decode_status.text.begins_with("検証済み") and not app.save_button.disabled,
 		"Japanese re-renders the existing Read page and verification status")
@@ -95,6 +123,7 @@ func _run() -> void:
 	_choose(restarted, "en")
 	await process_frame
 	_check(restarted.generate_button.text == "Generate card", "Can switch back to English")
+	await _check_share_layouts(restarted)
 	restarted.interface_languages.save_locale("unknown")
 	_check(restarted.interface_languages.saved_locale() == "en", "Unknown saved locale falls back to English")
 

@@ -1,0 +1,11 @@
+{
+  "godot/VDCodePrompt/i18n/interface.json": "57ee444da09f90b4376bd3181d8132ec70d1d81f850fc6bf6188ea3caf24cd89",
+  "godot/VDCodePrompt/scripts/main.gd": "317ebc834a3d7e250852b5fb4c882d5b3b7a3d1e5cc6d82a0027277c2dfb6e19",
+  "godot/VDCodePrompt/scripts/main_redesign.gd": "e79886414a85be6588c7f60d0c49a46461fdae28858eaf0c07839a173c7a0c0d",
+  "godot/VDCodePrompt/tests/desktop_workflow_checks.gd": "ee7dcd31c7abb905a0cc3498681e8af4373c69820f3aa5d4da032225854ff929",
+  "godot/VDCodePrompt/tests/test_background_copy.gd": "1fc19eefe8c3c27792c921b1a236e75e1c00bbe5cf76991b008df2b1492bba51",
+  "godot/VDCodePrompt/tests/test_interface_language.gd": "0738dee6f6d721226ce76b8994560aeb51218d788f5d7129458372aa94bb55ea",
+  "packaging/VisualData-Linux.txt": "8525c2ea800ce3c9c1c27fb9b6d1b350f1835c07518e22a51c298649f5e4b394",
+  "packaging/VisualData-QUICKSTART.txt": "43fce7b058a676377b45d99aabfb49227a91d8e144d366c408f0cf6f78d28b34",
+  "test_codec_bridge.py": "82a2748e08b508e12dc87ba1d068b1fff6e6d1c71b24afedba5ff69463c87441"
+}

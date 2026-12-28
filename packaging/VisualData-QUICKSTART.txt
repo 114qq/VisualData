@@ -8,11 +8,13 @@ VisualData 0.1  |  Windows x64  |  试用版 / Preview
    请用“导入任意文件”。“导入文本文件”仅用于 UTF-8，编辑会改变原始字节。
 3. 点击“生成卡片”。程序会回读 PNG 并验证字节和 SHA-256。通过后，
    在预览窗口点“保存 PNG…”，使用新文件名。也可在 Windows 上复制图片。
-4. 选择“读取”，打开或拖入完整卡片图片，也可粘贴完整截图。验证通过后
+4. 分享时请把原始 PNG 作为文件附件发送。接收方在“读取”中打开或拖入下载的 PNG。验证通过后
    点击“保存原始字节”，使用新文件名和原来的扩展名。程序不覆盖现有文件。
 5. 可用 samples/binary.bin 或 samples/binary.bin.png 试用。
    样例的 7 个字节为 00 FF 80 0D 0A 41 00。未确认恢复无误前，请保留原件。
 
+在预览中点击“复制图片”后，请等到显示复制成功再粘贴。提前关闭预览会尝试停止复制，
+已复制到剪贴板的图片不会撤回。
 读取成功后，打开“高级检查”，点“比对原文件…”并选择 samples/binary.bin。
 比对使用恢复的原始字节。第一个字节编号为 1。“复制 SHA-256”复制恢复内容的完整摘要。
 选定目标后会在后台保存。关闭程序时会等待保存确认。若无法确认，请先检查目标文件再重试。
@@ -30,12 +32,15 @@ Quick start
    accepts UTF-8 and preserves the source until you edit the text.
 3. Generate card checks a decode of the actual PNG against the source bytes and
    SHA-256. Choose Save PNG in the verified preview and use a new filename.
-4. In Read, open or drop the complete image, or paste a full screenshot.
+4. Send the original PNG as a file attachment. In Read, open or drop the
+   downloaded PNG into VisualData.
    After verification, choose Save exact bytes. Supply a new filename with the
    original extension. Keep the original file until you have checked the result.
 5. Try samples/binary.bin or open samples/binary.bin.png. Expect seven bytes
    in this order, in hexadecimal, 00 FF 80 0D 0A 41 00.
 
+After Copy image, keep the preview open until the copy is confirmed.
+Closing the preview stops pending work when possible. It cannot undo a completed copy.
 After reading the sample, open Advanced inspection and choose Compare file…
 to check samples/binary.bin against the recovered bytes. Byte positions start at 1.
 Copy SHA-256 copies the full digest of the recovered content.
@@ -50,3 +55,13 @@ Data is plain and unencrypted. Keep secrets out. Maximum recovery corrects suppo
 errors and then verifies the recovered bytes. Detect-only mode is unavailable.
 Choose Cancel to stop generation. Switching to Read also cancels generation.
 Changing the language keeps it running. Only open recovered files you trust.
+
+PNG 文件传输 / Sending the PNG / PNG の共有
+请保留原始尺寸和像素。压缩照片、裁剪、缩放和截图可能无法恢复。请用本应用读取，
+不要依赖 AI 看图还原文件。验证仅检查恢复的数据，无法确认发送者身份。
+Keep the original dimensions and pixels. Photos, crops, resizing and screenshots
+may prevent recovery. Use VisualData to read the file. Visual AI alone cannot be
+relied on for exact recovery. Verification does not identify the sender.
+元の PNG をファイルとして添付し、受信側で「読み取り」から開いてください。
+圧縮、切り抜き、拡大縮小、スクリーンショットでは復元できない場合があります。
+正確な復元には VisualData を使ってください。検証は送信者の身元を保証しません。
