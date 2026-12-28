@@ -1,0 +1,10 @@
+M001 rev-0 cap=3313 bytes. Arithmetic only.
+profile name_bytes overhead max_payload first_rejected
+plain 0 0 3313 3314
+integrity 0 44 3269 3270
+candidate-1 0 78 3235 3236
+candidate-1 8 86 3227 3228
+candidate-1 255 333 2980 2981
+reserved-2 0 66 3247 3248
+reserved-2 8 74 3239 3240
+reserved-2 255 321 2992 2993
