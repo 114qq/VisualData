@@ -2,9 +2,10 @@ name: VisualData desktop interchange
 
 on:
   pull_request:
-    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, main]
+    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-clipboard-qa, main]
     paths:
       - "ci/desktop-interop/**"
+      - "ci/desktop-clipboard/**"
       - ".github/workflows/visualdata-interop.yml"
       - "godot/VDCodePrompt/**"
       - "packaging/**"
@@ -163,3 +164,54 @@ jobs:
           name: exchange-report
           path: report
           if-no-files-found: error
+
+  verify-clipboard:
+    needs: audit
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      VD_INTEROP_MANIFEST: report/manifest.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: |
+            ci/desktop-clipboard
+            ci/desktop-interop
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-report
+          path: report
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-Windows
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-produce-Linux
+          path: incoming
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Confirm background Copy image, external bitmap and exact paste on the audited package
+        env:
+          VD_HOSTED_ENV: ${{ runner.environment }}
+        shell: pwsh
+        run: |
+          python -B ci/desktop-clipboard/test_trial.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ci/desktop-clipboard/trial.py 2>&1 | Tee-Object -FilePath clipboard-reader.log
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clipboard-Windows
+          path: clipboard-*.log
+          if-no-files-found: warn

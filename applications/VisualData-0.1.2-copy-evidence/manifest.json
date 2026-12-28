@@ -1,0 +1,39 @@
+{
+  "issue": 69,
+  "state": "executed-with-artifacts",
+  "base": "f8b9c519fdb1932027fd3a23274a5d8901cc0207",
+  "previous_product": "68c71a1aa49a3321f78990c839dc33fc1000ba8f",
+  "implementation": "6b65f9940fc70d3eac7c77efdf8aee9d3e851fef",
+  "real_baseline_handler_us": [
+    6556415,
+    5774694
+  ],
+  "local_fixture": "fixed seven-byte sample, offline clipboard stand-in, 1200 ms delay",
+  "host": "Windows 10 19045 x64, Godot 4.6.3 stable, Python 3.10.11",
+  "hosted_clipboard_runs": "Issue #69",
+  "review": "pending",
+  "physical": false,
+  "files": {
+    "driver/background_copy-verified.txt": "9055377ada8bc5b97a982624ecbe92d0b9749976845ff48828b41100be759db9",
+    "driver/check-final.txt": "e37fc6c848655e6c74005f4b31652abe2cfe2343df88a9f865ceab0b26d613d3",
+    "driver/copy-gui-verified.txt": "34e9c0e19af664546c147895cafc287f1e47ab995bebf28e68e9a06f1bb7677f",
+    "driver/unit-final.txt": "c527398938bbe7df0d7085e6e43484e9406362722e0ce9a38b932559c872041c",
+    "README.md": "b80f71d0d0a5c6897a0fc2c54de13cc4cd6af2a8b59e9acac40af811e3dbe5af",
+    "screens/copy-1000x720.png": "17c9222f2a6b337064427e884f219b048b3218dc6a72fea40a6fda678c5d8458",
+    "screens/copy-640x480.png": "e5bd5b1c2c5a47e57f95e7cf61c8a8138dfb51fec3488f401b89baed23ec18d4",
+    "tests/background_copy-candidate.txt": "c8377d47fa9e3bdb392de3347cb3fa470b4e178133682b749781955dbff3cdfd",
+    "tests/background_create-candidate.txt": "ddf1bde80fd42a147bd0ab7fbc8169ced2848cd502719da0c9f7e08d929e972a",
+    "tests/background_decode-candidate.txt": "8c4df121129aa32808af251fa2f0294258d3a1ee081a029bf8e1ddfa8b4fc793",
+    "tests/background_save-candidate.txt": "b0fa36fa244094d8b9e581d4669c67c08b787accbd62535fe04f95eba1035842",
+    "tests/byte_tools-candidate.txt": "4ea5c4f0f432e98f9d0fac139ff806eb43589878cccc8ad4102ddbcb30f0dfd8",
+    "tests/card_image_inspector-candidate.txt": "bc2615e2d925de6d0e28725fbeb75993f4ae66ff5605cb94c894616d763a9ec0",
+    "tests/create_card_preview-candidate.txt": "282d8cacd17d1d7117e79cde84be4b822096934a781eff33d1457cff32dea159",
+    "tests/decode_state-candidate.txt": "bce891cef78e5d0dae500792601a4059d59ed026904f9b5fd01a9e45c1a6f423",
+    "tests/focus_traversal-candidate.txt": "6a4be51703c0453975a750f686da07841f31af16547159a70dd750fd65956ee2",
+    "tests/interface_language-candidate.txt": "08139698de10ed30653762ad4336594f6860b681d2ef1d7631c2a14caba3d864",
+    "tests/product_workflow-candidate.txt": "7c7e4b9c3d4b4acc0f9c81741cfe0187af123ad05df2d7dbe3fe02874ec8bfc6",
+    "tests/read_image_intake-candidate.txt": "64ea041844c04999d1f5760aefe2bed82e13ddb48e652cdbec7b72b24098a47b",
+    "tests/read_inspection-candidate.txt": "f3179ae69455fb2b92ac9301cfe141e4475b7b8dc567238073448bd184ba9ee9",
+    "tests/utf8_import-candidate.txt": "393105397c0ded6d57033298cc03603214b5de0324b3e43957fb48720c3126a2"
+  }
+}

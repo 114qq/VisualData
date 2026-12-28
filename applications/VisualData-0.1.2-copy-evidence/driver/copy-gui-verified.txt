@@ -1,0 +1,27 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 517.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2060
+
+PASS: localized busy state
+PASS: one publisher per preview
+PASS: rendered copy-640x480.png
+Slow copy handler_usec=3780 total_usec=1346286 frames=81 max_gap_usec=34278
+PASS: no synchronous helper wait
+PASS: acknowledged, released and cleaned
+PASS: localized busy state
+PASS: one publisher per preview
+PASS: rendered copy-1000x720.png
+Slow copy handler_usec=2178 total_usec=1316743 frames=78 max_gap_usec=51802
+PASS: no synchronous helper wait
+PASS: acknowledged, released and cleaned
+PASS: wrong cannot claim success, retry available
+PASS: quiet cannot claim success, retry available
+PASS: error cannot claim success, retry available
+PASS: overflow cannot claim success, retry available
+PASS: unavailable cannot claim success, retry available
+PASS: successful retry
+PASS: late result cannot overwrite new preview
+PASS: timeout is unconfirmed
+PASS: rebuild reaps child
+PASS: shutdown reaps child
+Background copy failures: 0
+Exit code: 0
