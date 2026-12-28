@@ -1,0 +1,14 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS desktop release headless startup, exit 0 with System32-only PATH
+{"status": "verified", "operation": "decode", "output_bytes": 7, "output_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "utf8": false}
+PASS packaged Linux -> local Windows binary exit 0, exact
+{"status": "verified", "operation": "decode", "output_bytes": 0, "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "utf8": true}
+PASS packaged Linux -> local Windows empty exit 0, exact
+{"status": "verified", "operation": "decode", "output_bytes": 3313, "output_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8", "utf8": false}
+PASS packaged Linux -> local Windows maximum exit 0, exact
+{"status": "verified", "operation": "decode", "output_bytes": 34, "output_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb", "utf8": true}
+PASS packaged Linux -> local Windows bom-mixed exit 0, exact
+{"status": "verified", "operation": "encode", "input_bytes": 7, "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "verified_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "output_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f", "output_bytes": 6010}
+{"status": "verified", "operation": "decode", "output_bytes": 7, "output_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e", "utf8": false}
+PASS packaged Windows encode, local attachment copy and decode with Unicode names, 7 bytes, exits 0

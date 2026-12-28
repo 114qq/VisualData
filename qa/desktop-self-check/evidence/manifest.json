@@ -1,0 +1,19 @@
+{
+  "task": "#53",
+  "base_commit": "fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e",
+  "scope": "QA companion, no app changes",
+  "command": "python -B qa/desktop-self-check/test_package.py <archive-directory>",
+  "agent": "Codex, model version unrecorded",
+  "source_run": 52238526536,
+  "status": "executed-with-artifacts",
+  "host": "Windows x64, CPython 3.10.11",
+  "exit": 0,
+  "negative_fixture_exit": 1,
+  "linux": "See exact-head CI separately",
+  "files": {
+    "archive-check.txt": "113f387f29b8f9d6aad92b0fe4516aaa46ab63a43258c01117a6210e78cd9f39",
+    "payload-recheck.txt": "1ebc8790d7db7ee8c3f74705e3846835521f31aa55eb5dbc6788ed9a5b8f242e",
+    "runtime.txt": "9a5a63f2b974406b613bfd3183b1800c7689600f048a18339c3e803801376e62",
+    "windows.txt": "27bf78ca45eadd2189574014f3f8a2de27cb558a4344a2c68fa6337e5d3ff2da"
+  }
+}

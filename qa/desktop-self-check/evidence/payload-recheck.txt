@@ -1,0 +1,22 @@
+PASS exchange-report abb3b424f017fa2144543728596ce86e28b49cf25db765df13cb210d5a4174d2
+PASS exchange-produce-Windows 12a73475efe774100b63bc8fdb56aec93aa57a570262e1449e9585f3b9981e8e
+PASS exchange-consume-Linux 52abf0ce948b0d0f55abcd1928782f118f1ed3ed2161676fca716dbb8daedbef
+PASS exchange-consume-Windows ec414f6cb1c802dbe64322f6e1debdf44ab241d4275579532bc8c3cadade009b
+PASS exchange-produce-Linux 8cd68b236fdc410cf8fd32f1ca259d8aea1cda3e848aa9731d4a234c8c3401ec
+PASS bundle-Windows 1404803860d50b245e8aeb75d575b3dccbb6b3b40ab06ea00721cd973964175f
+PASS bundle-Linux 5c9b086af6593180cc8fcf1030ac989c5554a5c389f907b142465332a2747063
+Rechecking exchange using archived runner files fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e
+PASS Linux professional comparison: FILE_COMPARE empty.bin match, FILE_COMPARE binary.bin match, FILE_COMPARE bom-mixed.bin match, FILE_COMPARE maximum.bin match
+PASS Windows -> Linux empty: 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS Windows -> Linux binary: 7 bytes ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS Windows -> Linux bom-mixed: 34 bytes cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb
+PASS Windows -> Linux maximum: 3313 bytes 73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8
+PASS Windows -> Linux oversize: 3314 rejected, no published card or saved file
+PASS Windows professional comparison: FILE_COMPARE empty.bin match, FILE_COMPARE binary.bin match, FILE_COMPARE bom-mixed.bin match, FILE_COMPARE maximum.bin match
+PASS Linux -> Windows empty: 0 bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS Linux -> Windows binary: 7 bytes ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS Linux -> Windows bom-mixed: 34 bytes cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb
+PASS Linux -> Windows maximum: 3313 bytes 73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8
+PASS Linux -> Windows oversize: 3314 rejected, no published card or saved file
+PASS all 10 rows checked locally from source and saved data
+Exit code: 0

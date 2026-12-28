@@ -1,0 +1,50 @@
+name: VisualData offline package self-check
+
+on:
+  pull_request:
+    branches: [codex/visualdata-012-copy-product]
+    paths:
+      - "qa/desktop-self-check/**"
+      - ".github/workflows/visualdata-package-check.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    if: >-
+      github.event.pull_request.user.login == '114qq' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      PRODUCT_SHA: ${{ github.event.pull_request.base.sha }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: qa/desktop-self-check
+      - name: Require the reviewed product base
+        shell: pwsh
+        run: |
+          $pin = Get-Content qa/desktop-self-check/candidate.json -Raw | ConvertFrom-Json
+          if ($pin.source_commit -ne $env:PRODUCT_SHA) { throw 'Update the candidate pin first' }
+          "PACKAGE_RUN=$($pin.run_id)" | Add-Content $env:GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PACKAGE_RUN }}
+          path: bundle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check both successful runs and a deliberate reference mismatch
+        run: python -B qa/desktop-self-check/test_package.py bundle
