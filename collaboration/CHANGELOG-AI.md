@@ -35,3 +35,12 @@ Append-only summary of durable project-state changes. This is not a chat transcr
 - Tightened wording: Envelope V1 must receive independent review and explicit owner approval before use; it is not currently an approved encryption profile.
 - Snapshot refs are still non-live; the receiving AI must fetch the current PR #92 head rather than trust the last-verified checkpoint.
 - Validation status: documentation design only; fresh-provider test remains proposed/not run. P0 remains the delivery priority.
+
+
+## 2026-12-28 — Pin current handoff links and security gate
+
+- Updated `AI-HANDOFF.md` and `PROJECT-HANDOFF.md` to identify the AI Continuity branch and last-verified PR #92 head `df1d0b8056cb6e0c8b098cc43eaa6562480d6cdf`; that SHA is a snapshot and must be refreshed from the live PR before acting.
+- Updated `PROJECT-STATE.json` with the handoff validation metrics and exact PR base/last-verified head fields.
+- Clarified in `AGENTS.md` and `PROJECT-HANDOFF.md` that Envelope V1 requires independent review and explicit owner approval before any use.
+- Related commits: project handoff `4245ea9d6dfc633d1bb321c30116437cc9c70709`; state `459e1ac72adec1d1ebe9b85b5aff1299dd1a2a98`; root handoff `f15321a9c4b87b6730bb82ea12eda27534cad0c3`.
+- PR #92 remains Draft. No merge, release, provider API, credential handling, crypto implementation or P0 product modification occurred.
