@@ -76,7 +76,7 @@ The first VDH1 layout should carry explicit rectangles rather than make the read
 - version: 1
 - m001_rect: [x, y, width, height]
 - panel_rect: [x, y, width, height]
-- m001_gray_sha256: digest of the row-major 8-bit grayscale pixels in the M001 rectangle
+- m001_gray_sha256: digest of the exact row-major 8-bit grayscale byte array produced by the current M001 loader from the declared crop (the digest input is the decoder's sampled raster, not the PNG file bytes)
 - panel_rgba_sha256: digest of the panel raster in a fixed, documented pixel format
 - page_index, page_count, and a random non-secret group_id when a multi-page set is used
 
@@ -105,8 +105,8 @@ A future VDH1-capable reader should:
 
 1. Enforce PNG byte, dimension, pixel-count, metadata-size, and decompression limits before allocating large buffers.
 2. Parse exactly one supported VDH1 manifest; reject unknown major versions, duplicate fields, integer overflow, negative dimensions, rectangles outside the canvas, and overlapping or inconsistent regions.
-3. Extract the declared M001 rectangle without resizing or color conversion beyond the same grayscale conversion used by the current M001 decoder.
-4. Compute m001_gray_sha256; if it differs from the manifest, report a damaged or modified carrier region and do not claim successful recovery.
+3. Extract the declared M001 rectangle without resizing or resampling. Feed that crop through the same pinned image-loader path used by the current M001 decoder.
+4. Compute m001_gray_sha256 over the resulting row-major grayscale byte array. Do not substitute a different library's RGB-to-gray formula. If it differs from the manifest, report a damaged or modified carrier region and do not claim successful recovery.
 5. Pass the extracted crop to the existing M001 decoder. Do not fork or alter M001 decoding logic to understand VDH1.
 6. Report M001 success only after its existing exact integrity check succeeds.
 7. Treat panel-hash mismatch as “AI panel modified”; it must not silently change the recovered bytes.
