@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Could not load global script cache.
+   at: get_global_class_list (core/config/project_settings.cpp:1451)
+interop runner alive ["probe"]
+before false
+mounted true
+loaded <BUILD>/local/codec/vdcode-codec.exe Generate card
+Exit code: 0
