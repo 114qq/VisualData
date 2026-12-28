@@ -1,0 +1,6 @@
+Artifact download initially interrupted, retried. All seven outer artifact SHA-256 verified.
+First local extraction check expected COMMIT.txt on Windows. KeyError, stopped before extraction.
+Inspected ci/desktop-interop/build-windows.ps1 and audit.py. Windows uses external audit manifest, Linux embeds COMMIT.txt.
+Source fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e https://github.com/114qq/VisualData/actions/runs/52238526536
+PASS Windows release archive, PCK, codec, exact quick start document, extracted files 1318
+PASS Linux archive, COMMIT, PCK, codec. Archive not executed locally.
