@@ -1,0 +1,82 @@
+name: VisualData isolated clipboard trial
+
+on:
+  pull_request:
+    branches: [codex/visualdata-012-compare]
+    paths:
+      - ".github/workflows/visualdata-clipboard.yml"
+      - "ci/desktop-clipboard/**"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  clipboard:
+    if: >-
+      github.event.pull_request.user.login == '114qq' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      VD_HOSTED_ENV: ${{ runner.environment }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            ci/desktop-clipboard
+            ci/desktop-interop
+      - name: Read fixed artifact run
+        shell: pwsh
+        run: |
+          $pin = Get-Content ci/desktop-clipboard/candidate.json -Raw | ConvertFrom-Json
+          if ($pin.source_commit -ne '${{ github.event.pull_request.base.sha }}' -or $env:VD_HOSTED_ENV -ne 'github-hosted') {
+            throw 'Requires hosted runners and matching pinned PR base'
+          }
+          "CANDIDATE_RUN=$($pin.run_id)" | Add-Content $env:GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          run-id: ${{ env.CANDIDATE_RUN }}
+          github-token: ${{ github.token }}
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-produce-Linux
+          run-id: ${{ env.CANDIDATE_RUN }}
+          github-token: ${{ github.token }}
+          path: incoming
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Read via PowerShell on the disposable Windows desktop
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python ci/desktop-clipboard/trial.py 2>&1 | Tee-Object -FilePath clipboard-reader.log
+          exit $LASTEXITCODE
+      - name: Read via xclip on an isolated X11 display
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xclip xvfb xauth
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python ci/desktop-clipboard/trial.py 2>&1 | tee clipboard-reader.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clipboard-${{ runner.os }}
+          path: clipboard-*.log
+          if-no-files-found: warn
