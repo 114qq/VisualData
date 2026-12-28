@@ -7,11 +7,12 @@ VisualData is provider-neutral. GitHub is the durable source of truth; no privat
 For every new AI session, account or provider:
 
 1. Read this file.
-2. Read [project handoff](collaboration/PROJECT-HANDOFF.md), [machine-readable project state](collaboration/PROJECT-STATE.json), [owner decisions](collaboration/DECISIONS.md), and [multi-AI protocol](collaboration/PROTOCOL.md).
-3. Read the task issue and only the source files/evidence relevant to that task.
-4. Read [RESEARCH_STATE.md](RESEARCH_STATE.md) and [experiment handoff template](collaboration/HANDOFF.md) only when doing research/experiment work.
+2. Read [AI-HANDOFF.md](AI-HANDOFF.md) first for the compact start-here summary.
+3. Read [project handoff](collaboration/PROJECT-HANDOFF.md), [machine-readable project state](collaboration/PROJECT-STATE.json), [owner decisions](collaboration/DECISIONS.md), [task/evidence index](collaboration/TASKS.md), and [multi-AI protocol](collaboration/PROTOCOL.md).
+4. Read only the task issue, relevant source files and evidence. Use [SWITCH-AI-PROMPT.md](collaboration/SWITCH-AI-PROMPT.md) for quick, workstream, code-review or full-project takeover.
+5. Read [RESEARCH_STATE.md](RESEARCH_STATE.md) and [experiment handoff template](collaboration/HANDOFF.md) only when doing research/experiment work.
 
-The project handoff is a dated snapshot. Always verify the live default-branch SHA, issue status, PR base/head SHAs, workflow runs and artifacts before acting. Report stale references; never blindly execute from a snapshot.
+The handoff is a dated snapshot, not a live status API. Always verify the live default-branch SHA, issue status, PR base/head SHAs, workflow runs and artifacts before acting. Report stale references; never blindly execute from a snapshot.
 
 ## Owner-approved priorities
 
@@ -20,7 +21,7 @@ The project handoff is a dated snapshot. Always verify the live default-branch S
 3. **GitHub encrypted-artifact pilot:** a narrow follow-on after P0, based on reviewed Envelope V1 research; not implemented or approved yet. See [#90](https://github.com/114qq/VisualData/issues/90), [#70](https://github.com/114qq/VisualData/issues/70), [#72](https://github.com/114qq/VisualData/pull/72).
 4. **R017 natural-carrier research:** exploratory only; must not delay P0. See [#88](https://github.com/114qq/VisualData/issues/88).
 
-The exact current status and priorities are in `collaboration/PROJECT-STATE.json`.
+The exact current status and priorities are in `collaboration/PROJECT-STATE.json` and the linked live GitHub records.
 
 ## Roles and authority
 
@@ -52,4 +53,4 @@ The exact current status and priorities are in `collaboration/PROJECT-STATE.json
 
 ## End-of-task handoff
 
-Update the task-specific handoff and, when project status changes, refresh `collaboration/PROJECT-HANDOFF.md` and `collaboration/PROJECT-STATE.json`. Record the exact source SHA and evidence links. Never store entire chat transcripts; store decisions and verified state only.
+Update the task-specific handoff and, when project status changes, refresh `AI-HANDOFF.md`, `collaboration/PROJECT-HANDOFF.md`, `collaboration/PROJECT-STATE.json`, `collaboration/TASKS.md` and append a concise entry to `collaboration/CHANGELOG-AI.md`. Record exact source SHAs and evidence links. Never store entire chat transcripts; store decisions and verified state only.
