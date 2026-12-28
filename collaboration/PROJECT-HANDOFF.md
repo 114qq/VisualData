@@ -4,7 +4,7 @@
 **Repository:** https://github.com/114qq/VisualData  
 **Default branch:** `main`  
 **Snapshot base SHA:** `71940589dad9eb58b82ce35c24534aff9ed3f761`  
-**AI Continuity governance PR:** [#92](https://github.com/114qq/VisualData/pull/92) (Draft; review pending)  
+**AI Continuity governance PR:** [#92](https://github.com/114qq/VisualData/pull/92), branch `gpt/ai-continuity-governance-p0-20261228`, last-verified head `df1d0b8056cb6e0c8b098cc43eaa6562480d6cdf` (Draft; verify live)  
 **Repository visibility:** Public — never place secrets, private prompts, credentials or sensitive user data in this repository.
 
 > This is a dated handoff snapshot, not a live status API. Before acting, every incoming AI must re-check the current default-branch SHA, linked issues, PR base/head SHAs, workflow runs and artifacts. If anything differs, report the discrepancy and refresh the snapshot; do not blindly follow stale branch references.
