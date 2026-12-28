@@ -35,8 +35,9 @@ Do not change M001 rev-0, broaden P0, or claim release acceptance without owner 
 ### P1 — AI Continuity: cross-provider and cross-account handoff
 
 - Product direction: [#91](https://github.com/114qq/VisualData/issues/91)
-- Reuse existing [AGENTS.md](../AGENTS.md), [collaboration protocol](PROTOCOL.md) and [experiment handoff template](HANDOFF.md). Do not create a duplicate multi-AI system.
-- This PR adds project-level handoff/state/decision templates. The first usable version should work by copy/paste with ChatGPT, Gemini, Claude or a different account; no provider API is required.
+- Governance/design PR: [#92](https://github.com/114qq/VisualData/pull/92), Draft.
+- Start at [AI-HANDOFF.md](../AI-HANDOFF.md), then use [project state](PROJECT-STATE.json), [task/evidence index](TASKS.md), [owner decisions](DECISIONS.md), [provider adapter sketch](PROVIDER-ADAPTER-DESIGN.md) and [fresh-provider test plan](HANDOFF-TEST-PLAN.md).
+- The first usable version is manual Markdown/JSON + copy/paste, not a provider API integration. Validate it with a fresh second-provider/session before designing credentials or adapters.
 - Provider adapters and multi-agent orchestration are later stages, after universal handoff has been validated.
 
 ### P2 — GitHub encrypted-artifact pilot
@@ -65,19 +66,17 @@ Do not change M001 rev-0, broaden P0, or claim release acceptance without owner 
 
 ## 4. Mandatory handoff workflow
 
-1. Read [AGENTS.md](../AGENTS.md), this file, [PROJECT-STATE.json](PROJECT-STATE.json), [DECISIONS.md](DECISIONS.md) and [PROTOCOL.md](PROTOCOL.md).
+1. Read [AGENTS.md](../AGENTS.md), [AI-HANDOFF.md](../AI-HANDOFF.md), this file, [PROJECT-STATE.json](PROJECT-STATE.json), [DECISIONS.md](DECISIONS.md), [TASKS.md](TASKS.md) and [PROTOCOL.md](PROTOCOL.md).
 2. Check the current remote `main` SHA and all relevant issue/PR base/head SHAs. Do not assume the snapshot is current.
 3. Read only the files linked to the active task; do not ingest hundreds of chat messages by default.
 4. State what is confirmed, stale, unknown and blocked.
 5. Continue the smallest unfinished task that respects P0 and owner decisions.
-6. After work, update project handoff/state and the task-specific handoff; record exact commits, files, commands, exit codes, CI URLs, artifacts and hashes.
+6. After work, update project handoff/state/task index and append a concise changelog entry; record exact commits, files, commands, exit codes, CI URLs, artifacts and hashes.
 7. Do not mark a task complete because a plan or code change exists. Evidence status must be explicit.
 
 ## 5. Quick-switch prompt
 
-Copy this prompt into a fresh AI conversation or a different account:
-
-> You are taking over the VisualData project. Treat the GitHub repository as the canonical source of truth, not prior chat history. First read AGENTS.md, collaboration/PROJECT-HANDOFF.md, collaboration/PROJECT-STATE.json, collaboration/DECISIONS.md and collaboration/PROTOCOL.md. Then verify the live main SHA and the current base/head SHAs and statuses of the active PRs/issues. Do not assume this handoff snapshot is current. Summarize: (1) owner-approved priorities, (2) current confirmed state and evidence, (3) stale or unknown items, (4) prohibited changes, and (5) the single smallest next action. P0 is VisualData 0.1 original PNG Create → original-file transfer → Read → byte-exact recovery. Preserve M001 rev-0 and its 3313-byte limit. Do not merge, release, change formats, implement encryption or store secrets without explicit owner approval. Use a focused branch/PR, record exact SHAs and actual test evidence, and update the handoff before ending.
+Copy the matching prompt from [SWITCH-AI-PROMPT.md](SWITCH-AI-PROMPT.md): quick resume, workstream takeover, code-review takeover or full-project takeover. For the first validation, use [HANDOFF-TEST-PLAN.md](HANDOFF-TEST-PLAN.md).
 
 ## 6. Current next actions
 
@@ -96,4 +95,4 @@ Use only:
 - `independently-reproduced`
 - `reported-only`
 
-A successful hosted CI run is not proof of clean-machine manual acceptance. A design RFC is not an implemented encryption feature. A PR marked mergeable is not owner approval.
+A successful hosted CI run is not proof of clean-machine manual GUI acceptance. A design RFC is not an implemented encryption feature. A PR marked mergeable is not owner approval.
