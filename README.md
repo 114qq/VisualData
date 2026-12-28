@@ -34,3 +34,6 @@ License: Apache-2.0. See [contributing](CONTRIBUTING.md).
 
 ## Multi-AI research collaboration
 Start with [AGENTS.md](AGENTS.md), [research state](RESEARCH_STATE.md) and [collaboration protocol](collaboration/PROTOCOL.md). Research is provider-neutral; use evidence-backed handoffs and independent reproduction.
+
+## AI-assisted engineering
+For product features, bug fixes, and idea assessment, follow the provider-neutral [AI development workflow](.specify/README.md), [project constitution](.specify/memory/constitution.md), and [feature-specification guide](specs/README.md). This complements the existing research protocol; it does not replace it.
