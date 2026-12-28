@@ -18,7 +18,7 @@ The handoff is a dated snapshot, not a live status API. Always verify the live d
 
 1. **P0:** ship the original VisualData 0.1 workflow: Create → save original PNG → transfer the original file → Read → byte-exact recovery. Preserve M001 rev-0 and its 3313-byte single-card limit. See [#53](https://github.com/114qq/VisualData/issues/53).
 2. **AI Continuity:** make project handoff provider/account-independent, beginning with Markdown/JSON and copy/paste. See [#91](https://github.com/114qq/VisualData/issues/91).
-3. **GitHub encrypted-artifact pilot:** a narrow follow-on after P0, based on reviewed Envelope V1 research; not implemented or approved yet. See [#90](https://github.com/114qq/VisualData/issues/90), [#70](https://github.com/114qq/VisualData/issues/70), [#72](https://github.com/114qq/VisualData/pull/72).
+3. **GitHub encrypted-artifact pilot:** a narrow follow-on after P0, only after independent review and explicit owner approval of Envelope V1; not implemented or approved yet. See [#90](https://github.com/114qq/VisualData/issues/90), [#70](https://github.com/114qq/VisualData/issues/70), [#72](https://github.com/114qq/VisualData/pull/72).
 4. **R017 natural-carrier research:** exploratory only; must not delay P0. See [#88](https://github.com/114qq/VisualData/issues/88).
 
 The exact current status and priorities are in `collaboration/PROJECT-STATE.json` and the linked live GitHub records.
