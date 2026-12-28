@@ -18,10 +18,11 @@ One AI may perform multiple roles, but it cannot claim independent review of its
 
 For a new provider/account/session, read:
 1. `AGENTS.md`
-2. `collaboration/PROJECT-HANDOFF.md`
-3. `collaboration/PROJECT-STATE.json`
-4. `collaboration/DECISIONS.md`
-5. this protocol and the relevant task issue/PR.
+2. `AI-HANDOFF.md` (compact entry point)
+3. `collaboration/PROJECT-HANDOFF.md`
+4. `collaboration/PROJECT-STATE.json`
+5. `collaboration/DECISIONS.md` and `collaboration/TASKS.md`
+6. this protocol and the relevant task issue/PR.
 
 For research experiments, also read `RESEARCH_STATE.md` and `collaboration/HANDOFF.md`.
 
@@ -43,22 +44,29 @@ Always verify live GitHub state before acting: default branch SHA, issue status,
 - PRs state scope, non-goals, compatibility impact, acceptance criteria, actual tests, CI links, artifacts and hashes.
 - Draft PRs remain Draft until review and owner authorization. Merge/release is never inferred from a green CI or `mergeable=true`.
 
-## 5. Handoff and fast switching
+## 5. Handoff sizes and fast switching
 
-Use `collaboration/PROJECT-HANDOFF.md` for project-level status, `PROJECT-STATE.json` for machine-readable status, `DECISIONS.md` for owner decisions, and `HANDOFF.md` for individual experiments.
+Use:
+- `AI-HANDOFF.md` for the compact start-here summary.
+- `collaboration/PROJECT-HANDOFF.md` and `PROJECT-STATE.json` for full-project status.
+- `collaboration/TASKS.md` for the task/evidence index.
+- `collaboration/DECISIONS.md` for accepted owner decisions.
+- `collaboration/HANDOFF.md` for one experiment.
+- `collaboration/CHANGELOG-AI.md` for append-only durable handoff checkpoints.
+
+Support four handoff sizes, with copy/paste templates in `SWITCH-AI-PROMPT.md`:
+1. **Quick resume:** one task, current branch, exact next action.
+2. **Workstream takeover:** one product/research area and its dependencies.
+3. **Code-review takeover:** exact PR/base/head SHA, diff, acceptance criteria and evidence.
+4. **Full project takeover:** compact entry point, project handoff, state, decisions, task/evidence index and priority workstreams.
 
 Before switching AI:
 1. Finish or pause the current task at a clean checkpoint.
 2. Commit changes to its isolated branch.
 3. Update exact branch/head SHA, completed work, uncommitted work, evidence and next action.
-4. Refresh project handoff/state if priorities or status changed.
-5. Copy `collaboration/SWITCH-AI-PROMPT.md` into the new AI session and provide the repository URL/files.
+4. Refresh project handoff/state/task index if priorities or status changed; append a changelog entry.
+5. Copy the matching prompt from `collaboration/SWITCH-AI-PROMPT.md` into the new AI session and provide the repository URL/files.
 6. The receiving AI verifies current refs and summarizes confirmed state, discrepancies, blockers and one next action before proceeding.
-
-Support three handoff sizes:
-- **Quick resume:** one task, current branch, exact next action.
-- **Workstream takeover:** one product/research area and its dependencies.
-- **Full project takeover:** project handoff, state, decisions and all priority workstreams.
 
 Do not copy hundreds of chat messages unless a specific detail is absent from the durable record. Convert relevant information into decisions, requirements or evidence instead.
 
@@ -69,6 +77,7 @@ Do not copy hundreds of chat messages unless a specific detail is absent from th
 - Future adapters may use official APIs or authorized connectors with user-approved authentication.
 - Never scrape cookies, copy browser sessions, automate consumer account login, impersonate an account or commit credentials.
 - Provider-specific context limits and capabilities must be measured/verified, not assumed.
+- The conceptual future adapter boundary is documented in `PROVIDER-ADAPTER-DESIGN.md`; it is not implemented.
 
 ## 7. Evidence and reproducibility
 
@@ -80,6 +89,8 @@ Allowed evidence states:
 - `reported-only`
 
 Record exact source SHA, command, exit code, environment, parameters/seeds, raw artifact path and SHA-256. Never invent execution or transcribe guessed output. Preserve negative results. A design document is not an implementation; hosted CI is not manual clean-machine acceptance.
+
+The fresh-provider validation procedure is in `HANDOFF-TEST-PLAN.md`; it remains proposed until a fresh second provider/session actually completes the task and results are recorded.
 
 ## 8. Security
 
