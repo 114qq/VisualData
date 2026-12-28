@@ -1,0 +1,12 @@
+{
+  "issue": 65,
+  "test_base": "2c03285b17e47b87fc4d5be3c89abc5b67b06fa9",
+  "changes": [
+    "test_byte_tools.gd"
+  ],
+  "scope": "Windows headless plus listed test changes, no product edits",
+  "files": {
+    "README.md": "0da0e298a16d55131e4865df8aa16febf6ad279330fb4759ddfd88349bbf92c3",
+    "run.txt": "296d0624343ef4126b80334762e1208bdea549de6e71a9b5fc7facf219683d28"
+  }
+}

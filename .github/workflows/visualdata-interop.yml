@@ -2,7 +2,7 @@ name: VisualData desktop interchange
 
 on:
   pull_request:
-    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, main]
+    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main]
     paths:
       - "ci/desktop-interop/**"
       - ".github/workflows/visualdata-interop.yml"

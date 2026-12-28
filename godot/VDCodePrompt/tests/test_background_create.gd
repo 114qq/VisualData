@@ -13,6 +13,28 @@ class SlowLaunch extends Job:
 		OS.delay_msec(500)
 		return super._open_pipes(executable, arguments)
 
+class LaunchBarrier extends Job:
+	var gate := Semaphore.new()
+
+	func _open_pipes(executable: String, arguments: PackedStringArray) -> Dictionary:
+		gate.wait()
+		return super._open_pipes(executable, arguments)
+
+class DrainBarrier extends Job:
+	var stop_requested := false
+	var drain_polls := 0
+
+	func _stop_process() -> void:
+		stop_requested = true
+
+	func release() -> void:
+		super._stop_process()
+
+	func poll() -> Dictionary:
+		if stop_requested:
+			drain_polls += 1
+		return super.poll()
+
 class HeldVerification extends Job:
 	var gate := Semaphore.new()
 
@@ -27,7 +49,7 @@ class FixtureApp extends "res://scripts/main_redesign.gd":
 	var previews: Array[PackedByteArray] = []
 
 	func _bridge_command(arguments: PackedStringArray) -> Dictionary:
-		if not arguments.is_empty():
+		if current_page == "decode" or not arguments.is_empty():
 			return super._bridge_command(arguments)
 		return {
 			"executable": _python_executable(),
@@ -36,6 +58,10 @@ class FixtureApp extends "res://scripts/main_redesign.gd":
 
 	func _make_create_job(request_id: int, raw: PackedByteArray) -> CreateJob:
 		match delay:
+			"gate":
+				return LaunchBarrier.new(request_id, raw)
+			"drain":
+				return DrainBarrier.new(request_id, raw)
 			"prepare":
 				return SlowPreparation.new(request_id, raw)
 			"launch":
@@ -150,6 +176,74 @@ func _cancel_during(phase: String) -> void:
 		app._set_page("create")
 	_check(not app.generate_button.disabled and not app.cancel_button.visible, phase + " controls restored")
 
+func _cancel_launcher_then_create() -> void:
+	var older := _start("barrier", sample, "gate") as LaunchBarrier
+	_check(await _until(func(): return older._launcher != null) and older.process_id <= 0,
+		"A launcher gated before child creation")
+	var start := Time.get_ticks_usec()
+	app.cancel_button.pressed.emit()
+	var newer := _start("real", PackedByteArray())
+	_check(newer != null and app._active_create == newer and older._cancelled and older.process_id <= 0
+		and older.generation != newer.generation and newer.generation == app._create_generation
+		and app._create_jobs.has(older) and app._create_jobs.has(newer), "B starts immediately before A gets a PID")
+	older.gate.post()
+	var previous := start
+	var gap := 0
+	while app._create_jobs.has(older) and Time.get_ticks_usec() - start < 12000000:
+		await process_frame
+		var now := Time.get_ticks_usec()
+		gap = maxi(gap, now - previous)
+		previous = now
+	print("launcher A PID=", older.process_id, " cancel_to_reap_and_cleanup_us=", previous - start, " max_gap_us=", gap)
+	_check(older.process_id > 0 and _clean(older) and not app._create_jobs.has(older), "A late child reaped and workspace removed")
+	_check(await Waiter.wait_for_idle(app) and _clean(newer) and app.previews.size() == 1
+		and app.previews[0].is_empty(), "only B published its verified empty payload")
+	var visible := 0
+	var saves := 0
+	for child in app.get_children():
+		if child is AcceptDialog and child.visible:
+			visible += 1
+			for button in child.get_ok_button().get_parent().get_children():
+				if button is Button and button.text == app.tr("Save PNG…") and not button.disabled:
+					saves += 1
+	_check(visible == 1 and saves == 1 and app._create_generation == newer.generation,
+		"only B owns a preview and Save action")
+	_dismiss()
+	await process_frame
+
+func _read_during_create_drain() -> void:
+	var older := _start("barrier", PackedByteArray([99]), "drain") as DrainBarrier
+	var started := await _until(func(): return older.process_id > 0 and FileAccess.file_exists(older.workspace.path_join("started")))
+	_check(started and older._running(), "Create child live at Read switch")
+	var start := Time.get_ticks_usec()
+	app._set_page("decode")
+	var path := ProjectSettings.globalize_path("res://").path_join("../../packaging/samples/binary.bin.png")
+	app._decode_image_path(path)
+	var revision := app.decode_generation
+	_check(older.stop_requested and older._cancelled and older._running() and app._active_create == null
+		and older.generation != app._create_generation and app._active_decode != null, "real Read launched before Create exits")
+	var gap := 0
+	var previous := start
+	while app._active_decode != null and Time.get_ticks_usec() - start < 20000000:
+		await process_frame
+		var now := Time.get_ticks_usec()
+		gap = maxi(gap, now - previous)
+		previous = now
+	_check(older.drain_polls > 0 and older._running() and app._create_jobs.has(older)
+		and app.has_decoded_payload and app.decoded_bytes == sample and not app.save_button.disabled,
+		"Create polled while Read verifies exact seven bytes")
+	var status := app.decode_status.text
+	var released := Time.get_ticks_usec()
+	older.release()
+	_check(await Waiter.wait_for_idle(app) and _clean(older) and app._create_jobs.is_empty(), "draining Create reaped")
+	print("drain PID=", older.process_id, " cancel_to_reap_and_cleanup_us=", Time.get_ticks_usec() - start,
+		" release_to_cleanup_us=", Time.get_ticks_usec() - released, " max_read_gap_us=", gap, " polls=", older.drain_polls)
+	_check(app.current_page == "decode" and app.decode_generation == revision and app.decode_status.text == status
+		and app.has_decoded_payload and app.decoded_bytes == sample and not app.save_button.disabled
+		and app.previews.is_empty() and not app._has_open_dialog(), "Create cleanup cannot alter Read or show a preview")
+	app._set_page("create")
+	await process_frame
+
 func _late_result() -> void:
 	var older := _start("sample", sample, "verify") as HeldVerification
 	var ready := await _until(func(): return older.stage == Job.Stage.VERIFYING)
@@ -191,6 +285,8 @@ func _run() -> void:
 	for phase in ["prepare", "launch", "active", "page"]:
 		await _cancel_during(phase)
 	await _late_result()
+	await _cancel_launcher_then_create()
+	await _read_during_create_drain()
 	for scenario in ["wrong", "failure", "nonzero", "signature", "dimensions", "truncated", "large", "bad_length", "stdout", "stderr"]:
 		await _reject(scenario)
 	var closing := _start("running", sample)

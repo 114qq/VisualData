@@ -12,6 +12,23 @@ class FixtureApp extends "res://scripts/main_redesign.gd":
 		copied = digest
 		return available
 
+# A semaphore holds the real Thread across exit, with no timing assumptions.
+class HeldCompare extends "res://scripts/desktop_compare_job.gd":
+	var gate := Semaphore.new()
+	var released_on_close := false
+	var result_status := ""
+
+	func _compare(path: String, expected: PackedByteArray) -> Dictionary:
+		gate.wait()
+		var result := super._compare(path, expected)
+		result_status = result.status
+		return result
+
+	func close() -> void:
+		released_on_close = _worker.is_alive()
+		gate.post()
+		super.close()
+
 var app: FixtureApp
 var folder: String
 var failures := 0
@@ -181,7 +198,14 @@ func _run() -> void:
 	app._copy_digest()
 	check(await Waiter.wait_for_idle(app) and app.copy_digest_button.disabled and app.compare_button.disabled
 		and app.copied.is_empty() and app.compare_note.text.is_empty(), "failed decode invalidates both actions")
+	var held := HeldCompare.new()
+	app._compare_job = held
+	check(held.start(bin_file, binary, 1) == OK and held._worker.is_alive(), "active Compare at exit")
 	app.free()
+	check(held.released_on_close and not held._worker.is_started() and held.result_status == "match",
+		"window exit joins live Compare after reading its snapshot")
+	if held._worker.is_started():
+		held.close()
 	for name in DirAccess.get_files_at(folder):
 		DirAccess.remove_absolute(folder.path_join(name))
 	DirAccess.remove_absolute(folder)

@@ -17,6 +17,7 @@ on:
       - codex/visualdata-01-linux
       - codex/visualdata-012-interop
       - codex/visualdata-012-save
+      - codex/visualdata-012-compare
     paths:
       - "godot/VDCodePrompt/**"
       - "packaging/**"
@@ -89,6 +90,7 @@ jobs:
           $tests = @{
             test_byte_tools = "Byte tools failures: 0"
             test_background_save = "Background save failures: 0"
+            test_background_copy = "Background copy failures: 0"
             test_background_create = "Background create failures: 0"
             test_product_workflow = "Product workflow failures: 0"
             test_read_image_intake = "Read image intake failures: 0"
@@ -168,6 +170,7 @@ jobs:
             test_background_decode.log
             test_byte_tools.log
             test_background_save.log
+            test_background_copy.log
             test_background_create.log
             test_decode_state.log
             test_create_card_preview.log
