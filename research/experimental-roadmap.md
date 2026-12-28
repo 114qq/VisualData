@@ -42,13 +42,21 @@ Deliverables: theory → pseudocode → test vectors → reproducible implementa
 [A0 specification](A0/README.md), [digest fixtures](A0/vectors.json), [run results](A0/results.md). 24 clean round trips and six negative tests passed; independent implementation, RS correction and QR baseline pending. A0 gate partial; earlier no-experiment statements describe prior stages. No physical tests.
 
 ## A0.2 update
+
 [RS correction experiments](A0/A0.2.md) — 224/224 within-radius corrections, 2 integrity rejections, 3 QR smoke tests. A0 remains partial pending full independent decoder and corrective matrix integration.
 
 ## A1.1 update
+
 Known-boundary corrective matrix integration and fixed structure checks executed: 24/24 clean matrices, 6/6 within-radius cases, 2 fixed rejection cases, 32/36 digital image cases. See [A1.1 pilot](A0/A1.1.md). Independent complete decoder and arbitrary scene geometry pending; gate partial.
 
 ## A1.2 pilot
+
 [Scene geometry](A0/A1.2.md): 14/16 exact synthetic scene recoveries; blur failures retained. Partial gate; natural backgrounds, robust fitting and local calibration pending.
 
 ## A1.3 pilot
+
 [Robust channel development](A0/A1.3.md): A12 6/8, revised A13 7/8, QR 7/8, initial A13 0/8. Partial; held-out, physical and matched-density experiments pending.
+
+## A1.5 theory proposal
+
+[Joint geometry–photometry–ECC inference](A0/A1.5-joint-geometry-soft-ecc.md) explores a bounded receiver-side loop between geometric hypotheses, photometric likelihood and soft RS decoding. This is theory/design only; no implementation or new experiment is claimed. It is the next research direction after A1.4, not a production protocol change.
