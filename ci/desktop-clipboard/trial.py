@@ -48,7 +48,8 @@ def prepare(work):
     for item in ["classes.cfg", "project.godot", "pack.gd", "exchange.tscn"]:
         shutil.copy2(HERE.parent / "desktop-interop" / item, driver)
     shutil.copy2(HERE / "clipboard.gd", driver / "exchange.gd")
-    subprocess.run(["godot", "--headless", "--path", driver, "--script", "res://pack.gd",
+    editor = Path.home() / "godot" / "Godot_v4.6.3-stable_win64_console.exe" if WIN else "godot"
+    subprocess.run([editor, "--headless", "--path", driver, "--script", "res://pack.gd",
                     "--", original], check=True, timeout=60)
     return binary
 

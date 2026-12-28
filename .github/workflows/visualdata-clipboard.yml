@@ -63,6 +63,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Reject stale, malformed or unavailable clipboard data before desktop testing
+        run: python -B ci/desktop-clipboard/test_trial.py
       - name: Read via PowerShell on the disposable Windows desktop
         if: runner.os == 'Windows'
         shell: pwsh
