@@ -4,6 +4,7 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
+const CopyJob = preload("res://scripts/desktop_copy_job.gd")
 const CompareJob = preload("res://scripts/desktop_compare_job.gd")
 const CreateJob = preload("res://scripts/desktop_create_job.gd")
 const FocusTextEdit = preload("res://scripts/focus_text_edit.gd")
@@ -23,6 +24,8 @@ var copy_digest_button: Button
 var compare_note: Label
 var _compare_job: CompareJob
 var _comparison := {}
+var _active_copy: CopyJob
+var _preview_copy: Button
 var _preview_save: Button
 var _preview_feedback: Label
 var _source_buttons: Array[Button] = []
@@ -49,6 +52,9 @@ func _ready() -> void:
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
 func _exit_tree() -> void:
+	if _active_copy != null:
+		_active_copy.close()
+		_active_copy = null
 	if _compare_job != null:
 		_compare_job.close()
 		_compare_job = null
@@ -126,6 +132,11 @@ func _decode_clipboard_image(image: Image) -> void:
 	_request_decode("", image)
 
 func _build_ui() -> void:
+	if _active_copy != null:
+		_active_copy.cancel()
+	_preview_copy = null
+	_preview_feedback = null
+	_preview_save = null
 	if prompt_edit != null:
 		cached_prompt_text = prompt_edit.text
 	var saved_prompt := cached_prompt_text
@@ -300,10 +311,15 @@ func _update_count() -> void:
 		status_label.text = tr("Finishing cancellation…")
 
 func _refresh_processing() -> void:
-	set_process(_active_decode != null or _active_save != null or _compare_job != null or not _create_jobs.is_empty())
+	set_process(_active_decode != null or _active_save != null or _compare_job != null \
+		or _active_copy != null or not _create_jobs.is_empty())
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if _active_copy != null:
+		var copied := _active_copy.poll()
+		if not copied.is_empty():
+			_complete_image_copy(copied)
 	if _compare_job != null:
 		_advance_comparison()
 	for job in _create_jobs.duplicate():
@@ -390,14 +406,11 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(feedback)
 
-	if OS.get_name() == "Windows":
-		var copy_button := dialog.add_button(tr("Copy image"), true)
-		copy_button.pressed.connect(func():
-			if _copy_card_to_clipboard(png):
-				feedback.text = tr("Image copied to clipboard.")
-			else:
-				feedback.text = tr("Could not copy the image. You can still save it as a PNG.")
-		)
+	_preview_copy = null
+	if _supports_image_copy():
+		_preview_copy = dialog.add_button(tr("Copy image"), true)
+		_preview_copy.pressed.connect(_start_image_copy.bind(dialog, png, _create_generation))
+		dialog.visibility_changed.connect(_cancel_hidden_copy.bind(dialog, _create_generation))
 	_preview_feedback = feedback
 	_preview_save = dialog.add_button(tr("Save PNG…"), true)
 	_preview_save.pressed.connect(_choose_card_save.bind(dialog, png, _create_generation))
@@ -407,7 +420,7 @@ func _show_card_preview(raw: PackedByteArray, png: PackedByteArray, image: Image
 	dialog.popup_centered_clamped(Vector2i(650, 590) if professional else Vector2i(430, 510), 0.92)
 
 func _choose_card_save(preview: AcceptDialog, png: PackedByteArray, revision: int) -> void:
-	if _active_save != null or revision != _create_generation:
+	if _active_save != null or _active_copy != null or revision != _create_generation:
 		return
 	var preview_size := preview.size
 	preview.hide()
@@ -434,8 +447,13 @@ func _choose_card_save(preview: AcceptDialog, png: PackedByteArray, revision: in
 
 func _refresh_save_controls() -> void:
 	super._refresh_save_controls()
+	var busy := _active_save != null or _active_copy != null
+	if is_instance_valid(_preview_copy) and _preview_copy.is_inside_tree():
+		_preview_copy.disabled = busy
+		var copying := _active_copy != null and _active_copy.generation == _create_generation
+		_preview_copy.text = tr("Copying image…") if copying else tr("Copy image")
 	if is_instance_valid(_preview_save) and _preview_save.is_inside_tree():
-		_preview_save.disabled = _active_save != null
+		_preview_save.disabled = busy
 		var current := _active_save != null and _active_save.operation == SaveJob.PNG \
 			and _active_save.generation == _create_generation
 		_preview_save.text = _save_progress() if current else tr("Save PNG…")
@@ -455,33 +473,45 @@ func _report_save(job: SaveJob, status: String) -> void:
 		_:
 			_preview_feedback.text = tr("Could not save the PNG. Choose an unused filename and try again.")
 
-func _copy_card_to_clipboard(png: PackedByteArray) -> bool:
-	# Godot 4.6 can read clipboard pixels but has no bitmap clipboard setter.
+func _supports_image_copy() -> bool:
+	return OS.get_name() == "Windows"
+
+func _image_copy_command() -> Dictionary:
 	if OS.get_name() != "Windows":
-		return false
-	var file := FileAccess.create_temp(FileAccess.WRITE, "vdcode-copy", "png", true)
-	if file == null:
-		return false
-	var path := file.get_path_absolute()
-	var written := file.store_buffer(png)
-	file.close()
-	var exit_code := -1
-	if written:
-		var path_data := Marshalls.raw_to_base64(path.to_utf8_buffer())
-		var command := """
-$ErrorActionPreference = 'Stop'
-Add-Type -AssemblyName System.Windows.Forms
-Add-Type -AssemblyName System.Drawing
-$path = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('%s'))
-$image = [System.Drawing.Image]::FromFile($path)
-try { [System.Windows.Forms.Clipboard]::SetImage($image) } finally { $image.Dispose() }
-""" % path_data
-		var encoded := Marshalls.raw_to_base64(command.to_utf16_buffer())
-		exit_code = OS.execute("powershell.exe", PackedStringArray([
-			"-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-EncodedCommand", encoded
-		]), [], true)
-	DirAccess.remove_absolute(path)
-	return exit_code == 0
+		return {"status": "failure"}
+	var powershell := OS.get_environment("SystemRoot").path_join("System32/WindowsPowerShell/v1.0/powershell.exe")
+	if not powershell.is_absolute_path() or not FileAccess.file_exists(powershell):
+		return {"status": "failure"}
+	return {"executable": powershell, "arguments": PackedStringArray()}
+
+func _start_image_copy(preview: AcceptDialog, png: PackedByteArray, revision: int) -> void:
+	if _active_copy != null or _active_save != null or revision != _create_generation \
+			or not preview.visible or not preview.is_inside_tree():
+		return
+	_preview_feedback.text = tr("Keep the preview open until the image is copied.")
+	_active_copy = CopyJob.new(revision, png)
+	_refresh_save_controls()
+	_refresh_processing()
+	var result := _active_copy.start(_image_copy_command())
+	if not result.is_empty():
+		_complete_image_copy(result)
+
+func _cancel_hidden_copy(preview: AcceptDialog, revision: int) -> void:
+	if not preview.visible and _active_copy != null and _active_copy.generation == revision:
+		_active_copy.cancel()
+
+func _complete_image_copy(result: Dictionary) -> void:
+	var revision := _active_copy.generation
+	_active_copy = null
+	_refresh_save_controls()
+	_refresh_processing()
+	if revision != _create_generation or not is_instance_valid(_preview_feedback) \
+			or not _preview_feedback.is_visible_in_tree():
+		return
+	if result.get("status") == "copied":
+		_preview_feedback.text = tr("Image copied to clipboard.")
+	else:
+		_preview_feedback.text = tr("Could not confirm image copy. Try again or save as PNG.")
 
 func _build_decode_page(container: VBoxContainer, professional: bool, root: Control, margin: MarginContainer) -> void:
 	var title := _make_label("Read a card", 23, COLOR_INK, true)
