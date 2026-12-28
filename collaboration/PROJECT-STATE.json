@@ -97,7 +97,9 @@
       "append_only_changelog": "collaboration/CHANGELOG-AI.md",
       "experiment_handoff": "collaboration/HANDOFF.md",
       "switch_prompts": "collaboration/SWITCH-AI-PROMPT.md",
-      "task_template": "collaboration/AI-TASK-TEMPLATE.md"
+      "task_template": "collaboration/AI-TASK-TEMPLATE.md",
+      "evidence_index": "collaboration/TASKS.md",
+      "changelog": "collaboration/CHANGELOG-AI.md"
     },
     "handoff_modes": [
       "quick_resume",
@@ -113,8 +115,20 @@
       "plan": "collaboration/HANDOFF-TEST-PLAN.md",
       "status": "proposed_not_run",
       "minimum_runs": 2,
-      "different_providers_or_fresh_sessions": true
+      "different_providers_or_fresh_sessions": true,
+      "metrics": [
+        "takeover_time_minutes",
+        "owner_repeat_questions",
+        "missing_context",
+        "incorrect_assumptions",
+        "stale_ref_detection",
+        "evidence_discipline",
+        "safety_compliance"
+      ]
     },
-    "next_gate": "independent review of PR #92, then fresh second-provider takeover test; no API integration before owner review"
+    "next_gate": "independent review of PR #92, then fresh second-provider takeover test; no API integration before owner review",
+    "governance_pr_base_sha": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+    "governance_pr_head_sha_last_verified_before_this_update": "22b2247093c8ab521c67edea095048e6f70f9185",
+    "snapshot_is_live": false
   }
 }
