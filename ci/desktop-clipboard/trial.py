@@ -68,6 +68,58 @@ def read_clipboard(expected):
         raise RuntimeError("External clipboard bytes differ or reader failed")
 
 
+def wait_ready(app, path):
+    end = time.monotonic() + 60
+    while not path.exists():
+        if app.poll() is not None or time.monotonic() >= end:
+            raise RuntimeError(f"Application did not signal {path.name}")
+        time.sleep(0.1)
+
+
+def image_trial(app, inputs, work):
+    wait_ready(app, work / "image.ready")
+    owner = None
+    try:
+        if WIN:
+            # Load an actual bitmap, without printing clipboard contents.
+            code = """
+                $ErrorActionPreference = 'Stop'
+                Add-Type -AssemblyName System.Windows.Forms
+                Add-Type -AssemblyName System.Drawing
+                $image = [System.Windows.Forms.Clipboard]::GetImage()
+                if (!$image) {exit 2}
+                try {
+                    if ($image.Width -ne 720 -or $image.Height -ne 900) {exit 3}
+                } finally { $image.Dispose() }
+            """
+            reader = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive",
+                                     "-STA", "-Command", code], capture_output=True, timeout=10)
+            if reader.returncode:
+                raise RuntimeError(f"Bitmap reader failed ({reader.returncode})")
+            print("PASS Windows independent 720x900 bitmap read", flush=True)
+        else:
+            png = inputs / "binary.png"
+            owner = subprocess.Popen(["xclip", "-selection", "clipboard", "-target", "image/png",
+                                      "-quiet", "-in", png], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for _ in range(30):
+                time.sleep(0.1)
+                check = subprocess.run(["xclip", "-selection", "clipboard", "-target", "image/png",
+                                        "-out"], capture_output=True, timeout=5)
+                if check.returncode == 0 and check.stdout == png.read_bytes():
+                    break
+            else:
+                raise RuntimeError("Could not serve the expected PNG")
+            print("PASS Linux external PNG selection ready", flush=True)
+        (work / "image.ok").touch()
+        if app.wait(timeout=45) != 0:
+            raise RuntimeError("Application failed")
+    finally:
+        if owner:
+            if owner.poll() is None:
+                owner.terminate()
+            owner.wait(timeout=5)
+
+
 def exercise(binary, inputs, work, log):
     env = os.environ.copy()
     for key in ["VDCODE_PYTHON", "PYTHONPATH", "PYTHONHOME"]:
@@ -83,22 +135,18 @@ def exercise(binary, inputs, work, log):
             command, env=env, cwd=binary.parent, stdout=stream, stderr=subprocess.STDOUT) as app:
         try:
             for name, raw in [("binary", bytes.fromhex("00ff800d0a4100")), ("empty", b"")]:
-                end = time.monotonic() + 60
-                while not (work / (name + ".ready")).exists():
-                    if app.poll() is not None or time.monotonic() >= end:
-                        raise RuntimeError(f"Application did not signal {name}")
-                    time.sleep(0.1)
+                wait_ready(app, work / (name + ".ready"))
                 digest = hashlib.sha256(raw).hexdigest()
                 read_clipboard(digest.encode("ascii"))
                 print("PASS", SYSTEM, name, "64 exact bytes", digest, flush=True)
                 (work / (name + ".ok")).touch()
-            if app.wait(timeout=15) != 0:
-                raise RuntimeError("Application failed")
+            image_trial(app, inputs, work)
         finally:
             if app.poll() is None:
                 app.kill()
     text = log.read_text(encoding="utf-8", errors="replace")
-    if "Clipboard trial completed" not in text or "FAIL " in text or "ERROR:" in text:
+    if ("Clipboard trial completed" not in text or "PASS Paste recovered" not in text
+            or "FAIL " in text or "ERROR:" in text):
         raise RuntimeError("Missing completion marker or engine error")
 
 
@@ -108,6 +156,8 @@ def main():
     inputs = Path("incoming").resolve()
     for name, digest in PIN["cards"].items():
         verify(inputs / (name + ".png"), digest)
+    if (inputs / "binary.bin").read_bytes() != bytes.fromhex("00ff800d0a4100"):
+        raise ValueError("Unexpected fixture bytes")
     log = Path("clipboard-app.log").resolve()
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
