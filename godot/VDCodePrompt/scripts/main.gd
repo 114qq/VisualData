@@ -530,8 +530,11 @@ func _has_open_dialog() -> bool:
 			return true
 	return false
 
+func _save_busy() -> bool:
+	return _active_save != null
+
 func _on_save_exact_pressed() -> void:
-	if _active_save != null:
+	if _save_busy():
 		return
 	if not has_decoded_payload:
 		_show_message("Nothing to save", "Decode an image first.")
@@ -558,7 +561,7 @@ func _make_save_job(operation: String, raw: PackedByteArray, path: String, revis
 	return SaveJob.new(operation, raw, path, revision)
 
 func _start_save(operation: String, raw: PackedByteArray, path: String, revision: int) -> void:
-	if _active_save != null:
+	if _save_busy():
 		return
 	_active_save = _make_save_job(operation, raw, path, revision)
 	_auto_quit_before_save = get_tree().auto_accept_quit
@@ -586,7 +589,7 @@ func _save_progress() -> String:
 
 func _refresh_save_controls() -> void:
 	if save_button != null:
-		save_button.disabled = not has_decoded_payload or _active_save != null
+		save_button.disabled = not has_decoded_payload or _save_busy()
 		var current := _active_save != null and _active_save.operation == SaveJob.BYTES \
 			and _active_save.generation == decode_generation
 		save_button.text = _save_progress() if current else tr("Save exact bytes")

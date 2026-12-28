@@ -1,0 +1,39 @@
+{
+  "task": "#53 #69",
+  "base_commit": "664bd2806f2504d09c10e7fea32e07489a776ae6",
+  "status": "executed-with-artifacts",
+  "scope": "local software only",
+  "commands": "README.md",
+  "artifacts": [
+    "passed",
+    "screens",
+    "previous",
+    "inputs.json"
+  ],
+  "files": {
+    "inputs.json": "24d87a2867e46409bec81aa93c4b74e0f3437814b7c422f8a035d959910ba851",
+    "passed/background_copy-share.txt": "30d1808bf1319993b4c04931c0d2eefbe719fc2aebef87c8fea896d93e66cc51",
+    "passed/background_create-share.txt": "8b786b8193640742fad12717993cf8f7698d75d9651056794758a43f1e6a3143",
+    "passed/background_decode-share.txt": "7fd4876389d6a692efda3aee6115c40a6b330cfae77e01d19d00fc4e7ccca00c",
+    "passed/background_save-share.txt": "b3016e4ad36eef1884b2ec8003af649ac6ccb7342a0c748f49472b6b819d5da4",
+    "passed/byte_tools-share.txt": "296d0624343ef4126b80334762e1208bdea549de6e71a9b5fc7facf219683d28",
+    "passed/create_card_preview-share.txt": "282d8cacd17d1d7117e79cde84be4b822096934a781eff33d1457cff32dea159",
+    "passed/decode_state-share.txt": "bce891cef78e5d0dae500792601a4059d59ed026904f9b5fd01a9e45c1a6f423",
+    "passed/gui-copy-layout2.txt": "fbf45723391242783f48a60c2925d9aabe39be190efb77e8cdaa4ae808572a61",
+    "passed/interface_language-share.txt": "478e11378b8c31fe616daec9dea2dab54b492e889148716d4afd6370f84863b2",
+    "passed/product_workflow-share.txt": "10ca4829a7cb880f9434b754913f302297d6662e89dc21d1f5b8523bf92425e2",
+    "passed/read_image_intake-share.txt": "64ea041844c04999d1f5760aefe2bed82e13ddb48e652cdbec7b72b24098a47b",
+    "passed/test_codec_bridge-png1.txt": "e41ce3da8bb118dfab6d9a3f3e34e6a44e7b43b6eb21e95015f835d2ce098bf6",
+    "passed/utf8_import-share.txt": "393105397c0ded6d57033298cc03603214b5de0324b3e43957fb48720c3126a2",
+    "passed/workflow-share.txt": "03a343cd4f5051b7eb4629272487092a5ec7505eb6be0925ade08bee929df7d3",
+    "previous/background_copy-review-a.txt": "b1c610bb77646c38daae095188370dee2b9104b987205db88b5a69e4a9acd256",
+    "previous/create_card_preview-png1.txt": "8fb007fe7dff9ef23cadd90684fad8f7da68b167b39a4248e9785617e510ac41",
+    "previous/interface_language-png2.txt": "d6f3e51f1dd4d60bc05beb76c3da947c12bb382a459f5804a01132e146a67648",
+    "previous/product_workflow-png1.txt": "f7d1ac67fed03f1c41255533fb20cb46330afb976f49f7f9fd7efed1a2c16275",
+    "README.md": "02a70d0dbdabe4b5684aa8cb568e2e2772bb26508b7ceed24e514b59d413d9b9",
+    "screens/copy-1000x720.png": "81b9ad96f404d4e740a098025c6dc4207911c95efe60478bedeffe2e432b9796",
+    "screens/copy-640x480.png": "bd20097ee26225913abdb98df4c779297d56adc203100e5a00ee47a8ff1b3cce",
+    "screens/preview-640x480.png": "fcc5b55dc04e9c5d44901162bf8d5ed955082b63c126cd4ce40580c9298071d9",
+    "screens/read-640x480.png": "e5dafda42a8f111835b71c2a1be840c9c67a1c5610ef6c3a82b42b8fc442bd7c"
+  }
+}
