@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: localized busy state
+PASS: one publisher per preview
+Slow copy handler_usec=3331 total_usec=1324805 frames=193 max_gap_usec=6967
+PASS: no synchronous helper wait
+PASS: acknowledged, released and cleaned
+PASS: wrong cannot claim success, retry available
+PASS: quiet cannot claim success, retry available
+PASS: error cannot claim success, retry available
+PASS: overflow cannot claim success, retry available
+PASS: unavailable cannot claim success, retry available
+PASS: successful retry
+PASS: late result cannot overwrite new preview
+PASS: timeout is unconfirmed
+PASS: rebuild reaps child
+PASS: shutdown reaps child
+Background copy failures: 0
+Exit code: 0

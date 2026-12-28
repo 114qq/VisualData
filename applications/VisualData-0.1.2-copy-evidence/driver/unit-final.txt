@@ -1,0 +1,9 @@
+test_current_candidate_requires_matching_successful_audit (__main__.ClipboardChecks) ... ok
+test_exact_external_bytes (__main__.ClipboardChecks) ... ok
+test_untrusted_desktop_refused_before_setup (__main__.ClipboardChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.021s
+
+OK
+Exit code: 0
