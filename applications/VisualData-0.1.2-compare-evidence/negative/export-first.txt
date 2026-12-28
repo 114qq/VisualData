@@ -1,0 +1,74 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+[   0% ] update_scripts_classes | Started 正在注册全局类…… (29 steps)
+[   0% ] update_scripts_classes |
+[   3% ] update_scripts_classes |
+[   6% ] update_scripts_classes |
+[  10% ] update_scripts_classes |
+[  13% ] update_scripts_classes |
+[  16% ] update_scripts_classes |
+[  20% ] update_scripts_classes |
+[  23% ] update_scripts_classes |
+[  26% ] update_scripts_classes |
+[  30% ] update_scripts_classes |
+[  33% ] update_scripts_classes |
+[  36% ] update_scripts_classes |
+[  40% ] update_scripts_classes |
+[  43% ] update_scripts_classes |
+[  46% ] update_scripts_classes |
+[  50% ] update_scripts_classes |
+[  53% ] update_scripts_classes |
+[  56% ] update_scripts_classes |
+[  60% ] update_scripts_classes |
+[  63% ] update_scripts_classes |
+[  66% ] update_scripts_classes |
+[  70% ] update_scripts_classes |
+[  73% ] update_scripts_classes |
+[  76% ] update_scripts_classes |
+[  80% ] update_scripts_classes |
+[  83% ] update_scripts_classes |
+[  86% ] update_scripts_classes |
+[  90% ] update_scripts_classes |
+[  93% ] update_scripts_classes |
+[ DONE ] update_scripts_classes
+
+[   0% ] loading_editor_layout | Started 正在加载编辑器 (5 steps)
+[   0% ] loading_editor_layout | 正在加载编辑器布局……
+[  16% ] loading_editor_layout | 正在加载停靠面板……
+[ DONE ] loading_editor_layout
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started 项目初始化 (5 steps)
+[   0% ] first_scan_filesystem | 正在扫描文件结构……
+[  16% ] first_scan_filesystem | 正在加载全局类名……
+[  33% ] first_scan_filesystem | 正在校验 GDExtension……
+[  50% ] first_scan_filesystem | 正在创建自动加载脚本……
+[  66% ] first_scan_filesystem | 正在初始化插件……
+[  83% ] first_scan_filesystem | 正在启动文件扫描……
+[ DONE ] first_scan_filesystem
+
+ERROR: Cannot export project with preset "Windows x64 Release" due to configuration errors:
+指定路径不存在导出模板：
+<BUILD>/export-profile/Godot/export_templates/4.6.3.stable/windows_debug_x86_64.exe
+指定路径不存在导出模板：
+<BUILD>/export-profile/Godot/export_templates/4.6.3.stable/windows_release_x86_64.exe
+
+   at: _fs_changed (editor/editor_node.cpp:1332)
+ERROR: Project export for preset "Windows x64 Release" failed.
+   at: _fs_changed (editor/editor_node.cpp:1348)
+Exception: <CHECKOUT>\packaging\export-godot-windows.ps1:53
+Line |
+  53 |  … ($LASTEXITCODE -ne 0) { throw "Godot export failed ($LASTEXITCODE)" }
+     |                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Godot export failed (1)
+Exit code: 1

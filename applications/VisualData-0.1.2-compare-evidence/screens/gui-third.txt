@@ -1,0 +1,54 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 517.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2060
+
+PASS: Simple stays unchanged
+PASS: no actions before verification
+PASS: real codec verified the BOM and CRLF
+PASS: one background read
+PASS: comparison match
+PASS: match identifies selected file
+PASS: layout zh-match
+PASS: rendered zh-match
+PASS: Chinese comparison survives rebuild
+PASS: one background read
+PASS: comparison difference
+PASS: last byte uses one-based position
+PASS: layout ja-difference
+PASS: rendered ja-difference
+PASS: Japanese controls and difference
+PASS: layout ja-small
+PASS: rendered ja-small
+PASS: layout zh-small
+PASS: rendered zh-small
+PASS: layout en-small
+PASS: rendered en-small
+PASS: layout en-difference
+PASS: rendered en-difference
+PASS: clipboard receives exactly the file digest, including BOM and CRLF
+PASS: copy failure visible
+PASS: canceled picker cannot leave a match
+PASS: obsolete picker ignored
+PASS: duplicate selection suppressed
+PASS: previous worker cannot publish on next card
+PASS: finish while Simple is open
+PASS: same verified data keeps result
+PASS: digest ignores save status and binary placeholder
+PASS: one background read
+PASS: comparison difference
+PASS: first byte is number 1
+PASS: one background read
+PASS: comparison length
+PASS: oversize file reports its size
+PASS: one background read
+PASS: comparison error
+PASS: failure creates nothing and preserves both inputs and Save
+PASS: one background read
+PASS: comparison match
+PASS: empty SHA-256
+PASS: one background read
+PASS: comparison length
+PASS: one background read
+PASS: comparison match
+PASS: failed decode invalidates both actions
+Byte tools failures: 0
+Exit code: 0
