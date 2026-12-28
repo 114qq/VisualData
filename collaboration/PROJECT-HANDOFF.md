@@ -44,7 +44,7 @@ Do not change M001 rev-0, broaden P0, or claim release acceptance without owner 
 
 - Product direction: [#90](https://github.com/114qq/VisualData/issues/90)
 - Security research: [#70](https://github.com/114qq/VisualData/issues/70) and Draft [#72](https://github.com/114qq/VisualData/pull/72).
-- Broad project-wide encryption is deferred. The first proposed application after P0 is deliberately narrow: protect small, non-credential project artifacts locally, wrap the ciphertext in the reviewed envelope, encode it into a VDCode PNG, and store only that PNG in GitHub.
+- Broad project-wide encryption is deferred. The first proposed application after P0 is deliberately narrow: protect small, non-credential project artifacts locally, wrap the ciphertext only in an independently reviewed and owner-approved envelope, encode it into a VDCode PNG, and store only that PNG in GitHub.
 - The encryption RFC is still a proposal. No approved crypto profile or protected-mode implementation exists. Do not claim encrypted VDCode is ready.
 - M001 rev-0 remains unchanged. At the proposed profile-1 overhead, theoretical one-card plaintext capacity is 3235 bytes with no encrypted filename, or 2980 bytes with a 255-byte filename. These are design calculations, not implementation results.
 - Never commit API keys, tokens, passwords, recovery codes, private keys or session credentials—even encrypted—as a normal workflow. Use GitHub Secrets or a dedicated secret manager for automation credentials.
