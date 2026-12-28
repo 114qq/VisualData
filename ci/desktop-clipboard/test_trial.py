@@ -1,4 +1,5 @@
 """Offline guard and reader regressions. Never writes to a clipboard."""
+import json
 import os
 import subprocess
 import unittest
@@ -8,6 +9,19 @@ import trial
 
 
 class ClipboardChecks(unittest.TestCase):
+    def test_current_candidate_requires_matching_successful_audit(self):
+        base = {"status": "passed", "source_commit": "candidate", "errors": []}
+        with patch.dict(os.environ, {"VD_INTEROP_MANIFEST": "audit", "SOURCE_SHA": "candidate"}):
+            for changes in [{}, {"source_commit": "old"}, {"status": "failed"}, {"errors": ["bad"]}]:
+                value = {**base, **changes}
+                with self.subTest(changes=changes), patch.object(
+                        trial.Path, "read_bytes", return_value=json.dumps(value).encode()):
+                    if changes:
+                        with self.assertRaises(ValueError):
+                            trial.current_candidate()
+                    else:
+                        self.assertEqual(trial.current_candidate(), base)
+
     def test_untrusted_desktop_refused_before_setup(self):
         for environment in [{}, {"GITHUB_ACTIONS": "true", "VD_HOSTED_ENV": "self-hosted"},
                             {"VD_HOSTED_ENV": "github-hosted"}]:

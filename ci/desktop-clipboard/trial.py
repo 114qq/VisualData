@@ -20,11 +20,24 @@ def verify(path, expected):
         raise ValueError(f"Unexpected digest for {path.name}")
 
 
-def prepare(work):
-    package = PIN["packages"][SYSTEM]
+def current_candidate():
+    report = os.getenv("VD_INTEROP_MANIFEST")
+    if not report:
+        return PIN
+    audited = json.loads(Path(report).read_bytes())
+    if (audited["status"] != "passed" or audited["errors"] or not os.getenv("SOURCE_SHA")
+            or audited["source_commit"] != os.environ["SOURCE_SHA"]):
+        raise ValueError("Expected a passing audit for this checkout")
+    return audited
+
+
+def prepare(work, candidate):
+    package = candidate["packages"][SYSTEM]
+    if package["archive"] != PIN["packages"][SYSTEM]["archive"]:
+        raise ValueError("Unexpected archive name")
     archive = Path("bundle", package["archive"]).resolve()
     verify(archive, package["package_sha256"])
-    print(SYSTEM, PIN["source_commit"], "archive", package["package_sha256"], flush=True)
+    print(SYSTEM, candidate["source_commit"], "archive", package["package_sha256"], flush=True)
     if WIN:
         install = work / "app"
         with zipfile.ZipFile(archive) as z:
@@ -38,7 +51,7 @@ def prepare(work):
         binary = install / "VisualData.x86_64"
         original = install / "VisualData.pck"
         codec = install / "codec/vdcode-codec"
-        if (install / "COMMIT.txt").read_text().strip() != PIN["source_commit"]:
+        if (install / "COMMIT.txt").read_text().strip() != candidate["source_commit"]:
             raise ValueError("Wrong Linux commit")
     verify(codec, package["codec_sha256"])
     verify(original, package["pck_sha256"])
@@ -120,7 +133,7 @@ def image_trial(app, inputs, work):
             owner.wait(timeout=5)
 
 
-def exercise(binary, inputs, work, log):
+def exercise(binary, inputs, work, log, candidate):
     env = os.environ.copy()
     for key in ["VDCODE_PYTHON", "PYTHONPATH", "PYTHONHOME"]:
         env.pop(key, None)
@@ -130,7 +143,7 @@ def exercise(binary, inputs, work, log):
     graphics = (["--display-driver", "windows", "--rendering-driver", "dummy"] if WIN else
                 ["--display-driver", "x11", "--rendering-driver", "opengl3"])
     command = [binary, "--audio-driver", "Dummy", *graphics,
-               "--", inputs, work, PIN["packages"][SYSTEM]["pck_sha256"]]
+               "--", inputs, work, candidate["packages"][SYSTEM]["pck_sha256"]]
     with log.open("wb") as stream, subprocess.Popen(
             command, env=env, cwd=binary.parent, stdout=stream, stderr=subprocess.STDOUT) as app:
         try:
@@ -153,6 +166,7 @@ def exercise(binary, inputs, work, log):
 def main():
     if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("VD_HOSTED_ENV") != "github-hosted":
         raise SystemExit("This trial requires a disposable GitHub-hosted runner")
+    candidate = current_candidate()
     inputs = Path("incoming").resolve()
     for name, digest in PIN["cards"].items():
         verify(inputs / (name + ".png"), digest)
@@ -161,9 +175,9 @@ def main():
     log = Path("clipboard-app.log").resolve()
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
-        binary = prepare(work)
+        binary = prepare(work, candidate)
         try:
-            exercise(binary, inputs, work, log)
+            exercise(binary, inputs, work, log, candidate)
         finally:
             if log.exists():
                 print(log.read_text(encoding="utf-8", errors="replace"))

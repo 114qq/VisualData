@@ -98,7 +98,25 @@ func _image_trial(inputs: String, output: String) -> String:
 			return "copy button missing"
 		var start := Time.get_ticks_usec()
 		copy.pressed.emit()
-		print("Windows Copy image handler_usec=", Time.get_ticks_usec() - start)
+		var submitted := Time.get_ticks_usec() - start
+		if OS.has_environment("VD_INTEROP_MANIFEST"):
+			if app.get("_active_copy") == null or not copy.disabled or not app._preview_save.disabled:
+				return "copy did not return with a single pending publisher"
+			var frames := 0
+			var last := start
+			var gap := 0
+			while app.is_processing() and last - start < 40000000:
+				await get_tree().process_frame
+				frames += 1
+				var now := Time.get_ticks_usec()
+				gap = maxi(gap, now - last)
+				last = now
+			print("Windows Copy image handler_usec=", submitted, " total_usec=", last - start,
+				" frames=", frames, " max_gap_usec=", gap)
+			if frames < 1 or app.is_processing() or copy.disabled or app._preview_save.disabled:
+				return "copy did not release controls"
+		else:
+			print("Windows Copy image handler_usec=", submitted)
 		if app._preview_feedback.text != app.tr("Image copied to clipboard."):
 			return "preview did not confirm image copy"
 		preview.hide()

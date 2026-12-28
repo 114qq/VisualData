@@ -2,7 +2,7 @@ name: VisualData isolated clipboard trial
 
 on:
   pull_request:
-    branches: [codex/visualdata-012-compare]
+    branches: [codex/visualdata-012-copy-product]
     paths:
       - ".github/workflows/visualdata-clipboard.yml"
       - "ci/desktop-clipboard/**"

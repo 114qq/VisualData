@@ -1,0 +1,154 @@
+{
+  "source_commit": "664bd2806f2504d09c10e7fea32e07489a776ae6",
+  "workflow": "https://github.com/114qq/VisualData/actions/runs/52204180598",
+  "packages": {
+    "Windows": {
+      "package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "pck_sha256": "a4fa76317115631b344e231d1a950dc37c2660d699cf0827fe9ca15a4be94227",
+      "codec_sha256": "1ab5534cd3d105844576ff9a28b74b084204ef3dd9435887eed70aab8e03c791",
+      "archive": "VisualData-0.1-windows-x64.zip",
+      "artifact": "bundle-Windows"
+    },
+    "Linux": {
+      "package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "pck_sha256": "77f4eb24b0191ad9cd5c5c60582ebcaa0677cc6e6e23d4e93e780cd4b3b66389",
+      "codec_sha256": "ced7ba2a624866ea64346355164cf600cfb57b26cc8f88a2737f8a92b0959521",
+      "archive": "VisualData-0.1-linux-x86_64.tar.gz",
+      "artifact": "bundle-Linux"
+    }
+  },
+  "rows": [
+    {
+      "fixture": "empty",
+      "producer": "Windows",
+      "consumer": "Linux",
+      "producer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "consumer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recovered_bytes": 0,
+      "recovered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "binary",
+      "producer": "Windows",
+      "consumer": "Linux",
+      "producer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "consumer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "source_bytes": 7,
+      "source_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "recovered_bytes": 7,
+      "recovered_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "bom-mixed",
+      "producer": "Windows",
+      "consumer": "Linux",
+      "producer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "consumer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "source_bytes": 34,
+      "source_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+      "recovered_bytes": 34,
+      "recovered_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "maximum",
+      "producer": "Windows",
+      "consumer": "Linux",
+      "producer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "consumer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "source_bytes": 3313,
+      "source_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+      "recovered_bytes": 3313,
+      "recovered_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "oversize",
+      "producer": "Windows",
+      "consumer": "Linux",
+      "producer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "consumer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "source_bytes": 3314,
+      "source_sha256": "cbd91227b0fd8b044766a53791467624890bae6c83f2735f36b0582c3de29a51",
+      "recovered_bytes": null,
+      "recovered_sha256": null,
+      "byte_exact": null,
+      "result": "rejected"
+    },
+    {
+      "fixture": "empty",
+      "producer": "Linux",
+      "consumer": "Windows",
+      "producer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "consumer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "source_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "recovered_bytes": 0,
+      "recovered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "binary",
+      "producer": "Linux",
+      "consumer": "Windows",
+      "producer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "consumer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "source_bytes": 7,
+      "source_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "recovered_bytes": 7,
+      "recovered_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "bom-mixed",
+      "producer": "Linux",
+      "consumer": "Windows",
+      "producer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "consumer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "source_bytes": 34,
+      "source_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+      "recovered_bytes": 34,
+      "recovered_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "maximum",
+      "producer": "Linux",
+      "consumer": "Windows",
+      "producer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "consumer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "source_bytes": 3313,
+      "source_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+      "recovered_bytes": 3313,
+      "recovered_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+      "byte_exact": true,
+      "result": "passed"
+    },
+    {
+      "fixture": "oversize",
+      "producer": "Linux",
+      "consumer": "Windows",
+      "producer_package_sha256": "416d25ab6e2a43e56988ae4786ec0941a3c083af52daad3ce8aa85be8b282736",
+      "consumer_package_sha256": "bc01c5cadccd17e2e066c029009142453b3fefe639f6ff30463d5d130db3913d",
+      "source_bytes": 3314,
+      "source_sha256": "cbd91227b0fd8b044766a53791467624890bae6c83f2735f36b0582c3de29a51",
+      "recovered_bytes": null,
+      "recovered_sha256": null,
+      "byte_exact": null,
+      "result": "rejected"
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}
