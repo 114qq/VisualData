@@ -664,6 +664,18 @@
     "Copied": {
       "zh_CN": "已复制",
       "ja": "コピーしました"
+    },
+    "Copying image…": {
+      "zh_CN": "正在复制图片…",
+      "ja": "画像をコピー中…"
+    },
+    "Could not confirm image copy. Try again or save as PNG.": {
+      "zh_CN": "无法确认图片是否已复制。请重试或保存为 PNG。",
+      "ja": "画像のコピーを確認できません。再試行するか PNG で保存してください。"
+    },
+    "Keep the preview open until the image is copied.": {
+      "zh_CN": "复制完成前请保持预览窗口打开。",
+      "ja": "コピーが完了するまでプレビューを開いたままにしてください。"
     }
   }
 }

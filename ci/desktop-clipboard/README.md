@@ -1,5 +1,7 @@
 # Isolated release clipboard check · #67
 
+For #69 the [interchange workflow](../../.github/workflows/visualdata-interop.yml) also runs the Windows trial against its own audited bundle. It requires the matching source SHA, successful audit, archive, PCK and codec digests and the same fixed Linux PNG fixtures. The Copy image handler must return with one pending operation, then release the preview controls after processing frames. The log separates callback time, time to confirmation and the longest observed interval between frames. The original #66 pin remains the default for the historical trial.
+
 The [candidate](candidate.json) fixes the product revision, [artifact run](https://github.com/114qq/VisualData/actions/runs/52192536966), both package digests, PCKs, codecs, and the Linux producer's binary and empty cards. This is QA-only. The existing products remain at [#66](https://github.com/114qq/VisualData/pull/66). Do not run the write test on a personal desktop.
 
 The [workflow](../../.github/workflows/visualdata-clipboard.yml) runs on disposable GitHub-hosted Windows and Ubuntu desktops. Its source gate requires a same-repository owner PR and the pinned base. It has read-only repository and artifact permissions. The test fails on unavailable or mismatched archives. For a later candidate, refresh the pin, base branch filter and immutable evidence links together.
