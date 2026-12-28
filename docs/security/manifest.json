@@ -1,15 +1,18 @@
 {
   "issue": 70,
   "base": "71940589dad9eb58b82ce35c24534aff9ed3f761",
-  "scope": "Design only. Arithmetic and Windows engine inventory observed. No crypto operations, wrapper build, interop or product changes.",
-  "handoff": "GPT security and product review required before a separate task.",
+  "reviewed_from": "3992082fdcd0c90ec6557edf90a1e82f9d4e6d6b",
+  "product_reference": "fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e",
+  "scope": "Design and arithmetic only. No security implementation or profile approval.",
+  "handoff": "GPT and owner to review Mode 1 utility, close and publish rules, Unicode data, resource and platform evidence before any implementation.",
   "files": {
-    "CRYPTO-PLATFORM-MATRIX.md": "29356d709825ac818a61ec44716ba11d154e23ff32b367a90efe73562145c5eb",
-    "ENVELOPE-TEST-PLAN.md": "cbcf475af3535e707dfafa371cc7a3b97ff0889267ea6bc00d01106a1a983f1d",
-    "ENVELOPE-V1-RFC.md": "63493fb911aeeefa70f58e791a328f5cba2442cf2225f6d349c7b01eb1f486dd",
+    "CRYPTO-PLATFORM-MATRIX.md": "0c10b0481c9db5cc08a77143a553f78f68f47e87621099458f4669e7102b7cb0",
+    "ENVELOPE-TEST-PLAN.md": "2f26c6421dffd0d5f78bd63f2010959a6df83f3e856a27380b00d7ea2742f259",
+    "ENVELOPE-V1-RFC.md": "2d1c5b36d4d4da5d5b6b46b1f79652337fc25f6dcc1216290a00fd89ba1b7d3e",
     "evidence/capacity.txt": "df58a479c659e069bf1ab95ced510dd136ab4688295c11f7226cf0eb34283eb7",
     "evidence/host.txt": "70ede4874d95ee216c2dcc166a6b82460040178c522c2cb9f3cd051d191f22e8",
     "evidence/probe.txt": "12d52c48714b174d9cd8b61e237f5dba1d5a61ca7f5d9c1ac7ec6481bd24b03b",
-    "THREAT-MODEL.md": "9954e5232d94d4f83bfcb3d31d07fe0beeb4fe0d2e6101e8c2f60d8542107dc1"
+    "evidence/review-checks.txt": "8d299ea11309c2841b315c0d99f165f706e362efc4a3c83f8ab928449bf05333",
+    "THREAT-MODEL.md": "234890963c65412c215ade77ef515d3e90706c3aa02224d05195132b25e164d7"
   }
 }
