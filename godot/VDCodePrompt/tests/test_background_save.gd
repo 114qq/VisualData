@@ -3,6 +3,13 @@ extends SceneTree
 const Job = preload("res://scripts/desktop_save_job.gd")
 const Waiter = preload("res://tests/decode_test_waiter.gd")
 
+class HeldReadback extends Job:
+	var gate := Semaphore.new()
+
+	func _check_destination(failed: bool) -> Dictionary:
+		gate.wait()
+		return super._check_destination(failed)
+
 class FixtureApp extends "res://scripts/main_redesign.gd":
 	var mode := ""
 	var quit_count := 0
@@ -15,6 +22,11 @@ class FixtureApp extends "res://scripts/main_redesign.gd":
 			"executable": _python_executable(),
 			"arguments": PackedStringArray([ProjectSettings.globalize_path("res://tests/save_job_fixture.py"), mode]),
 		}
+
+	func _make_save_job(operation: String, raw: PackedByteArray, path: String, revision: int) -> SaveJob:
+		if mode == "after_receipt":
+			return HeldReadback.new(operation, raw, path, revision)
+		return super._make_save_job(operation, raw, path, revision)
 
 	func _report_save(job: SaveJob, status: String) -> void:
 		results.append(status)
@@ -225,6 +237,40 @@ func _race() -> void:
 		"two real publishers targeting one name yield exactly one intact winner")
 	check(_clean(first) and _clean(second), "both competing writers reaped")
 
+func _publication_boundaries() -> void:
+	for mode in ["after_receipt", "held_lost"]:
+		app.mode = mode
+		_read_fixture(payload)
+		var target := folder.path_join(mode + ".bin")
+		_save_as(target)
+		var job := app._active_save
+		var count := app.results.size()
+		if mode == "after_receipt":
+			var deadline := Time.get_ticks_msec() + 10000
+			while app._active_save == job and job.stage != Job.Stage.VERIFYING and Time.get_ticks_msec() < deadline:
+				await process_frame
+			check(job.stage == Job.Stage.VERIFYING and FileAccess.get_file_as_bytes(target) == payload,
+				"valid receipt before readback")
+			var file := FileAccess.open(target, FileAccess.WRITE)
+			file.store_8(7)
+			file.close()
+			(job as HeldReadback).gate.post()
+		else:
+			check(await _wait_published(job), "writer awaiting release")
+			root.propagate_notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+			await process_frame
+			check(app._quit_after_save and not auto_accept_quit and app.quit_count == 0
+				and app._active_save == job and DirAccess.dir_exists_absolute(job.workspace)
+				and job._running(), "close preserves live writer and workspace")
+			_release(job)
+		check(await Waiter.wait_for_idle(app) and app.results.size() == count + 1
+			and app.results.back() == Job.UNCONFIRMED and _clean(job) and auto_accept_quit
+			and app.quit_count == 0 and not app._quit_after_save and not app.save_button.disabled
+			and FileAccess.get_file_as_bytes(target) == (PackedByteArray([7]) if mode == "after_receipt" else payload),
+			mode + " no success, no quit, output retained")
+		_dismiss()
+		await process_frame
+
 func _run() -> void:
 	app = FixtureApp.new()
 	var config := "user://save-job-%d.cfg" % Time.get_ticks_usec()
@@ -241,6 +287,7 @@ func _run() -> void:
 		await _reject(mode, PackedByteArray() if mode == "absent" else payload)
 	await _png_during_read()
 	await _race()
+	await _publication_boundaries()
 	await _held_save(true)
 	app.free()
 	check(DirAccess.get_directories_at(folder).is_empty(), "no staging directories left")

@@ -30,7 +30,7 @@ def main():
         receipt = {}
         bridge.emit = receipt.update
         save(source, destination)
-    if mode == "held":
+    if mode in ("held", "held_lost"):
         (workspace / "published").touch()
         deadline = time.monotonic() + 10
         while not (workspace / "release").exists() and time.monotonic() < deadline:
@@ -38,7 +38,7 @@ def main():
     if mode == "late_failure":
         print(json.dumps({"status": "failure", "reason": "injected cleanup failure"}), file=sys.stderr)
         return 1
-    if mode == "lost":
+    if mode in ("lost", "held_lost"):
         return 4
     if mode == "duplicate":
         print(json.dumps(receipt))
