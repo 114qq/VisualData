@@ -1,0 +1,3 @@
+# #67 · #73 PNG sharing candidate QA
+
+QA-only handoff for fa44ce8316ee954cc0f99f0afa8074fa4bb3e13e. Audited product run [52238526536](https://github.com/114qq/VisualData/actions/runs/52238526536) contains both release packages. Keep the two synthetic PNG fingerprints fixed and pin the new archive, PCK and codec digests in ci/desktop-clipboard/candidate.json. Recheck Windows release and restoration of the close guard. Linux covers external X11 PNG input only. Controller checks ran locally on Windows with CPython 3.10.11, python -B ci/desktop-clipboard/test_trial.py, exit 0. Hosted job logs belong to the new PR head. Manual desktop follow-up in ci/desktop-clipboard/README.md remains pending.

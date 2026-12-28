@@ -96,8 +96,11 @@ func _image_trial(inputs: String, output: String) -> String:
 				copy = button
 		if copy == null:
 			return "copy button missing"
+		var quit_policy := get_tree().auto_accept_quit
 		var start := Time.get_ticks_usec()
 		copy.pressed.emit()
+		if get_tree().auto_accept_quit:
+			return "copy did not protect a pending close"
 		var submitted := Time.get_ticks_usec() - start
 		# Both pinned and in-workflow #69 packages acknowledge asynchronously.
 		if app.get("_active_copy") == null or not copy.disabled or not app._preview_save.disabled:
@@ -113,6 +116,8 @@ func _image_trial(inputs: String, output: String) -> String:
 			last = now
 		print("Windows Copy image handler_usec=", submitted, " total_usec=", last - start,
 			" frames=", frames, " max_gap_usec=", gap)
+		if get_tree().auto_accept_quit != quit_policy:
+			return "copy did not restore window close policy"
 		if frames < 1 or app.is_processing() or copy.disabled or app._preview_save.disabled:
 			return "copy did not release controls"
 		if app._preview_feedback.text != app.tr("Image copied to clipboard."):
