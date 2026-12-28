@@ -53,7 +53,7 @@ Build VisualData / VDCode as a reliable, offline-first visual data encoding and 
 5. [PROTOCOL.md](collaboration/PROTOCOL.md) — collaboration and handoff rules.
 6. [SWITCH-AI-PROMPT.md](collaboration/SWITCH-AI-PROMPT.md) — quick, workstream, code-review and full-project prompts.
 
-For one experiment, also read [HANDOFF.md](collaboration/HANDOFF.md) and [RESEARCH_STATE.md](../RESEARCH_STATE.md).
+For one experiment, also read [HANDOFF.md](collaboration/HANDOFF.md) and [RESEARCH_STATE.md](RESEARCH_STATE.md).
 
 ## Incoming AI response contract
 
