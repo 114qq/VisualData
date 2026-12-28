@@ -1,0 +1,3 @@
+PASS guard refused local clipboard
+PASS archived Windows and Linux packages and both input cards
+Exit code: 0

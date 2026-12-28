@@ -1,0 +1,12 @@
+{
+  "issue": 67,
+  "product": "664bd2806f2504d09c10e7fea32e07489a776ae6",
+  "run_id": 52204180598,
+  "failed_qa_head": "a4c8ffd88a6f4df0b9cf5548b2f4bcd9442ab67a",
+  "failed_job": 161434371067,
+  "files": {
+    "audit.json": "a8ebd77f9942396819285ddcbe789e9b9d8c958239036e715944cff725e25dc6",
+    "README.md": "c59960ef48ade339f6ff82f174b9e210a5bf245d5d015a04583f75ea2a08bc95",
+    "unit.txt": "332500d391728499d411d621caf14a069712d7260328b53a25727a9459f04c28"
+  }
+}

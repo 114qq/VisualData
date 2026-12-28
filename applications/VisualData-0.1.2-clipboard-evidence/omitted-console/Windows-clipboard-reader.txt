@@ -1,0 +1,18 @@
+Windows 68c71a1aa49a3321f78990c839dc33fc1000ba8f archive df21648e1e49b55f221c9b20a51dac316be7938bd63f38bd2e564420623da3e9
+Traceback (most recent call last):
+  File "D:\a\VisualData\VisualData\ci\desktop-clipboard\trial.py", line 115, in <module>
+    main()
+  File "D:\a\VisualData\VisualData\ci\desktop-clipboard\trial.py", line 106, in main
+    binary = prepare(work)
+             ^^^^^^^^^^^^^
+  File "D:\a\VisualData\VisualData\ci\desktop-clipboard\trial.py", line 52, in prepare
+    subprocess.run([editor, "--headless", "--path", driver, "--script", "res://pack.gd",
+  File "C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\hostedtoolcache\windows\Python\3.11.9\x64\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
