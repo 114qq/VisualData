@@ -1,0 +1,196 @@
+name: VisualData desktop interchange
+
+on:
+  pull_request:
+    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main]
+    paths:
+      - "ci/desktop-interop/**"
+      - ".github/workflows/visualdata-interop.yml"
+      - "godot/VDCodePrompt/**"
+      - "packaging/**"
+      - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "make_vdcode.py"
+      - "requirements-decoder.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  produce:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.actor == '114qq')
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: true
+      - name: Check revision and prepare the build environment
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_SHA) { throw 'Incorrect source commit' }
+          Write-Output $env:SOURCE_SHA
+          New-Item -ItemType Directory -Path bundle | Out-Null
+          python -m pip install -r requirements-decoder.txt "pyinstaller>=6,<7"
+      - name: Build Windows ZIP and test driver
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File ci/desktop-interop/build-windows.ps1 -OutputDirectory bundle *> build.log
+          $code = $LASTEXITCODE
+          Get-Content build.log -Tail 14
+          # Match diagnostic labels, not the suffix of ModuleNotFoundError
+          # inside a PyInstaller warning about optional NumPy test modules.
+          $errorsFound = Select-String -Path build.log -Pattern '\b(ERROR|FAIL):|^Traceback \(most recent call last\)'
+          if ($code -ne 0 -or $errorsFound) {
+            $errorsFound | ForEach-Object { Write-Output $_.Line }
+            throw "Export failed ($code)"
+          }
+      - name: Build Linux tarball and test driver
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          bash packaging/build-linux-desktop.sh "$RUNNER_TEMP/build" 2>&1 | tee build.log
+          cp "$RUNNER_TEMP/build/runtime/"*.tar.gz* bundle/
+          godot --headless --path ci/desktop-interop --script res://pack.gd -- "$PWD/bundle/driver.pck" 2>&1 | tee -a build.log
+          if grep -E 'ERROR:|FAIL:' build.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          path: bundle
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Create cards in a fresh extraction
+        shell: pwsh
+        run: pwsh -NoProfile -File ci/desktop-interop/run.ps1 -Role produce -Commit $env:SOURCE_SHA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-produce-${{ runner.os }}
+          path: results
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log-${{ runner.os }}
+          path: build.log
+          if-no-files-found: warn
+
+  consume:
+    needs: produce
+    if: ${{ !cancelled() && needs.produce.result != 'skipped' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            producer: Linux
+          - runner: ubuntu-24.04
+            producer: Windows
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ci/desktop-interop
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-${{ runner.os }}
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-produce-${{ matrix.producer }}
+          path: incoming
+      - name: Read the other system's PNGs in a new extraction and save original bytes
+        shell: pwsh
+        run: pwsh -NoProfile -File ci/desktop-interop/run.ps1 -Role consume -Commit $env:SOURCE_SHA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-consume-${{ runner.os }}
+          path: results
+          if-no-files-found: warn
+
+  audit:
+    needs: [produce, consume]
+    if: ${{ !cancelled() && needs.produce.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: ci/desktop-interop
+      - uses: actions/download-artifact@v4
+        with:
+          path: evidence
+      - name: Compare both archives, source files and saved payloads
+        if: always()
+        run: |
+          python3 ci/desktop-interop/audit.py evidence report "$SOURCE_SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Publish the full matrix including failed rows
+        if: always()
+        run: cat report/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exchange-report
+          path: report
+          if-no-files-found: error
+      - name: Name the verified archives for owner testing
+        if: success() && needs.produce.result == 'success' && needs.consume.result == 'success'
+        run: |
+          set -euo pipefail
+          for os in Windows Linux; do
+            mkdir -p "candidate/$os"
+            case "$os" in
+              Windows) suffix=windows-x64.zip ;;
+              Linux) suffix=linux-x86_64.tar.gz ;;
+            esac
+            file="VisualData-0.1-${SOURCE_SHA:0:12}-$suffix"
+            cp "evidence/bundle-$os/VisualData-0.1-$suffix" "candidate/$os/$file"
+            (cd "candidate/$os" && sha256sum "$file" | tee SHA256SUMS)
+            echo "$SOURCE_SHA" > "candidate/$os/SOURCE_COMMIT.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        if: success() && needs.produce.result == 'success' && needs.consume.result == 'success'
+        with:
+          name: VisualData-P0-Windows-${{ env.SOURCE_SHA }}
+          path: candidate/Windows
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success() && needs.produce.result == 'success' && needs.consume.result == 'success'
+        with:
+          name: VisualData-P0-Linux-${{ env.SOURCE_SHA }}
+          path: candidate/Linux
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

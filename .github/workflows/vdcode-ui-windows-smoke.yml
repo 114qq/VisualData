@@ -1,0 +1,223 @@
+name: VDCode Godot UI Windows smoke
+
+on:
+  push:
+    branches:
+      - chatgpt/p03-godot-ui-export-keyboard-fixes
+      - codex/p030-windows-candidate
+  pull_request:
+    branches:
+      - main
+      - chatgpt/p03-godot-ui-visual-variants-v2
+      - codex/p030-interface-language
+      - codex/p030-windows-candidate
+      - codex/p030-atomic-desktop-save
+      - codex/p030-background-decode
+      - codex/p03-pro-card-inspector
+      - codex/p03-read-diagnostics
+      - codex/visualdata-01-linux
+      - codex/visualdata-012-interop
+      - codex/visualdata-012-save
+      - codex/visualdata-012-compare
+    paths:
+      - "godot/VDCodePrompt/**"
+      - "packaging/**"
+      - "vdcode_codec_bridge.py"
+      - "decoder.py"
+      - "test_read_sampling.py"
+      - ".github/workflows/vdcode-ui-windows-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-ui-windows:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.user.login == '114qq') ||
+      (github.event_name != 'pull_request' && github.actor == '114qq')
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check candidate revision
+        shell: bash
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-decoder.txt
+      - name: Install codec dependencies
+        run: python -m pip install -r requirements-decoder.txt
+      - name: Check the sampler against the reference
+        run: python test_read_sampling.py
+      - name: Install Godot 4.6.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: true
+      - name: Install and verify Godot console
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "godot-console.zip"
+          $directory = Join-Path $env:RUNNER_TEMP "godot-console"
+          Invoke-WebRequest -Uri "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_win64.exe.zip" -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $directory -Force
+          $console = Join-Path $directory "Godot_v4.6.3-stable_win64_console.exe"
+          if (-not (Test-Path -LiteralPath $console -PathType Leaf)) { throw "Missing Godot console executable" }
+          & $console --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "VDCODE_GODOT_CONSOLE=$console" | Add-Content -LiteralPath $env:GITHUB_ENV
+      - name: Import project and parse scripts
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --editor --import --quit *> godot-import.log
+          $code = $LASTEXITCODE
+          Get-Content godot-import.log
+          if ($code -ne 0 -or (Select-String -Quiet -LiteralPath godot-import.log -Pattern 'ERROR:|FAIL:')) {
+            throw "Godot reported a failure in godot-import.log (exit $code)"
+          }
+      - name: Launch configured UI scene
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --quit-after 3 *> godot-launch.log
+          $code = $LASTEXITCODE
+          Get-Content godot-launch.log
+          if ($code -ne 0 -or (Select-String -Quiet -LiteralPath godot-launch.log -Pattern 'ERROR:|FAIL:')) {
+            throw "Godot reported a failure in godot-launch.log (exit $code)"
+          }
+      - name: Verify Tab and Shift-Tab focus traversal
+        shell: pwsh
+        run: |
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd *> focus-text-edit-test.log
+          $code = $LASTEXITCODE
+          Get-Content focus-text-edit-test.log
+          if ($code -ne 0) { exit $code }
+          $log = Get-Content -Raw focus-text-edit-test.log
+          foreach ($message in @(
+            "PASS: editor can receive keyboard focus",
+            "PASS: Tab moves focus from editor to Generate",
+            "PASS: Tab does not insert indentation",
+            "PASS: Shift+Tab moves focus from editor to Import",
+            "PASS: Shift+Tab does not insert indentation",
+            "FocusTextEdit keyboard traversal: PASS"
+          )) {
+            if (-not $log.Contains($message)) { throw "Missing focus result $message" }
+          }
+          if ($log -match 'ERROR:|FAIL:') { throw "Focus error" }
+          $filters = Select-String -Path godot/VDCodePrompt/export_presets.cfg -Pattern '^include_filter='
+          if (-not $filters) { throw 'No export filters' }
+          foreach ($filter in $filters) {
+            if ('scripts/focus_text_edit.gd' -notin ($filter.Line.Split('=')[1].Trim('"').Split(','))) {
+              throw 'Missing focus script from export'
+            }
+          }
+      - name: Verify desktop save behavior with the real codec
+        shell: pwsh
+        run: |
+          $env:VDCODE_PYTHON = (Get-Command python).Source
+          $tests = @{
+            test_byte_tools = "Byte tools failures: 0"
+            test_background_save = "Background save failures: 0"
+            test_background_copy = "Background copy failures: 0"
+            test_background_create = "Background create failures: 0"
+            test_product_workflow = "Product workflow failures: 0"
+            test_read_image_intake = "Read image intake failures: 0"
+            test_utf8_import = "UTF-8 import failures: 0"
+            test_focus_traversal = "Focus traversal regression: PASS (18 assertions)"
+            test_read_inspection = "Read inspection failures: 0"
+            test_interface_language = "Interface language failures: 0"
+            test_card_image_inspector = "Card inspector failures: 0"
+            test_background_decode = "Background decode failures: 0"
+            test_decode_state = "Godot decode state failures: 0"
+            test_create_card_preview = "Create preview failures: 0"
+          }
+          foreach ($test in $tests.Keys) {
+            $log = "$test.log"
+            & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --script "res://tests/$test.gd" *> $log
+            $result = $LASTEXITCODE
+            Get-Content $log
+            if ($test -eq 'test_focus_traversal' -and
+                (Select-String -Path $log -Pattern '^PASS:').Count -ne 18) {
+              throw 'Expected 18 focus assertions'
+            }
+            if ($result -ne 0 -or -not (Select-String -Quiet -Path $log -SimpleMatch $tests[$test]) -or (Select-String -Quiet -Path $log -Pattern "ERROR:")) {
+              throw "$test failed ($result)"
+            }
+          }
+      - name: Verify exported Windows startup
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-windows-candidate"
+          New-Item -ItemType Directory -Force -Path $build | Out-Null
+          $exe = Join-Path $build "VDCodePrompt.exe"
+          & $env:VDCODE_GODOT_CONSOLE --headless --path godot/VDCodePrompt --export-release "Windows x64 Release" $exe *> windows-release-export.log
+          $result = $LASTEXITCODE
+          Get-Content windows-release-export.log
+          if ($result -ne 0) { throw "Windows export exited $result" }
+          foreach ($file in @("VDCodePrompt.exe", "VDCodePrompt.pck", "VDCodePrompt.console.exe")) {
+            if (-not (Test-Path (Join-Path $build $file) -PathType Leaf)) { throw "Missing Windows export file: $file" }
+          }
+          & (Join-Path $build "VDCodePrompt.console.exe") --headless --quit-after 4 *> windows-release-startup.log
+          $result = $LASTEXITCODE
+          Get-Content windows-release-startup.log
+          if ($result -ne 0 -or (Select-String -Quiet -Path windows-release-startup.log -Pattern "SCRIPT ERROR:|Parse Error:|ERROR:")) {
+            throw "Exported Windows application failed startup ($result)"
+          }
+      - name: Bundle the production codec and exercise a separate acceptance export
+        shell: pwsh
+        run: |
+          python -m pip install "pyinstaller>=6,<7"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m PyInstaller --clean --noconfirm packaging/vdcode-codec.spec
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $build = Join-Path $env:RUNNER_TEMP "vdcode-windows-candidate"
+          Copy-Item -LiteralPath dist/vdcode-codec -Destination (Join-Path $build "codec") -Recurse
+          Copy-Item -LiteralPath packaging/VisualData-QUICKSTART.txt -Destination $build
+          Copy-Item -LiteralPath packaging/samples -Destination $build -Recurse
+          $qa = Join-Path $env:RUNNER_TEMP "visualdata-acceptance"
+          ./packaging/export-godot-windows.ps1 -GodotExe $env:VDCODE_GODOT_CONSOLE -CodecDirectory dist/vdcode-codec -OutputDirectory $qa -Acceptance
+          ./packaging/test-windows-desktop.ps1 -ReleaseDirectory $build -AcceptanceDirectory $qa -LogDirectory $PWD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VisualData-0.1-windows-x64
+          path: ${{ runner.temp }}/vdcode-windows-candidate
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload Windows UI smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vdcode-ui-windows-godot-4.6.3-logs
+          path: |
+            godot-import.log
+            godot-launch.log
+            focus-text-edit-test.log
+            test_product_workflow.log
+            test_read_image_intake.log
+            test_utf8_import.log
+            test_focus_traversal.log
+            windows-acceptance.log
+            windows-clean-startup.log
+            test_card_image_inspector.log
+            test_read_inspection.log
+            test_interface_language.log
+            test_background_decode.log
+            test_byte_tools.log
+            test_background_save.log
+            test_background_copy.log
+            test_background_create.log
+            test_decode_state.log
+            test_create_card_preview.log
+            windows-release-export.log
+            windows-release-startup.log
+          if-no-files-found: ignore

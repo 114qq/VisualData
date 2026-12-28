@@ -1,0 +1,165 @@
+"""Local file-based bridge between Godot UI and the reference M001 Python codec.
+
+The bridge never evaluates user text as code or shell syntax. All payloads move
+through files; stdout contains a small JSON status object.
+"""
+import argparse
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+from shutil import copyfile
+from tempfile import TemporaryDirectory
+
+MAX_PAYLOAD_BYTES = 3313
+MAX_PREVIEW_PNG_BYTES = 16_000_000
+
+
+def emit(payload, stream=sys.stdout):
+    print(json.dumps(payload, ensure_ascii=True), file=stream)
+
+
+def _publish_new_output(output_path: Path, write_staged):
+    # Keep the filename suffix for image format detection, and keep the stage
+    # on the destination filesystem so publishing never copies a partial file.
+    with TemporaryDirectory(dir=output_path.parent, prefix=".vdcode-") as directory:
+        staged = Path(directory) / output_path.name
+        write_staged(staged)
+        size = staged.stat().st_size
+        try:
+            if os.name == "nt":
+                staged.rename(output_path)
+            else:
+                os.link(staged, output_path)
+        except FileExistsError as exc:
+            raise FileExistsError("output already exists; refusing to overwrite") from exc
+    return size
+
+
+def encode(input_path: Path, output_path: Path):
+    from decoder import decode_image
+    from make_vdcode import make_card
+
+    if output_path.exists():
+        raise FileExistsError("output already exists; refusing to overwrite")
+    with input_path.open("rb") as source:
+        size = os.fstat(source.fileno()).st_size
+        if size > MAX_PAYLOAD_BYTES:
+            raise ValueError(f"payload is {size} bytes; current M001 source limit is {MAX_PAYLOAD_BYTES}")
+        raw = source.read(MAX_PAYLOAD_BYTES + 1)
+    if len(raw) != size:
+        raise ValueError("source file size changed while reading")
+
+    recovered = None
+    png_digest = None
+
+    def write_verified_card(staged):
+        nonlocal recovered, png_digest
+        make_card(raw, staged)
+        recovered = decode_image(staged)
+        if recovered != raw:
+            raise ValueError("generated card failed byte-exact verification")
+        png_digest = hashlib.sha256(staged.read_bytes()).hexdigest()
+
+    output_bytes = _publish_new_output(output_path, write_verified_card)
+    emit({
+        "status": "verified",
+        "operation": "encode",
+        "input_bytes": len(raw),
+        "input_sha256": hashlib.sha256(raw).hexdigest(),
+        "verified_sha256": hashlib.sha256(recovered).hexdigest(),
+        "output_sha256": png_digest,
+        "output_bytes": output_bytes,
+    })
+
+
+def decode(image_path: Path, output_path: Path, inspect_raster=None):
+    from decoder import decode_raster, load_raster
+
+    image = load_raster(image_path)
+    inspection = {}
+    details = {}
+    if inspect_raster is not None:
+        if inspect_raster.resolve() == output_path.resolve():
+            raise ValueError("inspection and output paths must differ")
+        _publish_new_output(inspect_raster, lambda staged: staged.write_bytes(image.tobytes()))
+        details["inspection"] = inspection
+    try:
+        raw = decode_raster(image, inspection)
+    except ValueError as exc:
+        if inspect_raster is None:
+            raise
+        emit({"status": "failure", "reason": str(exc), **details}, sys.stderr)
+        return 1
+    _publish_new_output(output_path, lambda staged: staged.write_bytes(raw))
+    emit({
+        "status": "verified",
+        "operation": "decode",
+        "output_bytes": len(raw),
+        "output_sha256": hashlib.sha256(raw).hexdigest(),
+        "utf8": _is_utf8(raw),
+        **details,
+    })
+
+
+def save_png(input_path: Path, output_path: Path):
+    with input_path.open("rb") as source:
+        raw = source.read(MAX_PREVIEW_PNG_BYTES + 1)
+    if len(raw) > MAX_PREVIEW_PNG_BYTES or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("invalid preview PNG")
+    size = _publish_new_output(output_path, lambda staged: staged.write_bytes(raw))
+    emit({"status": "verified", "operation": "save-png", "output_bytes": size})
+
+
+def save_bytes(input_path: Path, output_path: Path):
+    size = _publish_new_output(output_path, lambda staged: copyfile(input_path, staged))
+    emit({"status": "verified", "operation": "save-bytes", "output_bytes": size})
+
+
+def _is_utf8(raw):
+    try:
+        raw.decode("utf-8", errors="strict")
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name, handler, input_option in (
+        ("encode", encode, "--input"),
+        ("decode", decode, "--image"),
+        ("save-png", save_png, "--input"),
+        ("save-bytes", save_bytes, "--input"),
+    ):
+        command = sub.add_parser(name)
+        command.add_argument(input_option, required=True, type=Path, dest="source")
+        command.add_argument("--output", required=True, type=Path)
+        if name == "decode":
+            command.add_argument("--inspect-raster", type=Path, help="write the grayscale sampler input for inspection")
+        command.set_defaults(handler=handler)
+    args = parser.parse_args()
+
+    errors = (OSError, ValueError)
+    if args.command in ("encode", "decode"):
+        from decoder import cv2
+
+        errors += (cv2.error,)
+
+    try:
+        if args.command == "decode":
+            return decode(args.source, args.output, args.inspect_raster) or 0
+        args.handler(args.source, args.output)
+        return 0
+    except FileExistsError as exc:
+        emit({"status": "failure", "code": "output_exists", "reason": str(exc)}, sys.stderr)
+        return 1
+    except errors as exc:
+        emit({"status": "failure", "reason": str(exc)}, sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,46 @@
+VisualData 0.1 preview · Linux x86_64
+
+Extract the tar.gz archive into a new folder. Open a terminal in the
+extracted VisualData-0.1-linux-x86_64 folder. Check the files with
+  sha256sum -c SHA256SUMS
+Start the application with
+  ./VisualData.x86_64
+
+Keep VisualData.pck and codec/ next to the executable. No system Python
+or network access is required for file conversion. This build targets
+Ubuntu 24.04 x86_64 with desktop graphics support.
+
+In Create, enter text or choose Import file for exact bytes. Try
+samples/binary.bin. Generate card reopens the PNG and verifies the
+content. Save the PNG to a new filename. Send the original PNG as a
+file attachment. In Read, open or drop the downloaded PNG and choose
+Save exact bytes. Use the original extension and a new filename.
+After you choose a destination, saving continues in the background.
+Closing the app waits for confirmation. If the save is unconfirmed,
+check the destination file before trying again.
+For the supplied card samples/binary.bin.png expect seven bytes
+in hexadecimal order 00 FF 80 0D 0A 41 00.
+Open Advanced inspection and choose Compare file… to check samples/binary.bin
+against the recovered bytes. Byte positions start at 1. Copy SHA-256 copies
+the full digest of the recovered content.
+
+M001 revision 0 stores 0–3313 bytes per card. The original filename is
+not stored. Data is plain and unencrypted. Keep secrets out. Maximum
+recovery corrects supported errors and then verifies the recovered bytes.
+Detect-only mode is unavailable. Use Cancel to stop generation.
+Opening Read cancels generation. Changing language keeps it running.
+
+解压后保留整个目录，运行 ./VisualData.x86_64。右上角可切换语言。
+用“读取”打开 samples/binary.bin.png，在“高级检查”点“比对原文件…”并选择 samples/binary.bin。
+第一个字节编号为 1。“复制 SHA-256”复制恢复内容的完整摘要。
+选定目标后会在后台保存。关闭程序时会等待保存确认。若无法确认，请先检查目标文件再重试。
+单卡最多 3313 字节，明文未加密。确认恢复无误前，请保留原文件。
+
+请将原始 PNG 作为文件附件发送，接收方用 VisualData 读取。压缩照片、缩放、裁剪和截图
+可能无法恢复。验证无法确认发送者身份。Linux 请使用“保存 PNG”，暂不支持复制生成的图片。
+Use VisualData to read the original file. Compressed photos, resizing, cropping
+or screenshots may prevent recovery. Verification does not identify the sender.
+On Linux use Save PNG. Copy image from the preview is Windows-only.
+元の PNG をファイルとして添付し、受信側で VisualData から開いてください。
+圧縮、拡大縮小、切り抜き、スクリーンショットでは復元できない場合があります。
+Linux では PNG を保存してください。生成した画像のコピーは Windows のみです。
