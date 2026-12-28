@@ -1,0 +1,17 @@
+{
+  "issue": 25,
+  "tested_code_commit": "35d1e4fbf045e9714f25c12813aed09c7a91d5c6",
+  "base": "7b6b65da75836ee10fa9ba160592f2b557b8af43",
+  "status": "executed-with-artifacts",
+  "hash_scope": "SHA-256 of staged/committed Git blob bytes",
+  "artifacts": {
+    "applications/P03.5-desktop-decode-state-fix.md": "b612e5cd2540bd996e54f2cdcfa89c189497a32f7beea94276dbe7edff63afba",
+    "applications/P03.5-desktop-decode-state-evidence/existing-regressions.txt": "59d12ec6daf72c676b2a1f1e2d2ef577d62f4a485a7bdbccfc6c7fcde91188a7",
+    "applications/P03.5-desktop-decode-state-evidence/godot-state-final.txt": "eee4d8d73d832d2187d44f3636e04b2aa4d9f5fbb70e0c3c9decbe57402cf8e9",
+    "applications/P03.5-desktop-decode-state-evidence/godot-state-green.txt": "f1413c143bb2ccfdbf9c94fd1cd57cde2374e5c22934a0f2baff3ee28ea6762a",
+    "applications/P03.5-desktop-decode-state-evidence/godot-state-red.txt": "2d49866b7e1c85001d9a1fc71a084a607e0532a56fa7e4aef8ce07c2ed19f206",
+    "applications/P03.5-desktop-decode-state-evidence/tk-state-green.txt": "5bd3d04f77d74a6950d934d44ca0f0d5bebb73a8e0634bbca424e949b3d282c6",
+    "applications/P03.5-desktop-decode-state-evidence/tk-state-red.txt": "a3160f47e0ec9d3ac6b52179a16bffa86f7b1d53ea21e800017bc183447b8497"
+  },
+  "physical_experiment": false
+}

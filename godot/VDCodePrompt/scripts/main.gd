@@ -5,6 +5,8 @@ var prompt_edit: TextEdit
 var status_label: Label
 var decoded_preview: TextEdit
 var decode_status: Label
+var save_button: Button
+var decode_generation := 0
 var decoded_bytes := PackedByteArray()
 var has_decoded_payload := false
 var temp_dir := ""
@@ -74,7 +76,8 @@ func _build_ui() -> void:
 	open_button.pressed.connect(_on_open_image_pressed)
 	decode_actions.add_child(open_button)
 
-	var save_button := Button.new()
+	save_button = Button.new()
+	save_button.disabled = true
 	save_button.text = "Save exact recovered bytes…"
 	save_button.pressed.connect(_on_save_exact_pressed)
 	decode_actions.add_child(save_button)
@@ -191,6 +194,14 @@ func _on_generate_pressed() -> void:
 	)
 	dialog.popup_centered_ratio()
 
+func _clear_decoded_result() -> void:
+	decode_generation += 1
+	has_decoded_payload = false
+	decoded_bytes = PackedByteArray()
+	decoded_preview.text = ""
+	save_button.disabled = true
+	decode_status.text = "Decoding image…"
+
 func _on_open_image_pressed() -> void:
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -198,22 +209,26 @@ func _on_open_image_pressed() -> void:
 	dialog.add_filter("*.png,*.jpg,*.jpeg,*.bmp", "Images")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
+		_clear_decoded_result()
 		var output_path := _new_temp_path("decoded.bin")
 		var args := PackedStringArray([
 			"decode", "--image", path, "--output", output_path
 		])
 		var result := _run_bridge(args)
 		if result.get("status", "") != "verified":
+			decode_status.text = "Decode failed. No current payload to save."
 			_show_message("Decode failed", str(result.get("reason", "Unknown bridge error")))
 			return
 		var file := FileAccess.open(output_path, FileAccess.READ)
 		if file == null:
+			decode_status.text = "Decode failed. No current payload to save."
 			_show_message("Decode failed", "Could not read bridge output.")
 			return
 		decoded_bytes = file.get_buffer(file.get_length())
 		file.close()
 		DirAccess.remove_absolute(output_path)
 		has_decoded_payload = true
+		save_button.disabled = false
 		var decoded_text := decoded_bytes.get_string_from_utf8()
 		if decoded_text.to_utf8_buffer() == decoded_bytes:
 			decoded_preview.text = decoded_text
@@ -232,12 +247,16 @@ func _on_save_exact_pressed() -> void:
 	if not has_decoded_payload:
 		_show_message("Nothing to save", "Decode an image first.")
 		return
+	var generation := decode_generation
 	var dialog := FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM
 	dialog.add_filter("*.*", "All files")
 	add_child(dialog)
 	dialog.file_selected.connect(func(path: String):
+		if generation != decode_generation or not has_decoded_payload:
+			_show_message("Save canceled", "The decoded result changed. Start a new save for the current result.")
+			return
 		if FileAccess.file_exists(path):
 			_show_message("Save refused", "The selected file already exists. Choose a new filename.")
 			return

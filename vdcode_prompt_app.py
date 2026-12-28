@@ -24,6 +24,8 @@ class VDCodePromptApp:
         self.source_bytes = None
         self.dirty = True
         self._programmatic_edit = False
+        self.decoded_bytes = None
+        self._decode_generation = 0
         self._build()
 
     def _build(self):
@@ -54,8 +56,10 @@ class VDCodePromptApp:
         decode_actions = ttk.Frame(self.decode_tab)
         decode_actions.pack(fill="x", pady=(0, 8))
         ttk.Button(decode_actions, text="Open VDCode PNG…", command=self.decode).pack(side="left")
-        ttk.Button(decode_actions, text="Copy displayed text", command=self.copy_text).pack(side="left", padx=8)
-        ttk.Button(decode_actions, text="Save exact recovered bytes…", command=self.save_exact).pack(side="left")
+        self.copy_button = ttk.Button(decode_actions, text="Copy displayed text", command=self.copy_text, state="disabled")
+        self.copy_button.pack(side="left", padx=8)
+        self.save_button = ttk.Button(decode_actions, text="Save exact recovered bytes…", command=self.save_exact, state="disabled")
+        self.save_button.pack(side="left")
         self.preview = tk.Text(self.decode_tab, wrap="word", height=20)
         self.preview.pack(fill="both", expand=True)
         self.preview.configure(state="disabled")
@@ -120,18 +124,31 @@ class VDCodePromptApp:
         except (OSError, ValueError, UnicodeEncodeError) as exc:
             messagebox.showerror("Generation failed", str(exc))
 
+    def _clear_decoded_result(self):
+        self._decode_generation += 1
+        self.decoded_bytes = None
+        self.preview.configure(state="normal")
+        self.preview.delete("1.0", "end")
+        self.preview.configure(state="disabled")
+        self.copy_button.state(["disabled"])
+        self.save_button.state(["disabled"])
+        self.decode_status.set("Decoding image…")
+
     def decode(self):
         name = filedialog.askopenfilename(filetypes=[("PNG images", "*.png"), ("Images", "*.png;*.jpg;*.jpeg;*.bmp")])
         if not name:
             return
+        self._clear_decoded_result()
         try:
             raw = decode_image(name)
         except (OSError, ValueError, cv2.error) as exc:
+            self.decode_status.set("Decode failed. No current payload to copy or save.")
             messagebox.showerror("Decode failed", str(exc))
             return
         self.decoded_bytes = raw
         try:
             display = raw.decode("utf-8", errors="strict")
+            self.copy_button.state(["!disabled"])
             status = f"Verified · {len(raw)} bytes · SHA-256 {hashlib.sha256(raw).hexdigest()} · UTF-8"
         except UnicodeDecodeError:
             display = "[Payload is not valid UTF-8. Save exact bytes to preserve it.]"
@@ -140,10 +157,11 @@ class VDCodePromptApp:
         self.preview.delete("1.0", "end")
         self.preview.insert("1.0", display)
         self.preview.configure(state="disabled")
+        self.save_button.state(["!disabled"])
         self.decode_status.set(status)
 
     def copy_text(self):
-        if not hasattr(self, "decoded_bytes"):
+        if self.decoded_bytes is None:
             messagebox.showwarning("Nothing to copy", "Decode a VDCode image first.")
             return
         try:
@@ -156,11 +174,15 @@ class VDCodePromptApp:
         self.decode_status.set("Text copied. Clipboard behavior may be platform-dependent; use exact-byte export for byte fidelity.")
 
     def save_exact(self):
-        if not hasattr(self, "decoded_bytes"):
+        if self.decoded_bytes is None:
             messagebox.showwarning("Nothing to save", "Decode a VDCode image first.")
             return
+        generation = self._decode_generation
         name = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("All files", "*.*")])
         if not name:
+            return
+        if generation != self._decode_generation or self.decoded_bytes is None:
+            messagebox.showwarning("Save canceled", "The decoded result changed. Start a new save for the current result.")
             return
         try:
             with open(name, "xb") as stream:
