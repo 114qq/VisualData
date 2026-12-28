@@ -19,7 +19,7 @@ func _ready() -> void:
 		get_tree().quit(3)
 		return
 	print("Display ", DisplayServer.get_name(), " · PCK ", args[2])
-	if not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
+	if DisplayServer.get_name().to_lower() not in ["windows", "x11"] or not DisplayServer.has_feature(DisplayServer.FEATURE_CLIPBOARD):
 		printerr("FAIL clipboard unsupported")
 		get_tree().quit(4)
 		return

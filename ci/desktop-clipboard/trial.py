@@ -48,9 +48,13 @@ def prepare(work):
     for item in ["classes.cfg", "project.godot", "pack.gd", "exchange.tscn"]:
         shutil.copy2(HERE.parent / "desktop-interop" / item, driver)
     shutil.copy2(HERE / "clipboard.gd", driver / "exchange.gd")
-    editor = Path.home() / "godot" / "Godot_v4.6.3-stable_win64_console.exe" if WIN else "godot"
+    # setup-godot's cache may omit the optional console launcher. Python
+    # waits for the actual editor process and the pack is checked below.
+    editor = Path.home() / "godot" / "Godot_v4.6.3-stable_win64.exe" if WIN else "godot"
     subprocess.run([editor, "--headless", "--path", driver, "--script", "res://pack.gd",
                     "--", original], check=True, timeout=60)
+    if not original.is_file() or original.stat().st_size == 0:
+        raise RuntimeError("Driver pack was not created")
     return binary
 
 
@@ -69,7 +73,11 @@ def exercise(binary, inputs, work, log):
     for key in ["VDCODE_PYTHON", "PYTHONPATH", "PYTHONHOME"]:
         env.pop(key, None)
     env["VD_CLIPBOARD_TRIAL"] = "synthetic-on-disposable-runner"
-    command = [binary, "--audio-driver", "Dummy", "--rendering-driver", "opengl3",
+    # Keep the real Win32 display server for clipboard events. The hosted
+    # desktop does not need a GPU to run this non-visual assertion.
+    graphics = (["--display-driver", "windows", "--rendering-driver", "dummy"] if WIN else
+                ["--display-driver", "x11", "--rendering-driver", "opengl3"])
+    command = [binary, "--audio-driver", "Dummy", *graphics,
                "--", inputs, work, PIN["packages"][SYSTEM]["pck_sha256"]]
     with log.open("wb") as stream, subprocess.Popen(
             command, env=env, cwd=binary.parent, stdout=stream, stderr=subprocess.STDOUT) as app:
