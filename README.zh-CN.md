@@ -33,3 +33,6 @@ VD码是本项目实验性视觉编码体系的正式名称。[命名公告](ANN
 
 ## 多AI科研协作 / Multi-AI collaboration
 [AI统一入口](AGENTS.md) · [科研接力状态](RESEARCH_STATE.md) · [协作协议](collaboration/PROTOCOL.md)。研究不绑定AI供应商；实验必须保留可复现证据，历史报告不等于独立复现。
+
+## AI辅助研发流程
+产品功能、缺陷修复和新想法评估，统一参考[AI研发流程](.specify/README.md)、[项目准则](.specify/memory/constitution.md)和[功能规格目录说明](specs/README.md)。这套流程补充现有科研协作规范，不取代科研实验记录。
