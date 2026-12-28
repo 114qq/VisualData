@@ -13,6 +13,8 @@ VisualData 0.1  |  Windows x64  |  试用版 / Preview
 5. 可用 samples/binary.bin 或 samples/binary.bin.png 试用。
    样例的 7 个字节为 00 FF 80 0D 0A 41 00。未确认恢复无误前，请保留原件。
 
+选定目标后会在后台保存。关闭程序时会等待保存确认。若无法确认，请先检查目标文件再重试。
+
 限制
 仅支持 M001 第 0 版单卡，最多 3313 字节，可为空。卡片保存内容，不保存原文件名。
 明文，未加密，请勿放入秘密信息。最大恢复模式会先纠正可修复的错误，再验证恢复出的字节。
@@ -31,6 +33,10 @@ Quick start
    original extension. Keep the original file until you have checked the result.
 5. Try samples/binary.bin or open samples/binary.bin.png. Expect seven bytes
    in this order, in hexadecimal, 00 FF 80 0D 0A 41 00.
+
+After you choose a destination, saving continues in the background.
+Closing the app waits for confirmation. If the save is unconfirmed,
+check the destination file before trying again.
 
 Limits
 M001 revision 0 only. Each card stores 0 to 3313 bytes without the original filename.

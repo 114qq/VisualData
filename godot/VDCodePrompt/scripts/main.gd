@@ -2,6 +2,7 @@ extends Control
 
 const CardProfile = preload("res://scripts/desktop_card_profile.gd")
 const MAX_PAYLOAD_BYTES := CardProfile.CAPACITY_BYTES
+const SaveJob = preload("res://scripts/desktop_save_job.gd")
 const DesktopDecodeJob = preload("res://scripts/desktop_decode_job.gd")
 const ReadInspector = preload("res://scripts/read_inspector.gd")
 var prompt_edit: TextEdit
@@ -33,6 +34,9 @@ var read_details := {}
 var temp_dir := ""
 var _active_decode: DesktopDecodeJob
 var _next_decode: DesktopDecodeJob
+var _active_save: SaveJob
+var _quit_after_save := false
+var _auto_quit_before_save := false
 
 func _ready() -> void:
 	temp_dir = OS.get_user_data_dir().path_join("vdcode_prompt")
@@ -42,9 +46,21 @@ func _ready() -> void:
 	set_process(false)
 
 func _process(_delta: float) -> void:
-	_advance_decode()
+	if _active_decode != null:
+		_advance_decode()
+	if _active_save != null:
+		_advance_save()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and _active_save != null and _auto_quit_before_save:
+		_quit_after_save = true
+		_refresh_save_controls()
 
 func _exit_tree() -> void:
+	if _active_save != null:
+		get_tree().auto_accept_quit = _auto_quit_before_save
+		_active_save.close()
+		_active_save = null
 	_next_decode = null
 	if _active_decode != null:
 		_active_decode.close()
@@ -112,7 +128,7 @@ func _build_ui() -> void:
 
 	save_button = Button.new()
 	save_button.disabled = true
-	save_button.text = "Save exact recovered bytes…"
+	save_button.text = tr("Save exact bytes")
 	save_button.pressed.connect(_on_save_exact_pressed)
 	decode_actions.add_child(save_button)
 
@@ -457,7 +473,7 @@ func _advance_decode() -> void:
 	_refresh_processing()
 
 func _refresh_processing() -> void:
-	set_process(_active_decode != null)
+	set_process(_active_decode != null or _active_save != null)
 
 func _complete_decode(result: Dictionary) -> void:
 	var generation := _active_decode.generation
@@ -489,7 +505,7 @@ func _refresh_decoded_controls() -> void:
 		read_thumbnail.visible = read_image != null
 	if read_inspector != null:
 		read_inspector.show_result(read_image, read_details)
-	save_button.disabled = not has_decoded_payload
+	_refresh_save_controls()
 	decoded_preview.placeholder_text = tr("Empty file · 0 bytes") if has_decoded_payload else tr("Verified content will appear here.")
 	if not has_decoded_payload:
 		decoded_preview.text = ""
@@ -515,6 +531,8 @@ func _has_open_dialog() -> bool:
 	return false
 
 func _on_save_exact_pressed() -> void:
+	if _active_save != null:
+		return
 	if not has_decoded_payload:
 		_show_message("Nothing to save", "Decode an image first.")
 		return
@@ -532,16 +550,81 @@ func _on_save_exact_pressed() -> void:
 		if generation != decode_generation or not has_decoded_payload:
 			_show_message("Save canceled", "The decoded result changed. Start a new save for the current result.")
 			return
-		var result := _run_bridge_with_bytes("save-bytes", decoded_bytes, path)
-		if result.get("code") == "output_exists":
-			_show_message("Save refused", "The selected file already exists. Choose a new filename.")
-			return
-		if result.get("status") != "verified":
-			_show_message("Save failed", "Could not create output file.")
-			return
-		_set_decode_status("Saved %d bytes to %s", [decoded_bytes.size(), path])
-	)
+		_start_save(SaveJob.BYTES, decoded_bytes, path, generation)
+	, CONNECT_ONE_SHOT)
 	dialog.popup_centered_ratio()
+
+func _make_save_job(operation: String, raw: PackedByteArray, path: String, revision: int) -> SaveJob:
+	return SaveJob.new(operation, raw, path, revision)
+
+func _start_save(operation: String, raw: PackedByteArray, path: String, revision: int) -> void:
+	if _active_save != null:
+		return
+	_active_save = _make_save_job(operation, raw, path, revision)
+	_auto_quit_before_save = get_tree().auto_accept_quit
+	get_tree().auto_accept_quit = false
+	_refresh_save_controls()
+	_refresh_processing()
+	var result := _active_save.start(_bridge_command(PackedStringArray()))
+	if not result.is_empty():
+		_complete_save(result)
+
+func _advance_save() -> void:
+	var stage := _active_save.stage
+	var result := _active_save.poll()
+	if not result.is_empty():
+		_complete_save(result)
+	elif _active_save.stage != stage:
+		_refresh_save_controls()
+
+func _save_progress() -> String:
+	if _quit_after_save:
+		return tr("Finishing save…")
+	if _active_save.stage == SaveJob.Stage.VERIFYING:
+		return tr("Checking file…")
+	return tr("Saving…")
+
+func _refresh_save_controls() -> void:
+	if save_button != null:
+		save_button.disabled = not has_decoded_payload or _active_save != null
+		var current := _active_save != null and _active_save.operation == SaveJob.BYTES \
+			and _active_save.generation == decode_generation
+		save_button.text = _save_progress() if current else tr("Save exact bytes")
+
+func _complete_save(result: Dictionary) -> void:
+	var job := _active_save
+	_active_save = null
+	var close_requested := _quit_after_save
+	_quit_after_save = false
+	get_tree().auto_accept_quit = _auto_quit_before_save
+	_refresh_save_controls()
+	_refresh_processing()
+	var status := str(result.get("status", SaveJob.UNCONFIRMED))
+	_report_save(job, status)
+	if close_requested and status == SaveJob.SAVED:
+		_quit_after_successful_save()
+
+func _quit_after_successful_save() -> void:
+	get_tree().quit()
+
+func _report_save(job: SaveJob, status: String) -> void:
+	if status == SaveJob.SAVED:
+		if job.operation == SaveJob.BYTES and job.generation == decode_generation and has_decoded_payload:
+			_set_decode_status("Saved %d bytes to %s", [job.byte_count(), job.destination])
+		return
+	if job.operation == SaveJob.PNG or job.generation != decode_generation:
+		# The original preview is gone or a new result is already displayed.
+		# Report the previous file separately without overwriting current status.
+		var warning := tr("Check the destination file before retrying.")
+		if status == SaveJob.EXISTS:
+			warning = tr("The selected file already exists. Choose a new filename.")
+		_show_message("Previous save", "%s\n%s" % [job.destination.get_file(), warning])
+	elif status == SaveJob.EXISTS:
+		_show_message("Save refused", "The selected file already exists. Choose a new filename.")
+	elif status == SaveJob.UNCONFIRMED:
+		_show_message("Save unconfirmed", "Check the destination file before retrying.")
+	else:
+		_show_message("Save failed", "Could not create output file.")
 
 func _set_decode_status(source: String, args: Array = []) -> void:
 	decode_status_source = source

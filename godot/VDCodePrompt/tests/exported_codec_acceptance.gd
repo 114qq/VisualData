@@ -107,6 +107,7 @@ func check_recovered_file_save(app: Control, card: String, expected: PackedByteA
 	files.append(destination)
 	picker.hide()
 	picker.file_selected.emit(destination)
+	check(await Waiter.wait_for_idle(app), "exported Save completed")
 	check(FileAccess.file_exists(destination) and FileAccess.get_file_as_bytes(destination) == expected,
 		"exported Save dialog published recovered bytes using the bundled codec")
 

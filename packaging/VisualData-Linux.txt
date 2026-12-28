@@ -14,6 +14,9 @@ In Create, enter text or choose Import file for exact bytes. Try
 samples/binary.bin. Generate card reopens the PNG and verifies the
 content. Save the PNG to a new filename. Open it in Read and choose
 Save exact bytes. Use the original extension and a new filename.
+After you choose a destination, saving continues in the background.
+Closing the app waits for confirmation. If the save is unconfirmed,
+check the destination file before trying again.
 For the supplied card samples/binary.bin.png expect seven bytes
 in hexadecimal order 00 FF 80 0D 0A 41 00.
 
@@ -25,4 +28,5 @@ Opening Read cancels generation. Changing language keeps it running.
 
 解压后保留整个目录，运行 ./VisualData.x86_64。右上角可切换语言。
 用“读取”打开 samples/binary.bin.png，保存原始字节后可与 binary.bin 对比。
+选定目标后会在后台保存。关闭程序时会等待保存确认。若无法确认，请先检查目标文件再重试。
 单卡最多 3313 字节，明文未加密。确认恢复无误前，请保留原文件。
