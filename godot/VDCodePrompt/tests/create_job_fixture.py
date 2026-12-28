@@ -19,6 +19,11 @@ def main():
     root = Path(__file__).resolve().parents[3]
     raw = args.input.read_bytes()
     workspace = args.input.parent
+    if mode == "barrier":
+        (workspace / "started").touch()
+        # The parent owns stdin. No sleep determines either ordering.
+        sys.stdin.buffer.read(1)
+        return 9
     if mode in ("slow", "running"):
         stage = workspace / ".vdcode-incomplete"
         stage.mkdir()
