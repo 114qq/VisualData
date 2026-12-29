@@ -142,6 +142,90 @@ def generate(page, path, data, image):
             "generate_and_verify_ms": duration}
 
 
+def cancel_picker(page, mode):
+    # The actual file input and Godot callback run. Playwright does not drive
+    # the OS dialog's Cancel button, so deliver the browser cancel event here.
+    with page.expect_file_chooser() as chooser:
+        page.locator("#pick").click()
+    element = chooser.value.element
+    element.dispatch_event("cancel")
+    require(not element.evaluate("el => el.isConnected"), "Cancelled picker still attached")
+    require(page.locator("#notice").inner_text() == "已取消选择。", "Missing cancel feedback")
+    require(page.locator("#png").is_disabled() and page.locator("#bytes").is_disabled()
+            and page.locator("#verified").is_hidden() and not page.locator("#digest").text_content()
+            and not page.locator("#contents").text_content(), "Cancelled picker left a stale result")
+    if mode == "create":
+        require(page.locator("#text").input_value() == TEXT and page.locator("#submit").is_enabled(),
+                "Cancelled import lost typed text or blocked retry")
+    else:
+        require(page.locator("#open").is_enabled() and page.locator("#open").is_visible(),
+                "Cancelled read blocked retry")
+    print("PICKER cancel event after verified", mode, flush=True)
+
+
+def hold_selection(page, source):
+    # Hold just this File's real bytes, without changing the app's callbacks
+    # or timing a click against a sleep. Each chooser has its own release.
+    with page.expect_file_chooser() as chooser:
+        page.locator("#pick").click()
+    element = chooser.value.element
+    page.evaluate("""input => {
+        input.addEventListener("change", () => {
+            const file = input.files[0];
+            const read = file.arrayBuffer.bind(file);
+            file.arrayBuffer = async () => {
+                const data = await read();
+                await new Promise(resolve => { input.releaseRead = resolve; });
+                return data;
+            };
+        }, {once: true, capture: true});
+    }""", element)
+    chooser.value.set_files(source)
+    page.wait_for_function("el => !!el.releaseRead", arg=element, timeout=8000)
+    require(page.locator("#pick").is_disabled(), "File read did not start")
+    return element
+
+
+def release_selection(page, element):
+    page.evaluate("el => el.releaseRead()", element)
+    page.wait_for_function("el => !el.isConnected", arg=element, timeout=8000)
+
+
+def stale_selections(page, folder, codec):
+    # From Read, switch tabs during a valid PNG read. Its delayed callback
+    # must leave a newer import alone, even with mismatched payload types.
+    pending = hold_selection(page, folder / "typed.png")
+    page.locator("#create").click()
+    binary = folder / "picker.bin"
+    binary.write_bytes(FIXTURES["binary"])
+    choose(page, "#pick", binary)
+    page.wait_for_function("document.getElementById('filename').textContent === 'picker.bin'")
+    release_selection(page, pending)
+    require(page.locator("#create").get_attribute("aria-pressed") == "true"
+            and page.locator("#filename").inner_text() == binary.name
+            and not page.locator("#digest").text_content() and page.locator("#bytes").is_disabled(),
+            "Late Read changed the new Create state")
+    print("PICKER late Read after tab switch ignored", flush=True)
+
+    # Same purpose, different selection. Release the earlier read only after
+    # the replacement has been verified. Check the actual downloaded PNG too.
+    older = folder / "earlier.txt"
+    older.write_bytes(TEXT.encode())
+    earlier = hold_selection(page, older)
+    page.locator("#new").click()
+    output = folder / "picker.png"
+    generated = generate(page, binary, FIXTURES["binary"], output)
+    release_selection(page, earlier)
+    success(page, "#png", FIXTURES["binary"])
+    require(page.locator("#filename").inner_text() == binary.name, "Late file replaced newer import")
+    repeated = download(page, "#png", folder / "picker-after.png")
+    require(sha(repeated) == generated["png_sha256"], "Late file changed verified download")
+    reference_read(codec, output, FIXTURES["binary"])
+    require(not page.locator('input[type="file"]').count(), "Picker leaked DOM inputs")
+    print("PICKER late import ignored, exact PNG retained", generated["png_sha256"], flush=True)
+    return generated
+
+
 def negative_controls(page, folder):
     for case in invalid_inputs(folder):
         choose(page, "#pick", folder / (case + ".png"))
@@ -232,10 +316,15 @@ def exercise(playwright, args, mobile):
         success(page, "#png", data)
         page.locator("#language").select_option("zh_CN")
         page.screenshot(path=folder / "create.png", full_page=True)
+        cancel_picker(page, "create")
+        page.locator("#submit").click()
+        success(page, "#png", data)
         page.locator("#text").fill("changed")
         require(page.locator("#png").is_disabled(), "Stale text preview")
         read_input(page, folder / "typed.png", data, folder / "typed.bin")
         require(page.locator("#contents").text_content() == TEXT, "UTF-8 preview")
+        cancel_picker(page, "read")
+        record["picker"] = stale_selections(page, folder, args.codec)
         require(len(requests) == mark and len(http.deliveries) == served,
                 "Unexpected request during local processing")
         record["requests_during_roundtrip"] = len(requests) - mark

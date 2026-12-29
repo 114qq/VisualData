@@ -1,0 +1,95 @@
+{
+  "task": "#96 / #98 browser picker cancellation and stale result regression",
+  "base_commit": "446bb9a949608b662f8ea1a8798b6ebacb613f96",
+  "agent": "Codex (OpenAI, model version unknown)",
+  "status": "executed-with-artifacts",
+  "environment": {
+    "os": "Windows 10 19045 x64",
+    "python": "3.10.11",
+    "playwright": "1.66.1",
+    "browsers": [
+      "Chrome 159.0.8154.113",
+      "Firefox 162.0.1",
+      "WebKit 27.2"
+    ]
+  },
+  "parameters": {
+    "seed": "No random input",
+    "web_package": "18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8",
+    "windows_codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea",
+    "windows_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "modes": [
+      "desktop",
+      "touch viewport emulation"
+    ]
+  },
+  "commands": [
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-a chromium --codec EXE_93 --chrome (initial test harness)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-b chromium --codec EXE_93 --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-b firefox --codec EXE_93",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-b webkit --codec EXE_93",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Explicit cancel event on a browser-created file input. No manual OS dialog or real phone tested.",
+    "File bytes were held with a per-file test hook, then delivered unchanged. No app callbacks replaced.",
+    "RSS includes driver/browser processes, timings are diagnostic. Some runs overlapped."
+  ],
+  "artifacts": [
+    {
+      "path": "web/evidence/picker/chromium-mobile.json",
+      "sha256": "5da9b0e7d3d9b01c21db96febb5faac798ba9e4f13107504fd9c503972b009c3"
+    },
+    {
+      "path": "web/evidence/picker/chromium.json",
+      "sha256": "8949a3c14ad7afd68c2ba7a49e799c683ef96a47c38739998eab2981d1d26499"
+    },
+    {
+      "path": "web/evidence/picker/chromium.txt",
+      "sha256": "673034a50bea66786e609c213c82db0adaa8788cd63fc876c73194bbd6dd9e8b"
+    },
+    {
+      "path": "web/evidence/picker/firefox-mobile.json",
+      "sha256": "50e526fc2ff94e04f2e6d15d7d0b295e711fefdb3b701bb380d31d561ac79699"
+    },
+    {
+      "path": "web/evidence/picker/firefox.json",
+      "sha256": "a1a637df54abb8857414098d2bb3896f2cd16834ba42548ba2e66d803c3302b0"
+    },
+    {
+      "path": "web/evidence/picker/firefox.txt",
+      "sha256": "0a551985105301b843f9de61083fb4c3a4cd456b81b148b761e318582b06bb1a"
+    },
+    {
+      "path": "web/evidence/picker/HANDOFF.md",
+      "sha256": "cd89d55458e7a6e56d6c94be96a2e6e8d7299fb6000b344bb489a4a64628bc34"
+    },
+    {
+      "path": "web/evidence/picker/initial-timeout.txt",
+      "sha256": "4c8687a8a4cb143a0bf1a6c0a0461ac86e466b322993f3bb608b419d52ad9599"
+    },
+    {
+      "path": "web/evidence/picker/webkit-mobile.json",
+      "sha256": "ceeb5badda76b529bc2e5d7c7d52e78406d6a48bcf7e7fe2b9d8c2c7a9e4e313"
+    },
+    {
+      "path": "web/evidence/picker/webkit.json",
+      "sha256": "5dbd3a9525f545c9c19aff2ac05fbd0db420dc4ff85168d1c7347a2f02032364"
+    },
+    {
+      "path": "web/evidence/picker/webkit.txt",
+      "sha256": "8a0776f10a440f47b2914184a038ad0fa03c9e56e3cd39dee2579d13ccb4c250"
+    }
+  ]
+}
