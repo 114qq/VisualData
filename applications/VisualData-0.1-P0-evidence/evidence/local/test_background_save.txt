@@ -1,0 +1,40 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: busy until receipt
+PASS: duplicate command ignored
+PASS: language and layout preserve the active job
+slow save elapsed_ms=1839 submit_ms=41 frames=245 max_gap_ms=118
+PASS: slow save leaves the UI responsive
+PASS: exact snapshot, one output
+PASS: controls restored, workspace and process gone
+PASS: published bytes exist before acknowledgement
+PASS: new content does not claim an earlier file is saving
+PASS: late receipt confirmed, never reported cancelled
+PASS: old save cannot change the new Read result
+PASS: denied preserves retry without reporting success
+PASS: lost preserves retry without reporting success
+PASS: lost receipt leaves the published file intact and cancels the pending quit
+PASS: late_failure preserves retry without reporting success
+PASS: duplicate preserves retry without reporting success
+PASS: bad_length preserves retry without reporting success
+PASS: wrong_operation preserves retry without reporting success
+PASS: lie preserves retry without reporting success
+PASS: absent preserves retry without reporting success
+PASS: oversize preserves retry without reporting success
+PASS: oversized reply rejected without killing the publisher
+PASS: verified preview saved exactly and locked until acknowledgement
+PASS: actual Read completes independently of an unacknowledged PNG
+PASS: late PNG receipt cannot touch a discarded preview or change Read status
+PASS: two real publishers targeting one name yield exactly one intact winner
+PASS: both competing writers reaped
+PASS: valid receipt before readback
+PASS: after_receipt no success, no quit, output retained
+PASS: writer awaiting release
+PASS: close preserves live writer and workspace
+PASS: held_lost no success, no quit, output retained
+PASS: published bytes exist before acknowledgement
+PASS: window close deferred while writer active
+PASS: late receipt confirmed, never reported cancelled
+PASS: quit requested exactly once after confirmation
+PASS: no staging directories left
+Background save failures: 0

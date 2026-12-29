@@ -1,0 +1,80 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: duplicate Create ignored
+PASS: cancel available and source controls locked
+PASS: language rebuild retains job, snapshot, token and translated Cancel
+PASS: density switch retains running job
+slow create elapsed_ms=2973 handler_ms=3 frames=422 max_gap_ms=67
+PASS: two-second fixture does not block frame processing
+PASS: observed prepare, encode/read-back and digest verification
+PASS: verified binary preview published once and workspace removed
+PASS: prepare cancellation revokes publication immediately
+PASS: prepare cancellation finishes
+prepare cancel_handler_ms=0 cancel_to_exit_and_cleanup_ms=314
+PASS: prepare no preview, process or workspace
+PASS: cancelled preparation never launches
+PASS: prepare controls restored
+PASS: reached delayed process launch
+PASS: launch cancellation revokes publication immediately
+PASS: launch cancellation finishes
+launch cancel_handler_ms=0 cancel_to_exit_and_cleanup_ms=517
+PASS: launch no preview, process or workspace
+PASS: launch collected PID before cleanup
+PASS: launch controls restored
+PASS: active reached live process with partial file
+PASS: active cancellation revokes publication immediately
+PASS: active cancellation finishes
+active cancel_handler_ms=1 cancel_to_exit_and_cleanup_ms=7
+PASS: active no preview, process or workspace
+PASS: active collected PID before cleanup
+PASS: active controls restored
+PASS: page reached live process with partial file
+PASS: page cancellation revokes publication immediately
+PASS: page cancellation finishes
+page cancel_handler_ms=23 cancel_to_exit_and_cleanup_ms=34
+PASS: page no preview, process or workspace
+PASS: page collected PID before cleanup
+PASS: Read cannot save cancelled Create
+PASS: page controls restored
+PASS: A reached verification barrier
+PASS: B publishes the verified empty payload while A is pending
+PASS: late A process and workspace reaped
+PASS: late A cannot replace B or expose another Save
+PASS: A launcher gated before child creation
+PASS: B starts immediately before A gets a PID
+launcher A PID=15336 cancel_to_reap_and_cleanup_us=20648 max_gap_us=6934
+PASS: A late child reaped and workspace removed
+PASS: only B published its verified empty payload
+PASS: only B owns a preview and Save action
+PASS: Create child live at Read switch
+PASS: real Read launched before Create exits
+PASS: Create polled while Read verifies exact seven bytes
+PASS: draining Create reaped
+drain PID=20476 cancel_to_reap_and_cleanup_us=846356 release_to_cleanup_us=7058 max_read_gap_us=25027 polls=121
+PASS: Create cleanup cannot alter Read or show a preview
+PASS: wrong completed
+PASS: wrong blocked, cleaned, retry available
+PASS: failure completed
+PASS: failure blocked, cleaned, retry available
+PASS: nonzero completed
+PASS: nonzero blocked, cleaned, retry available
+PASS: signature completed
+PASS: signature blocked, cleaned, retry available
+PASS: dimensions completed
+PASS: dimensions blocked, cleaned, retry available
+PASS: truncated completed
+PASS: truncated blocked, cleaned, retry available
+PASS: large completed
+PASS: large blocked, cleaned, retry available
+PASS: bad_length completed
+PASS: bad_length blocked, cleaned, retry available
+PASS: stdout completed
+PASS: stdout blocked, cleaned, retry available
+PASS: stdout oversize detected without accepting a truncated reply
+PASS: stderr completed
+PASS: stderr blocked, cleaned, retry available
+PASS: stderr oversize detected without accepting a truncated reply
+PASS: shutdown fixture active
+shutdown_ms=5
+PASS: shutdown stops active Create and removes its files
+Background create failures: 0

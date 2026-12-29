@@ -1,0 +1,58 @@
+{
+	"codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea",
+	"engine": "4.6.3-stable (official)",
+	"os": "Windows",
+	"package_sha256": "2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865",
+	"pck_sha256": "90270d39f2302d0583635a67353e3ee9869eaa15ad8b637470e41ee95588359e",
+	"role": "consume",
+	"rows": [
+		{
+			"byte_exact": true,
+			"fixture": "empty",
+			"reason": "",
+			"recovered_bytes": 0,
+			"recovered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"source_bytes": 0,
+			"source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"status": "passed"
+		},
+		{
+			"byte_exact": true,
+			"fixture": "binary",
+			"reason": "",
+			"recovered_bytes": 7,
+			"recovered_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+			"source_bytes": 7,
+			"source_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+			"status": "passed"
+		},
+		{
+			"byte_exact": true,
+			"fixture": "bom-mixed",
+			"reason": "",
+			"recovered_bytes": 34,
+			"recovered_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+			"source_bytes": 34,
+			"source_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+			"status": "passed"
+		},
+		{
+			"byte_exact": true,
+			"fixture": "maximum",
+			"reason": "",
+			"recovered_bytes": 3313,
+			"recovered_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+			"source_bytes": 3313,
+			"source_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+			"status": "passed"
+		},
+		{
+			"fixture": "oversize",
+			"reason": "",
+			"source_bytes": 3314,
+			"source_sha256": "cbd91227b0fd8b044766a53791467624890bae6c83f2735f36b0582c3de29a51",
+			"status": "rejected"
+		}
+	],
+	"source_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d"
+}

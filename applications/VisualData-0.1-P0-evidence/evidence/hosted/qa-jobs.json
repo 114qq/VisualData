@@ -1,0 +1,375 @@
+[
+  {
+    "id": 52431989219,
+    "name": "VisualData isolated clipboard trial",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52431989219",
+    "workflow": ".github/workflows/visualdata-clipboard.yml",
+    "source": "23413f9f0003d4db98f158000a4e5535aa54f69e",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "clipboard (windows-latest)",
+        "id": 162193554011,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52431989219/job/162193554011",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T02:18:18Z",
+        "completed_at": "2026-12-29T02:18:54Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Read fixed artifact run",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Run chickensoft-games/setup-godot@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Reject stale, malformed or unavailable clipboard data before desktop testing",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Read via PowerShell on the disposable Windows desktop",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Read via xclip on an isolated X11 display",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "number": 11,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 21,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 22,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 23,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "clipboard (ubuntu-24.04)",
+        "id": 162193554338,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52431989219/job/162193554338",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T02:18:18Z",
+        "completed_at": "2026-12-29T02:18:57Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Read fixed artifact run",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Run chickensoft-games/setup-godot@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Reject stale, malformed or unavailable clipboard data before desktop testing",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Read via PowerShell on the disposable Windows desktop",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "number": 10,
+            "name": "Read via xclip on an isolated X11 display",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 21,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 22,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 23,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 18106383751,
+        "name": "clipboard-Linux",
+        "size_in_bytes": 1340,
+        "digest": "sha256:5313f2daeb33cef8fdb917dfcbe1d6f27ea28eaf4f17b1dd08bfed0916d21968",
+        "expires_at": "2027-03-29T02:18:16Z"
+      },
+      {
+        "id": 18106363153,
+        "name": "clipboard-Windows",
+        "size_in_bytes": 1043,
+        "digest": "sha256:281797d38d701cda162fd48a1060e17af159cf8d0b805fd490345f28ce2688da",
+        "expires_at": "2027-03-29T02:18:16Z"
+      }
+    ]
+  },
+  {
+    "id": 52431989187,
+    "name": "VisualData offline package self-check",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52431989187",
+    "workflow": ".github/workflows/visualdata-package-check.yml",
+    "source": "23413f9f0003d4db98f158000a4e5535aa54f69e",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "check (windows-latest)",
+        "id": 162193553947,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52431989187/job/162193553947",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T02:18:19Z",
+        "completed_at": "2026-12-29T02:18:51Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Require the reviewed product base",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Check both successful runs and a deliberate reference mismatch",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "check (ubuntu-24.04)",
+        "id": 162193554155,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52431989187/job/162193554155",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T02:18:18Z",
+        "completed_at": "2026-12-29T02:18:37Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Require the reviewed product base",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Check both successful runs and a deliberate reference mismatch",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  }
+]

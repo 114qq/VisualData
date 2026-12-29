@@ -1,0 +1,18 @@
+2026-12-29T02:18:28.4325338Z Linux 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d 0813a01ac484cf2fb3507d26b1b206c211453d44cac4e24a1bf5bf3bd4239ff7
+2026-12-29T02:18:32.2379550Z VisualData - offline PNG check
+2026-12-29T02:18:32.2379867Z [1/3] Desktop started
+2026-12-29T02:18:32.2380102Z [2/3] Sample PNG matches the original file
+2026-12-29T02:18:32.2380383Z [3/3] PNG and recovered file match byte for byte
+2026-12-29T02:18:32.2381038Z PASS - VisualData offline check, 7 bytes
+2026-12-29T02:18:32.2381202Z first run exit 0
+2026-12-29T02:18:33.9851482Z VisualData - offline PNG check
+2026-12-29T02:18:33.9851826Z [1/3] Desktop started
+2026-12-29T02:18:33.9852164Z [2/3] Sample PNG matches the original file
+2026-12-29T02:18:33.9852446Z [3/3] PNG and recovered file match byte for byte
+2026-12-29T02:18:33.9852694Z PASS - VisualData offline check, 7 bytes
+2026-12-29T02:18:33.9852912Z repeat without overwrite exit 0
+2026-12-29T02:18:34.6269115Z VisualData - offline PNG check
+2026-12-29T02:18:34.6269513Z [1/3] Desktop started
+2026-12-29T02:18:34.6275632Z FAIL - VisualData offline check stopped while checking the supplied PNG against binary.bin
+2026-12-29T02:18:34.6275934Z mismatched reference exit 1
+2026-12-29T02:18:34.6276119Z PASS two exact round trips and one expected mismatch

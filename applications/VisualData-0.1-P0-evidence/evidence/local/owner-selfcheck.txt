@@ -1,0 +1,6 @@
+VisualData - offline PNG check
+Results in <private scratch directory>
+[1/3] Desktop started
+[2/3] Sample PNG matches the original file
+[3/3] PNG and recovered file match byte for byte
+PASS - VisualData offline check, 7 bytes

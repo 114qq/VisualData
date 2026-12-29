@@ -1,0 +1,1047 @@
+[
+  {
+    "id": 52322463901,
+    "name": "VisualData desktop interchange",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52322463901",
+    "workflow": ".github/workflows/visualdata-interop.yml",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "produce (ubuntu-24.04)",
+        "id": 161820423870,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463901/job/161820423870",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:29Z",
+        "completed_at": "2026-12-28T15:10:19Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run chickensoft-games/setup-godot@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Check revision and prepare the build environment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Build Windows ZIP and test driver",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "number": 7,
+            "name": "Build Linux tarball and test driver",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Create cards in a fresh extraction",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 21,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 22,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 23,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "produce (windows-latest)",
+        "id": 161820424483,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463901/job/161820424483",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:29Z",
+        "completed_at": "2026-12-28T15:10:46Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run chickensoft-games/setup-godot@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Check revision and prepare the build environment",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Build Windows ZIP and test driver",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Build Linux tarball and test driver",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "number": 8,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Create cards in a fresh extraction",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 21,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 22,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 23,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "consume (windows-latest, Linux)",
+        "id": 161821888484,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463901/job/161821888484",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:10:49Z",
+        "completed_at": "2026-12-28T15:11:22Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Read the other system's PNGs in a new extraction and save original bytes",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "consume (ubuntu-24.04, Windows)",
+        "id": 161821888622,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463901/job/161821888622",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:10:49Z",
+        "completed_at": "2026-12-28T15:11:27Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Read the other system's PNGs in a new extraction and save original bytes",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "audit",
+        "id": 161822318886,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463901/job/161822318886",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:11:30Z",
+        "completed_at": "2026-12-28T15:12:01Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/download-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Compare both archives, source files and saved payloads",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Publish the full matrix including failed rows",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Name the verified archives for owner testing",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 18,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 19,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 18062360655,
+        "name": "VisualData-P0-Linux-8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+        "size_in_bytes": 142041628,
+        "digest": "sha256:44f92a9cf0555535ba416bceaedab1f92363ec6f31581c469220fe5cdc21c457",
+        "expires_at": "2027-01-11T15:11:56Z"
+      },
+      {
+        "id": 18062355443,
+        "name": "exchange-produce-Windows",
+        "size_in_bytes": 32205,
+        "digest": "sha256:6b70a244c556485c1fdc81ae1777386b946f26df442780a1c4990bf1beab295b",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18061682211,
+        "name": "VisualData-P0-Windows-8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+        "size_in_bytes": 121794297,
+        "digest": "sha256:b28393174bfc0c00f66dc29f1d177bc9d748709c971ca1f72829913a14d727ec",
+        "expires_at": "2027-01-11T15:11:52Z"
+      },
+      {
+        "id": 18061152083,
+        "name": "build-log-Linux",
+        "size_in_bytes": 5816,
+        "digest": "sha256:c4563c05233ca8e4354747a090918e58ebc327ba603f42a47c0d548c5fa63b58",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18060842554,
+        "name": "bundle-Linux",
+        "size_in_bytes": 142050800,
+        "digest": "sha256:88387e360bbf91ce528f7f5d542d84517043a2d64a6c3e9b8ad934919604b518",
+        "expires_at": "2027-01-11T15:10:00Z"
+      },
+      {
+        "id": 18060582998,
+        "name": "build-log-Windows",
+        "size_in_bytes": 5099,
+        "digest": "sha256:427367f9f82bf16d020c1b6862c51fa2d95bdbdd02905b4932efaa74696fe5fa",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18060093753,
+        "name": "bundle-Windows",
+        "size_in_bytes": 121803686,
+        "digest": "sha256:a859679ff1e29ce1a0a08ab09683e473e154176417a80df48390452f287cf294",
+        "expires_at": "2027-01-11T15:10:30Z"
+      },
+      {
+        "id": 18059964315,
+        "name": "exchange-report",
+        "size_in_bytes": 2026,
+        "digest": "sha256:52b64f666449cdf71855fad342575d20cf9cf7529dafcf2a7170958bf8f2716c",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18059934267,
+        "name": "exchange-consume-Linux",
+        "size_in_bytes": 2644,
+        "digest": "sha256:5d274f33034df365ce552fce2a222ae7df9df34042ce4adacb1b76b35fc89b7a",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18059678942,
+        "name": "exchange-produce-Linux",
+        "size_in_bytes": 32712,
+        "digest": "sha256:12cbad3ad140bd91ead10a799b5833c9a9cbf5da0d9f6ab18d5d6f81e01d0d16",
+        "expires_at": "2027-03-28T15:08:27Z"
+      },
+      {
+        "id": 18059294959,
+        "name": "exchange-consume-Windows",
+        "size_in_bytes": 2653,
+        "digest": "sha256:73b483d5db9355a5a11c3434613d3e159fa75853a53d09d347eb9503e7c2e034",
+        "expires_at": "2027-03-28T15:08:27Z"
+      }
+    ]
+  },
+  {
+    "id": 52322463821,
+    "name": "VisualData Linux desktop package",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52322463821",
+    "workflow": ".github/workflows/visualdata-linux-desktop.yml",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "linux-desktop",
+        "id": 161820423230,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463821/job/161820423230",
+        "runner": [
+          "ubuntu-24.04"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:30Z",
+        "completed_at": "2026-12-28T15:10:42Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run chickensoft-games/setup-godot@v2",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Build the release and QA scene from the checked-out commit",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Verify the extracted release in an offline container without Python",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 15,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 16,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 17,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  },
+  {
+    "id": 52322463837,
+    "name": "VDCode Godot UI Windows smoke",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52322463837",
+    "workflow": ".github/workflows/vdcode-ui-windows-smoke.yml",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "godot-ui-windows",
+        "id": 161820423108,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463837/job/161820423108",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:29Z",
+        "completed_at": "2026-12-28T15:12:18Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Check candidate revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Install codec dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Check the sampler against the reference",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Install Godot 4.6.3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Install and verify Godot console",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Import project and parse scripts",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Launch configured UI scene",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Verify Tab and Shift-Tab focus traversal",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Verify desktop save behavior with the real codec",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Verify exported Windows startup",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 14,
+            "name": "Bundle the production codec and exercise a separate acceptance export",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 15,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 16,
+            "name": "Upload Windows UI smoke logs",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 31,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 32,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 33,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  },
+  {
+    "id": 52322463801,
+    "name": "VDCode Windows packaging size study",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52322463801",
+    "workflow": ".github/workflows/vdcode-windows-codec.yml",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "build-windows-clients",
+        "id": 161820423149,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463801/job/161820423149",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:29Z",
+        "completed_at": "2026-12-28T15:10:54Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Check candidate revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Install runtime dependencies and packager",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Record resolved Python toolchain",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Build standalone codec folder",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Build standalone Python desktop folder",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Check packaged executables exist",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Smoke test packaged codec executable",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Test packaged codec byte fidelity",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Test packaged codec digest, Unicode paths and both overwrite refusals",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Create archives and measured size manifest",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 14,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 27,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 28,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 29,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  },
+  {
+    "id": 52322463859,
+    "name": "VDCode Prompt regression",
+    "url": "https://github.com/114qq/VisualData/actions/runs/52322463859",
+    "workflow": ".github/workflows/vdcode-prompt-ci.yml",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "jobs": [
+      {
+        "name": "m001-regression",
+        "id": 161820424353,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463859/job/161820424353",
+        "runner": [
+          "ubuntu-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:33Z",
+        "completed_at": "2026-12-28T15:09:58Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Check candidate revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Install decoder dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Compile desktop clients and bridge",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 7,
+            "name": "Run existing decoder regression",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 8,
+            "name": "Run prompt byte-preservation regression",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 9,
+            "name": "Run shared codec bridge regression",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 10,
+            "name": "Run M001 capacity boundary regression",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Install Godot for the Linux desktop workflow",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Run Linux Create, Read and exact export",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 25,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 26,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 27,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "windows-desktop-state-regression",
+        "id": 161820424723,
+        "url": "https://github.com/114qq/VisualData/actions/runs/52322463859/job/161820424723",
+        "runner": [
+          "windows-latest"
+        ],
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T15:08:30Z",
+        "completed_at": "2026-12-28T15:09:07Z",
+        "steps": [
+          {
+            "number": 1,
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 2,
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 3,
+            "name": "Check candidate revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 4,
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 5,
+            "name": "Install decoder dependencies",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 6,
+            "name": "Test Tkinter decoded output state",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 11,
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 12,
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "number": 13,
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  }
+]

@@ -1,0 +1,18 @@
+2026-12-29T02:18:38.3176562Z Windows 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d 2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865
+2026-12-29T02:18:43.0682482Z VisualData - offline PNG check
+2026-12-29T02:18:43.0683135Z [1/3] Desktop started
+2026-12-29T02:18:43.0683445Z [2/3] Sample PNG matches the original file
+2026-12-29T02:18:43.0683839Z [3/3] PNG and recovered file match byte for byte
+2026-12-29T02:18:43.0684250Z PASS - VisualData offline check, 7 bytes
+2026-12-29T02:18:43.0684573Z first run exit 0
+2026-12-29T02:18:45.0347930Z VisualData - offline PNG check
+2026-12-29T02:18:45.0348607Z [1/3] Desktop started
+2026-12-29T02:18:45.0349248Z [2/3] Sample PNG matches the original file
+2026-12-29T02:18:45.0349628Z [3/3] PNG and recovered file match byte for byte
+2026-12-29T02:18:45.0350029Z PASS - VisualData offline check, 7 bytes
+2026-12-29T02:18:45.0350392Z repeat without overwrite exit 0
+2026-12-29T02:18:45.8767006Z VisualData - offline PNG check
+2026-12-29T02:18:45.8767650Z [1/3] Desktop started
+2026-12-29T02:18:45.8768505Z FAIL - VisualData offline check stopped while checking the supplied PNG against binary.bin
+2026-12-29T02:18:45.8769437Z mismatched reference exit 1
+2026-12-29T02:18:45.8771889Z PASS two exact round trips and one expected mismatch

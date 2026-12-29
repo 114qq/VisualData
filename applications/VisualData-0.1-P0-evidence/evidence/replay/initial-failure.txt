@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<scratch>\replay.py", line 30, in <module>
+    require(tails['20']['commits']==61 and all(x.endswith(".md") for x in tails['20']['files']),str(tails['20']))
+  File "<scratch>\replay.py", line 15, in require
+    if not ok: raise RuntimeError(msg)
+RuntimeError: {'base': '7b6b65da75836ee10fa9ba160592f2b557b8af43', 'source': '655266c381702636c99a391cef89f3cd92f30849', 'merge_base': '7b6b65da75836ee10fa9ba160592f2b557b8af43', 'tree': '60fa3dc8a0accdf8b84488dc84888d0df6340c27', 'commits': 61, 'files': ['M\tAGENTS.md', 'M\tRESEARCH_STATE.md', 'A\tapplications/P03-MASTER-ROADMAP-AND-TASK-REGISTER-v1.0.md', 'M\tapplications/P03-application-theory-v0.1.md', 'A\tapplications/P03.1-DESKTOP-UI-UX-REDESIGN-BRIEF-v0.1.md', 'A\tapplications/P03.1-PROMPT-SHARING-MVP-PRD-v0.1.md', 'A\tapplications/P03.1.1-CLICKABLE-PRODUCT-MODEL-v0.1.md', 'A\tapplications/P03.6-PASSWORD-PROTECTED-PROMPT-DESIGN-v0.1.md', 'A\tapplications/P03.7-MAXVERIFY-HIGH-CAPACITY-DESIGN-v0.1.md', 'A\tapplications/P03.7.1-M001-MAXVERIFY-CAPACITY-ACCOUNTING-v0.1.md', 'M\tapplications/VDCode-Prompt-v0.1-scope-decision.md', 'M\tcollaboration/RESOURCE_AND_DELEGATION_POLICY.md', 'A\tprototypes/README.md', 'A\tprototypes/VDCode-MaxVerify-clickable-model-v0.1.html', 'A\tprototypes/VDCode-Prompt-clickable-model-v0.1.html']}

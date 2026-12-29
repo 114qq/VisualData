@@ -1,0 +1,476 @@
+{
+  "task": "#53 Windows P0 desktop candidate and #93 package checks",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "product_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+  "qa_commit": "23413f9f0003d4db98f158000a4e5535aa54f69e",
+  "status": "executed-with-artifacts",
+  "agent": "Codex (engineering and test execution)",
+  "environment": {
+    "windows": "Windows-10-10.0.19045-SP0",
+    "versions": {
+      "python": "3.10.11",
+      "opencv": "5.1.0",
+      "numpy": "2.2.6",
+      "Pillow": "12.3.0",
+      "PyInstaller": "6.22.3"
+    },
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "source_archive_sha256": "aca5cbfd7270f43c5c7464cdfdd0449d097f094c9958834a48db52a1207fb41e",
+    "hosted_jobs": [
+      "evidence/hosted/product-jobs.json",
+      "evidence/hosted/qa-jobs.json"
+    ]
+  },
+  "parameters": {
+    "format": "M001 rev-0",
+    "sweep": "byte[i] = (37*i + length) % 256, lengths 0..3314 inclusive, 5 processes",
+    "OPENBLAS_NUM_THREADS": 1,
+    "PYTHONUTF8": 1,
+    "PRODUCT_SHA": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "fixture": "No private data",
+    "clipboard": "GitHub-hosted Windows and isolated X11 only"
+  },
+  "commands": [
+    {
+      "command": "python -B test_decoder.py",
+      "exit_code": 0,
+      "log": "evidence/local/decoder.txt"
+    },
+    {
+      "command": "python -B test_m001_prompt.py",
+      "exit_code": 0,
+      "log": "evidence/local/m001_prompt.txt"
+    },
+    {
+      "command": "python -B test_m001_capacity.py",
+      "exit_code": 0,
+      "log": "evidence/local/m001_capacity.txt"
+    },
+    {
+      "command": "python -B test_read_sampling.py",
+      "exit_code": 0,
+      "log": "evidence/local/read_sampling.txt"
+    },
+    {
+      "command": "python -B test_desktop_decode_state.py",
+      "exit_code": 0,
+      "log": "evidence/local/desktop_decode_state.txt"
+    },
+    {
+      "command": "python -B test_codec_bridge.py",
+      "exit_code": 0,
+      "log": "evidence/local/codec_bridge.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0,
+      "log": "evidence/local/import.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --quit-after 4",
+      "exit_code": 0,
+      "log": "evidence/local/launch.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_copy.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_background_copy.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_create.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_background_create.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_decode.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_background_decode.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_save.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_background_save.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_byte_tools.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_byte_tools.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_card_image_inspector.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_card_image_inspector.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_create_card_preview.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_create_card_preview.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_decode_state.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_decode_state.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_focus_text_edit.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_traversal.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_focus_traversal.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_interface_language.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_interface_language.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_product_workflow.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_product_workflow.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_image_intake.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_read_image_intake.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_inspection.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_read_inspection.txt"
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_utf8_import.gd",
+      "exit_code": 0,
+      "log": "evidence/local/test_utf8_import.txt"
+    },
+    {
+      "command": "python -B <original-replay.py> <ledger.json> [initial historical assertion]",
+      "exit_code": 1,
+      "log": "evidence/replay/initial-failure.txt"
+    },
+    {
+      "command": "python -B <tools>/replay.py <ledger.json>",
+      "exit_code": 0,
+      "log": "evidence/replay/verified.txt"
+    },
+    {
+      "command": "python -B <tools>/check_lengths.py <scratch>/payload-lengths.csv",
+      "exit_code": 0,
+      "log": "evidence/local/payload-lengths.txt"
+    },
+    {
+      "command": "python -B ci/desktop-interop/audit.py <scratch>/incoming <scratch>/re-audit 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d https://github.com/114qq/VisualData/actions/runs/52322463901",
+      "exit_code": 0,
+      "log": "evidence/interchange/manifest.json"
+    },
+    {
+      "command": "python -B <tools>/verify_archives.py <scratch> 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+      "exit_code": 0,
+      "log": "evidence/local/artifact-hashes.txt"
+    },
+    {
+      "command": "Check-VisualData.cmd",
+      "exit_code": 0,
+      "log": "evidence/local/owner-selfcheck.txt"
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe <Windows>/codec/vdcode-codec.exe",
+      "exit_code": 0,
+      "log": "evidence/local/standalone-bridge.txt"
+    },
+    {
+      "command": "python -B ci/desktop-clipboard/test_trial.py",
+      "exit_code": 0,
+      "log": "evidence/local/clipboard-guards.txt"
+    },
+    {
+      "command": "python -B qa/desktop-self-check/test_package.py <scratch>/incoming/bundle-Windows",
+      "exit_code": 0,
+      "log": "evidence/local/package-qa.txt"
+    }
+  ],
+  "packages": {
+    "Windows": {
+      "package_sha256": "2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865",
+      "pck_sha256": "90270d39f2302d0583635a67353e3ee9869eaa15ad8b637470e41ee95588359e",
+      "codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea",
+      "archive": "VisualData-0.1-windows-x64.zip",
+      "artifact": "bundle-Windows"
+    },
+    "Linux": {
+      "package_sha256": "0813a01ac484cf2fb3507d26b1b206c211453d44cac4e24a1bf5bf3bd4239ff7",
+      "pck_sha256": "cc1f05425ca45a2f90b779f09ef49162ec6fca3d68fdc037475d58a3ae78b430",
+      "codec_sha256": "ced7ba2a624866ea64346355164cf600cfb57b26cc8f88a2737f8a92b0959521",
+      "archive": "VisualData-0.1-linux-x86_64.tar.gz",
+      "artifact": "bundle-Linux"
+    }
+  },
+  "limitations": [
+    "Software checks only. No optical or physical experiment.",
+    "One deterministic payload per length. Standalone codec and interchange use selected fixtures.",
+    "Clean OS installs, real transfer, DPI and owner review pending.",
+    "Linux X11 paste only for images. Linux hard-link support on external media remains unverified.",
+    "Hosted conclusions and extracted logs are recorded separately from local exit codes."
+  ],
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "evidence/hosted/hosted-check-162193553947.txt",
+      "sha256": "9500d14715d95d5c42757ea3a278ae7501474a5c714a521260a95b76f463746b"
+    },
+    {
+      "path": "evidence/hosted/hosted-check-162193554155.txt",
+      "sha256": "c7e1c1284caf022385452aa47062ae51e9e850a1b1aee38b4b1b4e90691023da"
+    },
+    {
+      "path": "evidence/hosted/Linux-clipboard-app.txt",
+      "sha256": "48a54dc0f0c0e90846b9a479ddf5f55bbece8d2e3cd18f2f31d6626e38a13dcb"
+    },
+    {
+      "path": "evidence/hosted/Linux-clipboard-reader.txt",
+      "sha256": "8140d1a4ee2d16cc72ea747685a1e83bdb79471cc0a2ab4b315edc9e9ca33266"
+    },
+    {
+      "path": "evidence/hosted/product-jobs.json",
+      "sha256": "6845ffe83af07801a7d066078e3c69318cb4501ed58e135d8d92dbf3edcb5df8"
+    },
+    {
+      "path": "evidence/hosted/qa-jobs.json",
+      "sha256": "282a16cb7cf1837c420062d783b79747d71df24f5ce43079a93b0b2608aa6c1d"
+    },
+    {
+      "path": "evidence/hosted/Windows-clipboard-app.txt",
+      "sha256": "7d1c18150ef83584267e8768ffb8c0420bf0e5dad9c4179e3646d0acaae10e0e"
+    },
+    {
+      "path": "evidence/hosted/Windows-clipboard-reader.txt",
+      "sha256": "4fbb15d584035d5982a3847e6bf2fb6a7515d3cb574701ab40f257676badf190"
+    },
+    {
+      "path": "evidence/interchange/Linux-consume-exchange.txt",
+      "sha256": "585286c5b6882ccacf6eafa4907aaa46151c79934cf53041cc963f45d09793fa"
+    },
+    {
+      "path": "evidence/interchange/Linux-consume-records.json",
+      "sha256": "7ad863ead145bdc6f24079f693a171184d251a7f66b954d9c5c6bb13698f3357"
+    },
+    {
+      "path": "evidence/interchange/Linux-consume-startup.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "evidence/interchange/Linux-produce-exchange.txt",
+      "sha256": "ce9e15d936c183f82e25fcbc5baa6a087ccb08cbc1f1cb94b4f1463d854a6656"
+    },
+    {
+      "path": "evidence/interchange/Linux-produce-records.json",
+      "sha256": "3c907adcd5bcaaf8a840f06749822378a25ff76a97817cdf5eac5493588cf673"
+    },
+    {
+      "path": "evidence/interchange/Linux-produce-startup.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "evidence/interchange/manifest.json",
+      "sha256": "2e334f21ef79fddff7257cbc2a30998b66019a153bee8fb3859f4df692d295f9"
+    },
+    {
+      "path": "evidence/interchange/report.md",
+      "sha256": "c9f00ad0bffb91262c87c8fad51b2f1c46c8c31a51bca8502c51054821fb6d1f"
+    },
+    {
+      "path": "evidence/interchange/Windows-consume-exchange.txt",
+      "sha256": "4e8ead1567f654f15f4618bb72be6308bb48c5b9e3a310b6caaf6f06f20f5c0b"
+    },
+    {
+      "path": "evidence/interchange/Windows-consume-records.json",
+      "sha256": "a8fc375960dbba2b6c39fc68903c9ff6deefabf93b92c03c40e51e53201a62cd"
+    },
+    {
+      "path": "evidence/interchange/Windows-consume-startup.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "evidence/interchange/Windows-produce-exchange.txt",
+      "sha256": "83dafa50480a3c31d9bb7600038af7ca79b38be4caba4f70873c39e34aa09c56"
+    },
+    {
+      "path": "evidence/interchange/Windows-produce-records.json",
+      "sha256": "9ecb6895d551588ef7f727197806b83e7bf0f3105d3a08fa1cc84318664efd9e"
+    },
+    {
+      "path": "evidence/interchange/Windows-produce-startup.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "evidence/local/artifact-hashes.txt",
+      "sha256": "9304eb2e905e33fb798932bfd55cbf4d3f073fdb8ded37baca3d4547ac776ecb"
+    },
+    {
+      "path": "evidence/local/clipboard-guards.txt",
+      "sha256": "d3daf156e83b2985e2718e4dd087f453eac282d11d685e01f7081de29e37f649"
+    },
+    {
+      "path": "evidence/local/codec_bridge.txt",
+      "sha256": "ae3d80c8291f707cb34ca02f6f92784b9b0ec1c81de55e7b3839c99c4d0a8e13"
+    },
+    {
+      "path": "evidence/local/decoder.txt",
+      "sha256": "c4a615b1ab9bd3f2795dd8ac2dea42ee7fff30988df10be3e85b66a8f0c9fdc9"
+    },
+    {
+      "path": "evidence/local/desktop_decode_state.txt",
+      "sha256": "c25c84f1005872456f9b6a8fbd03e418cf11423ba77a9f336c0f65e431351627"
+    },
+    {
+      "path": "evidence/local/import.txt",
+      "sha256": "d8c01ddc217d41c24f61527daa248b6673909362f9b3148bd808405199689237"
+    },
+    {
+      "path": "evidence/local/launch.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "evidence/local/m001_capacity.txt",
+      "sha256": "df5b5325fb34cee0ae5e8f197cb5d1ac360ba5181556d784d90e8f034d04d05d"
+    },
+    {
+      "path": "evidence/local/m001_prompt.txt",
+      "sha256": "69bfac7313b6dd1458249bf464f32dac025d1373fde7e9100e1762dc1c41c66b"
+    },
+    {
+      "path": "evidence/local/manifest.json",
+      "sha256": "7d2d24d3779545b02405eb747a42dd00a17f423b3ac0d3b35b878cbce4ef8e35"
+    },
+    {
+      "path": "evidence/local/owner-selfcheck.txt",
+      "sha256": "6ab3373484db6eb670c0d6db358fb881bcd09ac2e3e6e22e285dc76bb7414dca"
+    },
+    {
+      "path": "evidence/local/package-qa.txt",
+      "sha256": "472aa969ec6562c0739f204c003614984b485b1de5740b16714a1ec79d56af01"
+    },
+    {
+      "path": "evidence/local/payload-lengths.csv",
+      "sha256": "1e6706b933703c8052cb99ce8711d0dd7ae29fb98745916286a6e473b47e0dbb"
+    },
+    {
+      "path": "evidence/local/payload-lengths.exit",
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "evidence/local/payload-lengths.txt",
+      "sha256": "540e8f2974129afc6f9128679d761c813082f1f0b087e799c374ced81643e37f"
+    },
+    {
+      "path": "evidence/local/read_sampling.txt",
+      "sha256": "8669c1713b18c7009d9c94b56da3b0c0fa6bc5d04884ca3c13263fbee6c69966"
+    },
+    {
+      "path": "evidence/local/standalone-bridge.txt",
+      "sha256": "d6de6e07436308ae3f03e07908a550ccecab52cc02f503733e1eb6667f9462fa"
+    },
+    {
+      "path": "evidence/local/test_background_copy.txt",
+      "sha256": "5629017441e5e77c4028a9d2587ce8b560318d2dc2e0fba736e3e0c2777cff61"
+    },
+    {
+      "path": "evidence/local/test_background_create.txt",
+      "sha256": "e7b9de32e55a550308f529db02234106e1ae3494e2c4e895f68af9dccd72794a"
+    },
+    {
+      "path": "evidence/local/test_background_decode.txt",
+      "sha256": "7a54933893dd553dc1a6bf8ff0a11b3e58a6f02680f9ede7993c081470b0ce06"
+    },
+    {
+      "path": "evidence/local/test_background_save.txt",
+      "sha256": "e056ebf9eed71dc23d3ecc301e8924ee8745d2667ad84d0d61903d73fedc34bc"
+    },
+    {
+      "path": "evidence/local/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "evidence/local/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "evidence/local/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "evidence/local/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "evidence/local/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "evidence/local/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "evidence/local/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "evidence/local/test_product_workflow.txt",
+      "sha256": "2d2eaeed8fc460a90ee739875e04e37b381bb004f4a9aaeaaa48e3f20ca585c9"
+    },
+    {
+      "path": "evidence/local/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "evidence/local/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "evidence/local/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "evidence/replay/initial-failure.txt",
+      "sha256": "ef8d506bb1cd6d1a0b7ef8d09652f3e4aa663f701bc7d1fac48ceaad8bad38dc"
+    },
+    {
+      "path": "evidence/replay/ledger.json",
+      "sha256": "ebfbf9f671e4980043c7e667b9dcdd8cccc3ab0b4b8387c0257b57da00bb0425"
+    },
+    {
+      "path": "evidence/replay/verified.txt",
+      "sha256": "9c30bd0979e583a8e11d6aea90758222d9023b2b8c1b4a6c597a52dec1bc2e49"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "868fce01e75609f214818d0bca3212aebee96b9c279af106842e51b23e23c277"
+    },
+    {
+      "path": "tools/check_lengths.py",
+      "sha256": "97a0f5ae582e073ef0b98bf948bd80a3fdbcdeed95c664b1252041ded443f7b5"
+    },
+    {
+      "path": "tools/replay.py",
+      "sha256": "832c2fec1738d06666395839eb28f3f8ef154894d27ee353abb826baae11cc6c"
+    },
+    {
+      "path": "tools/suite.py",
+      "sha256": "69764642b5678ab90c75251dd62e403ae4c28ea10a4cb8c6bf4dc63a961fafcf"
+    },
+    {
+      "path": "tools/verify_archives.py",
+      "sha256": "5370cb0a27291a8d1352975b695faf4939f07d70c15d7c0873faf421b348b8ce"
+    },
+    {
+      "path": "tools/verify_evidence.py",
+      "sha256": "fb6fef7e9c74b0f6e63a8c5bf002879bb948255728e15c28e3bd965fdfb11327"
+    }
+  ]
+}
