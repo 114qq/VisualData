@@ -1,0 +1,145 @@
+{
+  "source": "446bb9a949608b662f8ea1a8798b6ebacb613f96",
+  "run": 52439425281,
+  "artifacts": [
+    {
+      "id": 18111600131,
+      "name": "web-webkit-evidence",
+      "bytes": 630774,
+      "digest": "sha256:9f6b572940a7c395a10088f21e5f6384206b53b394f7bd3e202d0d8cc628595d",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18111600131"
+    },
+    {
+      "id": 18111470116,
+      "name": "web-chromium-evidence",
+      "bytes": 542128,
+      "digest": "sha256:611b4cec70df5d907ab206fe92122de8ac1e85461853c26ae82a07f357019476",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18111470116"
+    },
+    {
+      "id": 18110870714,
+      "name": "web-build-evidence",
+      "bytes": 3954,
+      "digest": "sha256:abf7e02ebb6a8de7d7007de8134414f4f61ef0f59a0903e064de3027370f9366",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18110870714"
+    },
+    {
+      "id": 18109209421,
+      "name": "web-firefox-evidence",
+      "bytes": 604629,
+      "digest": "sha256:38c8877e82c3ec5da86f8e8ac0398a400209a625f3291f6040049ea941aa2fac",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18109209421"
+    },
+    {
+      "id": 18109098910,
+      "name": "VisualData-Web-446bb9a949608b662f8ea1a8798b6ebacb613f96",
+      "bytes": 9771802,
+      "digest": "sha256:18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18109098910"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 162218507715,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/job/162218507715",
+      "excerpts": [
+        "M001 native GDScript encoder vectors: PASS",
+        "M001 native GDScript image adapter: PASS",
+        "M001 native file backend: PASS (32 assertions)",
+        "M001 Python/GDScript image parity: PASS (24 Python fixtures, 8 native PNGs)",
+        "index.pck 156060 130769 881c6cd948c1c8cceb10719ac70fa9de52235c2720101a65c3dd55f79d7f4b1c",
+        "index.wasm 37700666 9436629 26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+        "Static bytes 38257232 gzip-6 9701460 revision e97b55f5c952d3984bbccb71ff5b28d884ff411ab42f69167c45bc415899deb6",
+        "PASS 24 Python to Godot and 8 Godot to Python PNG fixtures"
+      ]
+    },
+    {
+      "id": 162219095218,
+      "name": "browser (chromium)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/job/162219095218",
+      "excerpts": [
+        "READY chromium 161.0.8219.4 1512 {'http_body_bytes': 9792794, 'decoded_bytes': 38602566, 'wasm_requests': 1}",
+        "OFFLINE chromium 768",
+        "EXACT chromium empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "EXACT chromium binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "EXACT chromium bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+        "EXACT chromium max 3313 a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+        "REJECT profile",
+        "REJECT damage",
+        "REJECT invalid",
+        "REJECT empty",
+        "REJECT dimensions",
+        "REJECT oversize",
+        "REJECT 3314-byte file and Unicode editor input",
+        "PASS chromium",
+        "READY chromium-mobile 161.0.8219.4 1506 {'http_body_bytes': 9792794, 'decoded_bytes': 38602566, 'wasm_requests': 1}",
+        "OFFLINE chromium-mobile 734",
+        "EXACT chromium-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "PASS chromium-mobile"
+      ]
+    },
+    {
+      "id": 162219095233,
+      "name": "browser (firefox)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/job/162219095233",
+      "excerpts": [
+        "firefox warning [JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]",
+        "READY firefox 162.0.1 1765 {'http_body_bytes': 9797060, 'decoded_bytes': 38607035, 'wasm_requests': 1}",
+        "firefox warning [JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]",
+        "OFFLINE firefox 1294",
+        "EXACT firefox empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "EXACT firefox binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "EXACT firefox bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+        "EXACT firefox max 3313 a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+        "REJECT profile",
+        "REJECT damage",
+        "REJECT invalid",
+        "REJECT empty",
+        "REJECT dimensions",
+        "REJECT oversize",
+        "REJECT 3314-byte file and Unicode editor input",
+        "PASS firefox",
+        "firefox-mobile warning [JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]",
+        "READY firefox-mobile 162.0.1 1652 {'http_body_bytes': 9797060, 'decoded_bytes': 38607035, 'wasm_requests': 1}",
+        "firefox-mobile warning [JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]",
+        "OFFLINE firefox-mobile 1225",
+        "EXACT firefox-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "PASS firefox-mobile"
+      ]
+    },
+    {
+      "id": 162219095243,
+      "name": "browser (webkit)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/114qq/VisualData/actions/runs/52439425281/job/162219095243",
+      "excerpts": [
+        "READY webkit 27.2 1540 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}",
+        "OFFLINE webkit 1008",
+        "EXACT webkit empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "EXACT webkit binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "EXACT webkit bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+        "EXACT webkit max 3313 a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+        "REJECT profile",
+        "REJECT damage",
+        "REJECT invalid",
+        "REJECT empty",
+        "REJECT dimensions",
+        "REJECT oversize",
+        "REJECT 3314-byte file and Unicode editor input",
+        "PASS webkit",
+        "READY webkit-mobile 27.2 1212 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}",
+        "OFFLINE webkit-mobile 920",
+        "EXACT webkit-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+        "PASS webkit-mobile"
+      ]
+    }
+  ]
+}
