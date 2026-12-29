@@ -1,0 +1,71 @@
+name: VDCode 105 runtime provenance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "ci/preview-audit/**"
+      - ".github/workflows/preview-audit.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify-preview-105:
+    if: >-
+      github.event.pull_request.user.login == '114qq' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'ai/codex/105-runtime-notices-20261229'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify audit head and install browser driver
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_SHA) { throw 'Unexpected audit revision' }
+          Write-Output $env:SOURCE_SHA
+          python -m pip install playwright==1.66.1
+      - name: Check rejection paths
+        run: python -B ci/preview-audit/test_audit.py -v
+      - name: Read the exact owner artifact before its expiry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -B -c "import subprocess; subprocess.run(['gh','api','repos/114qq/VisualData/actions/artifacts/18146061902/zip'],stdout=open('owner.zip','wb'),check=True,timeout=300)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B -c "import subprocess; subprocess.run(['gh','api','repos/114qq/VisualData/actions/artifacts/18146052174/zip'],stdout=open('chromium.zip','wb'),check=True,timeout=120)"
+      - name: Fetch and verify pinned reference archives
+        run: python -B ci/preview-audit/references.py inputs
+      - name: Compare the owner ZIP with Godot export templates and upstream packages
+        run: |
+          python -B ci/preview-audit/audit.py owner.zip inputs evidence --godot inputs/Godot_v4.6.3-stable_win64_console.exe --chrome *> audit.log
+          $code = $LASTEXITCODE
+          Get-Content -LiteralPath audit.log
+          exit $code
+      - name: Compare disposable copies with and without the optional video DLL
+        run: |
+          python -B ci/preview-audit/compare_video.py owner.zip chromium.zip evidence/video.json *> video.log
+          $code = $LASTEXITCODE
+          Get-Content -LiteralPath video.log
+          exit $code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-provenance-105-${{ env.SOURCE_SHA }}
+          path: |
+            evidence/runtime-evidence.json
+            audit.log
+            evidence/video.json
+            video.log
+          if-no-files-found: warn
+          retention-days: 30
