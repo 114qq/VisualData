@@ -1,0 +1,12 @@
+Windows 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d archive 2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865
+PASS Windows binary 64 exact bytes ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS Windows empty 64 exact bytes e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+PASS Windows independent 720x900 bitmap read
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Display Windows · PCK 90270d39f2302d0583635a67353e3ee9869eaa15ad8b637470e41ee95588359e
+PASS binary confirmed by another process
+PASS empty confirmed by another process
+Windows Copy image handler_usec=1732 total_usec=909668 frames=35734 max_gap_usec=2485
+PASS Paste recovered 00 ff 80 0d 0a 41 00
+Clipboard trial completed

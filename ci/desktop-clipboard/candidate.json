@@ -1,0 +1,24 @@
+{
+  "source_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+  "run_id": 52322463901,
+  "cards": {
+    "binary": "2b3dd85fd534e2c1cfa0012ac3b732e30dca7680f302355fdbca85ab9ffbd212",
+    "empty": "cae4c6494cf1d7549b7a64f49102a993eef60eb0d263bf076d919ea950eca88e"
+  },
+  "packages": {
+    "Windows": {
+      "package_sha256": "2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865",
+      "pck_sha256": "90270d39f2302d0583635a67353e3ee9869eaa15ad8b637470e41ee95588359e",
+      "codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea",
+      "archive": "VisualData-0.1-windows-x64.zip",
+      "artifact": "bundle-Windows"
+    },
+    "Linux": {
+      "package_sha256": "0813a01ac484cf2fb3507d26b1b206c211453d44cac4e24a1bf5bf3bd4239ff7",
+      "pck_sha256": "cc1f05425ca45a2f90b779f09ef49162ec6fca3d68fdc037475d58a3ae78b430",
+      "codec_sha256": "ced7ba2a624866ea64346355164cf600cfb57b26cc8f88a2737f8a92b0959521",
+      "archive": "VisualData-0.1-linux-x86_64.tar.gz",
+      "artifact": "bundle-Linux"
+    }
+  }
+}

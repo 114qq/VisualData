@@ -1,0 +1,46 @@
+{
+	"codec_sha256": "ced7ba2a624866ea64346355164cf600cfb57b26cc8f88a2737f8a92b0959521",
+	"engine": "4.6.3-stable (official)",
+	"os": "Linux",
+	"package_sha256": "0813a01ac484cf2fb3507d26b1b206c211453d44cac4e24a1bf5bf3bd4239ff7",
+	"pck_sha256": "cc1f05425ca45a2f90b779f09ef49162ec6fca3d68fdc037475d58a3ae78b430",
+	"role": "produce",
+	"rows": [
+		{
+			"fixture": "empty",
+			"reason": "",
+			"source_bytes": 0,
+			"source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"status": "passed"
+		},
+		{
+			"fixture": "binary",
+			"reason": "",
+			"source_bytes": 7,
+			"source_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+			"status": "passed"
+		},
+		{
+			"fixture": "bom-mixed",
+			"reason": "",
+			"source_bytes": 34,
+			"source_sha256": "cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb",
+			"status": "passed"
+		},
+		{
+			"fixture": "maximum",
+			"reason": "",
+			"source_bytes": 3313,
+			"source_sha256": "73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8",
+			"status": "passed"
+		},
+		{
+			"fixture": "oversize",
+			"reason": "",
+			"source_bytes": 3314,
+			"source_sha256": "cbd91227b0fd8b044766a53791467624890bae6c83f2735f36b0582c3de29a51",
+			"status": "rejected"
+		}
+	],
+	"source_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d"
+}

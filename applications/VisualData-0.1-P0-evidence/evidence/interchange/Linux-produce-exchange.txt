@@ -1,0 +1,12 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SAVE_MEASURE empty.png handler_usec=210
+EXCHANGE {"fixture":"empty","reason":"","source_bytes":0,"source_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","status":"passed"}
+SAVE_MEASURE binary.png handler_usec=214
+EXCHANGE {"fixture":"binary","reason":"","source_bytes":7,"source_sha256":"ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e","status":"passed"}
+SAVE_MEASURE bom-mixed.png handler_usec=206
+EXCHANGE {"fixture":"bom-mixed","reason":"","source_bytes":34,"source_sha256":"cf71abeb4d76e2481f0fcec4657b6eb5dadd1c896b2f6ff2efe8040998ff64cb","status":"passed"}
+SAVE_MEASURE maximum.png handler_usec=231
+EXCHANGE {"fixture":"maximum","reason":"","source_bytes":3313,"source_sha256":"73caa00153a874c941e578350cd38bd9d28999d439a8e689964759d97313beb8","status":"passed"}
+EXCHANGE {"fixture":"oversize","reason":"","source_bytes":3314,"source_sha256":"cbd91227b0fd8b044766a53791467624890bae6c83f2735f36b0582c3de29a51","status":"rejected"}
+Exchange failures: 0
