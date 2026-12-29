@@ -1,0 +1,32 @@
+<article class="wrap">
+  <p class="eyebrow">Quick start · Web preview</p>
+  <h1>A three-minute round trip</h1>
+  <p class="lead">Try the whole workflow with a harmless file or skip to <a href="#read">reading the sample</a>.</p>
+  <section id="create">
+    <h2>1. Start with 14 bytes</h2>
+    <p>With the <a href="guide.html#web">Web app</a> running, download and keep <a href="$assets/hello.txt" download="hello.txt">hello.txt</a>. It contains <code>Hello, VDCode!</code> with no trailing newline. Use only non-sensitive data.</p>
+    <h2>2. Create and save the original PNG</h2>
+    <p>Choose Create → Import file and pick hello.txt. Check for 14 bytes, then choose Generate card. Wait for Verified and click Download PNG. Send VisualData.png as a file attachment.</p>
+    <figure>
+      <a href="$assets/$lang-create.png"><img src="$assets/$lang-create.png" alt="Create shows hello.txt, a verified card and Download PNG" width="1240" height="820"></a>
+      <figcaption>Figure 1 · The Web preview enables the download after verification. Open the screenshot for detail.</figcaption>
+    </figure>
+  </section>
+  <section id="read">
+    <h2>3. Read the PNG</h2>
+    <p>Start the <a href="guide.html#web">Web app</a>. Use your original PNG or download <a href="$assets/hello.png" download="hello.png">the original hello.png</a>. In the app, choose Read → Open PNG and select that file. The screenshot below is for instruction only.</p>
+    <figure>
+      <a href="$assets/$lang-read.png"><img src="$assets/$lang-read.png" alt="Read shows Verified, 14 bytes, Download recovered file and the recovered SHA-256" width="1240" height="820"></a>
+      <figcaption>Figure 2 · The original text appears on the left with its digest below the card on the right.</figcaption>
+    </figure>
+  </section>
+  <section id="verify">
+    <h2>4. Check the recovered bytes</h2>
+    <p>Choose Download recovered file after checking the result. Rename recovered.bin to hello-restored.txt and keep the original. Both text files should be 14 bytes with the digest below. The PNG file has a different digest.</p>
+    <div class="result"><strong>hello.txt · 14 B · SHA-256</strong><code>$checksum</code></div>
+    <p>In PowerShell, run these commands from the folder with both files to compare the values.</p>
+    <pre><code>Get-Item hello.txt, hello-restored.txt | Select-Object Name, Length
+Get-FileHash -Algorithm SHA256 hello.txt, hello-restored.txt</code></pre>
+    <p>If the values differ, keep the source, download the original image again and see <a href="faq.html">troubleshooting</a>.</p>
+  </section>
+</article>

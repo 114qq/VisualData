@@ -1,0 +1,33 @@
+<article class="wrap">
+  <p class="eyebrow">Guides · VisualData 0.1</p>
+  <h1>Choose a platform</h1>
+  <p class="lead">Start with the <a href="downloads.html">downloads page</a> and verify the ZIP SHA-256. Both previews use the same M001 rev-0 PNG format.</p>
+  <div class="jump"><a href="#windows">Windows</a><a href="#web">Web / PWA</a><a href="#transfer">Transfer</a></div>
+  <section id="windows">
+    <h2>Windows x64</h2>
+    <ol>
+      <li>Extract the GitHub ZIP into a new folder and check SOURCE_COMMIT.txt. Verify VisualData-0.1-8ebf2f9bea1e-windows-x64.zip against SHA256SUMS, then extract that inner ZIP fully.</li>
+      <li>Leave VDCodePrompt.pck and the codec folder in place. Run VDCodePrompt.exe. No separate Python installation is required. Choose Chinese, English or Japanese at the top right.</li>
+      <li>In Create, select Import file to preserve bytes. Choose Generate card and, after verification, Save PNG. Use a new filename.</li>
+      <li>In Read, open or drop a PNG. After verification choose Save exact bytes with a new name and the original extension. Advanced inspection → Compare file… checks against the source.</li>
+    </ol>
+  </section>
+  <section id="web">
+    <h2>Web / PWA</h2>
+    <ol>
+      <li>Extract the Web ZIP to its own folder and check SOURCE_COMMIT.txt. Open a terminal in the directory containing index.html. With Python 3.10 or newer, serve that directory on loopback only.</li>
+    </ol>
+    <pre><code>python -m http.server 8096 --bind 127.0.0.1</code></pre>
+    <ol start="2">
+      <li>Keep the terminal open. In a WebGL 2 browser open <code>http://127.0.0.1:8096/</code>. If that port is in use, change it in both the command and the URL. Opening the HTML file directly cannot set up offline caching.</li>
+      <li>Follow <a href="start.html">the illustrated tutorial</a> to create, download and read. The first launch loads app assets. Wait for Offline ready, stop the server with Ctrl+C, then reload the same address in the same browser.</li>
+      <li>If you see Online only, keep the server running. Clearing site data, cache eviction or changing ports or browsers may require starting the server and loading again. Phone installation and sharing remain unverified.</li>
+    </ol>
+  </section>
+  <section id="transfer">
+    <h2>Text or file import?</h2>
+    <p>Type new text for UTF-8 encoding. To keep a file’s BOM, line endings, zero bytes or binary data intact, use file import and avoid editing the text. Each card holds up to 3313 bytes.</p>
+    <h2>Move between platforms</h2>
+    <p>Create on Windows or Web. After verification send the original PNG as a file attachment. Share the original extension, length and SHA-256 separately. Download the original and check the recovered bytes on the other platform. Screenshots, cropping, resizing or lossy recompression may destroy data.</p>
+  </section>
+</article>

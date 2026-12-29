@@ -1,0 +1,10 @@
+assets/hello.txt -text
+assets/*.png binary
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.svg text eol=lf
+*.md text eol=lf
+evidence/*.txt text eol=lf
