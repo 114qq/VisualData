@@ -369,10 +369,22 @@ async function boot() {
       registration.catch(() => {}); // An update can fail when offline.
     } else {
       await registration;
-      await Promise.race([
-        sw.ready,
-        new Promise((_, reject) => setTimeout(reject, 60000))
-      ]);
+      // An active registration can precede clients.claim(). Starting at
+      // sw.ready races the cache and transfers a second copy of the WASM.
+      if (!sw.controller) await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          sw.removeEventListener("controllerchange", claimed);
+          reject(new Error("Offline cache unavailable"));
+        }, 60000);
+        function claimed() {
+          if (!sw.controller) return;
+          clearTimeout(timeout);
+          sw.removeEventListener("controllerchange", claimed);
+          resolve();
+        }
+        sw.addEventListener("controllerchange", claimed);
+        claimed();
+      });
     }
     state = "offline";
   } catch { state = "online"; }

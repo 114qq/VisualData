@@ -218,7 +218,7 @@ def exercise(playwright, args, mobile):
         record["network"] = {"http_body_bytes": sum(x[1] for x in http.deliveries),
                              "decoded_bytes": sum(x[2] for x in http.deliveries),
                              "wasm_requests": sum(x[0] == "/index.wasm" for x in http.deliveries)}
-        require(record["network"]["wasm_requests"] > 0, "Missing WASM transfer")
+        require(record["network"]["wasm_requests"] == 1, "Expected a single cold WASM transfer")
         print("READY", tag, browser.version, record["cold_ms"], record["network"], flush=True)
         page.screenshot(path=folder / "initial.png", full_page=True)
         mark = len(requests)
@@ -266,6 +266,19 @@ def exercise(playwright, args, mobile):
         page.screenshot(path=folder / "read.png", full_page=True)
         if not mobile:
             negative_controls(page, folder)
+        stored = page.evaluate("""async () => {
+            const names = await caches.keys();
+            const urls = [];
+            for (const name of names) {
+                const entries = await (await caches.open(name)).keys();
+                urls.push(...entries.map(item => item.url));
+            }
+            return urls;
+        }""")
+        require(stored and all(item.startswith(url) and urlsplit(item).path in allowed
+                               and not urlsplit(item).query for item in stored),
+                "Unexpected offline cache entry")
+        record["cached_assets"] = sorted(urlsplit(item).path for item in stored)
         require(not errors, str(errors))
         record["browser_process_rss_bytes"]["after_offline"] = rss()
         record["status"] = "passed"
