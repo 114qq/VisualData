@@ -1,0 +1,30 @@
+READY chromium 159.0.8154.113 1922 {'http_body_bytes': 9796012, 'decoded_bytes': 38605901, 'wasm_requests': 1}
+PICKER cancel event after verified create
+PICKER cancel event after verified read
+FAILED chromium errors [] requests ['/', '/style.css', '/index.144x144.png', '/index.js', '/app.js', '/index.service.worker.js', '/app.js', '/index.144x144.png', '/index.180x180.png', '/index.512x512.png', '/index.audio.position.worklet.js', '/index.audio.worklet.js', '/index.html', '/index.js', '/index.manifest.json', '/index.offline.html', '/index.pck', '/index.png', '/index.wasm', '/style.css', '/index.144x144.png', '/index.wasm', '/index.pck', '/index.144x144.png']
+Traceback (most recent call last):
+  File "browser_test.py", line 395, in <module>
+    args = parser.parse_args()
+  File "browser_test.py", line 325, in exercise
+    require(page.locator("#contents").text_content() == TEXT, "UTF-8 preview")
+  File "browser_test.py", line 197, in stale_selections
+    pending = hold_selection(page, folder / "typed.png")
+  File "browser_test.py", line 184, in hold_selection
+    page.wait_for_function("el => !!el.releaseRead", arg=element, timeout=8000)
+  File "_generated.py", line 21502, in wait_for_function
+    self._sync(
+  File "_sync_base.py", line 125, in _sync
+    return task.result()
+  File "page.py", line 1611, in wait_for_function
+    return await self._main_frame.wait_for_function(
+  File "frame.py", line 1197, in wait_for_function
+    result = await self._channel.waitForFunction(
+  File "channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+  File "channel_owner.py", line 394, in finish
+    raise e from None
+  File "channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+  File "zones.py", line 58, in run_async
+    return await func()
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 8000ms exceeded.

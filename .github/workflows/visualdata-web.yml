@@ -1,7 +1,7 @@
 name: VisualData offline Web
 on:
   pull_request:
-    branches: [codex/p0-final-integration-20261228]
+    branches: [codex/p0-final-integration-20261228, codex/web-godot-pwa-20261229]
     paths:
       - web/**
       - .github/workflows/visualdata-web.yml

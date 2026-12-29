@@ -1,0 +1,119 @@
+{
+  "task": "#96 / #98 browser picker cancellation and stale result regression",
+  "base_commit": "446bb9a949608b662f8ea1a8798b6ebacb613f96",
+  "agent": "Codex (OpenAI, model version unknown)",
+  "status": "executed-with-artifacts",
+  "environment": {
+    "os": "Windows 10 19045 x64",
+    "python": "3.10.11",
+    "playwright": "1.66.1",
+    "browsers": [
+      "Chrome 159.0.8154.113",
+      "Firefox 162.0.1",
+      "WebKit 27.2"
+    ]
+  },
+  "parameters": {
+    "seed": "No random input",
+    "web_package": "18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8",
+    "windows_codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea",
+    "windows_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "modes": [
+      "desktop",
+      "touch viewport emulation"
+    ]
+  },
+  "commands": [
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-a chromium --codec EXE_93 --chrome (initial test harness)",
+      "exit_code": 1
+    },
+    {
+      "command": "git archive HEAD_OF_98 web godot/VDCodePrompt and apply temporary negative control as in HANDOFF.md",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B TEMP/web/build.py --godot GODOT_4_6_3 --output NEGATIVE_ONLY",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEGATIVE_ONLY fault-detection chromium --codec EXE_93 --chrome (c8b9a7a, expected rejection)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py NEGATIVE_ONLY fault-detection2 chromium --codec EXE_93 --chrome (strengthened, expected rejection)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c chromium --codec EXE_93 --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c firefox --codec EXE_93",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c webkit --codec EXE_93",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Explicit cancel event on a browser-created file input. No manual OS dialog or real phone tested.",
+    "File bytes were held with a per-file test hook, then delivered unchanged. No app callbacks replaced.",
+    "RSS includes driver/browser processes, timings are diagnostic. Some runs overlapped."
+  ],
+  "artifacts": [
+    {
+      "path": "web/evidence/picker/chromium-mobile.json",
+      "sha256": "43edd36a99905d18087c7dd6b472677f7557ee33b6c1d1db4b1315ef5a097e5e"
+    },
+    {
+      "path": "web/evidence/picker/chromium.json",
+      "sha256": "749a8a885ab7dcb362d533dd43a4921bab75e307c21dc9fb268e0f4dc23855f5"
+    },
+    {
+      "path": "web/evidence/picker/chromium.txt",
+      "sha256": "3fb72b4cdf2a8dc8c60d419b189c6df59ce600afa38e3ce25de75118f790ee2a"
+    },
+    {
+      "path": "web/evidence/picker/fault-after.txt",
+      "sha256": "fed52cda9ae39ead1c5f034e543fe8b7ecb51aa6606ade8752c5d78607f0fc2d"
+    },
+    {
+      "path": "web/evidence/picker/fault-before.txt",
+      "sha256": "7df52ea615e84baa65adc0918c84bbb900914972a0c9f6af94035871b3cfe37a"
+    },
+    {
+      "path": "web/evidence/picker/firefox-mobile.json",
+      "sha256": "7c28271fe5c790bc78bd996dadf331a034082ccb4c16f21985e5a00d68061ee8"
+    },
+    {
+      "path": "web/evidence/picker/firefox.json",
+      "sha256": "420a783d208c6c99a13b502ef07a46b0c4c5eadba2d4a2680b2e9ddcb7e97f1e"
+    },
+    {
+      "path": "web/evidence/picker/firefox.txt",
+      "sha256": "e39ea175138e8aa481b5bd3c008ca890049cc6ddb6e109e6d094a90177e6be21"
+    },
+    {
+      "path": "web/evidence/picker/HANDOFF.md",
+      "sha256": "b565d634ee0cfe2a515aadb950913f8ca3b8c978e68353580b2e0bf3eaff8bf6"
+    },
+    {
+      "path": "web/evidence/picker/initial-timeout.txt",
+      "sha256": "4c8687a8a4cb143a0bf1a6c0a0461ac86e466b322993f3bb608b419d52ad9599"
+    },
+    {
+      "path": "web/evidence/picker/webkit-mobile.json",
+      "sha256": "d6207ee8ecbe5282325721416ac9f7a2ce7ba43d00110858e50273b1edc1266b"
+    },
+    {
+      "path": "web/evidence/picker/webkit.json",
+      "sha256": "24d22327fa7cc51a55cebcef8143979287f0879863a26c0c6d0de03c2a7f07a0"
+    },
+    {
+      "path": "web/evidence/picker/webkit.txt",
+      "sha256": "50a766f0b45d19ecc49203d5c2fb95b7ddbdea68b1c862022bf192dc38dfc59b"
+    }
+  ]
+}

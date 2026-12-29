@@ -36,3 +36,9 @@ python -B web/browser_test.py site-qa results webkit
 ```
 
 Pass `--codec <verified-Windows-P0-codec.exe>` to test the actual Windows package instead of the Python reference. Use a new results folder per repeat. The tests open real chooser and download events, stop the loopback server, reload, and compare downloaded bytes. The 390×844 touch viewport is desktop emulation. Memory samples include the Playwright driver and its browser subprocesses and may count shared pages twice. No phone hardware, cross-device transfer, installation or public hosting is certified by these runs.
+
+## File chooser regressions
+
+The browser suite now checks both creation and reading after a verified result. It delivers a browser `cancel` event to a real chooser input, checks stale downloads and digest fields, and tries the next operation. It also holds one selected file's real `arrayBuffer()` result until a later tab switch or replacement import is complete. The tests wait for the suspended input to be removed, then verify visible state, downloaded PNG and independent byte recovery. No application callback is replaced. This covers the page lifecycle only. OS dialog interaction and real phone behavior still require device checks.
+
+See [#96 picker observations](evidence/picker/HANDOFF.md).
