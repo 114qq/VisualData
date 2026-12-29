@@ -1,4 +1,4 @@
-"""Check the exact #93/#98 ZIPs and capture the documented sample outside the site."""
+"""Check both manifest ZIPs and capture the documented sample outside the site."""
 import argparse
 from hashlib import sha256
 from io import BytesIO
@@ -70,7 +70,7 @@ def capture(browser, url, lang, folder, sample):
 
 
 def main(args):
-    builds = json.loads((ROOT / "builds.json").read_text(encoding="utf8"))
+    builds = json.loads(args.manifest.read_text(encoding="utf8"))
     verify(args.windows, builds["windows"])
     verify(args.web, builds["web"])
     args.output.mkdir(parents=True, exist_ok=False)
@@ -98,6 +98,7 @@ def main(args):
         cards = [capture(browser, f"http://127.0.0.1:{http.server_port}/", lang, args.output, sample)
                  for lang in ["zh-CN", "en"]]
         check(cards[0].read_bytes() == cards[1].read_bytes(), "different PNGs")
+        check(cards[0].read_bytes() == (ROOT / "assets/hello.png").read_bytes(), "guide PNG")
         browser.close()
         http.shutdown()
     recovered = args.output / "from-windows.txt"
@@ -111,4 +112,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "windows", "codec", "web", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--manifest", type=Path, default=ROOT / "builds.json")
     main(parser.parse_args())

@@ -4,9 +4,10 @@
   <p class="lead">Start with the <a href="downloads.html">downloads page</a> and verify the ZIP SHA-256. Both previews use the same M001 rev-0 PNG format.</p>
   <div class="jump"><a href="#windows">Windows</a><a href="#web">Web / PWA</a><a href="#transfer">Transfer</a></div>
   <section id="windows">
+    <p>If you already extracted the combined owner preview, open Windows/VDCodePrompt.exe or run Start-Web.cmd (Python 3.10+). The ZIP instructions apply to separate downloads.</p>
     <h2>Windows x64</h2>
     <ol>
-      <li>Extract the GitHub ZIP into a new folder and check SOURCE_COMMIT.txt. Verify VisualData-0.1-8ebf2f9bea1e-windows-x64.zip against SHA256SUMS, then extract that inner ZIP fully.</li>
+      <li>Extract the GitHub ZIP into a new folder and check SOURCE_COMMIT.txt. Verify $windows_zip against SHA256SUMS, then extract that inner ZIP fully.</li>
       <li>Leave VDCodePrompt.pck and the codec folder in place. Run VDCodePrompt.exe. No separate Python installation is required. Choose Chinese, English or Japanese at the top right.</li>
       <li>In Create, select Import file to preserve bytes. Choose Generate card and, after verification, Save PNG. Use a new filename.</li>
       <li>In Read, open or drop a PNG. After verification choose Save exact bytes with a new name and the original extension. Advanced inspection → Compare file… checks against the source.</li>

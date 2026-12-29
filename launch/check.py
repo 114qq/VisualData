@@ -37,8 +37,7 @@ def links(page, origin, anchors, destinations, external):
     anchors[urlsplit(page.url).path] = set(ids)
 
 
-def packages(page, active):
-    builds = json.loads((ROOT / "builds.json").read_text(encoding="utf8"))
+def packages(page, active, builds):
     for name, build in builds.items():
         card = page.locator("#" + name)
         href = card.locator("[data-artifact]").get_attribute("href")
@@ -65,8 +64,11 @@ def exercise(browser, origin, args):
             route.abort()
 
     page.route("**/*", local_only)
-    # Fixed dates cover both sides of the scheduled expiry even on future runs.
-    page.add_init_script("Date.now = () => Date.UTC(2026, 11, 30)")
+    builds = json.loads((args.site / "builds.json").read_text(encoding="utf8"))
+    require(all(builds.values()), "Supply the two verified artifact records at build time")
+    expiries = {name: build["expires"] for name, build in builds.items()}
+    first = min(expiries.values())
+    page.add_init_script(f"Date.now = () => Date.parse('{first}') - 1000")
     count = 0
     for lang in LABELS:
         base = origin + ("/" if lang == "zh-CN" else "/en/")
@@ -102,7 +104,7 @@ def exercise(browser, origin, args):
                     if asset.endswith(".txt"):
                         require(sha256(data).hexdigest() in page.inner_text("main"), "sample digest")
             if slug == "downloads":
-                packages(page, {"windows", "web"})
+                packages(page, {"windows", "web"}, builds)
             if slug == "faq":
                 second = page.locator("summary").nth(1)
                 second.focus()
@@ -117,14 +119,15 @@ def exercise(browser, origin, args):
         require(path in anchors or (args.site / path.lstrip("/")).is_file(), path)
         if anchor:
             require(anchor in anchors.get(path, ()), path + "#" + anchor)
-    for year, active in [(2027, {"web"}), (2030, set())]:
+    for boundary in sorted(set(expiries.values())):
+        active = {name for name, expiry in expiries.items() if expiry > boundary}
         check_page = context.new_page()
         check_page.on("pageerror", lambda error: failures.append(str(error)))
         check_page.route("**/*", local_only)
-        check_page.add_init_script(f"Date.now = () => Date.UTC({year}, 1, 1)")
+        check_page.add_init_script(f"Date.now = () => Date.parse('{boundary}')")
         for prefix in ("/", "/en/"):
             check_page.goto(origin + prefix + "downloads.html")
-            packages(check_page, active)
+            packages(check_page, active, builds)
         check_page.close()
     require(not failures, failures)
     require(not page.context.cookies(), "cookies")

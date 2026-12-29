@@ -10,6 +10,8 @@ $release = Join-Path $env:RUNNER_TEMP 'interop-windows'
 python -m PyInstaller --clean --noconfirm packaging/vdcode-codec.spec
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 ./packaging/export-godot-windows.ps1 -GodotExe $godot -CodecDirectory dist/vdcode-codec -OutputDirectory $release
+python -B ci/preview/notices.py $godot Windows $release $env:SOURCE_SHA
+if ($LASTEXITCODE -ne 0) { throw 'Notice inventory failed' }
 $archive = Join-Path $bundle 'VisualData-0.1-windows-x64.zip'
 [IO.Compression.ZipFile]::CreateFromDirectory($release, $archive)
 (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant() | Set-Content -LiteralPath "$archive.sha256" -Encoding ascii

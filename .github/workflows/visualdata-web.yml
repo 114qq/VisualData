@@ -1,5 +1,6 @@
 name: VisualData offline Web
 on:
+  workflow_call:
   pull_request:
     branches: [codex/p0-final-integration-20261228, codex/web-godot-pwa-20261229]
     paths:
@@ -43,7 +44,7 @@ jobs:
           godot --version
           python -m pip install -r requirements-decoder.txt
           python -B web/check.py godot site 2>&1 | tee web-build.txt
-          echo "$SOURCE_SHA" > site/SOURCE_COMMIT.txt
+          python -B ci/preview/notices.py godot Web site "$SOURCE_SHA"
           (cd site && sha256sum * > ../SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
@@ -88,6 +89,7 @@ jobs:
           python-version: "3.11"
       - name: Verify bundle and install browser
         run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(cat site/SOURCE_COMMIT.txt)" = "$SOURCE_SHA"
           (cd site && sha256sum -c ../build-evidence/SHA256SUMS)
           python -m pip install -r requirements-decoder.txt -r web/requirements-test.txt

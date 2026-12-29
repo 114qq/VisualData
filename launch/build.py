@@ -3,6 +3,7 @@ import argparse
 import hashlib
 from html import escape
 import json
+import re
 from pathlib import Path
 import shutil
 from string import Template
@@ -16,7 +17,32 @@ LABELS = {
 }
 
 
+def validate_manifest(metadata):
+    if metadata == {"windows": {}, "web": {}}:
+        return
+    if set(metadata) != {"windows", "web"} or not all(metadata.values()):
+        raise ValueError("Both platforms are required")
+    windows, web = metadata["windows"], metadata["web"]
+    if windows["run"] != web["run"] or windows["source"] != web["source"] or windows["id"] == web["id"]:
+        raise ValueError("The two packages must have distinct IDs in one run on the same source")
+    for platform, prefix in (("windows", "VisualData-P0-Windows-"), ("web", "VisualData-Web-")):
+        entry = metadata[platform]
+        if not all(type(entry[k]) is int and entry[k] > 0 for k in ("id", "run", "bytes")):
+            raise ValueError("Invalid download ID or size")
+        if (not re.fullmatch("[0-9a-f]{40}", entry["source"])
+                or not re.fullmatch("[0-9a-f]{64}", entry["sha256"])
+                or entry["name"] != prefix + entry["source"]):
+            raise ValueError("Unexpected package or digest")
+        for key in ("created", "expires"):
+            if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", entry[key]):
+                raise ValueError("Expected a UTC artifact timestamp")
+        if entry["created"] >= entry["expires"]:
+            raise ValueError("Invalid expiration")
+
+
 def package(platform, build, zh):
+    if not build:
+        return "<p>预览包清单待生成。</p>" if zh else "<p>Preview manifest pending.</p>"
     run = f"{REPO}/actions/runs/{build['run']}"
     name = {"windows": "Windows x64", "web": "Web / PWA"}[platform]
     button = f"下载 {name} 预览包" if zh else f"Download {name} preview"
@@ -37,14 +63,16 @@ def package(platform, build, zh):
     </section>"""
 
 
-def build(target):
-    metadata = json.loads((ROOT / "builds.json").read_text(encoding="utf8"))
+def build(target, manifest=ROOT / "builds.json"):
+    metadata = json.loads(manifest.read_text(encoding="utf8"))
+    validate_manifest(metadata)
     sample = (ROOT / "assets/hello.txt").read_bytes()
     if sample != b"Hello, VDCode!":
         raise ValueError("The original sample must match the recorded round trip")
     shell = Template((ROOT / "layout.html").read_text(encoding="utf8"))
     target.mkdir(parents=True, exist_ok=False)
     shutil.copytree(ROOT / "assets", target / "assets")
+    shutil.copyfile(manifest, target / "builds.json")
     for lang, labels in LABELS.items():
         zh = lang == "zh-CN"
         prefix = "" if zh else "../"
@@ -57,6 +85,8 @@ def build(target):
 
             source = ROOT / "content" / lang / (page + ".html")
             values = dict(
+                build_date=metadata["web"].get("created", "Preview")[:10],
+                windows_zip="VisualData-0.1-" + metadata["windows"].get("source", "…")[:12] + "-windows-x64.zip",
                 assets=prefix + "assets", lang=lang, repo=REPO,
                 checksum=hashlib.sha256(sample).hexdigest(),
                 windows=package("windows", metadata["windows"], zh),
@@ -85,7 +115,8 @@ def build(target):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="A new directory outside launch/")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "builds.json")
     args = parser.parse_args()
     if args.output.resolve().is_relative_to(ROOT):
         parser.error("Choose a new directory outside launch/")
-    build(args.output)
+    build(args.output, args.manifest)

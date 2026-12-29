@@ -5,6 +5,10 @@ on:
     branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main]
     paths:
       - "ci/desktop-interop/**"
+      - "ci/preview/**"
+      - "web/**"
+      - "launch/**"
+      - ".github/workflows/visualdata-web.yml"
       - ".github/workflows/visualdata-interop.yml"
       - "godot/VDCodePrompt/**"
       - "packaging/**"
@@ -194,3 +198,65 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+
+  web:
+    if: >-
+      github.event_name == 'pull_request' && github.base_ref == 'main' &&
+      github.head_ref == 'ai/codex/105-owner-preview-20261229' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == '114qq'
+    uses: ./.github/workflows/visualdata-web.yml
+
+  preview:
+    needs: [web, audit]
+    runs-on: windows-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check revision and install the browser test dependencies
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_SHA) { throw 'Incorrect source commit' }
+          python -m pip install -r requirements-decoder.txt -r web/requirements-test.txt
+      - name: Reject mixed sources and invalid guide metadata
+        run: python -B launch/test_manifest.py -v
+      - name: Fetch the verified Windows and Web artifacts from this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B ci/preview/fetch.py $env:GITHUB_REPOSITORY $env:GITHUB_RUN_ID $env:SOURCE_SHA inbox
+      - name: Verify all files and build both guide languages
+        run: python -B ci/preview/assemble.py inbox owner $env:SOURCE_SHA
+      - name: Exercise guide downloads, sample and actual Windows codec in Chrome
+        run: python -B ci/preview/accept.py inbox owner
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VDCode-0.1-Owner-Preview-${{ env.SOURCE_SHA }}
+          path: owner/
+          compression-level: 0
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-preview-evidence
+          path: |
+            inbox/builds.json
+            guide-check/
+            exchange-check/*/*.json
+            sample-check/*.png
+            owner/SHA256SUMS
+            owner/SOURCES.json
+            owner/QA/
+          if-no-files-found: warn

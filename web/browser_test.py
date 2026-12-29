@@ -296,7 +296,8 @@ def exercise(playwright, args, mobile):
               "pck_sha256": sha((args.site / "index.pck").read_bytes()),
               "engine": args.engine, "version": browser.version, "platform": platform.platform(),
               "mobile_emulation": mobile, "viewport": viewport, "runs": [],
-              "reference": "Windows #93" if args.codec else "Python source",
+              "reference": "Windows executable" if args.codec else "Python source",
+              "codec_sha256": sha(args.codec.read_bytes()) if args.codec else None,
               "browser_process_rss_bytes": {}, "status": "failed"}
     try:
         start = time.monotonic()

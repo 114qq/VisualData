@@ -4,9 +4,10 @@
   <p class="lead">先从<a href="downloads.html">下载页</a>取得预览包，并核对 ZIP 的 SHA-256。两个平台使用相同的 M001 rev-0 原图。</p>
   <div class="jump"><a href="#windows">Windows</a><a href="#web">Web / PWA</a><a href="#transfer">跨平台传输</a></div>
   <section id="windows">
+    <p>如果已经解压整合试用包，直接启动 Windows/VDCodePrompt.exe 或 Start-Web.cmd（需要 Python 3.10 以上版本）。下列 ZIP 解压步骤适用于单独下载。</p>
     <h2>Windows x64</h2>
     <ol>
-      <li>把 GitHub 下载的外层 ZIP 解压到新目录，核对 SOURCE_COMMIT.txt。用 SHA256SUMS 检查里面的 VisualData-0.1-8ebf2f9bea1e-windows-x64.zip，再把这个 ZIP 完整解压。</li>
+      <li>把 GitHub 下载的外层 ZIP 解压到新目录，核对 SOURCE_COMMIT.txt。用 SHA256SUMS 检查里面的 $windows_zip，再把这个 ZIP 完整解压。</li>
       <li>保持 VDCodePrompt.pck 和 codec 目录在原位，运行 VDCodePrompt.exe。无需另装 Python。右上角可切换中、英、日文。</li>
       <li>在「生成」里选「导入任意文件」保留字节。点「生成卡片」，验证通过后选「保存 PNG…」。保存时使用新文件名。</li>
       <li>在「读取」中打开或拖入 PNG，验证后点「保存原始字节」，使用新名称和原扩展名。可在「高级检查」里点「比对原文件…」。</li>

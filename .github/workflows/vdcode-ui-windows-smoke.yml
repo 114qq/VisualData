@@ -184,6 +184,8 @@ jobs:
           Copy-Item -LiteralPath dist/vdcode-codec -Destination (Join-Path $build "codec") -Recurse
           Copy-Item -LiteralPath packaging/VisualData-QUICKSTART.txt -Destination $build
           Copy-Item -LiteralPath packaging/samples -Destination $build -Recurse
+          python -B ci/preview/notices.py $env:VDCODE_GODOT_CONSOLE Windows $build (git rev-parse HEAD)
+          if ($LASTEXITCODE -ne 0) { throw "Notice inventory failed" }
           $qa = Join-Path $env:RUNNER_TEMP "visualdata-acceptance"
           ./packaging/export-godot-windows.ps1 -GodotExe $env:VDCODE_GODOT_CONSOLE -CodecDirectory dist/vdcode-codec -OutputDirectory $qa -Acceptance
           ./packaging/test-windows-desktop.ps1 -ReleaseDirectory $build -AcceptanceDirectory $qa -LogDirectory $PWD

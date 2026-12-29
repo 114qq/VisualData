@@ -109,7 +109,7 @@ jobs:
           }
 
           $manifest = [PSCustomObject]@{
-            commit = "${{ github.sha }}"
+            commit = "${{ github.event.pull_request.head.sha || github.sha }}"
             os = "windows"
             architecture = "x86_64"
             python = (python --version 2>&1 | Out-String).Trim()

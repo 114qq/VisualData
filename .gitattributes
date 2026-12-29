@@ -1,0 +1,5 @@
+/LICENSE text eol=lf
+ci/preview/*.cmd text eol=crlf
+ci/preview/*.py text eol=lf
+ci/preview/*.txt text eol=crlf
+ci/preview/*.md text eol=lf
