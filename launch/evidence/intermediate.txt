@@ -1,0 +1,101 @@
+t03-chromium
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56876)
+Traceback (most recent call last):
+  File "socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "server.py", line 668, in __init__
+    super().__init__(*args, **kwargs)
+  File "socketserver.py", line 747, in __init__
+    self.handle()
+  File "server.py", line 433, in handle
+    self.handle_one_request()
+  File "server.py", line 421, in handle_one_request
+    method()
+  File "server.py", line 675, in do_GET
+    self.copyfile(f, self.wfile)
+  File "server.py", line 875, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "shutil.py", line 198, in copyfileobj
+    fdst_write(buf)
+  File "socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+chromium 159.0.8154.113 42 layouts 226 local references
+PASS switch, skip, FAQ, sample downloads, hashes, expiry, no external page requests
+External targets for separate verification
+https://github.com/114qq/VisualData
+https://github.com/114qq/VisualData/actions/runs/52322463901
+https://github.com/114qq/VisualData/actions/runs/52322463901/artifacts/18061682211
+https://github.com/114qq/VisualData/actions/runs/52439425281
+https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18109098910
+https://github.com/114qq/VisualData/commit/446bb9a949608b662f8ea1a8798b6ebacb613f96
+https://github.com/114qq/VisualData/commit/8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d
+https://github.com/114qq/VisualData/issues
+https://github.com/114qq/VisualData/issues/new
+https://github.com/114qq/VisualData/pull/93
+https://github.com/114qq/VisualData/pull/95
+https://github.com/114qq/VisualData/pull/98
+https://github.com/114qq/VisualData/pull/99
+t03-firefox
+firefox 162.0.1 42 layouts 226 local references
+PASS switch, skip, FAQ, sample downloads, hashes, expiry, no external page requests
+External targets for separate verification
+https://github.com/114qq/VisualData
+https://github.com/114qq/VisualData/actions/runs/52322463901
+https://github.com/114qq/VisualData/actions/runs/52322463901/artifacts/18061682211
+https://github.com/114qq/VisualData/actions/runs/52439425281
+https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18109098910
+https://github.com/114qq/VisualData/commit/446bb9a949608b662f8ea1a8798b6ebacb613f96
+https://github.com/114qq/VisualData/commit/8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d
+https://github.com/114qq/VisualData/issues
+https://github.com/114qq/VisualData/issues/new
+https://github.com/114qq/VisualData/pull/93
+https://github.com/114qq/VisualData/pull/95
+https://github.com/114qq/VisualData/pull/98
+https://github.com/114qq/VisualData/pull/99
+t03-webkit
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 57228)
+Traceback (most recent call last):
+  File "socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "server.py", line 668, in __init__
+    super().__init__(*args, **kwargs)
+  File "socketserver.py", line 747, in __init__
+    self.handle()
+  File "server.py", line 433, in handle
+    self.handle_one_request()
+  File "server.py", line 421, in handle_one_request
+    method()
+  File "server.py", line 675, in do_GET
+    self.copyfile(f, self.wfile)
+  File "server.py", line 875, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "shutil.py", line 198, in copyfileobj
+    fdst_write(buf)
+  File "socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+webkit 27.2 42 layouts 226 local references
+PASS switch, skip, FAQ, sample downloads, hashes, expiry, no external page requests
+External targets for separate verification
+https://github.com/114qq/VisualData
+https://github.com/114qq/VisualData/actions/runs/52322463901
+https://github.com/114qq/VisualData/actions/runs/52322463901/artifacts/18061682211
+https://github.com/114qq/VisualData/actions/runs/52439425281
+https://github.com/114qq/VisualData/actions/runs/52439425281/artifacts/18109098910
+https://github.com/114qq/VisualData/commit/446bb9a949608b662f8ea1a8798b6ebacb613f96
+https://github.com/114qq/VisualData/commit/8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d
+https://github.com/114qq/VisualData/issues
+https://github.com/114qq/VisualData/issues/new
+https://github.com/114qq/VisualData/pull/93
+https://github.com/114qq/VisualData/pull/95
+https://github.com/114qq/VisualData/pull/98
+https://github.com/114qq/VisualData/pull/99

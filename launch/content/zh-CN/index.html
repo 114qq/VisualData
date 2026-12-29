@@ -1,0 +1,45 @@
+<div class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow"><span class="dot"></span> VisualData 0.1 &nbsp; / &nbsp; Preview</p>
+      <h1>把小文件装进<br><em>一张 PNG。</em></h1>
+      <p class="lead">用 VDCode 把文字或文件做成图片。发送原图附件，收件人就能用兼容的解码器逐字节还原。</p>
+      <div class="actions">
+        <a class="btn primary" href="start.html#create">生成第一张卡片 <span aria-hidden="true">→</span></a>
+        <a class="btn" href="start.html#read">读取示例</a>
+      </div>
+      <p class="quiet">每张最多 3313 字节 · 内容未加密，请勿放入秘密信息。</p>
+    </div>
+    <div class="stage">
+      <div class="stage-head"><span>M001 · REV 0</span><span>720 × 900</span></div>
+      <div class="sheet"><img src="$assets/hello.png" width="720" height="900" alt="含有 Hello, VDCode! 的真实示例卡片"></div>
+      <div class="file">
+        <span class="mark" aria-hidden="true">✓</span>
+        <div><strong>hello.txt</strong><small>已验证 · 14 字节</small></div>
+        <a download="hello.png" href="$assets/hello.png">下载原图 ↓</a>
+      </div>
+    </div>
+  </section>
+  <section class="use" aria-labelledby="flow">
+    <p class="eyebrow">从发送到接收</p>
+    <h2 id="flow">试一遍，核对每个字节</h2>
+    <ol class="steps">
+      <li><h3>导入文件</h3><p>从 hello.txt 开始。选择文件导入可以保留换行符和二进制内容。</p></li>
+      <li><h3>发送原图</h3><p>生成后等回读验证通过，再保存 PNG。用文件附件发送，避免截图、缩放和压缩。</p></li>
+      <li><h3>核对并保存</h3><p>打开收到的原图。比对字节数和 SHA-256，再把原来的扩展名加回去。</p></li>
+    </ol>
+    <a href="start.html">跟着截图操作 →</a>
+  </section>
+  <section class="platform">
+    <div>
+      <h2>现在可以试用</h2>
+      <p>Windows x64 和 Web / PWA 均为免费预览版，应用内显示 VisualData。基础生成与读取无需账号。人工验收仍在进行。</p>
+      <a href="downloads.html">查看预览包和版本记录 →</a>
+    </div>
+    <div>
+      <h2>接下来要验证</h2>
+      <p>下一步是手机真机离线与文件操作。微信形态尚未确定，批处理和自动化仍在调研，暂未提供。</p>
+      <a href="feedback.html">分享你的使用场景 →</a>
+    </div>
+  </section>
+</div>

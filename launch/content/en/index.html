@@ -1,0 +1,45 @@
+<div class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow"><span class="dot"></span> VisualData 0.1 &nbsp; / &nbsp; Preview</p>
+      <h1>Your file, inside<br><em>a single PNG.</em></h1>
+      <p class="lead">Turn text or a small file into an image. Share the original PNG as an attachment, then use a compatible decoder to recover every byte.</p>
+      <div class="actions">
+        <a class="btn primary" href="start.html#create">Create a card <span aria-hidden="true">→</span></a>
+        <a class="btn" href="start.html#read">Read a sample</a>
+      </div>
+      <p class="quiet">3313 bytes max · Unencrypted. Avoid secrets.</p>
+    </div>
+    <div class="stage">
+      <div class="stage-head"><span>M001 · REV 0</span><span>720 × 900</span></div>
+      <div class="sheet"><img src="$assets/hello.png" width="720" height="900" alt="Actual sample card containing Hello, VDCode!"></div>
+      <div class="file">
+        <span class="mark" aria-hidden="true">✓</span>
+        <div><strong>hello.txt</strong><small>Verified · 14 bytes</small></div>
+        <a download="hello.png" href="$assets/hello.png">Get PNG ↓</a>
+      </div>
+    </div>
+  </section>
+  <section class="use" aria-labelledby="flow">
+    <p class="eyebrow">From sender to recipient</p>
+    <h2 id="flow">Try a round trip</h2>
+    <ol class="steps">
+      <li><h3>Import a file</h3><p>Start with hello.txt. File import preserves line endings and binary data.</p></li>
+      <li><h3>Send the original</h3><p>Wait for verification, save the PNG and attach it as a file. Avoid screenshots, resizing and compression.</p></li>
+      <li><h3>Check and save</h3><p>Open the received PNG. Compare the byte count and SHA-256, then restore the original extension.</p></li>
+    </ol>
+    <a href="start.html">Follow the illustrated quick start →</a>
+  </section>
+  <section class="platform">
+    <div>
+      <h2>Available to try</h2>
+      <p>Free previews for Windows x64 and Web / PWA show the name VisualData in the app. Basic Create and Read need no app account. Owner acceptance is pending.</p>
+      <a href="downloads.html">See builds and version history →</a>
+    </div>
+    <div>
+      <h2>Still under review</h2>
+      <p>Offline use and file handling need real phone trials. The WeChat format is undecided. Batch tools and automation are ideas under study.</p>
+      <a href="feedback.html">Share your workflow →</a>
+    </div>
+  </section>
+</div>

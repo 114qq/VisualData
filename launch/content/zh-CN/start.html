@@ -1,0 +1,32 @@
+<article class="wrap">
+  <p class="eyebrow">快速上手 · Web 预览版</p>
+  <h1>三分钟试读一张卡片</h1>
+  <p class="lead">用一个无敏感内容的小文件走完整个流程，或直接跳到<a href="#read">读取示例</a>。</p>
+  <section id="create">
+    <h2>1. 准备 14 字节的示例</h2>
+    <p>在<a href="guide.html#web">Web 应用</a>启动后，下载并保留<a href="$assets/hello.txt" download="hello.txt">hello.txt</a>。内容为<code>Hello, VDCode!</code>，结尾没有换行。请勿用敏感文件试用。</p>
+    <h2>2. 生成并保存原图</h2>
+    <p>点「生成」→「导入文件」，选 hello.txt。确认显示 14 字节，点「生成卡片」。等到「已验证」再点「下载 PNG」，把下载的 VisualData.png 作为文件附件发送。</p>
+    <figure>
+      <a href="$assets/$lang-create.png"><img src="$assets/$lang-create.png" alt="生成页显示 hello.txt、验证通过和下载 PNG 按钮" width="1240" height="820"></a>
+      <figcaption>图 1 · Web 预览版完成回读后才提供下载。点图可放大。</figcaption>
+    </figure>
+  </section>
+  <section id="read">
+    <h2>3. 读取 PNG</h2>
+    <p>打开<a href="guide.html#web">Web 应用</a>。使用刚下载的原图，或下载<a href="$assets/hello.png" download="hello.png">示例原图 hello.png</a>。在应用点「读取」→「打开 PNG」，选择原图。下面的界面截图仅供参考。</p>
+    <figure>
+      <a href="$assets/$lang-read.png"><img src="$assets/$lang-read.png" alt="读取页显示已验证、14 字节、下载原始字节和恢复内容的 SHA-256" width="1240" height="820"></a>
+      <figcaption>图 2 · 恢复区显示原文，右侧卡片下方显示内容摘要。</figcaption>
+    </figure>
+  </section>
+  <section id="verify">
+    <h2>4. 核对原始字节</h2>
+    <p>核对读取结果后点「下载原始字节」。把 recovered.bin 改名为 hello-restored.txt，保留原件。两个文本文件都应为 14 字节，并且 SHA-256 与下方相同。PNG 自身的摘要不同。</p>
+    <div class="result"><strong>hello.txt · 14 B · SHA-256</strong><code>$checksum</code></div>
+    <p>在两个文件所在目录打开 PowerShell，可用下列命令逐个核对。</p>
+    <pre><code>Get-Item hello.txt, hello-restored.txt | Select-Object Name, Length
+Get-FileHash -Algorithm SHA256 hello.txt, hello-restored.txt</code></pre>
+    <p>不一致时先保留原文件，重新下载原图并查看<a href="faq.html">常见问题</a>。</p>
+  </section>
+</article>

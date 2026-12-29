@@ -1,0 +1,20 @@
+<article class="wrap">
+  <p class="eyebrow">常见问题 · M001 rev 0</p>
+  <h1>遇到问题时</h1>
+  <p class="lead">先保留原件。把问题缩小到生成、传输或读取其中一步。</p>
+  <details open><summary>为什么 3314 字节会被拒绝？</summary>
+    <p>单卡容量为 0 到 3313 字节。UTF-8 里一个字可能占多个字节。请缩短内容或改用更小的文件，不要假设应用会自动拆分或截断。</p></details>
+  <details><summary>恢复的文件是空的，正常吗？</summary>
+    <p>输入 0 字节的文件是允许的。已验证且显示 0 字节时应得到空文件。空的图片文件无法作为 PNG 读取。若原件非空，请重新核对原图和摘要。</p></details>
+  <details><summary>聊天截图或压缩图能用吗？</summary>
+    <p>支持的传输方式是发送原始 PNG 文件。截图、缩放、裁剪和有损重压缩均无法保证恢复。请让对方以文件附件重新发送。</p></details>
+  <details><summary>为什么提示 PNG 验证失败？</summary>
+    <p>普通照片、损坏的 PNG 和不支持的格式都可能被拒绝。Web 还限制输入图像文件为 16,000,000 字节。先用<a href="start.html#read">已验证示例</a>排查。验证失败时不要沿用上次结果。</p></details>
+  <details><summary>为什么只下载了 recovered.bin？</summary>
+    <p>卡片不保存原文件名。浏览器可能调整重名文件。确认来源和摘要后，用新名称补回原扩展名。未知文件请勿执行。</p></details>
+  <details><summary>为什么发送前后摘要不同？</summary>
+    <p>应对比输入文件与恢复文件。PNG 是容器，有自己的摘要。编辑器可能改变 BOM 和换行符，请重新用「导入文件」或「导入任意文件」。</p></details>
+  <details><summary>可以用来发送密码吗？</summary>
+    <p>请勿这样做。M001 未加密，任何有兼容解码器的人都可读取。详见<a href="privacy.html">隐私与安全</a>。</p></details>
+  <p><a href="feedback.html">仍有问题？提交复现步骤 →</a></p>
+</article>
