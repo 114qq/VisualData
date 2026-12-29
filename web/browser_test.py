@@ -200,12 +200,20 @@ def stale_selections(page, folder, codec):
     binary.write_bytes(FIXTURES["binary"])
     choose(page, "#pick", binary)
     page.wait_for_function("document.getElementById('filename').textContent === 'picker.bin'")
+    notice = page.locator("#notice").inner_text()
+    require(not page.locator("#notice.error").count(), "Replacement import failed")
     release_selection(page, pending)
+    # A stale PNG may exceed the new import limit and trigger an error even
+    # when the displayed filename still looks right. Check the real retry.
     require(page.locator("#create").get_attribute("aria-pressed") == "true"
             and page.locator("#filename").inner_text() == binary.name
+            and page.locator("#notice").inner_text() == notice
+            and not page.locator("#notice.error").count() and page.locator("#submit").is_enabled()
             and not page.locator("#digest").text_content() and page.locator("#bytes").is_disabled(),
             "Late Read changed the new Create state")
-    print("PICKER late Read after tab switch ignored", flush=True)
+    page.locator("#submit").click()
+    success(page, "#png", FIXTURES["binary"])
+    print("PICKER late Read ignored, new import verified", flush=True)
 
     # Same purpose, different selection. Release the earlier read only after
     # the replacement has been verified. Check the actual downloaded PNG too.

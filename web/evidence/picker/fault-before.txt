@@ -1,0 +1,15 @@
+READY chromium 159.0.8154.113 1968 {'http_body_bytes': 9795982, 'decoded_bytes': 38605825, 'wasm_requests': 1}
+PICKER cancel event after verified create
+PICKER cancel event after verified read
+PICKER late Read after tab switch ignored
+FAILED chromium errors [] requests ['/', '/style.css', '/index.144x144.png', '/index.js', '/app.js', '/index.service.worker.js', '/app.js', '/index.144x144.png', '/index.180x180.png', '/index.512x512.png', '/index.audio.position.worklet.js', '/index.audio.worklet.js', '/index.html', '/index.js', '/index.manifest.json', '/index.offline.html', '/index.pck', '/index.png', '/index.wasm', '/style.css', '/index.144x144.png', '/index.wasm', '/index.pck', '/index.144x144.png']
+Traceback (most recent call last):
+  File "browser_test.py", line 397, in <module>
+    exercise(playwright, args, False)
+  File "browser_test.py", line 327, in exercise
+    record["picker"] = stale_selections(page, folder, args.codec)
+  File "browser_test.py", line 220, in stale_selections
+    require(page.locator("#filename").inner_text() == binary.name, "Late file replaced newer import")
+  File "browser_test.py", line 43, in require
+    raise AssertionError(label)
+AssertionError: Late file replaced newer import

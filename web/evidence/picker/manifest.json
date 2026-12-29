@@ -29,15 +29,31 @@
       "exit_code": 1
     },
     {
-      "command": "python -B web/browser_test.py SITE_98 picker-b chromium --codec EXE_93 --chrome",
+      "command": "git archive HEAD_OF_98 web godot/VDCodePrompt and apply temporary negative control as in HANDOFF.md",
       "exit_code": 0
     },
     {
-      "command": "python -B web/browser_test.py SITE_98 picker-b firefox --codec EXE_93",
+      "command": "python -B TEMP/web/build.py --godot GODOT_4_6_3 --output NEGATIVE_ONLY",
       "exit_code": 0
     },
     {
-      "command": "python -B web/browser_test.py SITE_98 picker-b webkit --codec EXE_93",
+      "command": "python -B web/browser_test.py NEGATIVE_ONLY fault-detection chromium --codec EXE_93 --chrome (c8b9a7a, expected rejection)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py NEGATIVE_ONLY fault-detection2 chromium --codec EXE_93 --chrome (strengthened, expected rejection)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c chromium --codec EXE_93 --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c firefox --codec EXE_93",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py SITE_98 picker-c webkit --codec EXE_93",
       "exit_code": 0
     }
   ],
@@ -49,31 +65,39 @@
   "artifacts": [
     {
       "path": "web/evidence/picker/chromium-mobile.json",
-      "sha256": "5da9b0e7d3d9b01c21db96febb5faac798ba9e4f13107504fd9c503972b009c3"
+      "sha256": "43edd36a99905d18087c7dd6b472677f7557ee33b6c1d1db4b1315ef5a097e5e"
     },
     {
       "path": "web/evidence/picker/chromium.json",
-      "sha256": "8949a3c14ad7afd68c2ba7a49e799c683ef96a47c38739998eab2981d1d26499"
+      "sha256": "749a8a885ab7dcb362d533dd43a4921bab75e307c21dc9fb268e0f4dc23855f5"
     },
     {
       "path": "web/evidence/picker/chromium.txt",
-      "sha256": "673034a50bea66786e609c213c82db0adaa8788cd63fc876c73194bbd6dd9e8b"
+      "sha256": "3fb72b4cdf2a8dc8c60d419b189c6df59ce600afa38e3ce25de75118f790ee2a"
+    },
+    {
+      "path": "web/evidence/picker/fault-after.txt",
+      "sha256": "fed52cda9ae39ead1c5f034e543fe8b7ecb51aa6606ade8752c5d78607f0fc2d"
+    },
+    {
+      "path": "web/evidence/picker/fault-before.txt",
+      "sha256": "7df52ea615e84baa65adc0918c84bbb900914972a0c9f6af94035871b3cfe37a"
     },
     {
       "path": "web/evidence/picker/firefox-mobile.json",
-      "sha256": "50e526fc2ff94e04f2e6d15d7d0b295e711fefdb3b701bb380d31d561ac79699"
+      "sha256": "7c28271fe5c790bc78bd996dadf331a034082ccb4c16f21985e5a00d68061ee8"
     },
     {
       "path": "web/evidence/picker/firefox.json",
-      "sha256": "a1a637df54abb8857414098d2bb3896f2cd16834ba42548ba2e66d803c3302b0"
+      "sha256": "420a783d208c6c99a13b502ef07a46b0c4c5eadba2d4a2680b2e9ddcb7e97f1e"
     },
     {
       "path": "web/evidence/picker/firefox.txt",
-      "sha256": "0a551985105301b843f9de61083fb4c3a4cd456b81b148b761e318582b06bb1a"
+      "sha256": "e39ea175138e8aa481b5bd3c008ca890049cc6ddb6e109e6d094a90177e6be21"
     },
     {
       "path": "web/evidence/picker/HANDOFF.md",
-      "sha256": "cd89d55458e7a6e56d6c94be96a2e6e8d7299fb6000b344bb489a4a64628bc34"
+      "sha256": "b565d634ee0cfe2a515aadb950913f8ca3b8c978e68353580b2e0bf3eaff8bf6"
     },
     {
       "path": "web/evidence/picker/initial-timeout.txt",
@@ -81,15 +105,15 @@
     },
     {
       "path": "web/evidence/picker/webkit-mobile.json",
-      "sha256": "ceeb5badda76b529bc2e5d7c7d52e78406d6a48bcf7e7fe2b9d8c2c7a9e4e313"
+      "sha256": "d6207ee8ecbe5282325721416ac9f7a2ce7ba43d00110858e50273b1edc1266b"
     },
     {
       "path": "web/evidence/picker/webkit.json",
-      "sha256": "5dbd3a9525f545c9c19aff2ac05fbd0db420dc4ff85168d1c7347a2f02032364"
+      "sha256": "24d22327fa7cc51a55cebcef8143979287f0879863a26c0c6d0de03c2a7f07a0"
     },
     {
       "path": "web/evidence/picker/webkit.txt",
-      "sha256": "8a0776f10a440f47b2914184a038ad0fa03c9e56e3cd39dee2579d13ccb4c250"
+      "sha256": "50a766f0b45d19ecc49203d5c2fb95b7ddbdea68b1c862022bf192dc38dfc59b"
     }
   ]
 }

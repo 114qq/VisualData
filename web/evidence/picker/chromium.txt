@@ -1,9 +1,9 @@
-READY chromium 159.0.8154.113 1969 {'http_body_bytes': 9796012, 'decoded_bytes': 38605901, 'wasm_requests': 1}
+READY chromium 159.0.8154.113 2969 {'http_body_bytes': 9796012, 'decoded_bytes': 38605901, 'wasm_requests': 1}
 PICKER cancel event after verified create
 PICKER cancel event after verified read
-PICKER late Read after tab switch ignored
+PICKER late Read ignored, new import verified
 PICKER late import ignored, exact PNG retained 702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a
-OFFLINE chromium 750
+OFFLINE chromium 937
 EXACT chromium empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 EXACT chromium binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
 EXACT chromium bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f
@@ -16,11 +16,11 @@ REJECT dimensions
 REJECT oversize
 REJECT 3314-byte file and Unicode editor input
 PASS chromium
-READY chromium-mobile 159.0.8154.113 2703 {'http_body_bytes': 9796012, 'decoded_bytes': 38605901, 'wasm_requests': 1}
+READY chromium-mobile 159.0.8154.113 2859 {'http_body_bytes': 9796012, 'decoded_bytes': 38605901, 'wasm_requests': 1}
 PICKER cancel event after verified create
 PICKER cancel event after verified read
-PICKER late Read after tab switch ignored
+PICKER late Read ignored, new import verified
 PICKER late import ignored, exact PNG retained 702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a
-OFFLINE chromium-mobile 906
+OFFLINE chromium-mobile 890
 EXACT chromium-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
 PASS chromium-mobile

@@ -1,11 +1,11 @@
 webkit warning WebGL: non-portable extension enabled: WEBGL_polygon_mode
-READY webkit 27.2 2484 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}
+READY webkit 27.2 3360 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}
 PICKER cancel event after verified create
 PICKER cancel event after verified read
-PICKER late Read after tab switch ignored
+PICKER late Read ignored, new import verified
 PICKER late import ignored, exact PNG retained 702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a
 webkit warning WebGL: non-portable extension enabled: WEBGL_polygon_mode
-OFFLINE webkit 1781
+OFFLINE webkit 2031
 EXACT webkit empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 EXACT webkit binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
 EXACT webkit bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f
@@ -19,12 +19,12 @@ REJECT oversize
 REJECT 3314-byte file and Unicode editor input
 PASS webkit
 webkit-mobile warning WebGL: non-portable extension enabled: WEBGL_polygon_mode
-READY webkit-mobile 27.2 2610 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}
+READY webkit-mobile 27.2 2906 {'http_body_bytes': 9792985, 'decoded_bytes': 38602891, 'wasm_requests': 1}
 PICKER cancel event after verified create
 PICKER cancel event after verified read
-PICKER late Read after tab switch ignored
+PICKER late Read ignored, new import verified
 PICKER late import ignored, exact PNG retained 702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a
 webkit-mobile warning WebGL: non-portable extension enabled: WEBGL_polygon_mode
-OFFLINE webkit-mobile 1687
+OFFLINE webkit-mobile 1906
 EXACT webkit-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
 PASS webkit-mobile

@@ -15,14 +15,14 @@
       "input_bytes": 44,
       "input_sha256": "73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a",
       "png_sha256": "278f385c0298d2ab39cc2042b4db1e9b39f3aaa29faeb034ea2c5b6f6ec1422e",
-      "generate_and_verify_ms": 1531
+      "generate_and_verify_ms": 2187
     },
     {
       "case": "binary",
       "input_bytes": 7,
       "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
       "png_sha256": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a",
-      "generate_and_verify_ms": 1281,
+      "generate_and_verify_ms": 1609,
       "input": "reference-binary.png",
       "output_bytes": 7,
       "sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e"
@@ -30,12 +30,12 @@
   ],
   "reference": "Windows #93",
   "browser_process_rss_bytes": {
-    "ready": 753438720,
-    "verified": 726282240,
-    "after_offline": 778194944
+    "ready": 770039808,
+    "verified": 738914304,
+    "after_offline": 797593600
   },
   "status": "passed",
-  "cold_ms": 2610,
+  "cold_ms": 2906,
   "network": {
     "http_body_bytes": 9792985,
     "decoded_bytes": 38602891,
@@ -45,10 +45,10 @@
     "input_bytes": 7,
     "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
     "png_sha256": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a",
-    "generate_and_verify_ms": 1312
+    "generate_and_verify_ms": 1719
   },
   "requests_during_roundtrip": 0,
-  "offline_reload_ms": 1687,
+  "offline_reload_ms": 1906,
   "cached_assets": [
     "/app.js",
     "/index.144x144.png",
