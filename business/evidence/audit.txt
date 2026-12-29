@@ -1,0 +1,89 @@
+SOURCE 71940589dad9eb58b82ce35c24534aff9ed3f761 paths 258
+Author display names {'114qq': 365}
+Co-authored-by or Signed-off-by lines 0
+CONTRIBUTING.md 58d04fdbd32db7dcfa7d5526c10c44d153351f24829dfa5ccb783861ea8149ad
+LICENSE c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+requirements-decoder.txt numpy opencv-python-headless Pillow
+research/A0/requirements-A11.txt numpy opencv-python
+research/A0/requirements-validation.txt numpy==2.3.5 opencv-python-headless==4.13.0.92
+AST 65 Python sources, lexical candidates only
+PIL 3 make_vdcode.py
+c32 12 research/A0/p026_bitconfidence.py
+channelbank 2 research/A0/channel_holdout.py
+cv2 39 decoder.py
+numpy 44 decoder.py
+phaseclassifier 4 research/A0/p026_allphase.py
+pilot 1 research/A0/p025_adaptive.py
+qrcode 2 research/A0/check.py
+SOURCE 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d paths 345
+Author display names {'114qq': 366}
+Co-authored-by or Signed-off-by lines 0
+CONTRIBUTING.md 58d04fdbd32db7dcfa7d5526c10c44d153351f24829dfa5ccb783861ea8149ad
+LICENSE c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+requirements-decoder.txt numpy opencv-python-headless Pillow
+research/A0/requirements-A11.txt numpy opencv-python
+research/A0/requirements-validation.txt numpy==2.3.5 opencv-python-headless==4.13.0.92
+SOURCE 446bb9a949608b662f8ea1a8798b6ebacb613f96 paths 369
+Author display names {'114qq': 368}
+Co-authored-by or Signed-off-by lines 0
+CONTRIBUTING.md 58d04fdbd32db7dcfa7d5526c10c44d153351f24829dfa5ccb783861ea8149ad
+LICENSE c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+requirements-decoder.txt numpy opencv-python-headless Pillow
+research/A0/requirements-A11.txt numpy opencv-python
+research/A0/requirements-validation.txt numpy==2.3.5 opencv-python-headless==4.13.0.92
+web/requirements-test.txt playwright==1.66.1 psutil==7.2.2
+ZIP 8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d 121794297 b28393174bfc0c00f66dc29f1d177bc9d748709c971ca1f72829913a14d727ec
+outer ['SHA256SUMS', 'SOURCE_COMMIT.txt', 'VisualData-0.1-8ebf2f9bea1e-windows-x64.zip']
+inner VisualData-0.1-8ebf2f9bea1e-windows-x64.zip 2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865
+entries 1318 root ['VDCodePrompt.console.exe', 'VDCodePrompt.exe', 'VDCodePrompt.pck', 'VisualData-QUICKSTART.txt', 'codec', 'samples']
+8c0d228f34db4d6a191b9a2247ec8cb595ac33357ac20c985484f21dc845f69c VDCodePrompt.console.exe
+91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6 VDCodePrompt.exe
+90270d39f2302d0583635a67353e3ee9869eaa15ad8b637470e41ee95588359e VDCodePrompt.pck
+4d292623516f65c80482081e62d5dadb759dc16e851de5db24c3cbb57b87db83 codec/_internal/VCRUNTIME140.dll
+a113f192195f245f17389e6ecbed8005990bcb2476ddad33f7c4c6c86327afe5 codec/_internal/VCRUNTIME140_1.dll
+161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba codec/_internal/cv2/LICENSE-3RD-PARTY.txt
+edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107 codec/_internal/cv2/LICENSE.txt
+939bb62c07dd6884fef14d31bd423aee1be8f6a08cac599593b73540b8e3c326 codec/_internal/cv2/opencv_videoio_ffmpeg510_64.dll
+05fe080eab7fc535c51e10c1bd76a2f3e6217f9c91a25034774588881c3f99de codec/_internal/libcrypto-3.dll
+eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a codec/_internal/libffi-8.dll
+2e9fbcd8f7fdc13a5179533239811456554f2b3aa2fb10e1b17be0df81c79006 codec/_internal/libssl-3.dll
+METADATA numpy 2.4.6 BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341 codec/_internal/numpy-2.4.6.dist-info/licenses/LICENSE.txt
+d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt
+aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING
+d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE
+b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt
+a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md
+585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE
+8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md
+19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt
+d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE
+b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md
+cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md
+92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md
+41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md
+322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md
+28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md
+454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763 codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md
+63c857e738469261263c764a36be9436ebdeaa272e340a828f42047a97131080 codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll
+a4c2229bdc2a2a630acdc095b4d86008e5c3e3bc7773174354f3da4f5beb9cde codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll
+d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150 codec/_internal/numpy/_core/include/numpy/random/LICENSE.txt
+d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7 codec/_internal/numpy/ma/LICENSE
+b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a codec/_internal/numpy/random/LICENSE.md
+161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt
+edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107 codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt
+METADATA opencv-python-headless 5.1.0.95 Apache 2.0
+METADATA pillow 13.0.0 MIT-CMU
+988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236 codec/_internal/pillow-13.0.0.dist-info/licenses/LICENSE
+db84bc052cfb121fe4db36242ba5f1d2c031b600ef5d8d752cf25b7c02b6bac6 codec/_internal/python3.dll
+0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364 codec/_internal/python311.dll
+db3f0246b1f9278f15845b99fec478b8b506eb76487993722f8c6e254285faf8 codec/_internal/setuptools-65.5.0.dist-info/LICENSE
+METADATA setuptools 65.5.0 ['License :: OSI Approved :: MIT License']
+2e5fb14b7bf8540278f3614a12f0226e56a7cc9e64b81cbd976c6fcf2f71cbfb codec/_internal/ucrtbase.dll
+db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea codec/vdcode-codec.exe
+cv2 FFmpeg notice True
+cv2 LGPL 2.1 text present True
+NumPy subcomponents OpenBLAS BSD-3-Clause LAPACK BSD-3-Clause-Open-MPI GCC runtime library GPL-3.0-or-later WITH GCC-exception-3.1
+Pillow sections brotli-1.2.0 freetype-2.14.3 harfbuzz-14.5.0 lcms2-2.19.1 libavif-1.4.2 libjpeg-turbo-3.2.0 libpng-1.6.58 libwebp-1.6.0 openjpeg-2.5.4 tiff-4.7.2 xz-5.8.4 zlib-ng-2.3.3
+ZIP 446bb9a949608b662f8ea1a8798b6ebacb613f96 9771802 18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8
+outer ['SOURCE_COMMIT.txt', 'app.js', 'index.144x144.png', 'index.180x180.png', 'index.512x512.png', 'index.audio.position.worklet.js', 'index.audio.worklet.js', 'index.html', 'index.js', 'index.manifest.json', 'index.offline.html', 'index.pck', 'index.png', 'index.service.worker.js', 'index.wasm', 'style.css']

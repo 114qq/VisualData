@@ -1,0 +1,27 @@
+History of root declarations
+196f5c3 Initial commit
+1736d89 research: revise CONTRIBUTING.md
+bda7cd1 chore: initialize CONTRIBUTING.md
+Root declaration lines
+CONTRIBUTING.md:3: ... Contributions are under Apache-2.0.
+README.md:33:License: Apache-2.0. See [contributing](CONTRIBUTING.md).
+Pinned project roots, filename and text scan
+71940589dad9eb58b82ce35c24534aff9ed3f761:README.md
+Godot and packaging references matching get_license|copyright|license|third.party|NOTICE
+446bb9a949608b662f8ea1a8798b6ebacb613f96:godot/VDCodePrompt/tests/desktop_workflow_checks.gd:160:	# No network or third-party platform is exercised here.
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/browser_test.py:148:        page.wait_for_selector("#notice.error")
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/browser_test.py:156:    page.wait_for_selector("#notice.error")
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/shell.html:53:        <div id="notice" role="status"></div>
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/static/app.js:192:  $("notice").textContent = (verified && reading ? recoveredSize + " " + t("unit") + " · " : "") + (note ? t(note) : "");
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/static/app.js:193:  $("notice").classList.toggle("error", ["large","imageLarge","failed","invalid","error","unavailable"].includes(note));
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/static/style.css:42:#amount,#notice,footer,small,#dimensions{color:var(--muted);font-size:13px}
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/static/style.css:44:#notice{min-height:20px}
+446bb9a949608b662f8ea1a8798b6ebacb613f96:web/static/style.css:45:#notice.error{color:#b03726}
+Runtime files compared to hashes from the verified archive
+python311.dll 3.11.9 0817a2a657a24c0d5fbb60df56960f42fc66b3039d522ec952dab83e2d869364
+libcrypto-3.dll 3.0.13 05fe080eab7fc535c51e10c1bd76a2f3e6217f9c91a25034774588881c3f99de
+libssl-3.dll 3.0.13 2e9fbcd8f7fdc13a5179533239811456554f2b3aa2fb10e1b17be0df81c79006
+VCRUNTIME140.dll 14.38.33126.1 4d292623516f65c80482081e62d5dadb759dc16e851de5db24c3cbb57b87db83
+Godot workflow pins
+446bb9a949608b662f8ea1a8798b6ebacb613f96:.github/workflows/visualdata-interop.yml:47:          version: 4.6.3
+446bb9a949608b662f8ea1a8798b6ebacb613f96:.github/workflows/visualdata-web.yml:35:          version: 4.6.3
