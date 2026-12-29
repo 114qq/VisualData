@@ -1,0 +1,20 @@
+{
+  "windows": {
+    "run": 52322463901,
+    "id": 18061682211,
+    "name": "VisualData-P0-Windows-8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "source": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+    "bytes": 121794297,
+    "sha256": "b28393174bfc0c00f66dc29f1d177bc9d748709c971ca1f72829913a14d727ec",
+    "expires": "2027-01-11T15:11:52Z"
+  },
+  "web": {
+    "run": 52439425281,
+    "id": 18109098910,
+    "name": "VisualData-Web-446bb9a949608b662f8ea1a8798b6ebacb613f96",
+    "source": "446bb9a949608b662f8ea1a8798b6ebacb613f96",
+    "bytes": 9771802,
+    "sha256": "18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8",
+    "expires": "2027-03-29T03:14:51Z"
+  }
+}
