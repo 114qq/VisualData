@@ -1,0 +1,14 @@
+{
+  "source_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+  "run_id": 52322463901,
+  "packages": {
+    "Windows": {
+      "archive": "VisualData-0.1-windows-x64.zip",
+      "package_sha256": "2778091c6432dea2780babc9e783ffb152db8a3b8a455f52ccdda7f1a9248865"
+    },
+    "Linux": {
+      "archive": "VisualData-0.1-linux-x86_64.tar.gz",
+      "package_sha256": "0813a01ac484cf2fb3507d26b1b206c211453d44cac4e24a1bf5bf3bd4239ff7"
+    }
+  }
+}
