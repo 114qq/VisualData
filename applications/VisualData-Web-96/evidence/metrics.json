@@ -1,0 +1,110 @@
+[
+  {
+    "browser": "chromium",
+    "version": "159.0.8154.113",
+    "cold_ms": 2031,
+    "offline_ms": 750,
+    "before": {
+      "http_body_bytes": 19363126,
+      "decoded_bytes": 76461503,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9796021,
+      "decoded_bytes": 38605901,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 857,
+    "slowest_create_ms": 4109
+  },
+  {
+    "browser": "chromium-mobile",
+    "version": "159.0.8154.113",
+    "cold_ms": 2078,
+    "offline_ms": 750,
+    "before": {
+      "http_body_bytes": 19363126,
+      "decoded_bytes": 76461503,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9796021,
+      "decoded_bytes": 38605901,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 838,
+    "slowest_create_ms": 1437
+  },
+  {
+    "browser": "firefox",
+    "version": "162.0.1",
+    "cold_ms": 2375,
+    "offline_ms": 1672,
+    "before": {
+      "http_body_bytes": 19364174,
+      "decoded_bytes": 76462637,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9797069,
+      "decoded_bytes": 38607035,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 948,
+    "slowest_create_ms": 3906
+  },
+  {
+    "browser": "firefox-mobile",
+    "version": "162.0.1",
+    "cold_ms": 2344,
+    "offline_ms": 1688,
+    "before": {
+      "http_body_bytes": 19364174,
+      "decoded_bytes": 76462637,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9797069,
+      "decoded_bytes": 38607035,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 933,
+    "slowest_create_ms": 1312
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "cold_ms": 2063,
+    "offline_ms": 1641,
+    "before": {
+      "http_body_bytes": 19360099,
+      "decoded_bytes": 76458493,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9792994,
+      "decoded_bytes": 38602891,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 735,
+    "slowest_create_ms": 3578
+  },
+  {
+    "browser": "webkit-mobile",
+    "version": "27.2",
+    "cold_ms": 2344,
+    "offline_ms": 1610,
+    "before": {
+      "http_body_bytes": 19360099,
+      "decoded_bytes": 76458493,
+      "wasm_requests": 2
+    },
+    "after": {
+      "http_body_bytes": 9792994,
+      "decoded_bytes": 38602891,
+      "wasm_requests": 1
+    },
+    "ready_rss_mib": 720,
+    "slowest_create_ms": 1359
+  }
+]

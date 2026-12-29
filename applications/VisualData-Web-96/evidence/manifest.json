@@ -1,0 +1,180 @@
+{
+  "task": "#96 Web/PWA local-only PNG exchange",
+  "agent": "Codex",
+  "base_commit": "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+  "source_commit": "446bb9a949608b662f8ea1a8798b6ebacb613f96",
+  "status": "executed-with-artifacts",
+  "source_archive_sha256": "d01a78c1136b201885de29fa9480a2a1cd9437949845bca1706fdff5ddeddbab",
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "playwright": "1.66.1",
+    "psutil": "7.2.2",
+    "numpy": "2.2.6",
+    "Pillow": "12.3.0",
+    "web_template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+  },
+  "parameters": {
+    "profile": "M001 rev-0",
+    "prior_commit": "c72be0b8a95fccc04750bdde21d6080fa94fd147",
+    "OPENBLAS_NUM_THREADS": 1,
+    "transport": "loopback HTTP gzip level 6, origin stopped before reload",
+    "windows_codec_sha256": "db5710aa33355660482a72c7fcb2917753730e78679de019ab9b14e20edd51ea"
+  },
+  "gitHub_artifact_sha256": "18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8",
+  "local_site_zip_sha256": "1b7a44ddb7de08f34e8627813387757c1884dc76d37f6db5f79bac3f6c38f281",
+  "limitations": [
+    "Browser tests and software emulation only. No physical phones, optical channel or store installation.",
+    "One cold and offline measurement per browser and viewport on this machine. RSS includes driver and browser helpers.",
+    "GitHub build and Windows build have different packed scene bytes. See packs.json.",
+    "No public site deployed, owner approval pending."
+  ],
+  "commands": [
+    {
+      "command": "python -B web/check.py <Godot-console> <local-site>",
+      "exit_code": 0,
+      "log": "evidence/build.txt"
+    },
+    {
+      "command": "godot --headless --path <inspection-project> --script res://inspect.gd -- <local-site>/index.pck",
+      "exit_code": 0,
+      "log": "evidence/packs.json"
+    },
+    {
+      "command": "godot --headless --path <inspection-project> --script res://inspect.gd -- <ci-site>/index.pck",
+      "exit_code": 0,
+      "log": "evidence/packs.json"
+    },
+    {
+      "command": "python -B web/browser_test.py <local-site> <results> chromium --codec <Windows-P0-codec> --chrome",
+      "exit_code": 0,
+      "log": "evidence/chromium.txt"
+    },
+    {
+      "command": "python -B web/browser_test.py <local-site> <results> firefox --codec <Windows-P0-codec>",
+      "exit_code": 0,
+      "log": "evidence/firefox.txt"
+    },
+    {
+      "command": "python -B web/browser_test.py <local-site> <results> webkit --codec <Windows-P0-codec>",
+      "exit_code": 0,
+      "log": "evidence/webkit.txt"
+    },
+    {
+      "command": "python -B web/browser_test.py <ci-site> <ci-windows> chromium --codec <Windows-P0-codec> --chrome",
+      "exit_code": 0,
+      "log": "evidence/hosted-windows.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "sha256": "c089985639038cc07dc37c07a8d0d543df7ddf9b1873a948000494a6e230530d"
+    },
+    {
+      "path": "evidence/assets.json",
+      "sha256": "ac584e1356a5485bc4888163834f8d6118afcf2794f4518161a18634c3dc33a9"
+    },
+    {
+      "path": "evidence/build.txt",
+      "sha256": "b059a5c9267ada660323763c0f560d05767c79da0b1fa4fcd6aa60663350c7ef"
+    },
+    {
+      "path": "evidence/chromium-mobile.json",
+      "sha256": "4e22a2352707648e05b3b8975e03a34d90f7595f2688d5f6a40ed2a0a728273f"
+    },
+    {
+      "path": "evidence/chromium.json",
+      "sha256": "1272aab4077d16417303c95fd40ca107231334ede8387f8863b55cfcde1f5c15"
+    },
+    {
+      "path": "evidence/chromium.txt",
+      "sha256": "bc5c576be34651a21ae5f3381c2e25d4980169ed1d1b70e407776fc2af9fe8ec"
+    },
+    {
+      "path": "evidence/create.png",
+      "sha256": "0aa6e99ad93f68ef78ee04f94131908dacaa38f01bae3bd660e3f76ac12641fc"
+    },
+    {
+      "path": "evidence/firefox-audio-preflight.txt",
+      "sha256": "53e3d265c5aa2e394f8fc8d9c4b5437ce4870152b1b83bb32e9565c241184260"
+    },
+    {
+      "path": "evidence/firefox-mobile.json",
+      "sha256": "49d332ea4dad77a500ba38d1687a456d5be7e39b9ee72cd87b417b25a83072d3"
+    },
+    {
+      "path": "evidence/firefox.json",
+      "sha256": "d973c0afb79af3c69aeb5182f6fd933ec28ba7c07356a7a70794280ed8fef461"
+    },
+    {
+      "path": "evidence/firefox.txt",
+      "sha256": "5a4f78c0ec646157fd5d0038ac8a2dd5ed6f153ab79da9290f845330771a3185"
+    },
+    {
+      "path": "evidence/hosted-windows-mobile.json",
+      "sha256": "5a91015b184e3f8bd01832ee0a3307320f0e3203a55c27039545d7a710c2b55e"
+    },
+    {
+      "path": "evidence/hosted-windows.json",
+      "sha256": "8e3475051d93b6a66b3e354a4972495a84e5b9c5e669e8063b907061cad246da"
+    },
+    {
+      "path": "evidence/hosted-windows.txt",
+      "sha256": "a4a8c461a6356eb0ac740cfd2007a607744f904cad7e42ecb976174778a2bf69"
+    },
+    {
+      "path": "evidence/hosted.json",
+      "sha256": "4a974ef09850083aedb24eeac8b4780c1771466f358227f6e4201a058fa26c75"
+    },
+    {
+      "path": "evidence/inspect.gd",
+      "sha256": "9e11eb0deaec500a41c34018bc9192081f58799696512e2a389df262950eab6b"
+    },
+    {
+      "path": "evidence/metrics.json",
+      "sha256": "85236f03ba89c598769c8a14bf43d3b497258c05dc0099b762dd8355f5e13367"
+    },
+    {
+      "path": "evidence/mobile-create.png",
+      "sha256": "f95fcad376484683e7fedfc6c4516e224723f5fdd547bc26f8e6531a213af91a"
+    },
+    {
+      "path": "evidence/mobile-initial.png",
+      "sha256": "b928f7e87e28929fca0e7762d7425ecd3681b2d7728a95cebb302c4614eaec83"
+    },
+    {
+      "path": "evidence/mobile-read.png",
+      "sha256": "bcd2440ac2ca9a42def5722c2587840593eb0d0b49c8483ffe97687a7943a1a2"
+    },
+    {
+      "path": "evidence/owner.txt",
+      "sha256": "93dfdaf0b91bac08e70fe652208c3c1a0ceba7ae809e4dfc0416825a810b1000"
+    },
+    {
+      "path": "evidence/packs.json",
+      "sha256": "94826bc58411608b25d6ef6bf3da86164ce968b8089a288015844cb8738d30b3"
+    },
+    {
+      "path": "evidence/webkit-mobile.json",
+      "sha256": "9876cb9b4d9f8ae0ab31b6a697323618c819b4bab112066c18888845de013315"
+    },
+    {
+      "path": "evidence/webkit.json",
+      "sha256": "ad2fdb7d71ba71c09033112a27d5ec04f7224027dc28c47f97d183e1ee63f233"
+    },
+    {
+      "path": "evidence/webkit.txt",
+      "sha256": "51b7d39ee2b7e46bc5be39b7bba266b2d471bebd7be55f2ce009234b7f8381b9"
+    },
+    {
+      "path": "evidence/windows-example.png",
+      "sha256": "70b6bef9ebf026c121b25641537fb17f9d1f72847eb63334cc2702d1faeee0b8"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "e4fceac0f2fa597170bd29b0c4fb545c20f4f0de2178b1a1bb0a8ea93af7059b"
+    }
+  ]
+}

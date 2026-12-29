@@ -1,0 +1,77 @@
+{
+  "app.js": {
+    "local": "993d239f350eb45223a58260b6997f24cb86682721daaa44e86441ace39fc6fa",
+    "hosted": "993d239f350eb45223a58260b6997f24cb86682721daaa44e86441ace39fc6fa",
+    "bytes": 15415
+  },
+  "index.144x144.png": {
+    "local": "e2354c92fed63581e7b42c8070cd70f1ecdb64bd7b92b3769159fabf242e8f62",
+    "hosted": "e2354c92fed63581e7b42c8070cd70f1ecdb64bd7b92b3769159fabf242e8f62",
+    "bytes": 3335
+  },
+  "index.180x180.png": {
+    "local": "c00e3901b72451b36cfa8c41d7d2fd12f3ebe8c494157ed4ec7762f8441ec22b",
+    "hosted": "c00e3901b72451b36cfa8c41d7d2fd12f3ebe8c494157ed4ec7762f8441ec22b",
+    "bytes": 4469
+  },
+  "index.512x512.png": {
+    "local": "6fb1f1032c4e1d0d90ce4458d642c3e664098acebaf398de56d446f4d14a0066",
+    "hosted": "6fb1f1032c4e1d0d90ce4458d642c3e664098acebaf398de56d446f4d14a0066",
+    "bytes": 16222
+  },
+  "index.audio.position.worklet.js": {
+    "local": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "hosted": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8",
+    "bytes": 2973
+  },
+  "index.audio.worklet.js": {
+    "local": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "hosted": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3",
+    "bytes": 7298
+  },
+  "index.html": {
+    "local": "ee54bbeed061d06b0a1530e632ebb95f10858ed1140ddeaada968a9bbd601237",
+    "hosted": "ee54bbeed061d06b0a1530e632ebb95f10858ed1140ddeaada968a9bbd601237",
+    "bytes": 5323
+  },
+  "index.js": {
+    "local": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "hosted": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "bytes": 315759
+  },
+  "index.manifest.json": {
+    "local": "0f21e42cb03ea152a89b01ae1e0f6d216f7b950e183eb00be7215554667029f6",
+    "hosted": "0f21e42cb03ea152a89b01ae1e0f6d216f7b950e183eb00be7215554667029f6",
+    "bytes": 325
+  },
+  "index.offline.html": {
+    "local": "b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f",
+    "hosted": "b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f",
+    "bytes": 971
+  },
+  "index.pck": {
+    "local": "3ca242116ebd4d7210738d5427721cf91c7e7770cbb1313e257443d4ddd2447b",
+    "hosted": "881c6cd948c1c8cceb10719ac70fa9de52235c2720101a65c3dd55f79d7f4b1c",
+    "bytes": 156060
+  },
+  "index.png": {
+    "local": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "hosted": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e",
+    "bytes": 21443
+  },
+  "index.service.worker.js": {
+    "local": "5d1b4e91c6577964928ed36d9d01b8d5bba7f99cb6f8e361194ebcd848fe1ef0",
+    "hosted": "2cb9a0b068fb4447e8eda9b31ca177f0b327dcedb5f9c0fbad8404ba4d77acf9",
+    "bytes": 1471
+  },
+  "index.wasm": {
+    "local": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+    "hosted": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+    "bytes": 37700666
+  },
+  "style.css": {
+    "local": "65e9ee319963d60828679a559906af34a02f2d863f3f5e6f39e2346cf5bdc8e7",
+    "hosted": "65e9ee319963d60828679a559906af34a02f2d863f3f5e6f39e2346cf5bdc8e7",
+    "bytes": 5502
+  }
+}

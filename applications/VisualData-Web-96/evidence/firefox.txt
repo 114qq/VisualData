@@ -1,0 +1,22 @@
+firefox warning [JavaScript Warning: "The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead."]
+READY firefox 162.0.1 2375 {'http_body_bytes': 9797069, 'decoded_bytes': 38607035, 'wasm_requests': 1}
+firefox warning [JavaScript Warning: "The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead."]
+OFFLINE firefox 1672
+EXACT firefox empty 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+EXACT firefox binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+EXACT firefox bom-mixed 31 3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f
+EXACT firefox max 3313 a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397
+REJECT profile
+REJECT damage
+REJECT invalid
+REJECT empty
+REJECT dimensions
+REJECT oversize
+REJECT 3314-byte file and Unicode editor input
+PASS firefox
+firefox-mobile warning [JavaScript Warning: "The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead."]
+READY firefox-mobile 162.0.1 2344 {'http_body_bytes': 9797069, 'decoded_bytes': 38607035, 'wasm_requests': 1}
+firefox-mobile warning [JavaScript Warning: "The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead."]
+OFFLINE firefox-mobile 1688
+EXACT firefox-mobile binary 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+PASS firefox-mobile
