@@ -1,0 +1,73 @@
+{
+  "task": "#100 Commercial options and licensing boundary",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "Codex (OpenAI, model version unknown)",
+  "environment": {
+    "os": "Windows 10 19045 x64",
+    "python": "3.10.11",
+    "scope": "read-only source and archive inventory; documents only"
+  },
+  "parameters": {
+    "seed": "No random inputs",
+    "pinned_previews": [
+      "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+      "446bb9a949608b662f8ea1a8798b6ebacb613f96"
+    ],
+    "windows_zip_sha256": "b28393174bfc0c00f66dc29f1d177bc9d748709c971ca1f72829913a14d727ec",
+    "web_zip_sha256": "18378591f50fbc113ef5a42a3dc1d75c014c1634703e3ffb1f9a0b0515082cf8"
+  },
+  "commands": [
+    {
+      "command": "python -B audit100.py WINDOWS_ZIP WEB_ZIP (inventory and repeat)",
+      "exit_code": 0
+    },
+    {
+      "command": "PowerShell read-only supplemental checks in business/evidence/method.md",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B validate100.py (document links and scope)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No UX interviews, sales, pricing validation, deployed changes or scientific claims.",
+    "Not a complete SBOM or legal determination. Contributor rights, binary-specific provenance and redistribution terms require further review.",
+    "One optional OpenSSL text endpoint failed. Official licensing overview and Apache primary text were available."
+  ],
+  "artifacts": [
+    {
+      "path": "business/evidence/audit.txt",
+      "sha256": "4aa388f0e357f4b1e1e5baa3642088ed7ddffd7ff67c75465559331c530f1c8d"
+    },
+    {
+      "path": "business/evidence/details.txt",
+      "sha256": "ece21aea5458982786df1d5d82fada8f55e3240f2dcc1b392a3c2a84b5a1de6c"
+    },
+    {
+      "path": "business/evidence/doc-check.txt",
+      "sha256": "bc7e9de76c764402264aac1efd49ab2af6492eb09df4d5e1fa3d8f407b64233e"
+    },
+    {
+      "path": "business/evidence/method.md",
+      "sha256": "8bbb47e62712309e307628be3e1b0c20a2e6625e61c37a10976f72b421993628"
+    },
+    {
+      "path": "business/HANDOFF.md",
+      "sha256": "879fc67d9edbf24d5eb9d4d24e3d759b1db6de46c6b8d60d5c8d7f097b8e1757"
+    },
+    {
+      "path": "business/VDCode-BUSINESS-MODEL-v0.1.md",
+      "sha256": "e196a204d23e6033af116aa709dcdd0810b7202fbee3f72240f9d2a791524eb6"
+    },
+    {
+      "path": "business/VDCode-LICENSING-BOUNDARY-v0.1.md",
+      "sha256": "11606364fea179b9cc8aa8fcbb12e823e6e1b950682bba54c2b9db707573e5b8"
+    },
+    {
+      "path": "business/VDCode-PRICING-VALIDATION-v0.1.md",
+      "sha256": "ff61b31e1f88dce002bd96ffd2d8ed4a0c1f3802fe16c6f590d45876fa41e481"
+    }
+  ]
+}

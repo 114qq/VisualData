@@ -1,0 +1,6 @@
+business/HANDOFF.md 879fc67d9edbf24d5eb9d4d24e3d759b1db6de46c6b8d60d5c8d7f097b8e1757
+business/VDCode-BUSINESS-MODEL-v0.1.md e196a204d23e6033af116aa709dcdd0810b7202fbee3f72240f9d2a791524eb6
+business/VDCode-LICENSING-BOUNDARY-v0.1.md 11606364fea179b9cc8aa8fcbb12e823e6e1b950682bba54c2b9db707573e5b8
+business/VDCode-PRICING-VALIDATION-v0.1.md ff61b31e1f88dce002bd96ffd2d8ed4a0c1f3802fe16c6f590d45876fa41e481
+PASS 3 named proposals, 24 local links
+PASS documentation and evidence only
