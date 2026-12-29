@@ -1,0 +1,111 @@
+name: VisualData offline Web
+on:
+  workflow_call:
+  pull_request:
+    branches: [codex/p0-final-integration-20261228, codex/web-godot-pwa-20261229]
+    paths:
+      - web/**
+      - .github/workflows/visualdata-web.yml
+      - godot/VDCodePrompt/scripts/**
+      - godot/VDCodePrompt/i18n/**
+      - requirements-decoder.txt
+      - make_vdcode.py
+      - decoder.py
+permissions:
+  contents: read
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: true
+      - name: Verify the submitted revision and build one Web release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          godot --version
+          python -m pip install -r requirements-decoder.txt
+          python -B web/check.py godot site 2>&1 | tee web-build.txt
+          python -B ci/preview/notices.py godot Web site "$SOURCE_SHA"
+          (cd site && sha256sum * > ../SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VisualData-Web-${{ env.SOURCE_SHA }}
+          path: site/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-build-evidence
+          path: |
+            web-build.txt
+            SHA256SUMS
+
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      MOZ_WEBRENDER: "1"
+      MOZ_WEBRENDER_SOFTWARE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: VisualData-Web-${{ env.SOURCE_SHA }}
+          path: site
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-build-evidence
+          path: build-evidence
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify bundle and install browser
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(cat site/SOURCE_COMMIT.txt)" = "$SOURCE_SHA"
+          (cd site && sha256sum -c ../build-evidence/SHA256SUMS)
+          python -m pip install -r requirements-decoder.txt -r web/requirements-test.txt
+          python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Test file chooser, byte recovery and offline reload without the server
+        shell: bash
+        run: |
+          set -euo pipefail
+          extra=()
+          if [[ "${{ matrix.engine }}" != chromium ]]; then extra=(--headed); fi
+          xvfb-run -a python -B web/browser_test.py site evidence ${{ matrix.engine }} "${extra[@]}" 2>&1 | tee browser.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: web-${{ matrix.engine }}-evidence
+          path: |
+            browser.txt
+            evidence/*/*.json
+            evidence/*/*.png

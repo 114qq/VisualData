@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#142b3a">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>VisualData</title>
+  $GODOT_HEAD_INCLUDE
+  <link rel="icon" href="index.144x144.png">
+  <link rel="apple-touch-icon" href="index.180x180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 8z"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
+  </svg>
+  <header><div class="bar">
+    <div class="brand"><img src="index.144x144.png" width="34" height="34" alt="">VisualData</div>
+    <nav>
+      <button id="create" aria-pressed="true"><svg><use href="#file"/></svg><span data-i="create"></span></button>
+      <button id="read" aria-pressed="false"><svg><use href="#scan"/></svg><span data-i="read"></span></button>
+    </nav>
+    <div class="tools">
+      <span id="offline" role="status"></span>
+      <label><svg><use href="#lang"/></svg><select id="language" aria-label="Language"></select></label>
+    </div>
+  </div></header>
+  <main>
+    <div class="intro"><h1 id="title"></h1><p id="lead"></p></div>
+    <div class="workspace">
+      <section class="input">
+        <div class="section-head"><h2 id="input-title"></h2>
+          <button id="pick" disabled><svg><use href="#folder"/></svg><span id="choose"></span></button>
+        </div>
+        <div id="source">
+          <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="input-title"></textarea>
+          <div id="selected" hidden><svg><use href="#file"/></svg><strong id="filename"></strong><button id="new" data-i="new"></button></div>
+          <div class="meter"><span id="usage"></span></div>
+          <div id="amount"></div>
+        </div>
+        <div id="restore" hidden>
+          <button id="open" disabled><svg><use href="#scan"/></svg><strong data-i="open"></strong><small data-i="png"></small></button>
+          <pre id="contents" hidden></pre>
+        </div>
+        <div id="notice" role="status"></div>
+        <button id="submit" class="primary" disabled><span data-i="generate"></span><svg><use href="#arrow"/></svg></button>
+        <button id="bytes" class="primary" disabled hidden><svg><use href="#download"/></svg><span data-i="bytes"></span></button>
+      </section>
+      <section class="output">
+        <div class="section-head">
+          <h2 data-i="preview"></h2>
+          <div id="verified" hidden><svg><use href="#check"/></svg><span data-i="verified"></span></div>
+        </div>
+        <div id="stage">
+          <canvas id="canvas" width="560" height="480" tabindex="0"></canvas>
+          <div id="empty">
+            <svg viewBox="0 0 112 112" aria-hidden="true" class="motif">
+              <path d="M4 25V5h20m64 0h20v20m0 62v20H88m-64 0H4V87" stroke-width="3"/>
+              <path fill="currentColor" stroke="none" d="M23 24h16v16H23zm50 0h16v16H73zM23 73h16v16H23zm49-15h16v16H72zM48 24h9v9h-9zM24 49h10v10H24zm34-9h9v16h-9zM43 50h10v14H43zm0 22h20v10H43zm29 7h9v10h-9z"/>
+            </svg>
+            <span id="blank"></span>
+          </div>
+        </div>
+        <div id="inspect" hidden>
+          <span id="dimensions"></span>
+          <button id="grid" aria-pressed="false" data-i="grid"></button>
+          <button id="fit" data-i="fit"></button><button id="out">−</button><button id="in">+</button>
+        </div>
+        <div id="hash" hidden><strong>SHA-256</strong><output id="digest"></output></div>
+        <button id="png" disabled><svg><use href="#download"/></svg><span data-i="download"></span></button>
+      </section>
+    </div>
+    <footer><span data-i="privacy"></span><span>M001 · rev 0</span></footer>
+  </main>
+  <script src="$GODOT_URL"></script>
+  <script type="application/json" id="engine-config">$GODOT_CONFIG</script>
+  <script src="app.js"></script>
+</body>
+</html>

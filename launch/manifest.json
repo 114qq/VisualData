@@ -1,0 +1,287 @@
+{
+  "task": "#101 VDCode preview launch guide",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "Codex (OpenAI, model version unknown)",
+  "environment": {
+    "os": "Windows 10 19045 x64",
+    "python": "3.10.11",
+    "playwright": "1.66.1",
+    "browsers": [
+      "Chrome 159.0.8154.113",
+      "Firefox 162.0.1",
+      "WebKit 27.2"
+    ]
+  },
+  "parameters": {
+    "seed": "No random inputs",
+    "sample": "Hello, VDCode! (ASCII, no newline)",
+    "application_commits": [
+      "8ebf2f9bea1e0c403b5a28e7b07dddc55762c37d",
+      "446bb9a949608b662f8ea1a8798b6ebacb613f96"
+    ],
+    "viewports": [
+      [
+        1360,
+        900
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        640
+      ]
+    ]
+  },
+  "commands": [
+    {
+      "command": "python -B launch/verify_preview.py --source CHECKOUT_98 --windows WINDOWS_ZIP --web WEB_ZIP --codec EXTRACTED_CODEC --output doc-test",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/evidence/guide_test.py doc-test/export launch/assets",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/build.py site02",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site02 t02-chromium chromium --chrome",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B launch/check.py site02 t02-firefox firefox",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B launch/check.py site02 t02-webkit webkit",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B launch/build.py site03",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site03 t03-chromium chromium --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site03 t03-firefox firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site03 t03-webkit webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/build.py site04",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site04 t04-chromium chromium --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site04 t04-firefox firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py site04 t04-webkit webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/evidence/url_check.py site01 (original URLs retained in site04; five request errors, retried separately)",
+      "exit_code": 0
+    },
+    {
+      "command": "curl.exe --max-time 25 --retry 2 --connect-timeout 9 --output NUL --write-out \"%{http_code}\" URL (5 affected URLs)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Local desktop tests only. No phone, public release, deployment or owner acceptance.",
+    "Anonymous URL probes returned redirects for artifacts and new issue. Authenticated artifact downloads were verified separately.",
+    "Intermediate failures preserved under evidence. Independent review pending."
+  ],
+  "artifacts": [
+    {
+      "path": "launch/.gitattributes",
+      "sha256": "ec11545842500f4a86be67a4474f0fd2097bc3f92b88e44c9c06527c21a0eab7"
+    },
+    {
+      "path": "launch/assets/brand.svg",
+      "sha256": "722ebaa1e8a9f46ff14597bd9f52e18060c6fcedb692b6394ad8392a9cd39410"
+    },
+    {
+      "path": "launch/assets/downloads.js",
+      "sha256": "c1bdeb037ae1b71b2cfa9c98a5423b6cd2c2759df159ab4d9c89221f771fb9c7"
+    },
+    {
+      "path": "launch/assets/en-create.png",
+      "sha256": "840d7ca687d6e607be09531cc2c0c5b49648c2ef41351a767fe82e8e5629083e"
+    },
+    {
+      "path": "launch/assets/en-read.png",
+      "sha256": "9b0cd04b4d470ebd45ab8fe170fdc081086f68590c77cdaab025d9c82cf6de63"
+    },
+    {
+      "path": "launch/assets/hello.png",
+      "sha256": "a522222ae494ef792f40584657d82544e8894adb5d44abfc045d9388e0113b4a"
+    },
+    {
+      "path": "launch/assets/hello.txt",
+      "sha256": "aa2b19a2ccf016d811858883bf508aa41232ae0ed447bceb6c2415e29b6360e6"
+    },
+    {
+      "path": "launch/assets/site.css",
+      "sha256": "4dfa653efba1e12ee7b0013698c8ee4ef61ea051eab1d0ea4e753360bdd1ff42"
+    },
+    {
+      "path": "launch/assets/zh-CN-create.png",
+      "sha256": "24d47bbcec45579553664a6ca203ad2dbb79b5ce8f900c7e6fd8f8e28e898a8c"
+    },
+    {
+      "path": "launch/assets/zh-CN-read.png",
+      "sha256": "6e1684859b622f1b06fd104f2e29fb0c7a3e6d4e62c2b3a40ceb2830fbcd0c7c"
+    },
+    {
+      "path": "launch/build.py",
+      "sha256": "4d777e4671c3cc598cbe595e3bc596b786469bda914bce6df6e413806b5973c4"
+    },
+    {
+      "path": "launch/builds.json",
+      "sha256": "f2614849d8b2159fe652ebe16979d8d41af324c048a41f089e7025c0a9d761f7"
+    },
+    {
+      "path": "launch/check.py",
+      "sha256": "e54b65f06977abeed6e244a5036bd582bc15210d7e5ba316d7faed566973d950"
+    },
+    {
+      "path": "launch/content/en/downloads.html",
+      "sha256": "f0f29577d1442fc3b51c60b3b9b9f8b0664d7c106c9402750540f4900c3f5e2b"
+    },
+    {
+      "path": "launch/content/en/faq.html",
+      "sha256": "4a63884d0d055e4faaac45416205ca3482e4b648a2d0b06a5a29424d3f6ddcc7"
+    },
+    {
+      "path": "launch/content/en/feedback.html",
+      "sha256": "b9adf3c16f08b66f8fcfd484e4e6c261b546d64f2102208b5f3f09a82d75872a"
+    },
+    {
+      "path": "launch/content/en/guide.html",
+      "sha256": "e8bcd3da0e806096f1333c548676ba10fe3bdeb51faf8a01ffdb8818eb2f113d"
+    },
+    {
+      "path": "launch/content/en/index.html",
+      "sha256": "0c5ba570c33c52b7fc152bf80627aa374be0cdf2b63194f7dc11b63f4b488194"
+    },
+    {
+      "path": "launch/content/en/privacy.html",
+      "sha256": "d4d963dc828e32808e2223d9d7a05091d8c44e10e206ed56fd283eb351583689"
+    },
+    {
+      "path": "launch/content/en/start.html",
+      "sha256": "4189047c5c5142d92d4d43ccd6c9928d442f9651a639daf4b2e1d7eb7d9d1e1d"
+    },
+    {
+      "path": "launch/content/zh-CN/downloads.html",
+      "sha256": "a03996ac11eab5688233eca299e0276153de74b3dfc424fa220b7ee55ae582e0"
+    },
+    {
+      "path": "launch/content/zh-CN/faq.html",
+      "sha256": "7c18b71090c4829f968fd059e92726d688ccbc0c501f0caacff51ef86a5cc600"
+    },
+    {
+      "path": "launch/content/zh-CN/feedback.html",
+      "sha256": "b068bc3b578b752bc83fd6cedca78e5eebf12275b336243c58b917af3d0422ac"
+    },
+    {
+      "path": "launch/content/zh-CN/guide.html",
+      "sha256": "174a90a2b9db2e0d000a1f859cf2e16200591e8e99f96cf245cd287138e9c3a0"
+    },
+    {
+      "path": "launch/content/zh-CN/index.html",
+      "sha256": "c218b55a7e0bee64770d0dd8ff60b11b0f58ee140dbf8ed608e9207455eac126"
+    },
+    {
+      "path": "launch/content/zh-CN/privacy.html",
+      "sha256": "850f0133860fb6e08b2233fb45f368a84fd2b98058bf756a0b2ad129d8588c89"
+    },
+    {
+      "path": "launch/content/zh-CN/start.html",
+      "sha256": "9621e0bcda9a65985f416b5d36b9cfa0c508857732ad266bfab2cc54d66a8a36"
+    },
+    {
+      "path": "launch/evidence/curl-retry.txt",
+      "sha256": "1618b66582e1ebc2f219267cb0664801736228cbb11a3787448ef9092dfd8341"
+    },
+    {
+      "path": "launch/evidence/doc-test.txt",
+      "sha256": "0a4307861b47b9ba7693ad5e5239bc168da18b798c7cbf69d122105f25f4d9c5"
+    },
+    {
+      "path": "launch/evidence/en-390.png",
+      "sha256": "de5c748f8ee251bb3dc698c2bc22fbfc821bc6b7be29cbf7c8b1a25a5df416af"
+    },
+    {
+      "path": "launch/evidence/guide-test.txt",
+      "sha256": "49c38d1d78f9c52c17aae10e6f60df6a88b3e22b283fa103b75d602b855fddc9"
+    },
+    {
+      "path": "launch/evidence/guide_test.py",
+      "sha256": "9e7fbcfda1fddb3d03037826599fc3737f274ceafe5607c87702784d59190e75"
+    },
+    {
+      "path": "launch/evidence/initial.txt",
+      "sha256": "51fcc16282de6bb4ed0dae551e0cf9e0dcdf69f73e49da51b7a458796c606371"
+    },
+    {
+      "path": "launch/evidence/intermediate.txt",
+      "sha256": "3514c2d0c6d964254a52cb79eb4386d404299be39cfcfda98fdf1dcf967fa42b"
+    },
+    {
+      "path": "launch/evidence/t04-chromium.txt",
+      "sha256": "3b08b08e3ca141c23dc7dc5cea4d69767a338c55f83ce511245e72daa1b7faa3"
+    },
+    {
+      "path": "launch/evidence/t04-firefox.txt",
+      "sha256": "4f3325432535486ed8eb08994cec7210e3fd6f78c2eebe223d139e1662418eb7"
+    },
+    {
+      "path": "launch/evidence/t04-webkit.txt",
+      "sha256": "837962273b44033510ba39d7cd515591c8ff3bfec1bf67f9869d2bb0633ba74e"
+    },
+    {
+      "path": "launch/evidence/url_check.py",
+      "sha256": "4c85fdd1bce8d67e3e9fa5cd0490c39a05ab5bc9e4247d6c15911762ea0054ec"
+    },
+    {
+      "path": "launch/evidence/urls.txt",
+      "sha256": "cdba341dbbe558098f5a822f6da0fe019d134d27a07427e849e4c76fbe5116a8"
+    },
+    {
+      "path": "launch/evidence/zh-CN-1360.png",
+      "sha256": "bac3f7f6d37443de14efbaead88ed3896d0a7ca30b3832cb8284ba33b94f1c04"
+    },
+    {
+      "path": "launch/HANDOFF.md",
+      "sha256": "fc8eebb7c87909e2a8005b7c59d4ddd599ce0e9704058174b9591a423eade0e9"
+    },
+    {
+      "path": "launch/layout.html",
+      "sha256": "253290e1851e0c82a6a850f12e4039776e5ecd8516b90026628f55bdc6d7bb99"
+    },
+    {
+      "path": "launch/README.md",
+      "sha256": "da3097e1437a27e4ee6d21d88ebb39b39526c00f0f891b8b5dbb9e516467a800"
+    },
+    {
+      "path": "launch/verify_preview.py",
+      "sha256": "f869fc7c62f55b8b79b64059ba4511040cd335d49fa469827b63693f44cb0056"
+    }
+  ]
+}

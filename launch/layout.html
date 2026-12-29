@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>$title · VDCode Preview</title>
+  <link rel="icon" href="$assets/brand.svg">
+  <link rel="stylesheet" href="$assets/site.css">
+  $script
+</head>
+<body class="$page">
+  <a class="skip" href="#main">$skip</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="VDCode · $home"><img src="$assets/brand.svg" width="34" height="34" alt="">VDCode</a>
+    <nav aria-label="$menu">$nav</nav>
+    <a class="lang" lang="$switch_lang" hreflang="$switch_lang" href="$switch_url">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+      </svg>$switch_name</a>
+  </div></header>
+  <main id="main" tabindex="-1">$body</main>
+  <footer><div class="wrap foot">
+    <span>VDCode · $notice</span>
+    $feedback
+    <a href="$repo">GitHub ↗</a>
+  </div></footer>
+</body>
+</html>

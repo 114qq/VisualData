@@ -1,0 +1,20 @@
+<article class="wrap">
+  <p class="eyebrow">FAQ · M001 rev 0</p>
+  <h1>Troubleshooting</h1>
+  <p class="lead">Keep the original. Check whether the issue started during creation, transfer or recovery.</p>
+  <details open><summary>Why are 3314 bytes rejected?</summary>
+    <p>One card holds 0 to 3313 bytes. A character may take several UTF-8 bytes. Shorten the input or choose a smaller file. Do not rely on automatic splitting or truncation.</p></details>
+  <details><summary>Can a recovered file be empty?</summary>
+    <p>A verified 0-byte payload produces an empty file. An empty image file cannot be read as a PNG. If the source was nonempty, check the original image and digest again.</p></details>
+  <details><summary>Will a screenshot or compressed photo work?</summary>
+    <p>The supported path is the original PNG file. Screenshots, resizing, cropping and lossy recompression are unreliable. Ask for the original file attachment.</p></details>
+  <details><summary>Why did PNG verification fail?</summary>
+    <p>Ordinary photos, corrupt PNGs and unsupported formats can fail validation. Web also limits image input to 16,000,000 bytes. Try the <a href="start.html#read">verified sample</a>. Never reuse the previous result after a failure.</p></details>
+  <details><summary>Why did I get recovered.bin?</summary>
+    <p>The card omits the filename. Your browser may rename duplicate downloads. Check the source and digest before restoring the extension with a new name. Never run an unknown file.</p></details>
+  <details><summary>Why do the digests differ?</summary>
+    <p>Compare the input file with the recovered file. The PNG container has its own digest. Editors can change a BOM or line endings. Try Import file again.</p></details>
+  <details><summary>Can I send a password?</summary>
+    <p>Avoid secrets. M001 is unencrypted. Anyone with a compatible decoder can read it. See <a href="privacy.html">privacy and security</a>.</p></details>
+  <p><a href="feedback.html">Still stuck? Report the steps →</a></p>
+</article>
