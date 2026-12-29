@@ -1,0 +1,92 @@
+{
+  "chromium_corpus": "531797e48d1d9b551fa0e8734fc6db812978ca31be611e5d07548ecb2655ecbb",
+  "difference_bytes": 41171968,
+  "identical_results": true,
+  "omitted": "_internal/cv2/opencv_videoio_ffmpeg510_64.dll",
+  "owner": "d651256f9d994fae11bc4a15c3ffebb37da55177f0dadf807789b63d987f6760",
+  "plugin_sha256": "939bb62c07dd6884fef14d31bd423aee1be8f6a08cac599593b73540b8e3c326",
+  "runs": {
+    "omit_plugin": {
+      "bytes": 173860863,
+      "files": 1311,
+      "results": {
+        "rejected": {
+          "3314": "payload is 3314 bytes; current M001 source limit is 3313",
+          "damage": "no unique valid grid",
+          "dimensions": "invalid or oversized raster image",
+          "empty": "invalid or oversized raster image",
+          "invalid": "invalid or oversized raster image",
+          "oversize": "image file too large",
+          "profile": "no unique valid grid"
+        },
+        "valid": {
+          "binary": {
+            "bytes": 7,
+            "created_png": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+            "payload": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+            "web_png": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a"
+          },
+          "bom-mixed": {
+            "bytes": 31,
+            "created_png": "9679abda8cb82d76f741defe6ad3ddb311beb73ac82ca9feb722d0486fdb6bad",
+            "payload": "3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+            "web_png": "1678d0b10cb26fc42219941c693caf227b776543670f4ea9fb3267468084ecb1"
+          },
+          "empty": {
+            "bytes": 0,
+            "created_png": "2b59ba28f1f6ebf9923411fcac7454aaed8ef840ccec40d7cc48ade91fe06982",
+            "payload": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "web_png": "576e834363f98f96360053b5774b4b8e34d3e8f8b2f77c6ad4822c4764c178ba"
+          },
+          "max": {
+            "bytes": 3313,
+            "created_png": "4af40e4371bb88e7201878962821da09b43025cb3b6946292432ffa4031a686a",
+            "payload": "a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+            "web_png": "c9bfb7e3867ce8888ef1ce92cc52a3a6bab80afea26f892543ea4b947bd5e703"
+          }
+        }
+      }
+    },
+    "original": {
+      "bytes": 215032831,
+      "files": 1312,
+      "results": {
+        "rejected": {
+          "3314": "payload is 3314 bytes; current M001 source limit is 3313",
+          "damage": "no unique valid grid",
+          "dimensions": "invalid or oversized raster image",
+          "empty": "invalid or oversized raster image",
+          "invalid": "invalid or oversized raster image",
+          "oversize": "image file too large",
+          "profile": "no unique valid grid"
+        },
+        "valid": {
+          "binary": {
+            "bytes": 7,
+            "created_png": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+            "payload": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+            "web_png": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a"
+          },
+          "bom-mixed": {
+            "bytes": 31,
+            "created_png": "9679abda8cb82d76f741defe6ad3ddb311beb73ac82ca9feb722d0486fdb6bad",
+            "payload": "3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+            "web_png": "1678d0b10cb26fc42219941c693caf227b776543670f4ea9fb3267468084ecb1"
+          },
+          "empty": {
+            "bytes": 0,
+            "created_png": "2b59ba28f1f6ebf9923411fcac7454aaed8ef840ccec40d7cc48ade91fe06982",
+            "payload": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "web_png": "576e834363f98f96360053b5774b4b8e34d3e8f8b2f77c6ad4822c4764c178ba"
+          },
+          "max": {
+            "bytes": 3313,
+            "created_png": "4af40e4371bb88e7201878962821da09b43025cb3b6946292432ffa4031a686a",
+            "payload": "a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+            "web_png": "c9bfb7e3867ce8888ef1ce92cc52a3a6bab80afea26f892543ea4b947bd5e703"
+          }
+        }
+      }
+    }
+  }
+}

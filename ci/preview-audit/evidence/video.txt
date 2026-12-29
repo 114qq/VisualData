@@ -1,0 +1,3 @@
+original 1312 files 215032831 bytes 4 positive 7 rejections
+omit_plugin 1311 files 173860863 bytes 4 positive 7 rejections
+Same measured results. Uncompressed byte difference 41171968

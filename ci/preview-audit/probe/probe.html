@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>VDCode runtime notice probe</title>
+<canvas id="canvas"></canvas>
+<script src="index.js"></script>
+<script>
+window.result = {output: [], errors: []}
+new Engine({
+  executable: "index",
+  canvas: document.querySelector("canvas"),
+  canvasResizePolicy: 0,
+  onPrint: (...args) => result.output.push(args.join(" ")),
+  onPrintError: (...args) => result.errors.push(args.join(" ")),
+  onExit: code => { result.code = code }
+}).startGame().catch(error => {
+  result.errors.push(String(error))
+  result.code = -1
+})
+</script>

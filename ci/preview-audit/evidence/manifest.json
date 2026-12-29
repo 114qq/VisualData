@@ -1,0 +1,65 @@
+{
+  "task": "P0 #105 runtime and native provenance for owner preview #106",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "Codex",
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.10.11",
+    "godot": "4.6.3",
+    "playwright": "1.66.1",
+    "browser": "Chrome 159.0.8154.113",
+    "signatures": "PowerShell 7 Get-AuthenticodeSignature"
+  },
+  "parameters": {
+    "preview": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "source_run_id": 52523574858,
+    "owner_artifact": 18146061902,
+    "web_corpus": 18146052174,
+    "template_comparison": "local installed copies"
+  },
+  "commands": [
+    {
+      "command": "python -B ci/preview-audit/test_audit.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B ci/preview-audit/audit.py OWNER_ZIP INPUTS RESULTS --godot GODOT_CONSOLE --installed LOCAL_TEMPLATES --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B ci/preview-audit/compare_video.py OWNER_ZIP CHROMIUM_ZIP VIDEO_REPORT",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ci/preview-audit/evidence/unit.txt",
+      "sha256": "cfabb515dd3aad2c014c7f6213e972d0702760e0e144cebe447d98bd95818add"
+    },
+    {
+      "path": "ci/preview-audit/evidence/audit.txt",
+      "sha256": "62b21067f12141b9227f1cb6afd2e980eea7d873f86a835f416517305d024a0f"
+    },
+    {
+      "path": "ci/preview-audit/evidence/video.txt",
+      "sha256": "94f03df53cd3cac0198a095a7e95cb44f8f752a693426912676ba76d604c2f6b"
+    },
+    {
+      "path": "ci/preview-audit/evidence/runtime-evidence.json",
+      "sha256": "43f871f46f5ca24e9a2579904fd9575f09f16084710b22fa6b7e105a7dc2b612"
+    },
+    {
+      "path": "ci/preview-audit/evidence/video.json",
+      "sha256": "6918c3593d879b72f6acc6514da0bdf5605287291ac44c4aabbf56ce835e0925"
+    }
+  ],
+  "limitations": [
+    "Logs have LF endings. Paths in commands are placeholders. This run used local templates. Full upstream template mode is a separate CI check.",
+    "Initial probe failures included a GDScript type error, missing class-cache metadata and a missing Playwright module on the temporary Python path.",
+    "Web probe timeouts exposed worklet requests bypassing browser routing and an audio startup/shutdown race. Local loopback serving and delayed probe exit corrected those runs. No product changes.",
+    "Some upstream downloads timed out or failed TLS. Retried wheel downloads matched PyPI digests. The optional SHA512-SUMS.txt download failed. Template and editor archive pins come from GitHub release asset SHA-256 metadata.",
+    "Native files are scoped by extension. Frozen modules, supply-chain build identity, license sufficiency and physical-device testing remain unverified. This is software QA.",
+    "Omission experiment used only disposable copies. Excludes general video capability and alternative platform testing. The live preview retains the DLL."
+  ]
+}
