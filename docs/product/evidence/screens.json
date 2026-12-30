@@ -1,0 +1,119 @@
+[
+  {
+    "file": "screens/desktop-create-en.png",
+    "input": "product-audit/desktop-01/create-en.png",
+    "size": [
+      1000,
+      720
+    ],
+    "sha256": "25ac32dbf0259684823bc5fad3854387838d23371eed83ce67f400abd2473aa9"
+  },
+  {
+    "file": "screens/desktop-create-zh.png",
+    "input": "product-audit/desktop-01/create-zh.png",
+    "size": [
+      1000,
+      720
+    ],
+    "sha256": "fca73b25387f5ea27f83b17bf9c1e4788034c348d1e2e952f41103a01139cd2c"
+  },
+  {
+    "file": "screens/desktop-read-zh.png",
+    "input": "product-audit/desktop-01/read-zh.png",
+    "size": [
+      1000,
+      720
+    ],
+    "sha256": "fa044c853fbc13c74638e29bb16a717b365fb62d5c54f818bf25428c71dc6ffe"
+  },
+  {
+    "file": "screens/desktop-inspect-zh.png",
+    "input": "product-audit/desktop-01/inspect-zh.png",
+    "size": [
+      1000,
+      720
+    ],
+    "sha256": "60b19538e6f1a17e4cf8ee4b75c3711649fd62b8d8ee032032004fc78363c724"
+  },
+  {
+    "file": "screens/site-zh-CN-390.png",
+    "input": "product-audit/site/zh-CN-390.png",
+    "size": [
+      390,
+      1900
+    ],
+    "sha256": "6ab8f4e8cf10ef057bb13b0b0cd028e6c6479b35cf2ce54dfec98ccbe893ed84"
+  },
+  {
+    "file": "screens/site-zh-CN-1360.png",
+    "input": "product-audit/site/zh-CN-1360.png",
+    "size": [
+      1360,
+      1367
+    ],
+    "sha256": "bac3f7f6d37443de14efbaead88ed3896d0a7ca30b3832cb8284ba33b94f1c04"
+  },
+  {
+    "file": "screens/site-en-390.png",
+    "input": "product-audit/site/en-390.png",
+    "size": [
+      390,
+      2003
+    ],
+    "sha256": "de5c748f8ee251bb3dc698c2bc22fbfc821bc6b7be29cbf7c8b1a25a5df416af"
+  },
+  {
+    "file": "screens/site-en-1360.png",
+    "input": "product-audit/site/en-1360.png",
+    "size": [
+      1360,
+      1447
+    ],
+    "sha256": "04da6be80a1e9efd8451c8cd61a66479c7dc135c47609805304d2e1ef97da9ec"
+  },
+  {
+    "file": "screens/web-early.png",
+    "input": "product-audit/first-load.png",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "f13887cd75c91087d650cef6caba71ef2c4126522fa562aa26d002523a0fea01"
+  },
+  {
+    "file": "screens/web-missing-cache.png",
+    "input": "product-audit/chrome-01/after-cache-clear.png",
+    "size": [
+      390,
+      844
+    ],
+    "sha256": "5d4b9858679a8bcdd1a21c819bae03cf05774b2fdb2bde6698dd2b06d1958c40"
+  },
+  {
+    "file": "screens/web-initial.png",
+    "input": "results-owner/web/chromium-mobile/initial.png",
+    "size": [
+      390,
+      1174
+    ],
+    "sha256": "b928f7e87e28929fca0e7762d7425ecd3681b2d7728a95cebb302c4614eaec83"
+  },
+  {
+    "file": "screens/web-create.png",
+    "input": "results-owner/web/chromium/create.png",
+    "size": [
+      1220,
+      930
+    ],
+    "sha256": "0aa6e99ad93f68ef78ee04f94131908dacaa38f01bae3bd660e3f76ac12641fc"
+  },
+  {
+    "file": "screens/web-read.png",
+    "input": "results-owner/web/chromium-mobile/read.png",
+    "size": [
+      390,
+      1188
+    ],
+    "sha256": "bcd2440ac2ca9a42def5722c2587840593eb0d0b49c8483ffe97687a7943a1a2"
+  }
+]

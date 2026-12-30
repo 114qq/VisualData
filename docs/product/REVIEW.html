@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<title>VDCode 0.1 Preview · 界面审查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142b3a;background:#f3f6f8;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#142b3a;color:#fff;padding:36px 0}main,header>div{margin:auto;width:min(1200px,92%)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.85rem);line-height:1.25;margin:6px 0 12px}header span, .num{font:700 14px/1.5 ui-monospace,monospace;letter-spacing:.1em}header span{color:#9eefda}header p{color:#d6e4eb;max-width:68ch}nav,.links{display:flex;gap:8px;flex-wrap:wrap}nav{margin-top:24px}a{color:#075d58;text-underline-offset:4px}nav a,.links a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;background:#e3f6f1;font-weight:600;min-height:44px}a:focus-visible{outline:4px solid #c44b20;outline-offset:3px}section{padding:36px 0;border-bottom:1px solid #9cafb9}.num{color:#126a7b}h2{font-size:1.55rem;margin:5px 0 18px}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:28px;align-items:start}.frame{position:relative;display:block;max-width:100%;width:fit-content;margin:auto;box-shadow:0 4px 18px #142b3a19}.frame img{display:block;width:100%;height:auto}.narrow{max-width:min(100%,330px)}.pin,.count{height:30px;width:30px;display:inline-grid;place-items:center;border-radius:50%;font-weight:bold;background:#963613;color:white}.pin{position:absolute;transform:translate(-50%,-50%);outline:2px solid white;box-shadow:0 0 0 3px #142b3a}.count{margin-right:10px}aside{background:white;border-radius:12px;padding:22px}h3{font-size:1.03rem}aside p{margin:6px 0 18px;color:#394f60}aside .links{margin-top:12px}.links a{font-size:14px}footer{padding:28px 0 44px;color:#526b7a}@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}aside{padding:16px}h2{font-size:1.3rem}.pin{width:24px;height:24px;font-size:13px}header{padding:24px 0}}
+</style>
+</head>
+<body>
+<header><div><span>VDCode · 0.1 PREVIEW</span><h1>从第一次打开，到放心保存</h1><p>三处真实界面与改进建议。橙色编号是审查标注，点击截图打开未改动的原图。所有建议均待实现。</p>
+<nav aria-label="审查界面"><a href="#site">介绍站</a><a href="#desktop">Windows</a><a href="#web">Web 应用</a></nav></div></header>
+<main>
+<section id="site"><span class="num">01 / 介绍站 · 1360 px</span><h2>从首页选产品</h2>
+<div class="layout"><a class="frame center" href="screens/site-zh-CN-1360.png"><img alt="中文介绍站首页，含快速上手与样例，打开原图" src="screens/site-zh-CN-1360.png">
+<span class="pin" aria-hidden="true" style="left:13%;top:35%">1</span>
+<span class="pin" aria-hidden="true" style="left:41%;top:41%">2</span></a>
+<aside><h3><span class="count">1</span>动作要与去向一致</h3><p>当前两个按钮均跳到快速上手。未开放的入口写成“查看 Web 使用步骤”和“Windows 试用说明”。有获批地址后再显示直接使用与下载。</p>
+<h3><span class="count">2</span>把风险留在决策点</h3><p>保留 3,313 字节与明文提示，强调通过附件发送 PNG 原图。样例下载与应用入口分开。</p>
+<strong>同一版本的其他状态</strong><div class="links"><a href="screens/site-en-1360.png">英文桌面</a><a href="screens/site-zh-CN-390.png">中文窄屏</a><a href="screens/site-en-390.png">英文窄屏</a></div></aside></div></section>
+<section id="desktop"><span class="num">02 / Godot · 1000 × 720</span><h2>知道自己在用哪一版</h2>
+<div class="layout"><a class="frame center" href="screens/desktop-create-zh.png"><img alt="桌面创建页的标题、输入区与生成动作，打开原图" src="screens/desktop-create-zh.png">
+<span class="pin" aria-hidden="true" style="left:4%;top:9%">1</span>
+<span class="pin" aria-hidden="true" style="left:73%;top:22%">2</span>
+<span class="pin" aria-hidden="true" style="left:78%;top:86%">3</span></a>
+<aside><h3><span class="count">1</span>让名称和版本可核对</h3><p>使用 VDCode 和 0.1 Preview。把项目名、版本、来源提交和支持方式放在可键盘访问的“关于与帮助”中。</p>
+<h3><span class="count">2</span>说明两种导入的区别</h3><p>需要逐字节恢复时优先“导入文件”。解释文本编辑可能改变换行与 BOM。不要自动读剪贴板。</p>
+<h3><span class="count">3</span>保存前给出下一步</h3><p>在生成成功后引导另存原始 PNG。另存失败允许重试，换输入后立即撤销旧的导出资格。</p>
+<strong>同一版本的其他状态</strong><div class="links"><a href="screens/desktop-create-en.png">英文初始页</a><a href="screens/desktop-read-zh.png">读取页</a><a href="screens/desktop-inspect-zh.png">高级检查</a></div></aside></div></section>
+<section id="web"><span class="num">03 / Chrome · 390 × 844</span><h2>只在真正可用时显示离线</h2>
+<div class="layout"><a class="frame narrow" href="screens/web-missing-cache.png"><img alt="清掉测试缓存后仍显示可离线使用的 Web 页面，打开原图" src="screens/web-missing-cache.png">
+<span class="pin" aria-hidden="true" style="left:56%;top:7%">1</span>
+<span class="pin" aria-hidden="true" style="left:85%;top:25%">2</span></a>
+<aside><h3><span class="count">1</span>修正离线状态</h3><p>清缓存后仍有控制器，刷新页面会把“可离线使用”重新点亮。需要核对当前版本的完整资源集合。无法确认时提示需联网。</p>
+<h3><span class="count">2</span>把明文提示移到输入前</h3><p>本次窄屏下明文提示起点在第 1126 像素，首屏高度为 844。应在文件与文字入口旁提示不要输入秘密信息。</p>
+<strong>同一版本的其他状态</strong><div class="links"><a href="screens/web-early.png">脚本延迟</a><a href="screens/web-initial.png">已加载</a><a href="screens/web-create.png">生成成功</a><a href="screens/web-read.png">读取成功</a></div></aside></div></section>
+<footer>桌面来自 #116 的原始 PCK，网页应用来自 #116 的 Web 文件，介绍站来自 #102。窄屏为桌面浏览器模拟。离线问题仅在隔离测试配置下复现。</footer></main>
+</body></html>
