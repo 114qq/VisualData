@@ -1,0 +1,36 @@
+Cold session desktop 1
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]
+Cold session mobile-emulation 1
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]
+Cold session desktop 2
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]
+Cold session mobile-emulation 2
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]
+Cold session desktop 3
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]
+Cold session mobile-emulation 3
+blank 9 processes, document linear bytes []
+loaded 9 processes, document linear bytes [40304640]
+roundtrip 9 processes, document linear bytes [48365568]
+offline 9 processes, document linear bytes [40304640]
+offline_max 9 processes, document linear bytes [58064896]

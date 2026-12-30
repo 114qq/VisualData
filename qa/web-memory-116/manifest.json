@@ -1,0 +1,136 @@
+{
+  "task": "#118, #105 / Separate Windows Chrome descendant memory and document Wasm length on #116",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Awaiting independent review.",
+  "environment": {
+    "local": "Windows 10 x64 build 19045, PowerShell 7.7.0, CPython 3.10.11",
+    "runtime": "Chrome 159.0.8154.113 headless, Playwright 1.66.1, psutil 7.2.2"
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "run": 52667879194,
+    "artifact": 18205474466,
+    "bytes": 318342138,
+    "sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
+    "index": "d732b7cef5e9d8b408bb40d77f74682ba5bc441904bd2c3ea3ad329a87b07ab8",
+    "settle_ms": 750,
+    "fixture_sizes": [
+      44,
+      3313
+    ],
+    "fresh_sessions_per_mode_per_batch": 3
+  },
+  "commands": [
+    {
+      "command": "python -B measure.py OWNER/Web SOURCE_116 batch-1 (timeout at mobile-emulation-3 offline max read)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B measure.py OWNER/Web SOURCE_116 batch-2",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B report.py batch-2",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_report.py -v",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "The first batch includes a timeout. Retained all first-batch records and a redacted traceback excerpt. Only the complete second batch is summarized.",
+    "Windows laboratory snapshots only, no physical device, PSS, GPU VRAM, cache-flushed disk or peak memory claims. No change to product or build."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/web-memory-116/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/desktop-1.json",
+      "sha256": "bcb8ec16830eb9e1854f20fcfd91d75c15f6250f7a2e622ab9039c52fd9f3fdb"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/desktop-2.json",
+      "sha256": "84410d85732848a2ffa2f9b4cf7b2a2834ee89c06df37356c6f80ba555e4fb27"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/desktop-3.json",
+      "sha256": "db3c8b40d54c912ddc69dc2f277fd79220de41a4480e92b67a7cfdb370ec7005"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/execution.txt",
+      "sha256": "18be14865ac3163e7f9a618e34ac1ec913e29ed3f0c1e66f15546ad7435ce7df"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/mobile-emulation-1.json",
+      "sha256": "04807c98def1843d90e3161cc46b42671d0059efac79546addc48204f4e5bfab"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/mobile-emulation-2.json",
+      "sha256": "283637b8efa0ab8d8126ed42923e03a1d1323252712588bb1ebcf589abfe1e58"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-1/mobile-emulation-3.json",
+      "sha256": "58d12c918cd1fa1a310eccb9c2223b8ed66d3c0b265de5c8d5b30e027a200edf"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/desktop-1.json",
+      "sha256": "b50122a9df7a2f24eddd38e6b371d268b705cad5f9e627bb49ea03b63a666dad"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/desktop-2.json",
+      "sha256": "8c6041958d70c7dc1911bc0ec15d8e5b1d15dcc1a88aeacf8681c0ca5a0a0c42"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/desktop-3.json",
+      "sha256": "7b64d15afb80aa4a3c087db712c7bb878e6964156718fb9629fe46519835a320"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/execution.txt",
+      "sha256": "2d8daacbc176084fb4188bcfd82cbe6660ac159658b4a8bb3360362ad156decf"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/mobile-emulation-1.json",
+      "sha256": "3e8a8c252f006494ab5e47af0839652268fd24a25ce82bdf6154921d760dd042"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/mobile-emulation-2.json",
+      "sha256": "06bd2f1b293968cd908ff6573c9d96ca909d61c62a05474446b1cd283b4d987a"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/batch-2/mobile-emulation-3.json",
+      "sha256": "60d54391a9c40d01905ccedd1ac85258dbee63061f5ca78a7d3572503558d7cc"
+    },
+    {
+      "path": "qa/web-memory-116/evidence/controls.txt",
+      "sha256": "bd42cfd08b2a2263265aff3bba7e5b57ee7f62f29850c8383a81d864da3fde8f"
+    },
+    {
+      "path": "qa/web-memory-116/measure.py",
+      "sha256": "e623680fd84e2ac7eb9a016094d739b00e4f9014de487fbc45ef1f3e69c6324f"
+    },
+    {
+      "path": "qa/web-memory-116/memory.js",
+      "sha256": "b805932be2fb53c93420b4076f67b70cc7fb36232bd295b3bd7e9f090e7934c3"
+    },
+    {
+      "path": "qa/web-memory-116/README.md",
+      "sha256": "ba8d17d21baadd635f1cb1c8b1e7c418521b9bc2bd5239e8a568298e7d8d31f0"
+    },
+    {
+      "path": "qa/web-memory-116/report.py",
+      "sha256": "75985eec668088b46bcb496a39266a32a9fcf4c8fe81120531bebb5a5ee08a7b"
+    },
+    {
+      "path": "qa/web-memory-116/RESULTS.md",
+      "sha256": "de59be9bf514d5306cf9dd8e0a221e101428ac1cde7ac7dd2707d07d8796db34"
+    },
+    {
+      "path": "qa/web-memory-116/test_report.py",
+      "sha256": "df89f925a586d4dcbe6e4e281d972f30504c6018ff45ccb85b8c82243da10501"
+    }
+  ]
+}

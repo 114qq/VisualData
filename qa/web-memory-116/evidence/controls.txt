@@ -1,0 +1,10 @@
+test_missing_wasm (__main__.Review) ... ok
+test_partial_run (__main__.Review) ... ok
+test_process_labels (__main__.Review) ... ok
+test_skipped_or_duplicate (__main__.Review) ... ok
+test_wrong_fixture (__main__.Review) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
