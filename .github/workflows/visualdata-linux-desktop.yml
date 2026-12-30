@@ -4,6 +4,7 @@ on:
   pull_request:
     branches:
       - main
+      - ai/codex/105-owner-preview-20261229
       - codex/visualdata-01-workflow
       - codex/visualdata-01-linux
       - codex/visualdata-012-interop

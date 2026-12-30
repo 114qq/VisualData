@@ -2,7 +2,7 @@ name: VisualData desktop interchange
 
 on:
   pull_request:
-    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main]
+    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main, ai/codex/105-owner-preview-20261229]
     paths:
       - "ci/desktop-interop/**"
       - "ci/preview/**"
@@ -201,8 +201,10 @@ jobs:
 
   web:
     if: >-
-      github.event_name == 'pull_request' && github.base_ref == 'main' &&
-      github.head_ref == 'ai/codex/105-owner-preview-20261229' &&
+      github.event_name == 'pull_request' &&
+      ((github.base_ref == 'main' && github.head_ref == 'ai/codex/105-owner-preview-20261229') ||
+       (github.base_ref == 'ai/codex/105-owner-preview-20261229' &&
+        github.head_ref == 'ai/codex/105-windows-png-package-20261229')) &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login == '114qq'
     uses: ./.github/workflows/visualdata-web.yml
@@ -237,6 +239,43 @@ jobs:
         run: python -B ci/preview/fetch.py $env:GITHUB_REPOSITORY $env:GITHUB_RUN_ID $env:SOURCE_SHA inbox
       - name: Verify all files and build both guide languages
         run: python -B ci/preview/assemble.py inbox owner $env:SOURCE_SHA
+      - name: Test the extracted Windows artifact, boundaries and rejection without output
+        run: python -B test_packaged_codec.py --exe owner/Windows/codec/vdcode-codec.exe
+      # Use the pinned #95 driver on an isolated desktop. Its manifest override
+      # checks the current audit, source, package, PCK and codec before launch.
+      - uses: actions/checkout@v4
+        with:
+          ref: 157c2477849841915640a5de404b61e252c658c6
+          path: clipboard-qa
+          sparse-checkout: |
+            ci/desktop-clipboard
+            ci/desktop-interop
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: bundle-Windows
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-produce-Linux
+          path: incoming
+      - uses: actions/download-artifact@v4
+        with:
+          name: exchange-report
+          path: report
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.6.3
+          use-dotnet: false
+          include-templates: false
+      - name: Verify Windows clipboard copy and paste on a disposable desktop
+        env:
+          VD_HOSTED_ENV: ${{ runner.environment }}
+          VD_INTEROP_MANIFEST: report/manifest.json
+        run: |
+          if (!(Test-Path -LiteralPath $env:VD_INTEROP_MANIFEST)) { throw 'Missing interchange audit' }
+          python -B clipboard-qa/ci/desktop-clipboard/trial.py 2>&1 | Tee-Object -FilePath clipboard-reader.log
+          exit $LASTEXITCODE
       - name: Exercise guide downloads, sample and actual Windows codec in Chrome
         run: python -B ci/preview/accept.py inbox owner
       - uses: actions/upload-artifact@v4
@@ -253,6 +292,7 @@ jobs:
           name: owner-preview-evidence
           path: |
             inbox/builds.json
+            clipboard-*.log
             guide-check/
             exchange-check/*/*.json
             sample-check/*.png

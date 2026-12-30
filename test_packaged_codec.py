@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 import subprocess
 import tempfile
@@ -33,6 +34,10 @@ def main():
 
     samples = [
         b"",
+        b"\x00",
+        b"Hello, VDCode!",
+        bytes((0, 255, 128, 13, 10, 65, 0)),
+        bytes((i * 37 + 11) % 256 for i in range(3313)),
         b" leading/trailing ",
         b"line1\r\nline2\n\n",
         "中文提示词".encode("utf-8"),
@@ -51,13 +56,23 @@ def main():
             code, result = run(exe, "decode", "--image", image, "--output", output)
             assert code == 0 and result.get("status") == "verified", result
             assert output.read_bytes() == raw, f"packaged byte mismatch on fixture {index}"
+            print("EXACT", index, len(raw), sha256(raw).hexdigest())
             code, result = run(exe, "encode", "--input", source, "--output", image)
             assert code != 0 and result.get("status") == "failure", "overwrite was not refused"
+
+        corrupt = root / "damaged.png"
+        corrupt.write_bytes(b"!" + image.read_bytes()[1:])
+        refused = root / "damaged.recovered"
+        code, result = run(exe, "decode", "--image", corrupt, "--output", refused)
+        assert code == 1 and result.get("status") == "failure" and result.get("reason"), result
+        assert not refused.exists(), "damaged PNG produced an output"
 
         oversized = root / "oversized.bin"
         oversized.write_bytes(b"x" * 3314)
         code, result = run(exe, "encode", "--input", oversized, "--output", root / "oversized.png")
         assert code != 0 and result.get("status") == "failure", "oversized payload was accepted"
+        assert not (root / "oversized.png").exists(), "oversized payload left a PNG"
+        print("REJECT damaged PNG and 3314 bytes without output")
 
     print("packaged codec byte-exact, Unicode-path, overwrite and capacity tests passed")
 

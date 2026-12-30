@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - ai/codex/105-owner-preview-20261229
       - codex/p035-godot-export
       - ai/chatgpt/p03-application-theory
       - codex/p030-windows-candidate
@@ -21,6 +22,8 @@ on:
       - "test_desktop_decode_state.py"
       - "vdcode_codec_bridge.py"
       - "test_codec_bridge.py"
+      - "packaging/vdcode-codec.spec"
+      - "packaging/vdcode_png_bundle.py"
       - "godot/VDCodePrompt/**"
       - ".github/workflows/vdcode-prompt-ci.yml"
   workflow_dispatch:

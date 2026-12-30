@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - ai/codex/105-owner-preview-20261229
       - chatgpt/p03-godot-ui-visual-variants-v2
       - codex/p030-interface-language
       - codex/p030-windows-candidate
