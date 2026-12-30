@@ -1,0 +1,14 @@
+Verified 33f3fb9a4d0101f2967e216c4135500b46ddba51 1324 Windows files
+OFFLINE 159.0.8154.113 33f3fb9a4d0101f2967e216c4135500b46ddba51
+EXACT Windows/Web hello.txt 14 aa2b19a2ccf016d811858883bf508aa41232ae0ed447bceb6c2415e29b6360e6
+EXACT Windows/Web languages.txt 60 2e9d7641d9f00445856524eadce7149ecba99f9c5c2ecd4999cabf6758f58aa1
+EXACT Windows/Web line-breaks.txt 24 b7c54d5064579c68c7d4500a5f2f03aacd56ad94294d0181a393728ed31085a3
+EXACT Windows/Web binary.bin 7 ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e
+EXACT Windows/Web empty.bin 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+EXACT Windows/Web one.bin 1 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d
+EXACT Windows/Web limit.bin 3313 a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397
+REJECT oversize-3314.bin
+REJECT truncated.png cleared old result
+REJECT unsupported.png cleared old result
+REJECT damaged.png cleared old result
+PASS 7 pairs, 4 rejections, 0 HTTP requests during exercises, 0 page errors

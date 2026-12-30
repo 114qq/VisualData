@@ -3,24 +3,28 @@ import argparse
 import base64
 from pathlib import Path
 from struct import unpack
+from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 
-from prepare import FIXTURES, check, digest
+from prepare import FIXTURES, NEGATIVE, check, digest, verify_samples
 
 
-def inspect(browser, folder):
+def inspect(browser, folder, standalone):
     page = browser.new_page(viewport={"width": 1150, "height": 820}, offline=True)
     page.set_default_timeout(15000)
     requests, errors = [], []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("request", lambda request: requests.append(request.url) if not request.url.startswith("file:") else None)
-    page.goto((folder / "index.html").as_uri())
+    page.goto(standalone.as_uri())
     result = page.locator("#result")
+    actual = page.locator("#actual")
     picker = page.locator("#pick")
 
     def state(value):
         page.locator(f'#result[data-state="{value}"]').wait_for()
+        if value == "ready":
+            check(not actual.text_content() and not actual.is_visible(), "Stale recovered digest")
 
     def choose(file):
         with page.expect_file_chooser() as chooser:
@@ -56,15 +60,20 @@ def inspect(browser, folder):
             download(page.locator("#png"), path.with_suffix(".png"))
             choose({"name": "recovered.bin", "mimeType": "application/octet-stream", "buffer": data})
             state("ok")
-            check(str(len(data)) in result.inner_text(), "Length report")
+            check(str(len(data)) in result.inner_text() and actual.is_visible()
+                  and actual.inner_text() == digest(data), "Recovered digest or length")
             choose(folder / "oversize-3314.bin")
             state("error")
+            check(not actual.text_content(), "Old hash after oversized input")
             if data:
                 bad = data[:-1] + bytes([data[-1] ^ 1])
                 choose({"name": name, "mimeType": "application/octet-stream", "buffer": bad})
                 state("error")
                 check(f"第 {len(data)} 个字节" in result.inner_text(), "Wrong mismatch position")
-        for path in ("oversize-3314.bin", "truncated.png"):
+                check(actual.inner_text() == digest(bad), "Mismatch digest")
+        for path in ("oversize-3314.bin", "truncated.png", *NEGATIVE):
+            if path in NEGATIVE:
+                check(digest((folder / path).read_bytes()) == NEGATIVE[path], "Rejection sample " + path)
             download(page.locator(f'footer a[download="{path}"]'), folder / path)
         buttons.first.click()
         page.evaluate("""() => {
@@ -86,24 +95,53 @@ def inspect(browser, folder):
             await pending;
         }""")
         state("ready")
+        # Changing the expected hash must prevent a pass even if every recovered byte matches.
+        page.evaluate("""async () => {
+            const entry = cards[0], saved = entry.sha256;
+            entry.sha256 = "0".repeat(64);
+            select(0);
+            try { await compare([new File(["Hello, VDCode!"], "copy.bin")]); }
+            finally { entry.sha256 = saved; }
+        }""")
+        state("error")
+        check("摘要不一致" in result.inner_text(), "Expected digest was not checked")
+        # Change selection after the read but before the digest resolves.
+        page.evaluate("""async () => {
+            const api = crypto.subtle;
+            let begin, complete;
+            const started = new Promise(resolve => { begin = resolve; });
+            Object.defineProperty(api, "digest", {configurable:true, value: () => {
+                begin();
+                return new Promise(resolve => { complete = resolve; });
+            }});
+            try {
+                const pending = compare([new File(["Hello, VDCode!"], "copy.bin")]);
+                await Promise.race([started, pending.then(() => { throw Error("Digest never started"); })]);
+                select(1);
+                complete(new Uint8Array(32).buffer);
+                await pending;
+            } finally { delete api.digest; }
+        }""")
+        state("ready")
         page.set_viewport_size({"width": 390, "height": 844})
         check(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow")
         check(not requests and not errors, (requests, errors))
         print(browser.browser_type.name, browser.version, "PASS", len(FIXTURES),
-              "pairs, 16 downloads, content and length refusals, drop, cancel, late result, narrow width, no network")
+              "pairs, standalone HTML, 18 downloads, raw bytes, both SHA-256 values, digest control, length refusals,",
+              "drop, cancel, late read and digest, narrow width, no network")
     finally:
         page.close()
 
 
 def main(folder, engines):
-    for line in (folder / "SHA256SUMS").read_text(encoding="utf8").splitlines():
-        expected, name = line.split("  ")
-        check((folder / name).parent == folder and digest((folder / name).read_bytes()) == expected, name)
-    with sync_playwright() as pw:
+    verify_samples(folder)
+    with TemporaryDirectory() as tmp, sync_playwright() as pw:
+        standalone = Path(tmp) / "offline.html"
+        standalone.write_bytes((folder / "index.html").read_bytes())
         for engine in engines:
             options = {"channel": "chrome"} if engine == "chromium" else {}
             with getattr(pw, engine).launch(**options) as browser:
-                inspect(browser, folder)
+                inspect(browser, folder, standalone)
 
 
 if __name__ == "__main__":

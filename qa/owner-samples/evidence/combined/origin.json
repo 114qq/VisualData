@@ -1,0 +1,38 @@
+{
+  "windows.txt": {
+    "raw_sha256": "5e983ad252e0c4552b3b547dd0e2843fb7289720d05385b448701a2a98dfdf1a",
+    "bytes": 1084
+  },
+  "windows-prior.txt": {
+    "raw_sha256": "3153e72a5fcebf95d80a143f60438eca2578a6a8d9df1f78d66dc1a979a42cea",
+    "bytes": 1084
+  },
+  "owner-114.txt": {
+    "raw_sha256": "4abc95e48e943508b173560b9c9a2e7330d74803469b92193b74f43df6a505a8",
+    "bytes": 1048
+  },
+  "owner-116.txt": {
+    "raw_sha256": "8b5551c2059e61ac8e69402550d704c54476d21b1ca1187dab312c3aa857a9cf",
+    "bytes": 1048
+  },
+  "chromium.txt": {
+    "raw_sha256": "bb78eee6b89430ece1ec640fd8ab41330688017f4fe7f7d6eab7801567944906",
+    "bytes": 196
+  },
+  "firefox.txt": {
+    "raw_sha256": "b1193ec9ca6e1d7998cf7f12a33fe97f3cbf7518112fe72d0afbacf50ddd14ac",
+    "bytes": 188
+  },
+  "webkit.txt": {
+    "raw_sha256": "bbf2b551ea9aa9f77483f7206b1d87121ed5274d35d3895b67b6e4d4e9c83562",
+    "bytes": 184
+  },
+  "fixtures.txt": {
+    "raw_sha256": "7bdd68f21d13246c5fdc63c659f9bf97b363c034861780a82f7be00dc083ce22",
+    "bytes": 515
+  },
+  "guards.txt": {
+    "raw_sha256": "5c6df28ba38289c3e32fc79213228d4db0056ec2718b79710340845680670a05",
+    "bytes": 316
+  }
+}

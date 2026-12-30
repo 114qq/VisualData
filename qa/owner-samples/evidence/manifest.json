@@ -7,14 +7,26 @@
     "platform": "Windows 10 19045, CPython 3.10.11, Playwright 1.66.1, Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2",
     "baseline": "8eb563ed7c25863f60308fb816634cf9015d2405",
     "candidate": "572d440d0386bc757165c4d3333b7e8793007f3f",
-    "bridge": "0f5c24ff0f3b246f5328030d14bc11475573c5f7"
+    "bridge": "0f5c24ff0f3b246f5328030d14bc11475573c5f7",
+    "launcher": "e5cb6f949c5e613d8a5f726d449870b12d1900fe",
+    "combined": "33f3fb9a4d0101f2967e216c4135500b46ddba51"
   },
   "parameters": {
+    "historical": {
+      "samples": 7,
+      "negative_samples": 2,
+      "seed": "Fixed public byte patterns, no random input",
+      "source_of_cards": "Windows #111",
+      "windows_reader_sha256": "6b4ee98196eb5fbd24f3805cd099f27632059a4b9af94341dd99bb5212f7e5d5"
+    },
     "samples": 7,
-    "negative_samples": 2,
-    "seed": "Fixed public byte patterns, no random input",
-    "source_of_cards": "Windows #111",
-    "windows_reader_sha256": "6b4ee98196eb5fbd24f3805cd099f27632059a4b9af94341dd99bb5212f7e5d5"
+    "negative_samples": 4,
+    "source_of_cards": "#116 Windows cross-checked with #114 and byte-identical to the regenerated #111 sample set.",
+    "owner_114_run": 52659739306,
+    "owner_116_run": 52667879194,
+    "seed": "Fixed public fixtures and invalid_inputs from web/browser_test.py",
+    "standalone_sha256": "ce3d5b7c42db978fc7f910d70086ea773355444c6605a31830e01ad8728046b3",
+    "kit_index_sha256": "80d88fb69c65e2cc123b228c006087591d1d943d420662e044dd18cec6387d65"
   },
   "commands": [
     {
@@ -56,16 +68,100 @@
     {
       "command": "python -B - SAMPLES WINDOWS_115 WEB_115 (offline browser_test helpers for all seven fixture pairs)",
       "exit_code": 0
+    },
+    {
+      "command": "python -B - (generate profile.png and damage.png from #114 browser_test.invalid_inputs, compare both extracted codecs)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_prepare.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B prepare.py OWNER_114 OWNER_116 NEW_SAMPLES (parent OPENCV_LOG_LEVEL=INFO)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B prepare.py OWNER_106 OWNER_111 OTHER_NEW_SAMPLES (parent OPENCV_LOG_LEVEL=INFO)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES chromium (single HTML file only)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES firefox (single HTML file only)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES webkit (single HTML file only)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B HELPER/verify_owner.py NEW_SAMPLES OWNER_114 (from exact #114 root)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B HELPER/verify_owner.py NEW_SAMPLES OWNER_116 (from exact #116 root)",
+      "exit_code": 0
     }
   ],
   "artifacts": [
     {
       "path": "qa/owner-samples/.gitattributes",
-      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+      "sha256": "0dd2289fb4230a0f67f4c9867474b194e9fceecb8168d2cb7d137435324051ab"
     },
     {
       "path": "qa/owner-samples/check.py",
-      "sha256": "5909c9ed2bfc9863c6c09500fde6faba81dd2e9656cc303ee251ecfdcbbdd094"
+      "sha256": "d066c42c7d70a80a6c48b8d556d87d8b65be662a8f64ae27df090a90f9829510"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/chromium.txt",
+      "sha256": "5b8e1193492cbbded1cf151473eee68449ecce8f6852ff0dc0b7957f3befb07c"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/firefox.txt",
+      "sha256": "47256ddb6d744f6e025c894c56e553683e36cd47cbd97dde73ba8ecfd7389b5f"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/fixtures.txt",
+      "sha256": "cad113e8057f078fe67d46caa58add11624d3bf457600c375443d7796585e8c0"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/guards.txt",
+      "sha256": "5963654cf79d1c231f8917ae7356907cf445d8b124b451009e775f80bf0ae26a"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/origin.json",
+      "sha256": "83780bcbcdbc3a19589620a44b2b7e6516934d41ab72e33a3bb6bdc09583a4bb"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/owner-114.txt",
+      "sha256": "2e207187b8203b3c88c15f24a72dc036efea7df166b7d9954d35ab31963042f2"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/owner-116.txt",
+      "sha256": "07e63f9b9568e3f42bd26ffec5c971c02f3b65d908cd3b956e46a2d822d8b45a"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/owner-check.html",
+      "sha256": "ce3d5b7c42db978fc7f910d70086ea773355444c6605a31830e01ad8728046b3"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/sample-checksums.txt",
+      "sha256": "80d88fb69c65e2cc123b228c006087591d1d943d420662e044dd18cec6387d65"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/webkit.txt",
+      "sha256": "24439a3b4505341dc872ad43737fdf0f374e109f5acb298c06487d4bc71871f5"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/windows-prior.txt",
+      "sha256": "c4d9ed974ff16b88008f9f638df37b8e572fd8f7403679071b7c9c1afa5bea2e"
+    },
+    {
+      "path": "qa/owner-samples/evidence/combined/windows.txt",
+      "sha256": "515624edfdc7c6068aa5eabf96f79916f50b4de2269f0a55288969199bd7f118"
     },
     {
       "path": "qa/owner-samples/evidence/failures.txt",
@@ -100,21 +196,40 @@
       "sha256": "f1ae81bd6caf2e41f8066b0e5ff805cd563e17ae618f8858e7456048ac52aea4"
     },
     {
+      "path": "qa/owner-samples/fixtures/damaged.png",
+      "sha256": "796881d1463cc8e688a9aaefc7b679f3492ad6754beb15bcc70041a3febb0b47"
+    },
+    {
+      "path": "qa/owner-samples/fixtures/unsupported.png",
+      "sha256": "80beec2527b1900d0f5fa99f96f955bacef24933934b74d50cbb9a0aadb455ea"
+    },
+    {
       "path": "qa/owner-samples/prepare.py",
-      "sha256": "adbc6b9d53972f12bd4b44e2357a226b730a8cfcf780a2cfcc0ae1b8b7d16663"
+      "sha256": "5fed9a702d7c0128d3e2771a5f4172e8a13143fe8f4e32d5558c51c9d81ee708"
     },
     {
       "path": "qa/owner-samples/README.md",
-      "sha256": "269ebd643dc0d4ff7fb76236c7cf47c8296a480417d4c22096118b3bc498c09c"
+      "sha256": "f568dcf3a7b1b9629d06a32a1515af0668b838465377ed90f86054d1b25cba03"
+    },
+    {
+      "path": "qa/owner-samples/test_prepare.py",
+      "sha256": "a377a73ea0381e5a3c200c3de61736a970f2d494e73cb49ab3cdc4219e76e9f6"
     },
     {
       "path": "qa/owner-samples/trial.html",
-      "sha256": "1876e8f16e1ed6d632a236f889053918801864a4569d12c2cb2c1c9c0e2525b5"
+      "sha256": "4d7930b7602265b8da1748544ec56fc3adaa6ca92656db5f5b9906f5763b97c0"
+    },
+    {
+      "path": "qa/owner-samples/verify_owner.py",
+      "sha256": "94fec8b60eff3fcf0966c4836afe69b717dffc7e0f74e3babe0d4611a9210598"
     }
   ],
   "limitations": [
     "Synthetic public data only. No owner, OS dialog, mobile hardware or physical channel result.",
     "First failures retained as excerpts. Direct browser API cancellation and drag are simulated. No browser engine is evidence for a physical phone.",
-    "The generator configures only the pinned historical children to avoid the known OpenCV diagnostics issue. Original archives have not been modified."
+    "The generator configures only the pinned historical children to avoid the known OpenCV diagnostics issue. Original archives have not been modified.",
+    "The original two-negative, 16-download checks and failures are retained under evidence/. Updated four-negative checks are under evidence/combined/.",
+    "Raw log digests are in combined/origin.json. Text is UTF-8 with LF, empty lines and trailing spaces removed.",
+    "The verifier checks public sample equality only. It cannot confirm payload origin or physical-channel behavior. File chooser events are automated. No deployment."
   ]
 }

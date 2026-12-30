@@ -1,0 +1,6 @@
+test_changed_dependency_rejected_before_launch (__main__.GuardTests) ... ok
+test_existing_output_unchanged (__main__.GuardTests) ... ok
+test_self_consistent_partial_kit_is_rejected (__main__.GuardTests) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+OK

@@ -9,10 +9,22 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
-BASE = ("8eb563ed7c25863f60308fb816634cf9015d2405",
-        "b6666a0b3847f87c9fbf8ab94e7bcaeca111c4483904704ab77fca3ef425d963")
-CANDIDATE = ("572d440d0386bc757165c4d3333b7e8793007f3f",
-             "9a56f79d4cebf45036fca0d7086bf430509f3b256cd70cadc0c8032680bfe03b")
+# Pinned owner SHA256SUMS covers the codec and all its shipped dependencies.
+INDEX = {
+    "8eb563ed7c25863f60308fb816634cf9015d2405": "0a8f81e7f3590933d699ff681f4d2cc37511ea1aa394f7ad4cfddcd9ebb67516",
+    "572d440d0386bc757165c4d3333b7e8793007f3f": "cd6b8a0918041bd73d2454efbc1b2520f36e4a1c0aedcefe0ef1eaf13ed9b81e",
+    "e5cb6f949c5e613d8a5f726d449870b12d1900fe": "dab2c93ab57f346281a0886bb052799e907eb73d8c75931f2d34d5d5fd32315f",
+    "33f3fb9a4d0101f2967e216c4135500b46ddba51": "d732b7cef5e9d8b408bb40d77f74682ba5bc441904bd2c3ea3ad329a87b07ab8",
+}
+COMBINED = "33f3fb9a4d0101f2967e216c4135500b46ddba51"
+PAIRS = {
+    "8eb563ed7c25863f60308fb816634cf9015d2405": "572d440d0386bc757165c4d3333b7e8793007f3f",
+    "e5cb6f949c5e613d8a5f726d449870b12d1900fe": COMBINED,
+}
+NEGATIVE = {
+    "unsupported.png": "80beec2527b1900d0f5fa99f96f955bacef24933934b74d50cbb9a0aadb455ea",
+    "damaged.png": "796881d1463cc8e688a9aaefc7b679f3492ad6754beb15bcc70041a3febb0b47",
+}
 HELLO = "a522222ae494ef792f40584657d82544e8894adb5d44abfc045d9388e0113b4a"
 FIXTURES = (
     ("hello.txt", "Hello, VDCode!", b"Hello, VDCode!"),
@@ -34,24 +46,38 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def codec(root, pin):
-    path = root / "Windows/codec/vdcode-codec.exe"
-    check((root / "Windows/SOURCE_COMMIT.txt").read_text().strip() == pin[0], "Wrong Windows build")
-    check(digest(path.read_bytes()) == pin[1], "Wrong codec")
-    return path
+def verify_samples(folder):
+    expected = Path(__file__).with_name("evidence") / "combined" / "sample-checksums.txt"
+    check((folder / "SHA256SUMS").read_bytes() == expected.read_bytes(), "Unexpected kit index")
+    for line in expected.read_text(encoding="utf8").splitlines():
+        path = folder / line[66:]
+        check(path.parent == folder and digest(path.read_bytes()) == line[:64], "Unexpected sample " + path.name)
 
 
-def run(exe, operation, path, destination, reject=False):
+def codec(root):
+    source = (root / "Windows/SOURCE_COMMIT.txt").read_text().strip()
+    index = (root / "SHA256SUMS").read_bytes()
+    check(INDEX.get(source) == digest(index), "Wrong owner build or checksum index")
+    rows = {line[66:]: line[:64] for line in index.decode().splitlines() if line[66:].startswith("Windows/")}
+    actual = {p.relative_to(root).as_posix() for p in (root / "Windows").rglob("*") if p.is_file()}
+    check(actual == rows.keys(), "Unexpected Windows file set")
+    for name, sha in rows.items():
+        check(digest((root / name).read_bytes()) == sha, "Windows file mismatch " + name)
+    print("Verified", source, len(rows), "Windows files", flush=True)
+    return root / "Windows/codec/vdcode-codec.exe", source
+
+
+def run(build, operation, path, destination, reject=False):
+    exe, source = build
     flag = "--image" if operation == "decode" else "--input"
     check(not destination.exists(), "Expected a fresh output")
-    # The two pinned previews predate #115. Keep native diagnostics out of
-    # their JSON channel without changing either installation or our parent.
+    # Only historical builds predate #115. Exercise #116 with the inherited environment.
+    env = None if source == COMBINED else dict(os.environ, OPENCV_LOG_LEVEL="SILENT")
     job = subprocess.run([exe, operation, flag, path, "--output", destination],
-                         capture_output=True, timeout=45, cwd=exe.parent,
-                         env=dict(os.environ, OPENCV_LOG_LEVEL="SILENT"))
+                         capture_output=True, timeout=45, cwd=exe.parent, env=env)
     reply = json.loads(job.stderr if job.returncode else job.stdout)
     if reject:
-        check(job.returncode != 0 and reply["status"] == "failure" and not destination.exists(),
+        check(job.returncode != 0 and not job.stdout and reply["status"] == "failure" and not destination.exists(),
               f"Unexpected output for {path.name}")
     else:
         check(job.returncode == 0 and reply["status"] == "verified" and destination.is_file(),
@@ -60,7 +86,8 @@ def run(exe, operation, path, destination, reject=False):
 
 def prepare(base, candidate, output):
     check(not output.exists() and output.parent.is_dir(), "Select a new output in an existing directory")
-    reference, trial = codec(base, BASE), codec(candidate, CANDIDATE)
+    reference, trial = codec(base), codec(candidate)
+    check(PAIRS.get(reference[1]) == trial[1], "Use either #114 with #116 or #106 with #111")
     hello = (candidate / "Guide/assets/hello.png").read_bytes()
     check(digest(hello) == HELLO, "Guide sample differs from the reviewed PNG")
     cards = []
@@ -91,20 +118,29 @@ def prepare(base, candidate, output):
         too_big.write_bytes(FIXTURES[-1][-1] + b"!")
         truncated = result / "truncated.png"
         truncated.write_bytes((result / "hello.png").read_bytes()[:24])
-        for key, exe in (("baseline", reference), ("candidate", trial)):
-            run(exe, "encode", too_big, root / (key + "-oversize.png"), reject=True)
-            run(exe, "decode", truncated, root / (key + "-damaged.bin"), reject=True)
-            print("REJECT no output", key, "3314 bytes and truncated PNG", flush=True)
+        invalid = [truncated]
+        for filename, sha in NEGATIVE.items():
+            raw = (Path(__file__).with_name("fixtures") / filename).read_bytes()
+            check(digest(raw) == sha, "Unexpected fixture " + filename)
+            image = result / filename
+            image.write_bytes(raw)
+            invalid.append(image)
+        for key, build in (("baseline", reference), ("candidate", trial)):
+            run(build, "encode", too_big, root / (key + "-oversize.png"), reject=True)
+            for bad in invalid:
+                run(build, "decode", bad, root / (key + "-" + bad.stem + ".bin"), reject=True)
+            print("REJECT no output", key, "3314 bytes and", *(bad.name for bad in invalid), flush=True)
         template = Path(__file__).with_name("trial.html").read_text(encoding="utf8")
         check(template.count("__SAMPLES__") == 1, "Expected one fixture placeholder")
         samples = dict(cards=cards, rejects={p.name: base64.b64encode(p.read_bytes()).decode("ascii")
-                                             for p in (too_big, truncated)})
+                                             for p in (too_big, *invalid)})
         html = template.replace("__SAMPLES__", json.dumps(samples, ensure_ascii=False).replace("<", "\\u003c"))
         (result / "index.html").write_text(html, encoding="utf8", newline="\n")
         sums = [f"{digest(f.read_bytes())}  {f.name}\n" for f in sorted(result.iterdir())]
         (result / "SHA256SUMS").write_text("".join(sums), encoding="utf8", newline="\n")
+        verify_samples(result)
         result.rename(output)
-    print("Prepared", len(cards), "pairs, 2 rejection samples, index and checksums")
+    print("Prepared", len(cards), "pairs,", len(samples["rejects"]), "rejection samples, index and checksums")
 
 
 if __name__ == "__main__":
