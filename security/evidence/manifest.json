@@ -1,6 +1,6 @@
 {
   "task": "#108 / Threat model, versioned envelope, key management and platform decision proposal",
-  "agent": "OpenAI Codex / GPT-6, document author, independent review pending",
+  "agent": "OpenAI Codex / GPT-6, document author. GPT commented, independent security assessment still pending.",
   "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
   "status": "proposed",
   "environment": {
@@ -11,7 +11,8 @@
   "parameters": {
     "inputs": "Four requested Markdown documents",
     "checks": "Topic coverage, cross-reference names, text encoding, fixed-cost arithmetic only",
-    "seed": "No random input"
+    "seed": "No random input",
+    "review_revision": "#108 / issuecomment-8206880844"
   },
   "commands": [
     {
@@ -25,6 +26,10 @@
     {
       "command": "python -B - security (stdin document lint and capacity arithmetic, see document-check.txt)",
       "exit_code": 0
+    },
+    {
+      "command": "python -B - (recheck requested document topics, cross-references and overhead arithmetic)",
+      "exit_code": 0
     }
   ],
   "limitations": [
@@ -36,11 +41,11 @@
   "artifacts": [
     {
       "path": "security/CRYPTO-DECISION-RECORD-v0.1.md",
-      "sha256": "27c13cc249f31b9212d81655fa3c8568f26c37484a87558e4526dee1217a7183"
+      "sha256": "847ddf58310274b8e2b7e3a88a12e05b430706a5ab2824e6df68cb65fb3de03a"
     },
     {
       "path": "security/evidence/document-check.txt",
-      "sha256": "58b1458cf850b5c7daf306b939332023ca2a3b5d4f147670455d20df097e4b7d"
+      "sha256": "6c81914506ebb51d124b8096ea8da421d7f161652468a597d6a826ba2b8eade0"
     },
     {
       "path": "security/KEY-MANAGEMENT-RECOVERY-v0.1.md",
@@ -48,7 +53,7 @@
     },
     {
       "path": "security/VDCode-ENCRYPTION-ARCHITECTURE-v0.1.md",
-      "sha256": "f8e9a727c2d2279881c3cc56da47239d502f5828f056cc6bc6ca30d54a5706b1"
+      "sha256": "07c5ea9a6eb20a52e8d100112e0ca4b15a93f8fc5f353ab70653a970d7b7a6a2"
     },
     {
       "path": "security/VDCode-THREAT-MODEL-v0.1.md",
