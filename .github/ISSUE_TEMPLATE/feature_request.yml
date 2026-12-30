@@ -1,0 +1,43 @@
+name: Feature request / 功能建议
+description: Describe the problem and the outcome you need. 描述遇到的困难和希望达到的结果。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use invented examples only. Do not attach files, images,
+        prompts, credentials, logs, private screenshots or anything from your clipboard.
+        For a possible vulnerability, stop and follow [SECURITY.md](https://github.com/114qq/VisualData/security/policy).
+        这里是公开区，仅用虚构样例。请勿附上个人文件、图片、提示词、凭据、日志、私人截图或剪贴板内容。
+        如疑似安全问题，请停止填写，先看仓库的 SECURITY.md。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where / 所在界面
+      options:
+        - Windows
+        - Web
+        - Website or guide / 网站或指南
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What task is difficult today? / 目前哪一步有困难？
+      description: Describe it with an invented example. 请使用虚构场景描述。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like? / 怎样算解决了问题？
+      description: Include a way to check the result and any offline needs. 请说明验证方法和离线需求。
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public report / 公开内容确认
+      options:
+        - label: I removed private data and used synthetic examples only. 我已移除隐私信息，仅使用虚构样例。
+          required: true

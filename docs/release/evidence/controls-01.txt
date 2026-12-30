@@ -1,0 +1,17 @@
+test_absent_file_excluded (__main__.InventoryTests) ... ok
+test_absent_file_reappears (__main__.InventoryTests) ... ok
+test_changed_status_even_if_absent (__main__.InventoryTests) ... ok
+test_duplicate_path (__main__.InventoryTests) ... ok
+test_mapped_digest_drift (__main__.InventoryTests) ... ok
+test_member_checks (__main__.InventoryTests) ... ok
+test_modified_member (__main__.InventoryTests) ... ok
+test_other_source (__main__.InventoryTests) ... ok
+test_removed_row (__main__.InventoryTests) ... ok
+test_undeclared_file (__main__.InventoryTests) ... ok
+test_wrong_archive (__main__.InventoryTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK
+exit=0
