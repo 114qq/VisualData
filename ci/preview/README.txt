@@ -5,7 +5,9 @@ VDCode 0.1 试用版 · Windows 与网页互读
 1. 双击 Windows\VDCodePrompt.exe。请选择“生成”，输入 Hello, VDCode!
    或选择“导入任意文件”导入 Guide\assets\hello.txt，生成并保存 PNG。请勿单独移动 EXE。
 2. 双击 Start-Web.cmd，将运行本机 Python 3.10 或以上版本。
-   浏览器打开 http://127.0.0.1:8105/ 后，选择读取并打开刚保存的 PNG。
+   浏览器会自动打开本机预览。默认地址为 http://127.0.0.1:8105/ 。
+   若端口已被其他版本或程序占用，会自动换用空闲端口，以窗口显示的地址为准。
+   请选择“读取”，打开刚保存的 PNG。
    也可先试 Guide\assets\hello.png。关闭服务窗口可停止本机预览。
    Web 的 WASM 不能直接双击 HTML 运行。网页只在本机处理文件。
 3. 下载恢复的字节。recovered.bin 是原始内容，文件名和类型需要自己保留。

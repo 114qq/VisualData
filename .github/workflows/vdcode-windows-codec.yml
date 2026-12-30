@@ -56,8 +56,24 @@ jobs:
           python --version 2>&1 | Set-Content dist/PYTHON-VERSION.txt
           python -m pip --version 2>&1 | Add-Content dist/PYTHON-VERSION.txt
           python -m pip freeze | Set-Content dist/BUILD-PIP-FREEZE.txt
+      - name: Check exact video plugin selection and dependency comparison
+        run: python -B packaging/test_png_bundle.py -v
       - name: Build standalone codec folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
+      - name: Check out the immutable full-codec reference from PR 106
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
+        uses: actions/checkout@v4
+        with:
+          ref: 8eb563ed7c25863f60308fb816634cf9015d2405
+          path: reference
+          persist-credentials: false
+      - name: Build the full reference with the same Python environment
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
+        working-directory: reference
+        run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
+      - name: Verify the exact dependency delta against PR 106
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
+        run: python -B packaging/compare_png_builds.py reference/dist/vdcode-codec dist/vdcode-codec dist/PNG-CODEC-DELTA.json
       - name: Build standalone Python desktop folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-prompt-python.spec
       - name: Check packaged executables exist
@@ -125,6 +141,7 @@ jobs:
             dist/VDCodePrompt-Python-windows-x64.zip
             dist/VDCode-Windows-Combined.zip
             dist/BUILD-MANIFEST.json
+            dist/PNG-CODEC-DELTA.json
             dist/BUILD-PIP-FREEZE.txt
             dist/PYTHON-VERSION.txt
           if-no-files-found: error

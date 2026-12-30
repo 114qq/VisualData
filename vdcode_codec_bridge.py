@@ -144,6 +144,10 @@ def main():
 
     errors = (OSError, ValueError)
     if args.command in ("encode", "decode"):
+        # The desktop reads the entire stdout or stderr pipe as one JSON
+        # object. Configure this CLI process before OpenCV initializes so
+        # native image diagnostics cannot prefix the structured reply.
+        os.environ["OPENCV_LOG_LEVEL"] = "SILENT"
         from decoder import cv2
 
         errors += (cv2.error,)
