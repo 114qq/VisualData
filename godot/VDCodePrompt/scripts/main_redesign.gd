@@ -4,6 +4,7 @@ extends "res://scripts/main.gd"
 # codec bridge from main.gd.
 enum VisualStyle { PROFESSIONAL, SIMPLE }
 
+const DesktopHelp = preload("res://scripts/desktop_help.gd")
 const CopyJob = preload("res://scripts/desktop_copy_job.gd")
 const CompareJob = preload("res://scripts/desktop_compare_job.gd")
 const CreateJob = preload("res://scripts/desktop_create_job.gd")
@@ -16,6 +17,7 @@ const COPY_CLOSE_GRACE_MS := 2000
 
 var visual_style = VisualStyle.SIMPLE
 var current_page := "create"
+var _show_welcome := false
 var cached_prompt_text := ""
 var interface_languages := InterfaceLanguages.new()
 var language_selector: OptionButton
@@ -41,7 +43,7 @@ var _create_jobs: Array[CreateJob] = []
 const COLOR_CANVAS := Color("#F3F6F8")
 const COLOR_SURFACE := Color("#FFFFFF")
 const COLOR_INK := Color("#172B3A")
-const COLOR_MUTED := Color("#667985")
+const COLOR_MUTED := Color("#526B7A")
 const COLOR_ACCENT := Color("#167D91")
 const COLOR_ACCENT_HOVER := Color("#126A7B")
 const COLOR_BORDER := Color("#DCE5E9")
@@ -51,6 +53,7 @@ const COLOR_SIDEBAR_TEXT := Color("#DCE8EC")
 func _ready() -> void:
 	interface_languages.load_catalog()
 	TranslationServer.set_locale(interface_languages.saved_locale())
+	_show_welcome = interface_languages.first_preview_launch()
 	super._ready()
 	get_window().files_dropped.connect(_on_image_files_dropped)
 
@@ -211,14 +214,15 @@ func _build_shell(root: Control, saved_prompt: String) -> void:
 	var header := HBoxContainer.new()
 	header.add_theme_constant_override("separation", 8)
 	bar.add_child(header)
-	var brand := _make_label("VisualData  0.1", 18, Color.WHITE, true)
-	brand.autowrap_mode = TextServer.AUTOWRAP_OFF
-	brand.custom_minimum_size.x = 148
-	header.add_child(brand)
+	var help := _action(header, DesktopHelp.EDITION + "   ?", _open_help, "nav")
+	help.name = "ProductHelp"
+	help.tooltip_text = tr("About and help")
+	help.accessibility_name = DesktopHelp.EDITION + " · " + help.tooltip_text
+	help.add_theme_font_size_override("font_size", 15)
 	for page in ["create", "decode"]:
 		var label := "Create" if page == "create" else "Read"
 		var tab := _action(header, label, _set_page.bind(page), "primary" if page == current_page else "nav")
-		tab.custom_minimum_size.x = 84
+		tab.custom_minimum_size.x = 68
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(spacer)
@@ -251,8 +255,46 @@ func _fit_reader(root: Control, margin: MarginContainer, page: VBoxContainer, ti
 	for side in ["top", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 5 if compact else 16)
 
+func _open_help() -> void:
+	if _has_open_dialog():
+		return
+	var help := DesktopHelp.new()
+	var trigger := find_child("ProductHelp", true, false) as Button
+	add_child(help)
+	help.visibility_changed.connect(func():
+		if not help.visible:
+			help.queue_free()
+			if is_instance_valid(trigger) and trigger.is_inside_tree():
+				trigger.grab_focus.call_deferred()
+	)
+	var available := Vector2i(get_viewport_rect().size * 0.9)
+	help.popup_centered(Vector2i(500, 330).min(available))
+
+func _build_welcome(container: VBoxContainer) -> void:
+	if not _show_welcome:
+		return
+	var tip := PanelContainer.new()
+	tip.name = "Welcome"
+	tip.add_theme_stylebox_override("panel", _make_panel_style(Color("#E3F6F1"), Color("#A0D6CE"), 10, 6))
+	container.add_child(tip)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	tip.add_child(row)
+	var note := _make_label("Create a PNG or read one to recover the original bytes. Cards are not encrypted.", 14, COLOR_INK, false)
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(note)
+	_action(row, "Got it", func():
+		_show_welcome = false
+		tip.hide()
+		if is_instance_valid(prompt_edit) and prompt_edit.is_visible_in_tree():
+			prompt_edit.grab_focus()
+		else:
+			language_selector.grab_focus()
+	)
+
 func _build_create_page(container: VBoxContainer, saved_prompt: String) -> void:
 	container.add_child(_make_label("Create a card", 23, COLOR_INK, true))
+	_build_welcome(container)
 	var panel := PanelContainer.new()
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.add_theme_stylebox_override("panel", _make_panel_style(COLOR_SURFACE, COLOR_BORDER, 14, 14))
@@ -891,8 +933,9 @@ func _style_button(button: Button, kind: String) -> void:
 	button.add_theme_stylebox_override("hover", _make_panel_style(hover, border, 9, 10))
 	button.add_theme_stylebox_override("pressed", _make_panel_style(pressed, border, 9, 10))
 	button.add_theme_stylebox_override("disabled", _make_panel_style(Color("#E9EEF0"), Color("#E9EEF0"), 9, 10))
-	var focus_style := _make_panel_style(background, COLOR_ACCENT, 9, 10)
-	focus_style.set_border_width_all(2)
+	var ring := Color("#9EEFDA") if kind in ["nav", "nav_active"] else Color("#0D5968")
+	var focus_style := _make_panel_style(background, ring, 9, 10)
+	focus_style.set_border_width_all(3)
 	button.add_theme_stylebox_override("focus", focus_style)
 	button.add_theme_color_override("font_color", foreground)
 	button.add_theme_color_override("font_hover_color", foreground)

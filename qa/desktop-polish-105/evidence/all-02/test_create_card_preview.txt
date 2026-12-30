@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: independent synchronous reference succeeded
+PASS: Real codec produced a preview PNG
+PASS: background generation completed
+PASS: Generate opens the verified card preview automatically
+PASS: Professional preview fits a smaller desktop viewport
+PASS: Professional inspector contains the original generated card pixels
+PASS: Save PNG is offered on the preview
+PASS: Canceling Save returns to the same preview
+PASS: Save PNG submits once and disables duplicate requests
+PASS: PNG save completed
+PASS: Saving returns to the same preview
+PASS: Save writes the same PNG, with imported BOM and CRLF intact
+PASS: Saving a different PNG preserves the existing destination
+PASS: Saving writes the supplied PNG bytes without re-encoding
+PASS: background generation completed
+PASS: Simple preview presents a direct image
+Create preview failures: 0

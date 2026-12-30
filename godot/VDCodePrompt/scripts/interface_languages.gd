@@ -39,6 +39,20 @@ func saved_locale() -> String:
 			return locale
 	return DEFAULT_LOCALE
 
+# Remember only whether the non-modal tip has been shown. Never replace an
+# unreadable settings file or add a record of user input.
+func first_preview_launch() -> bool:
+	var config := ConfigFile.new()
+	var status := config.load(preferences_path)
+	if status != OK and status != ERR_FILE_NOT_FOUND:
+		return false
+	if config.get_value("interface", "welcome_seen", false):
+		return false
+	config.set_value("interface", "welcome_seen", true)
+	if config.save(preferences_path) != OK:
+		push_warning("Could not save the welcome preference.")
+	return true
+
 func save_locale(locale: String) -> Error:
 	var config := ConfigFile.new()
 	config.load(preferences_path)

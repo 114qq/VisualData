@@ -5,6 +5,54 @@
     "ja": "日本語"
   },
   "messages": {
+    "About and help": {
+      "zh_CN": "关于与帮助",
+      "ja": "このアプリとヘルプ"
+    },
+    "How to use": {
+      "zh_CN": "使用指南",
+      "ja": "使い方"
+    },
+    "Troubleshooting": {
+      "zh_CN": "常见问题",
+      "ja": "トラブル対応"
+    },
+    "Get help": {
+      "zh_CN": "问题反馈",
+      "ja": "サポート"
+    },
+    "Build unavailable": {
+      "zh_CN": "未知构建",
+      "ja": "ビルド情報なし"
+    },
+    "Source commit": {
+      "zh_CN": "源码提交",
+      "ja": "ソースコミット"
+    },
+    "Create a PNG or read one to recover the original bytes. Cards are not encrypted.": {
+      "zh_CN": "生成 PNG，或读取原图来恢复原始字节。卡片未加密。",
+      "ja": "PNG を作成したり、元の画像からファイルを復元できます。カードは暗号化されません。"
+    },
+    "Got it": {
+      "zh_CN": "知道了",
+      "ja": "閉じる"
+    },
+    "Import a file to preserve its exact bytes, or enter text. Each card holds up to 3,313 bytes. After verification, save the PNG and send it as an original file attachment. To recover the file, choose Read, open the original PNG and save the bytes with the original extension.": {
+      "zh_CN": "要保留原始字节，请导入文件。也可以直接输入文字。每张卡片最多容纳 3,313 字节。验证后保存 PNG，用附件发送原图。恢复文件时，选择“读取”，打开 PNG 原图，再按原扩展名保存。",
+      "ja": "元のバイト列を保つにはファイルを取り込んでください。テキストも入力できます。上限は 1 枚あたり 3,313 バイトです。検証後に PNG を保存し、元の画像をファイルとして送ります。復元するときは「読み取り」で元の PNG を開き、元の拡張子を付けて保存してください。"
+    },
+    "Can't read a card? Ask for the original PNG. Cropping, resizing and recompression can damage it. If saving fails, check free space and choose a new file name. Keep the original until you have compared the recovered file.": {
+      "zh_CN": "读不出卡片时，请向发送人索要 PNG 原图。裁剪、缩放和重新压缩可能损坏数据。无法保存时，请检查磁盘空间并换一个新文件名。核对恢复结果前请保留原件。",
+      "ja": "読み取れない場合は元の PNG を入手してください。切り抜き、拡大縮小、再圧縮でデータが壊れることがあります。保存できない場合は空き容量を確認し、新しいファイル名を指定してください。復元を確認するまで元のファイルを残してください。"
+    },
+    "Files are processed on this device. Anyone with a compatible reader can read a card. Never put secrets in it. Language and welcome preferences are stored locally. The app opens the clipboard only when you request a copy or paste.": {
+      "zh_CN": "文件在本机处理。任何拥有兼容读取工具的人都能读取卡片，请勿写入秘密信息。语言和欢迎提示偏好保存在本地。仅在你选择复制或粘贴时访问剪贴板。",
+      "ja": "ファイルはこの端末で処理します。対応する読み取りツールがあれば誰でも内容を読めます。機密情報は入れないでください。言語と案内の設定は端末に保存します。クリップボードはコピーまたは貼り付けの操作時にのみ使用します。"
+    },
+    "For feedback, see 114qq/VisualData on GitHub. Include the version, Windows version, steps and exact error. Use a public example. Do not post private files, cards, screenshots or credentials.": {
+      "zh_CN": "请在 GitHub 的 114qq/VisualData 项目反馈，注明应用与 Windows 版本、操作步骤和错误提示。请用公开样例复现，勿提交私人文件、卡片、截图或凭据。",
+      "ja": "GitHub の 114qq/VisualData に、アプリと Windows のバージョン、手順、エラー内容をお知らせください。公開サンプルを使い、私的なファイル、カード、画面、認証情報は投稿しないでください。"
+    },
     "Stopping image copy…": {
       "zh_CN": "正在停止复制图片…",
       "ja": "画像のコピーを停止しています…"

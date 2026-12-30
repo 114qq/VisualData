@@ -1,0 +1,174 @@
+{
+  "clean-start.txt": {
+    "bytes": 75,
+    "sha256": "b16651cbedbab0a7b519f9e5b498eea40cb33bfb72252e264a7f4c2412765d58"
+  },
+  "clean-import.txt": {
+    "bytes": 3197,
+    "sha256": "02e54c1954bee0d1c5bdaba721552715460431d6db3b462a706db9dc98425c6e"
+  },
+  "help-01.txt": {
+    "bytes": 392,
+    "sha256": "b14d7552b0033a369941e3953abbf4eeed5f215cc5cdd918e3590d573295fa98"
+  },
+  "help-02.txt": {
+    "bytes": 1418,
+    "sha256": "78b0b42a92dccd79e80af08e9757d61c3b267310d18fe60e1d68865d75b2eb16"
+  },
+  "help-04.txt": {
+    "bytes": 1526,
+    "sha256": "d4e3cbd32c62e3ed03a93d4c07036c7c09bba92e047b5efc40f6a9ff1fcb980f"
+  },
+  "code-tree.txt": {
+    "bytes": 42,
+    "sha256": "0186f73e1145ed2f94628add45957d80d1ae3f03b2a810bdbb82944354ef4aa5"
+  },
+  "all-01/run.txt": {
+    "bytes": 676,
+    "sha256": "78a5743ba033dfeca1168ed597f3e84de1b841c6fbc9cb693c028d824c2e113e"
+  },
+  "all-01/test_background_copy.txt": {
+    "bytes": 2202,
+    "sha256": "e67b144657046dcc0dbcefd265a3def0e507e715ddabf7b87f43210ad130f77d"
+  },
+  "all-01/test_background_create.txt": {
+    "bytes": 3702,
+    "sha256": "9b2cc163245109e23536d5409828849ca1a9d7e3d1bdf6575e58fd30f830c357"
+  },
+  "all-01/test_background_decode.txt": {
+    "bytes": 1194,
+    "sha256": "23b3c23a3c22f08dd03d5c47d9a6b2a657e5dee293ba85acb442fb007111b7ed"
+  },
+  "all-01/test_background_save.txt": {
+    "bytes": 2101,
+    "sha256": "263132a9ff020e273a9bf8193db0f44d5aaafde8b01745d3e737b19c21dddf94"
+  },
+  "all-01/test_byte_tools.txt": {
+    "bytes": 1634,
+    "sha256": "8e65de9d5445008ab6dca7506bac05eabc0a829c26b865b5d566f7e4eac672d3"
+  },
+  "all-01/test_card_image_inspector.txt": {
+    "bytes": 558,
+    "sha256": "8c2eee66061320ba9d8978a14fd40858ed3333d5a54db35ad09f75dcd2125dc0"
+  },
+  "all-01/test_create_card_preview.txt": {
+    "bytes": 932,
+    "sha256": "f088ea117a95177003cd93d920b3f46bd1c4a249c74d08f2aac57d341d7e50ce"
+  },
+  "all-01/test_decode_state.txt": {
+    "bytes": 1357,
+    "sha256": "7758341720d10b7aed08f2b7ee68718a759e3d6a7d95fc1e97990082c515a1b9"
+  },
+  "all-01/test_focus_text_edit.txt": {
+    "bytes": 338,
+    "sha256": "e9c27f3c57849fa64357f4ac9967a6f3e249f493e60caec298689808b184bc21"
+  },
+  "all-01/test_focus_traversal.txt": {
+    "bytes": 1055,
+    "sha256": "63e532147da0401b05569aaa1bf2856822eaa43755c5f42f881fb13e8e767637"
+  },
+  "all-01/test_interface_language.txt": {
+    "bytes": 1846,
+    "sha256": "646a47ff9c8a7494884cddcb77ca21ba63fe305e72f7bdb2aa5b39541f2de39c"
+  },
+  "all-01/test_preview_help.txt": {
+    "bytes": 1418,
+    "sha256": "1fda7c5b7e312f056bbefb326136b9800f105af89a5fe1561569969d082fbb99"
+  },
+  "all-01/test_product_workflow.txt": {
+    "bytes": 6893,
+    "sha256": "9c1dbb688d2d26811bbcca35db01cfd193210f4a73fef90bd9f3a54a1bfbcef2"
+  },
+  "all-01/test_read_image_intake.txt": {
+    "bytes": 1248,
+    "sha256": "68efac6de59e4b5f9063d19e8ecdf268e930bee05fa9d14a6503bf3ad5c4d3ad"
+  },
+  "all-01/test_read_inspection.txt": {
+    "bytes": 1085,
+    "sha256": "1c96c0a4bb4a0ff772d079aac7024a32c2154fd05adab032c4be9b4bfe09eb73"
+  },
+  "all-01/test_utf8_import.txt": {
+    "bytes": 1198,
+    "sha256": "2afef4193651ceb0ce8f5d420db3b3300dd919d440d59431c30a14dd795c7dcc"
+  },
+  "all-02/run.txt": {
+    "bytes": 676,
+    "sha256": "78a5743ba033dfeca1168ed597f3e84de1b841c6fbc9cb693c028d824c2e113e"
+  },
+  "all-02/test_background_copy.txt": {
+    "bytes": 2201,
+    "sha256": "2015f3c39a8fde2e4b3b33c7d06809bb57dee6fe54b207ed393810cafc4ace2d"
+  },
+  "all-02/test_background_create.txt": {
+    "bytes": 3702,
+    "sha256": "e5599003c93efad624385e145b13416c9f0d0c65ed00f418c38498660f4dd2a3"
+  },
+  "all-02/test_background_decode.txt": {
+    "bytes": 1194,
+    "sha256": "2262b74d9744775007833d6ff469c14cfef900e495a2ad76983072020530be8c"
+  },
+  "all-02/test_background_save.txt": {
+    "bytes": 2101,
+    "sha256": "1ad9813e4e64f6657af869a10f1dedae42cae7352ec8365a48a52b1b8a724f54"
+  },
+  "all-02/test_byte_tools.txt": {
+    "bytes": 1634,
+    "sha256": "8e65de9d5445008ab6dca7506bac05eabc0a829c26b865b5d566f7e4eac672d3"
+  },
+  "all-02/test_card_image_inspector.txt": {
+    "bytes": 558,
+    "sha256": "8c2eee66061320ba9d8978a14fd40858ed3333d5a54db35ad09f75dcd2125dc0"
+  },
+  "all-02/test_create_card_preview.txt": {
+    "bytes": 932,
+    "sha256": "f088ea117a95177003cd93d920b3f46bd1c4a249c74d08f2aac57d341d7e50ce"
+  },
+  "all-02/test_decode_state.txt": {
+    "bytes": 1357,
+    "sha256": "7758341720d10b7aed08f2b7ee68718a759e3d6a7d95fc1e97990082c515a1b9"
+  },
+  "all-02/test_focus_text_edit.txt": {
+    "bytes": 338,
+    "sha256": "e9c27f3c57849fa64357f4ac9967a6f3e249f493e60caec298689808b184bc21"
+  },
+  "all-02/test_focus_traversal.txt": {
+    "bytes": 1055,
+    "sha256": "63e532147da0401b05569aaa1bf2856822eaa43755c5f42f881fb13e8e767637"
+  },
+  "all-02/test_interface_language.txt": {
+    "bytes": 1846,
+    "sha256": "646a47ff9c8a7494884cddcb77ca21ba63fe305e72f7bdb2aa5b39541f2de39c"
+  },
+  "all-02/test_preview_help.txt": {
+    "bytes": 1526,
+    "sha256": "d4e3cbd32c62e3ed03a93d4c07036c7c09bba92e047b5efc40f6a9ff1fcb980f"
+  },
+  "all-02/test_product_workflow.txt": {
+    "bytes": 6890,
+    "sha256": "4114308e0adb1f471902cb9bbf13b9be3d622a30f911bd549f73c9a2e77a055a"
+  },
+  "all-02/test_read_image_intake.txt": {
+    "bytes": 1248,
+    "sha256": "68efac6de59e4b5f9063d19e8ecdf268e930bee05fa9d14a6503bf3ad5c4d3ad"
+  },
+  "all-02/test_read_inspection.txt": {
+    "bytes": 1085,
+    "sha256": "1c96c0a4bb4a0ff772d079aac7024a32c2154fd05adab032c4be9b4bfe09eb73"
+  },
+  "all-02/test_utf8_import.txt": {
+    "bytes": 1198,
+    "sha256": "2afef4193651ceb0ce8f5d420db3b3300dd919d440d59431c30a14dd795c7dcc"
+  },
+  "help-bounds-before.txt": {
+    "bytes": 695,
+    "sha256": "d8739e71ab43dd0b9745811208298654269ffc9d1d97f5c0c02fe7ae555dd631"
+  },
+  "help-bounds-after.txt": {
+    "bytes": 695,
+    "sha256": "743b950bce902d753f1858629bf59c81a83152543f726537d42ecb0d5ec49141"
+  },
+  "captures.txt": {
+    "bytes": 550,
+    "sha256": "2d836c981e4bc50d2673f03eadfb442fb442ace3d7123f2b9c266488178325e6"
+  }
+}

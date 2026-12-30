@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 517.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2060
+
+SHOT create-en (1000, 720) status 0 create 1 en
+SHOT compact-en (640, 480) status 0 create 1 en
+LANG [P: (528.0, 12.0), S: (100.0, 42.0)] ACT [P: (462.0, 354.0), S: (148.0, 42.0)]
+SHOT create-zh (640, 480) status 0 create 1 zh_CN
+SHOT help-zh (640, 480) status 0 create 1 zh_CN
+Help geometry (70, 36) (500, 486) minimum (341.0, 171.0) root (640, 480)
+SHOT resized (640, 480) status 0 create 1 zh_CN
+Resized (70, 36) (500, 320)
+SHOT read-zh (640, 480) status 0 decode 1 zh_CN
+SHOT inspect-zh (640, 480) status 0 decode 0 zh_CN
