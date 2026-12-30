@@ -3,6 +3,7 @@
 记录 SOURCES.json 的 source、系统、浏览器版本、日期和每项结果。保留原文件，选用无敏感内容的测试数据。
 
 - [ ] 解压到新目录，启动 Windows\VDCodePrompt.exe 和 Start-Web.cmd。两端均能切换中文、英文和日文。
+- [ ] 如需同时试用两份不同的预览，保留第一个窗口，再从第二个目录启动 Start-Web.cmd。核对窗口显示不同的本机地址，两个页面各自可用。分别关闭窗口，确认另一版仍可用。
 - [ ] 在 Windows 创建并保存 Guide\assets\hello.txt 的 PNG 原图，在网页打开，保存恢复文件。对照 README.txt 的 14 字节与 SHA-256。
 - [ ] 反向操作。用 Web 导入含零字节的文件并保存 PNG，Windows 读取并另存。用 PowerShell 的 Get-FileHash 分别检查两个文件的完整 SHA-256。
 - [ ] 创建、读取和保存空文件及 3313 字节文件，两个方向均逐字节一致。3314 字节应明确拒绝。

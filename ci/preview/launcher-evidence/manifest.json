@@ -1,0 +1,62 @@
+{
+  "task": "#105 / Start a second owner preview on a free loopback port",
+  "base_commit": "8eb563ed7c25863f60308fb816634cf9015d2405",
+  "agent": "OpenAI Codex GPT-6 / executor",
+  "status": "executed-with-artifacts",
+  "environment": {
+    "platform": "Windows 10 19045, Python 3.10.11, IPv4 loopback",
+    "baseline_web": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "second_web": "572d440d0386bc757165c4d3333b7e8793007f3f"
+  },
+  "parameters": {
+    "preferred_port": 8105,
+    "alternate_port": "OS-assigned",
+    "seed": "None. Real local sockets and temporary fixtures."
+  },
+  "commands": [
+    {
+      "command": "python -B ci/preview/check_launcher.py TEMP_OWNER (initial implementation with 2 s connect timeout)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B ci/preview/check_launcher.py TEMP_OWNER (bind probe and nine tests)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - TEMP_BASE TEMP_SECOND TEMP_OWNER (local process harness launching python -B preview.py --background and comparing HTTP bytes)",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ci/preview/accept.py",
+      "sha256": "9d879871f6d334ea6be2c445b146ce918184b4fa7a10558170d02649e4c1ec8f"
+    },
+    {
+      "path": "ci/preview/check_launcher.py",
+      "sha256": "7c0f4b855b6f77093fa2ac22f189d0c564ad294d39ae3d32dd6aa08661d6894e"
+    },
+    {
+      "path": "ci/preview/launcher-evidence/check-launcher-first.txt",
+      "sha256": "303adbe9ed3c66405ea5ee7d79b43b021ab8c41712dabc03a3541722ebb612be"
+    },
+    {
+      "path": "ci/preview/launcher-evidence/check-launcher.txt",
+      "sha256": "4c7cbb30cae2854ce96f1a0030cbb215f21a5d109f99d961f8e19fc94c0d2581"
+    },
+    {
+      "path": "ci/preview/launcher-evidence/launch-actual.txt",
+      "sha256": "f7cee925a24b7a3937b5359189070486e0ed0ae2eb9cb7e31097738c145f9f7d"
+    },
+    {
+      "path": "ci/preview/preview.py",
+      "sha256": "913adadec5055918eea81f13203c435578ff61ee6288704797b0cfcee1f187f2"
+    }
+  ],
+  "limitations": [
+    "One initial test failure is retained, with workspace prefix removed. Windows took about 2.06 s to refuse a connection to an unused port. The fix probes a loopback bind before sending HTTP.",
+    "Local trial used a separate directory with the new launcher, original serve.py and verified #111 Web assets. No modifications to either existing preview.",
+    "Default browser call, timeout and bind races use mocks. A real background child served HTML, PCK and inventory on a dynamic port beside two local previews. Ports can vary.",
+    "Only the preferred port is probed for reuse. A newly allocated port has a separate browser origin. Manual browser and owner acceptance remain open."
+  ]
+}

@@ -18,6 +18,12 @@ python -B ci/preview/accept.py inbox owner
 
 The Actions job fetches only its own run with a read-only token confined to the download step. The final ZIP is published only after acceptance succeeds. Its own outer digest is available from Actions. The extracted folder has SHA256SUMS, exact inputs, per-platform inventories and QA/manifest.json with commands, exit codes, logs and hashes. Use the workflow logs and PR for the separate desktop and browser matrices and failures. Check the acceptance sheet manually.
 
+## Local preview launcher · #105
+
+The isolated launcher fix starts at #106 commit 8eb563ed7c25863f60308fb816634cf9015d2405. It does not depend on the #111 packaging candidate. During acceptance, `python -B ci/preview/check_launcher.py owner` exercises the assembled helper and actual Web assets. See QA/launcher.log and QA/manifest.json in the resulting owner archive.
+
+The original helper tried an occupied port again after a different inventory was returned. A controlled Windows listener reproduced error 10013. The first fix misclassified an unused port when the 2 s HTTP timeout elapsed before Windows refused the connection. Check a local bind first and retain the free-port regression. The second instance uses an OS-assigned loopback port on conflict. Only the preferred port is checked for reuse. Check the displayed URLs and actual browser launch manually when comparing two copies.
+
 ## Distribution review
 
 #100 remains open for the two exact inventories. Each package includes the project license and Godot 4.6.3 build-tool license database. Windows also retains the Python license, package notices, and environment versions. See DISTRIBUTION.txt in each package for unresolved attribution, export-template and native dependency checks. Keep Preview status. No physical devices, OS dialog buttons or public distribution have been accepted here.

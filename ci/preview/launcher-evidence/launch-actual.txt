@@ -1,0 +1,6 @@
+Verified http://127.0.0.1:8105/ HTML, PCK, inventory 902c9a08b7c1f22d465f5d69899f9c1448d0ce4a79f9d55087a7d3c3737d408c
+Verified http://127.0.0.1:8111/ HTML, PCK, inventory 41ebd6317c2e1952fc20b10ef08f59665048d3e7c6a8133d4bf4a388711ccc7c
+Verified http://127.0.0.1:64240/ HTML, PCK, inventory 41ebd6317c2e1952fc20b10ef08f59665048d3e7c6a8133d4bf4a388711ccc7c
+Verified http://127.0.0.1:8105/ HTML, PCK, inventory 902c9a08b7c1f22d465f5d69899f9c1448d0ce4a79f9d55087a7d3c3737d408c
+Verified http://127.0.0.1:8105/ HTML, PCK, inventory 902c9a08b7c1f22d465f5d69899f9c1448d0ce4a79f9d55087a7d3c3737d408c
+PASS real separate launcher, both versions retained
