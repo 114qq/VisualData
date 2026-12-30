@@ -1,0 +1,15 @@
+powershell.exe exit 0 Verified #116 ZIP
+powershell.exe exit 1 Wrong ZIP size
+powershell.exe exit 1 Wrong ZIP SHA-256
+powershell.exe exit 1 Destination already exists
+pwsh.exe exit 0 Verified #116 ZIP
+pwsh.exe exit 1 Wrong ZIP size
+pwsh.exe exit 1 Wrong ZIP SHA-256
+pwsh.exe exit 1 Destination already exists
+Ready with HTTP inventory and PCK 0 1766 ms
+Ready with HTTP inventory and PCK 1 1656 ms
+Two ports, terminated child 0 surviving HTTP payloads verified
+Ready with HTTP inventory and PCK 0 1562 ms
+Ready with HTTP inventory and PCK 1 1563 ms
+Two ports, terminated child 1 surviving HTTP payloads verified
+PASS checksum controls and listener isolation only. Human acceptance pending.

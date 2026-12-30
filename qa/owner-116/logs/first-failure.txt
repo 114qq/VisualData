@@ -1,0 +1,2 @@
+First harness exit 1. Traceback excerpt with local paths omitted.
+ValueError: Unexpected Verified #116 ZIP
