@@ -12,7 +12,8 @@
     "inputs": "Four requested Markdown documents",
     "checks": "Topic coverage, cross-reference names, text encoding, fixed-cost arithmetic only",
     "seed": "No random input",
-    "review_revision": "#108 / issuecomment-8206880844"
+    "review_revision": "#108 / issuecomment-8206880844",
+    "precision_review": "PR #113 review 2026-12-30T09:52:48Z and #105 issuecomment-8217041933. Document-only."
   },
   "commands": [
     {
@@ -29,6 +30,10 @@
     },
     {
       "command": "python -B - (recheck requested document topics, cross-references and overhead arithmetic)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - (UTF-8, whitespace, local references and review topics only, see limits-review.txt)",
       "exit_code": 0
     }
   ],
@@ -49,15 +54,19 @@
     },
     {
       "path": "security/KEY-MANAGEMENT-RECOVERY-v0.1.md",
-      "sha256": "a72208ff3b2709aec05da8cf87f4b17f9808b8a84415c015c6cb431764923b1e"
+      "sha256": "66ae60267673d6f0f3dcc037e37d03c2f62b39bcaa3e3bc669b39af12468ee41"
     },
     {
       "path": "security/VDCode-ENCRYPTION-ARCHITECTURE-v0.1.md",
-      "sha256": "07c5ea9a6eb20a52e8d100112e0ca4b15a93f8fc5f353ab70653a970d7b7a6a2"
+      "sha256": "07be9c7555663fcaa2487e8a63fa4c7e72a76c1a681063afc0c6ea3c2176cf38"
     },
     {
       "path": "security/VDCode-THREAT-MODEL-v0.1.md",
       "sha256": "e9f89796b66cd9e22273dfffeee8b77b5160c0da61be134bfd32cacceb4dfcec"
+    },
+    {
+      "path": "security/evidence/limits-review.txt",
+      "sha256": "831c769edd92bd2b3c82c81b00c32422d26eab5fe707a4d9a410e96ffcb37c0d"
     }
   ]
 }
