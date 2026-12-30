@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "test_codec_bridge.py", line 42, in check_truncated_png
+    reply = json.loads(job.stderr.decode("utf-8"))
+  File "stdlib/json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "stdlib/json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "stdlib/json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 3 (char 2)

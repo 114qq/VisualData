@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,25 @@ def call(command, cwd, *args):
     )
     raw = p.stdout if p.returncode == 0 else p.stderr
     return p.returncode, json.loads(raw)
+
+
+def check_truncated_png(command, cwd, root, image):
+    # A real PNG cut inside IHDR can make OpenCV print diagnostics before
+    # the bridge's JSON. Godot parses the entire failure stream.
+    damaged = root / "truncated.png"
+    damaged.write_bytes(image.read_bytes()[:24])
+    recovered = root / "unexpected.bin"
+    raster = root / "unexpected.gray"
+    for extra in ([], ["--inspect-raster", str(raster)]):
+        job = subprocess.run(
+            [*command, "decode", "--image", str(damaged), "--output", str(recovered), *extra],
+            cwd=cwd, capture_output=True, timeout=60, env=dict(os.environ, OPENCV_LOG_LEVEL="INFO"),
+        )
+        assert job.returncode == 1 and not job.stdout, (job.returncode, job.stdout)
+        assert not recovered.exists() and not raster.exists()
+        reply = json.loads(job.stderr.decode("utf-8"))
+        assert reply["status"] == "failure" and reply["reason"], reply
+    print("Truncated PNG: one JSON failure and no output in decode and inspect modes PASS")
 
 
 def check_saved_bytes(command, cwd, root):
@@ -191,6 +211,7 @@ def main():
             assert code == 1 and result["code"] == "output_exists", result
             assert recovered.read_bytes() == data
             print(f"fixture {index}: {len(data)} bytes, sha256={hashlib.sha256(data).hexdigest()}, exact roundtrip + both overwrite refusals PASS")
+        check_truncated_png(command, cwd, root, root / "card-0.png")
         oversized = root / "oversized.bin"
         oversized.write_bytes(b"x" * 3314)
         code, result = call(command, cwd, "encode", "--input", oversized, "--output", root / "oversized.png")

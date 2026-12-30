@@ -1,0 +1,1 @@
+Truncated PNG: one JSON failure and no output in decode and inspect modes PASS

@@ -18,6 +18,12 @@ python -B ci/preview/accept.py inbox owner
 
 The Actions job fetches only its own run with a read-only token confined to the download step. The final ZIP is published only after acceptance succeeds. Its own outer digest is available from Actions. The extracted folder has SHA256SUMS, exact inputs, per-platform inventories and QA/manifest.json with commands, exit codes, logs and hashes. Use the workflow logs and PR for the separate desktop and browser matrices and failures. Check the acceptance sheet manually.
 
+## Truncated image replies · #105
+
+The Windows #106 and #111 codecs rejected a PNG cut inside IHDR without writing recovered data. OpenCV prepended native diagnostics to the failure stream, so the desktop could not parse its JSON status. This candidate configures the short-lived bridge process before importing OpenCV. The decoder and M001 remain unchanged. The parent process keeps its own logging settings.
+
+See [the local manifest and logs](codec-reply-evidence/manifest.json) for the initial JSON failure, source regression and packaged executable checks. Run `python -B test_codec_bridge.py` and repeat with `--codec-exe` pointing to the downloaded codec. Confirm a truncated file in Read and Inspect yields one error and cannot restore a previous result. Manual UI review is still pending.
+
 ## Distribution review
 
 #100 remains open for the two exact inventories. Each package includes the project license and Godot 4.6.3 build-tool license database. Windows also retains the Python license, package notices, and environment versions. See DISTRIBUTION.txt in each package for unresolved attribution, export-template and native dependency checks. Keep Preview status. No physical devices, OS dialog buttons or public distribution have been accepted here.
