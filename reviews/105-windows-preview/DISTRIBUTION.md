@@ -2,6 +2,8 @@
 
 适用 [#106](https://github.com/114qq/VisualData/pull/106)、[#111](https://github.com/114qq/VisualData/pull/111) 和 [#116](https://github.com/114qq/VisualData/pull/116) 的固定预览。状态为**待专业审查**。这里记录技术来源与建议负责人。暂不公开分发、部署或承诺商业授权。
 
+[本轮供应方取证与专业复核](supplier/README.md) 可按 15 组生成逐项待补清单，覆盖三版共 463 个实际存在的文件与构建组合。所有条目仍待审查。
+
 ## 按文件核对
 
 1. 从 [binary-map.csv](binary-map.csv) 按相对路径查各版本 SHA-256。三份包的并集共 155 条，#111 和 #116 各有 154 条。唯一的 ABSENT 是独立视频插件。覆盖三份包中全部 EXE、DLL、PYD、WASM、LIB 及 [binary_map.py](binary_map.py) 定义的 JS、PCK、ZIP、图像与指定二进制数据类型。并集 155 条不能代替整包索引或内嵌依赖清单。

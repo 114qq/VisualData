@@ -32,7 +32,13 @@
     "owner_artifact": 18205474466,
     "owner_sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
     "sample_tool": "d538d09360886dba55f9bde37e9a7cb44ec391df",
-    "sample_index": "f1ae81bd6caf2e41f8066b0e5ff805cd563e17ae618f8858e7456048ac52aea4"
+    "sample_index": "f1ae81bd6caf2e41f8066b0e5ff805cd563e17ae618f8858e7456048ac52aea4",
+    "supplier_inputs": {
+      "previous_review": "338d0590ee00adf8d33f5962a4e0e6e79d78e6f4",
+      "recipe": "v3.11.9/PCbuild/get_externals.bat",
+      "audit": "edfa4b3986d5ba5b03fcb50e9ff5006309910b75",
+      "scope": "P01 through P15, 155 paths and 463 present candidate/path pairs. No supplier outreach or status changes."
+    }
   },
   "commands": [
     {
@@ -162,6 +168,46 @@
     {
       "command": "python -B runtime.py downloads/owner.zip reference-inputs GODOT_CONSOLE_EXE",
       "exit_code": 0
+    },
+    {
+      "command": "Public upstream acquisition with urllib on Windows, 3 sdist metadata targets and PCbuild recipe. See supplier/logs/source-fetch.txt",
+      "exit_code": 1
+    },
+    {
+      "command": "Partial transfer retries with requests Range for four targets. See supplier/logs/source-resume.txt",
+      "exit_code": 1
+    },
+    {
+      "command": "Range retries with prior partials, PCbuild recipe obtained. See supplier/logs/source-retry.txt",
+      "exit_code": 1
+    },
+    {
+      "command": "Final bounded Range retries of 3 sdists only. See supplier/logs/source-final.txt",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B binary_map.py AUDIT/evidence/runtime-evidence.json reference-inputs old-owner.zip downloads/owner.zip TEMP --combined combined-downloads/owner.zip (recomputed both tables for supplier packet)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_review.py -v (supplier follow-up)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B supplier/references.py AUDIT/references.json reference-inputs upstream get_externals.bat",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B supplier/packets.py --out TEMP/packets",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B supplier/test_packets.py",
+      "exit_code": 0
+    },
+    {
+      "command": "Local read-only Python ZipFile cross-check of packet paths and notice ledgers against the three original source IDs and SHA256SUMS",
+      "exit_code": 0
     }
   ],
   "limitations": [
@@ -172,20 +218,14 @@
     "No field test, real phone, legal approval, production deployment or merge.",
     "#116 owner ZIP had interrupted TLS transfers. The resumed download matched the full pinned SHA-256 and all 1383 indexed entries.",
     "Seven synthetic sample pairs used #111 PNGs and #116 Web and Windows software. Browser mobile results are emulated. Native chooser and DPI acceptance remain pending.",
-    "The 155 mapped rows span three builds. A lead to a text, archive match or signature does not grant redistribution rights. All rows remain blocked."
+    "The 155 mapped rows span three builds. A lead to a text, archive match or signature does not grant redistribution rights. All rows remain blocked.",
+    "All 155 paths remain BLOCKED. Public source distribution metadata for Pillow, NumPy and OpenCV is not a locally verified source archive. Partial downloads were excluded.",
+    "The tagged CPython recipe and upstream PyInstaller wheel members do not establish actual build or modifications. Supplier, professional and owner review pending."
   ],
   "artifacts": [
     {
       "path": "reviews/105-windows-preview/.gitattributes",
       "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
-    },
-    {
-      "path": "reviews/105-windows-preview/DISTRIBUTION.md",
-      "sha256": "88e3237e7a7ec7e0e131e270f1f283da0b9c5f58950202cf83f44916910860cf"
-    },
-    {
-      "path": "reviews/105-windows-preview/README.md",
-      "sha256": "232517e1c929a465ab1d389696a37d97ef6723d9b1034650f1599c3fbf21fbd6"
     },
     {
       "path": "reviews/105-windows-preview/binary-map.csv",
@@ -194,10 +234,6 @@
     {
       "path": "reviews/105-windows-preview/binary_map.py",
       "sha256": "0839763fa4d934a6c55d4e2882e1256ee1b807b22ba5d4c28d3d41985800d4a2"
-    },
-    {
-      "path": "reviews/105-windows-preview/combined/README.md",
-      "sha256": "2301014f7d0fa3345bb7ccbb4465a46de1104257bbd12d675c8f88b86eac90b3"
     },
     {
       "path": "reviews/105-windows-preview/combined/bridge.txt",
@@ -252,6 +288,10 @@
       "sha256": "ef17ed6f9a44ede6bf08ced4659f9ccdf71a3e0f3515f54f0361b4cbd2d77537"
     },
     {
+      "path": "reviews/105-windows-preview/combined/README.md",
+      "sha256": "2301014f7d0fa3345bb7ccbb4465a46de1104257bbd12d675c8f88b86eac90b3"
+    },
+    {
       "path": "reviews/105-windows-preview/combined/recheck-111.txt",
       "sha256": "77e67cd40f4752d102e3143c64ceb4e93a55685bf9bb3125f6552420d2c7ab1b"
     },
@@ -294,6 +334,10 @@
     {
       "path": "reviews/105-windows-preview/delivery.py",
       "sha256": "20ddf13d784efb57bd2123ff5f39de1640cf7aa9876b7b378a600e3ecdbe9775"
+    },
+    {
+      "path": "reviews/105-windows-preview/DISTRIBUTION.md",
+      "sha256": "9ed831c4792d54ea82c938676c9550ca2e5a1a7a92c8a56df3ed9c50c9012137"
     },
     {
       "path": "reviews/105-windows-preview/frozen.json",
@@ -404,8 +448,76 @@
       "sha256": "efdcbb098c72e5e09e9209d533b7041d08748d07d9356dec9640c6ac8fa2901e"
     },
     {
+      "path": "reviews/105-windows-preview/README.md",
+      "sha256": "232517e1c929a465ab1d389696a37d97ef6723d9b1034650f1599c3fbf21fbd6"
+    },
+    {
       "path": "reviews/105-windows-preview/runtime.py",
       "sha256": "4a9f67d7be82e085a8b515c8cd88985c641f2dcacac4dd003c542b7e6763915e"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/groups.csv",
+      "sha256": "e73c3ee5c7fdf120fafc0b7db1249cb832ad73649a1b0095ad9e46d1f895b105"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/links.txt",
+      "sha256": "bbef9c625b813c368a655ee5af3b0937a84091d16307f8ceaa25e0a4597e6077"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/packet-tests.txt",
+      "sha256": "0a331ef0973095ba3726698d8c963a4c4e6c788cd0a9ade76335946bcd3d59b2"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/remap.txt",
+      "sha256": "cf569ea02636091ac2b1a8801b592c4158a6ce5ae9c11390eab935bdc946882f"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/requests.txt",
+      "sha256": "df98dbeeb22517991fdfc4429a40226628f2c645e6dbe8be393fce117b3733f3"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/source-fetch.txt",
+      "sha256": "bfbde4b75c1a4b8ae8e4b224cb5cd0b35d19f3b51ae65545e75f5a086712a387"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/source-final.txt",
+      "sha256": "f8021ad7831e5078777f259af06cf0a4da23b71ab32579857b2c956e166a53b4"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/source-resume.txt",
+      "sha256": "fc5ae005be1993b09fe43d12e0ce9a3a79e2df530f260114984e1932ac4eed24"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/source-retry.txt",
+      "sha256": "0a551306b22028fb5cc87126bef8e61b88c5af46fcac76543277727cc3b010c1"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/logs/test-old.txt",
+      "sha256": "b62d8b683f99d2c670ef1e32177302c69af9b380e877b618052591d28995dab9"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/packets.py",
+      "sha256": "424a9e25097b5d722e1aad3b0a419980d5592aedf1221121702051be4b94a9de"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/README.md",
+      "sha256": "b3aa845c29d8cbeeea098bfc58d91f27d5bfbf6fa484aca945effaf71c7f9ccc"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/references.py",
+      "sha256": "86848c50a4dc00b5c7396716e69ad3a74a5ac918362cfee4b8c22279cef7028b"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/source-leads.json",
+      "sha256": "54affabf1006032dfcfb4af35233ed358c3df8315ab8af55ae42116916207a5a"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/test_packets.py",
+      "sha256": "02ce93005233bb2c1d0274fbbac2991a8d5c744999968c0b8cac71ed24dc756c"
+    },
+    {
+      "path": "reviews/105-windows-preview/supplier/upstream.json",
+      "sha256": "eb4840363eb321fa325ff47650f56ede1393cb70448c5e06e559f3cd93b3762d"
     },
     {
       "path": "reviews/105-windows-preview/test_review.py",

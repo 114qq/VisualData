@@ -1,0 +1,12 @@
+test_duplicate_windows_file_names (__main__.ReviewTests) ... ok
+test_no_unexpected_records (__main__.ReviewTests) ... ok
+test_only_two_install_script_hashes (__main__.ReviewTests) ... ok
+test_register_requires_exactly_one_owner_row_per_group (__main__.ReviewTests) ... ok
+test_stale_guide_button_even_when_visible_id_is_correct (__main__.ReviewTests) ... ok
+test_unknown_binaries_do_not_fall_back_to_assets (__main__.ReviewTests) ... ok
+test_unknown_pack (__main__.ReviewTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK

@@ -1,0 +1,43 @@
+{
+  "cpython_recipe": {
+    "binary_leads": [
+      "libffi-3.4.4",
+      "openssl-bin-3.0.13"
+    ],
+    "bytes": 4389,
+    "sha256": "ef292820118e9f5af37840aecc494bd6c58aa3c5e49776d088d5c5de152c1d79",
+    "url": "https://github.com/python/cpython/blob/v3.11.9/PCbuild/get_externals.bat"
+  },
+  "frozen_wheels_and_sources_rechecked": [
+    "altgraph",
+    "packaging",
+    "pefile",
+    "pyinstaller",
+    "pywin32-ctypes"
+  ],
+  "godot_template_archive_from_prior_audit": {
+    "file": "Godot_v4.6.3-stable_export_templates.tpz",
+    "sha256": "3fbe2c0e2dec9d537ab9ec97bcf8da91dcf23357fc51f67092dd068d839290a8",
+    "size": 1255918323,
+    "url": "https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz"
+  },
+  "matched_archive_digests": {
+    "numpy-2.4.6-cp311-cp311-win_amd64.whl": "1e254a00cdf42b1e4d5b3d68d33af63268d41340d8885df2ab6470f2e1500147",
+    "opencv_python_headless-5.1.0.95-cp37-abi3-win_amd64.whl": "2fd11ce2e88feb28869ad5762a31546ce0062e7c55c130c425ccd3918a19e4fa",
+    "pillow-13.0.0-cp311-cp311-win_amd64.whl": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+    "python-3.11.9-embed-amd64.zip": "009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b",
+    "setuptools-65.5.0-py3-none-any.whl": "f62ea9da9ed6289bfe868cd6845968a2c854d1427f8548d52cae02a42b4f0356"
+  },
+  "pyinstaller_reference": {
+    "members": {
+      "PyInstaller/bootloader/Windows-64bit-intel/run.exe": "581ea23eb35cee8f9df8835c892e91416df95ca629b1a6050289aea19390e08d",
+      "PyInstaller/hooks/rthooks/pyi_rth_inspect.py": "e9db311f97b750a30a422e0bf2bdcff7514da67cd35b0f6189ad786956ff1abc",
+      "PyInstaller/hooks/rthooks/pyi_rth_multiprocessing.py": "2834a4a14da13d263183426eb7e61eec75cd720fac1bd0794f8ae63878763e20",
+      "PyInstaller/hooks/rthooks/pyi_rth_pkgutil.py": "7d006a9675674b9cc7d8b11ea98ad037adea5dbdb6ebdf9b7a45c861501c4204",
+      "PyInstaller/hooks/rthooks/pyi_rth_setuptools.py": "aeb0dc75b5064ae52751e5c3451fc76a5c4cd7e821b4989614880ebce20830fa",
+      "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+    },
+    "wheel_sha256": "500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b"
+  },
+  "reference_only": true
+}

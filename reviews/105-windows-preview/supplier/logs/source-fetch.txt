@@ -1,0 +1,4 @@
+pillow-13.0.0.tar.gz RemoteDisconnected Remote end closed connection without response
+opencv_python_headless-5.1.0.95.tar.gz ValueError Disagreement
+numpy-2.4.6.tar.gz ValueError Disagreement
+get_externals.bat URLError <urlopen error [Errno 2] No such file or directory>
