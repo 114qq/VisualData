@@ -1,0 +1,7 @@
+UTF-8, local links and whitespace verified CRYPTO-DECISION-RECORD-v0.1.md
+UTF-8, local links and whitespace verified KEY-MANAGEMENT-RECOVERY-v0.1.md
+UTF-8, local links and whitespace verified VDCode-ENCRYPTION-ARCHITECTURE-v0.1.md
+UTF-8, local links and whitespace verified VDCode-THREAT-MODEL-v0.1.md
+Reviewed text for stated salt assumption, operational ceiling, global enforcement caveat, per-invocation lengths and key disposal.
+Checked NIST SP 800-38D section 5.2.1.1, PDF page 16. No cryptographic execution or security assurance.
+Handoff: independent review of illustrative limits and lifecycle text before any product decision.

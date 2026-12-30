@@ -1,0 +1,72 @@
+{
+  "task": "#108 / Threat model, versioned envelope, key management and platform decision proposal",
+  "agent": "OpenAI Codex / GPT-6, document author. GPT commented, independent security assessment still pending.",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "proposed",
+  "environment": {
+    "scope": "UTF-8 documents only, Windows 10, PowerShell and Python 3.10.11 for text checks",
+    "product_reference": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "sources": "Standards and upstream library documentation linked inline. No platform capability inferred from the existence of a reference alone."
+  },
+  "parameters": {
+    "inputs": "Four requested Markdown documents",
+    "checks": "Topic coverage, cross-reference names, text encoding, fixed-cost arithmetic only",
+    "seed": "No random input",
+    "review_revision": "#108 / issuecomment-8206880844",
+    "precision_review": "PR #113 review 2026-12-30T09:52:48Z and #105 issuecomment-8217041933. Document-only."
+  },
+  "commands": [
+    {
+      "command": "git cat-file -t 8eb563ed7c25863f60308fb816634cf9015d2405:research/A0/verify.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git cat-file -t 8eb563ed7c25863f60308fb816634cf9015d2405:web/godot/scripts/m001_codec_native.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - security (stdin document lint and capacity arithmetic, see document-check.txt)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - (recheck requested document topics, cross-references and overhead arithmetic)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - (UTF-8, whitespace, local references and review topics only, see limits-review.txt)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Proposed designs only. No cryptographic operations, dependency installation, key storage, format changes, user interface, test vectors or performance tests.",
+    "No implementation approval or independent security assessment. No verified browser KDF backend, phone measurement or WeChat capability.",
+    "Library discovery via Context7 returned a fetch error. Checked upstream documentation directly. WeChat official documentation could not be verified for these capabilities. Engineering remains paused.",
+    "Platform support, library licenses, parameter budgets and encoding decisions are open. The stated capacity estimates depend on a hypothetical 3313-byte carrier budget."
+  ],
+  "artifacts": [
+    {
+      "path": "security/CRYPTO-DECISION-RECORD-v0.1.md",
+      "sha256": "847ddf58310274b8e2b7e3a88a12e05b430706a5ab2824e6df68cb65fb3de03a"
+    },
+    {
+      "path": "security/evidence/document-check.txt",
+      "sha256": "6c81914506ebb51d124b8096ea8da421d7f161652468a597d6a826ba2b8eade0"
+    },
+    {
+      "path": "security/KEY-MANAGEMENT-RECOVERY-v0.1.md",
+      "sha256": "66ae60267673d6f0f3dcc037e37d03c2f62b39bcaa3e3bc669b39af12468ee41"
+    },
+    {
+      "path": "security/VDCode-ENCRYPTION-ARCHITECTURE-v0.1.md",
+      "sha256": "07be9c7555663fcaa2487e8a63fa4c7e72a76c1a681063afc0c6ea3c2176cf38"
+    },
+    {
+      "path": "security/VDCode-THREAT-MODEL-v0.1.md",
+      "sha256": "e9f89796b66cd9e22273dfffeee8b77b5160c0da61be134bfd32cacceb4dfcec"
+    },
+    {
+      "path": "security/evidence/limits-review.txt",
+      "sha256": "831c769edd92bd2b3c82c81b00c32422d26eab5fe707a4d9a410e96ffcb37c0d"
+    }
+  ]
+}
