@@ -12,7 +12,9 @@
     "windows_codec": "ea6f2dd6f394a5871139a5bf8b141bc7ae5fa55b3931532542412f7e2270d20b",
     "guide_metadata": "Original #116 Guide/builds.json",
     "seed": "Fixed browser and native fixtures",
-    "revision": "c4fb2cd412564f5b5c355d6575a330c81f9000ca01fe3fa7c99138a676e6d2fa"
+    "revision": "c4fb2cd412564f5b5c355d6575a330c81f9000ca01fe3fa7c99138a676e6d2fa",
+    "upgrade_02_parent": "2a2fe661d64769265d9310b91b17eb492625bc2f",
+    "old_cache_revision": "cce7e3ea8c756f0c5fa67b2b51d12f449140e0d69e1f49bf22ac39d211e3b606"
   },
   "commands": [
     {
@@ -68,13 +70,25 @@
       "exit_code": 0
     },
     {
-      "command": "python -B - ORIGINAL_WEB NEW_SITE NEW_LOG_DIR (stdin copy of upgrade.py)",
+      "command": "python -B - ORIGINAL_WEB NEW_SITE NEW_LOG_DIR (stdin copy of initial upgrade.py at 2a2fe661d64769265d9310b91b17eb492625bc2f)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py ORIGINAL_WEB NEW_SITE NEW_LOG_DIR --engine firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py ORIGINAL_WEB NEW_SITE NEW_LOG_DIR --engine webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py ORIGINAL_WEB NEW_SITE NEW_LOG_DIR --engine chromium",
       "exit_code": 0
     }
   ],
   "limitations": [
     "Offline negative control before repair retained. The first build omitted parity variables and was superseded by web/check.py. No new product archive or site deployed.",
-    "Local viewport checks, no phone or WAN claim. Upgrade tested on Chrome only. Cache keys show presence only, no content verification, polling or repair."
+    "Three desktop browser engines tested during the local #116 to #124 upgrade. No phone, WAN, real quota pressure or release claim. Cache keys show presence only, no content verification, polling or repair."
   ],
   "artifacts": [
     {
@@ -190,16 +204,28 @@
       "sha256": "ccc3e08825b8d03124339d23c8c22ba058ea5e9950bf6c302410c790dd5aa324"
     },
     {
+      "path": "qa/web-polish-105/evidence/upgrade-02/chromium.txt",
+      "sha256": "c1c94ae558cbf6d3f4edc0184e9c8b943d35bca43e0dc6032ddc83d35f377238"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/upgrade-02/firefox.txt",
+      "sha256": "3cc89345a0d1b1e275fe71212b9cf08564ed459bd0a74ca0f95e1d2afe1b3c76"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/upgrade-02/webkit.txt",
+      "sha256": "099c322a77dc7634c69f2d6f8f29eb4bee59e8badf3416c21f568c15a0f6a853"
+    },
+    {
       "path": "qa/web-polish-105/evidence/webkit.txt",
       "sha256": "2ba64f5eb14a92859267bb7054902a2378745df101592e53cb7995936dfc990e"
     },
     {
       "path": "qa/web-polish-105/README.md",
-      "sha256": "0f8ac7fa381bfd51c56c272cd43576a97fdcac8c6472bbfcd5f251aa97308ecd"
+      "sha256": "de1a8f8a11978eef9b8dffcfb617dc657b4d08a901f01d19fbeead96f15d1111"
     },
     {
       "path": "qa/web-polish-105/upgrade.py",
-      "sha256": "e6dab06ff7a84ca5e05bc4d087eadb7f8d4b8818eb2fa1d7321d66381ec9b1d1"
+      "sha256": "70e944a05c1b168948b284d8ded6c12d1a29769c7afce887d6810f00a90e95b0"
     }
   ]
 }
