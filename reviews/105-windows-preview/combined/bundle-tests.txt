@@ -1,0 +1,13 @@
+test_only_exact_reviewed_entry (__main__.BundleTests) ... ok
+test_other_platforms_do_not_open_sources (__main__.BundleTests) ... ok
+PNG codec: omit verified video plugin cv2/opencv_videoio_ffmpeg510_64.dll
+PNG codec: omit verified video plugin cv2/opencv_videoio_ffmpeg510_64.dll
+PNG codec: omit verified video plugin CV2\OPENCV_VIDEOIO_FFMPEG510_64.DLL
+PNG codec: omit verified video plugin CV2\OPENCV_VIDEOIO_FFMPEG510_64.DLL
+test_real_tree_comparison_rejects_extra_missing_and_modified_files (__main__.BundleTests) ... ok
+test_same_name_different_bytes_stay (__main__.BundleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.035s
+
+OK

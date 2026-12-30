@@ -1,0 +1,26 @@
+Owner ZIP bytes 359508875 318342138
+Verified indexed files 1383
+Assembly inputs 9 index d732b7cef5e9d8b408bb40d77f74682ba5bc441904bd2c3ea3ad329a87b07ab8
+Windows 1324 files match separate download
+Web 20 files match separate download
+Verified run, source, artifact, expiry and hashes Guide/downloads.html
+Verified run, source, artifact, expiry and hashes Guide/en/downloads.html
+Windows/VDCodePrompt.pck 34 members 13 identical compiled scripts
+.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn changed offsets near node_ids [698, 699, 700, 701]
+.godot/exported/133200997/export-e082110a5b9af2bf7e78c6fd50a1eb0e-main_redesign.scn changed offsets near node_ids [701, 702, 703, 704]
+Web/index.pck 43 members 18 identical compiled scripts
+.godot/exported/133200997/export-6494fe8e78562214ad1c70316c902014-web.scn changed offsets near node_ids [687, 688, 689, 690]
+Exchange report / 8 passed and 2 rejected
+Verified exchange-report 18206029490
+Hosted clipboard log / PCK, binary, empty and paste checked
+Verified owner-preview-evidence 18207121558
+Verified web-build-evidence 18206032433
+chromium 161.0.8219.4 offline reload ms 768 cases 5
+chromium 161.0.8219.4 offline reload ms 688 cases 2
+Verified web-chromium-evidence 18206392507
+firefox 162.0.1 offline reload ms 1257 cases 5
+firefox 162.0.1 offline reload ms 1179 cases 2
+Verified web-firefox-evidence 18207195664
+webkit 27.2 offline reload ms 1014 cases 5
+webkit 27.2 offline reload ms 930 cases 2
+Verified web-webkit-evidence 18207410146

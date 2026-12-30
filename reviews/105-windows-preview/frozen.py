@@ -31,13 +31,13 @@ def check_inputs(folder, artifacts):
         require(digest(file.read_bytes()) == item["sha256"], "Wrong reference hash")
 
 
-def report(base, trial, upstream, windows, pins):
+def report(base, trial, upstream, windows, pins, pr="111"):
     before = names(base)
     after = names(trial)
     require(before == after, "Archive viewer listings differ")
     _, modules = after
     inv = json.loads((windows / "INVENTORY.json").read_bytes())
-    require(inv["source"] == pins["111"]["source"], "Unexpected inventory")
+    require(inv["source"] == pins[pr]["source"], "Unexpected inventory")
     hashes = set(inv["files"].values())
     results = {}
     for name, roots in PREFIXES.items():
@@ -70,9 +70,10 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for arg in ("base", "trial", "upstream", "windows", "out"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--pr", choices=("111", "116"), default="111")
     args = cli.parse_args()
     refs = json.loads(Path(__file__).with_name("inputs.json").read_bytes())
-    data = report(args.base, args.trial, args.upstream, args.windows, refs)
+    data = report(args.base, args.trial, args.upstream, args.windows, refs, args.pr)
     args.out.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     print("Matching archive names", data["pyz_names"])
     for group, item in data["groups"].items():

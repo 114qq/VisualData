@@ -79,10 +79,10 @@ def one(path, pin):
     return details, rows, stdlib, record
 
 
-def compare(baseline, candidate):
+def compare(baseline, candidate, pr="111"):
     refs = json.loads((HERE / "inputs.json").read_bytes())
     orig, left, lib1, rec1 = one(baseline, refs["106"])
-    slim, right, lib2, rec2 = one(candidate, refs["111"])
+    slim, right, lib2, rec2 = one(candidate, refs[pr])
     removed = left.keys() - right.keys()
     added = right.keys() - left.keys()
     require(removed == {PLUGIN} and not added, "Unexpected membership change")
@@ -107,8 +107,9 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for arg in ("baseline", "candidate", "out"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--pr", choices=("111", "116"), default="111")
     args = cli.parse_args()
-    result = compare(args.baseline, args.candidate)
+    result = compare(args.baseline, args.candidate, args.pr)
     args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf8", newline="\n")
     print(result["reduction"])
     print("Changed paths", sorted(result["changed"]))

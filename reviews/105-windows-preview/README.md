@@ -1,10 +1,16 @@
 # #105 · Windows 精简候选复核与发行审查交接
 
-**建议维持两份草稿，供所有者比较。** [#106 原预览](https://github.com/114qq/VisualData/pull/106)保留。[#111](https://github.com/114qq/VisualData/pull/111)只调整 Windows 打包和验证。未授权发行。工程实测、上游文档与待审问题分开列出。没有外场、真机或法律结论。
+**本轮试用只推荐 [#116 统一候选](https://github.com/114qq/VisualData/pull/116)。** [#106](https://github.com/114qq/VisualData/pull/106)保留作回退对照。[#111](https://github.com/114qq/VisualData/pull/111)为单独的 Windows 打包调整。下方保留两者原始对照和失败记录。所有版本均未获发行授权。
 
 [逐项发行清单](DISTRIBUTION.md) · [固定下载与上游摘要](inputs.json) · [逐文件差异](windows-comparison.json) · [冻结模块](frozen.json) · [执行清单](manifest.json)
 
-## 对比对象
+## 2026-12-30 · #116 复核
+
+[交接与来源](combined/README.md) · [下载与交叉核对](combined/delivery.txt) · [Windows 文件差异](combined/windows-comparison.json) · [本机七组样例](combined/samples.txt) · [逐文件来源](binary-map.csv) · [组件与待补证据](component-register.csv)
+
+基于 [33f3fb9](https://github.com/114qq/VisualData/commit/33f3fb9a4d0101f2967e216c4135500b46ddba51)。下载了同次运行的实际整包、Windows、Web 及六份证据 ZIP。整包按索引复核 1,383 项，两端单独下载的内容与整包对应目录逐字节相符。两种语言的下载按钮、来源、有效期和摘要均指向本次构建。Windows 对 #106 的下载减少 17,261,095 字节，删除路径仍只有指定 OpenCV 视频插件。未扩大筛选范围。
+
+## 历史对照 · #106 和 #111
 
 基线 [8eb563e](https://github.com/114qq/VisualData/commit/8eb563ed7c25863f60308fb816634cf9015d2405) 的 [Actions](https://github.com/114qq/VisualData/actions/runs/52523574858) 与候选 [572d440](https://github.com/114qq/VisualData/commit/572d440d0386bc757165c4d3333b7e8793007f3f) 的 [Actions](https://github.com/114qq/VisualData/actions/runs/52642528945)。候选另有 [Windows 同机对照](https://github.com/114qq/VisualData/actions/runs/52642528870)、[UI](https://github.com/114qq/VisualData/actions/runs/52642528913)、[Prompt](https://github.com/114qq/VisualData/actions/runs/52642528916) 和 [Linux](https://github.com/114qq/VisualData/actions/runs/52642528977)。五项完成时均为 success。实际下载校验的 [Windows](https://github.com/114qq/VisualData/actions/runs/52642528945/artifacts/18195158269) 和 [整包](https://github.com/114qq/VisualData/actions/runs/52642528945/artifacts/18195998550) 均为临时产物，按 Actions 元数据预计在 2027-01-13 UTC 到期。先存档再复核，过期后重建属于新样本。
 
@@ -45,4 +51,4 @@ python -B runtime.py downloads/owner.zip reference-inputs GODOT_CONSOLE_EXE
 
 ## 交接
 
-Codex 执行和记录，等待其他审查人复核。请 GPT 先核对哈希选择范围、负向控制及工具模块来源。所有者按 [验收表](https://github.com/114qq/VisualData/blob/8eb563ed7c25863f60308fb816634cf9015d2405/ci/preview/ACCEPTANCE.md)比较原版与候选。若出现依赖加载、跨端或操作回归，继续使用 #106，暂停候选。法律与来源问题见清单，未决定替换、合并或分发。
+Codex 执行和记录，等待独立复核。请 GPT 先核对哈希选择范围、负向控制、冻结模块和逐文件来源。所有者按 [#116 验收表](https://github.com/114qq/VisualData/blob/33f3fb9a4d0101f2967e216c4135500b46ddba51/ci/preview/ACCEPTANCE.md)记录实际表现。出现依赖加载、跨端或操作回归时，暂停候选并与 #106 对照。法律与来源问题见清单，未决定合并或分发。

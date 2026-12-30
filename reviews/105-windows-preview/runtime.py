@@ -1,4 +1,4 @@
-"""#105 recheck #111 on Windows with the unchanged, reviewed #110 modules on PYTHONPATH."""
+"""#105 recheck the selected build on Windows with the reviewed #110 modules on PYTHONPATH."""
 from argparse import ArgumentParser
 from collections import Counter
 import json
@@ -8,19 +8,19 @@ from zipfile import ZipFile
 from audit import ROOT, check, inventory, measure, sha, templates, verify, verify_engines
 
 
-def run(archive, inputs, godot):
+def run(archive, inputs, godot, pr="111"):
     refs = json.loads(Path(__file__).with_name("inputs.json").read_bytes())
-    pin = refs["111"]
+    pin = refs[pr]
     prior = json.loads((ROOT / "evidence" / "runtime-evidence.json").read_bytes())
     check(prior["source"] == refs["106"]["source"], "Wrong baseline")
-    verify(archive, pin["owner_sha256"], 318336440)
+    verify(archive, pin["owner_sha256"], pin["owner_bytes"])
     with ZipFile(archive) as z:
         check(json.loads(z.read("SOURCES.json"))["source"] == pin["source"], "Wrong owner source")
         members = [p.filename for p in z.infolist() if not p.is_dir()]
         check(len(members) == len(set(p.casefold() for p in members)), "Duplicate owner names")
         expected = z.read("SHA256SUMS").decode().splitlines()
         sums = {line[66:]: line[:64] for line in expected}
-        check(len(expected) == len(sums) == 1381 and set(members) == set(sums) | {"SHA256SUMS"},
+        check(len(expected) == len(sums) == pin["indexed_files"] and set(members) == set(sums) | {"SHA256SUMS"},
               "Unexpected member set")
         check(all(sha(z.read(k)) == h for k, h in sums.items()), "Owner inventory mismatch")
         files = templates(inputs, inputs / "templates")
@@ -49,5 +49,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for arg in ("archive", "inputs", "godot"):
         cli.add_argument(arg, type=Path)
+    cli.add_argument("--pr", choices=("111", "116"), default="111")
     args = cli.parse_args()
-    run(args.archive, args.inputs, args.godot)
+    run(args.archive, args.inputs, args.godot, args.pr)

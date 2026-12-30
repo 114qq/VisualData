@@ -3,8 +3,9 @@ from io import BytesIO
 import unittest
 from zipfile import ZipFile
 
+from binary_map import category, check_register
 from compare import SCRIPTS, check_metadata, entries
-from delivery import pck
+from delivery import check_guide, pck
 
 
 class ReviewTests(unittest.TestCase):
@@ -47,6 +48,37 @@ class ReviewTests(unittest.TestCase):
     def test_unknown_pack(self):
         with self.assertRaises(ValueError):
             pck(b"not a PCK")
+
+    def test_stale_guide_button_even_when_visible_id_is_correct(self):
+        root = "https://github.com/114qq/VisualData"
+        run = f'href="{root}/actions/runs/7"'
+        packages = {}
+        html = ""
+        for index, name in enumerate(("windows", "web")):
+            info = dict(id=index, source="build", run=7, expires=f"date{index}", sha256=f"digest{index}")
+            packages[name] = info
+            html += (f'<a {run} data-artifact="{index}" data-expires="date{index}">Download</a>'
+                     f'<a {run}>Artifact {index}</a><a href="{root}/commit/build">build</a>digest{index}')
+        check_guide(html, packages)
+        for old, new in [('data-artifact="0"', 'data-artifact="9"'), ("date0", "date1"),
+                         ("/runs/7", "/runs/6"), ("/commit/build", "/commit/old"), ("digest0", "digest1")]:
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                check_guide(html.replace(old, new, 1), packages)
+
+    def test_unknown_binaries_do_not_fall_back_to_assets(self):
+        for suffix in (".EXE", ".dll", ".wasm", ".pyd", ".lib"):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "Unknown binary"):
+                category("Web/new" + suffix, {}, {})
+
+    def test_register_requires_exactly_one_owner_row_per_group(self):
+        row = dict(group="engine", observed_input_and_build="input",
+                   license_or_notice_to_verify="notice", unresolved_provenance_and_obligation="gap",
+                   required_supplier="builder")
+        check_register([row], {"engine"})
+        for rows in ([], [row, row], [dict(row, group="other")], [dict(row, required_supplier=" ")],
+                     [dict(row, license_or_notice_to_verify=None)], [{"group": "engine"}]):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                check_register(rows, {"engine"})
 
 
 if __name__ == "__main__":

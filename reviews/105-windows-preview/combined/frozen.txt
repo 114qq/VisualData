@@ -1,0 +1,7 @@
+Matching archive names 767
+pyinstaller 23 module names, exact notice matches 0 of 1
+packaging 14 module names, exact notice matches 0 of 3
+pefile 5 module names, exact notice matches 0 of 1
+pywin32-ctypes 18 module names, exact notice matches 0 of 1
+altgraph 4 module names, exact notice matches 0 of 1
+Prior frozen.json identical

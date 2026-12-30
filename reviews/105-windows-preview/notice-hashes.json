@@ -1,0 +1,11 @@
+{
+  "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "Web/GODOT-NOTICES.txt": "b917f33efb423ae5ffa2490b576f36bd9f95426ecb2b15d044b371c4ac7862ff",
+  "Windows/GODOT-NOTICES.txt": "b917f33efb423ae5ffa2490b576f36bd9f95426ecb2b15d044b371c4ac7862ff",
+  "Windows/LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "Windows/PYTHON-LICENSE.txt": "e502c6b880ff58d614901495a9009c136539cd0b1e2a2abb8fc00b934c203419",
+  "Windows/codec/_internal/cv2/LICENSE-3RD-PARTY.txt": "161002b0db58605237b44519c36b693520c43a531bb3a35c2ef0eea1842694ba",
+  "Windows/codec/_internal/cv2/LICENSE.txt": "edef0fac1eb08d29d34563f724742e078da2513e196133a12c6ad9ff01e26107",
+  "Windows/codec/_internal/numpy-2.4.6.dist-info/licenses/LICENSE.txt": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341",
+  "Windows/codec/_internal/pillow-13.0.0.dist-info/licenses/LICENSE": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+}

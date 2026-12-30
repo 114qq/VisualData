@@ -84,27 +84,48 @@ def files(z):
     return {m.filename: digest(z.read(m)) for m in members}
 
 
-def run(baseline, folder):
+def check_guide(html, packages):
+    # Fixed templates in the two pinned builds. The script constructs URLs from these attributes.
+    require(set(packages) == {"windows", "web"}, "Wrong guide targets")
+    require(html.count("data-artifact=") == 2 and html.count("/actions/runs/") == 4
+            and html.count("/commit/") == 2, "Unexpected guide link count")
+    root = "https://github.com/114qq/VisualData"
+    for info in packages.values():
+        run = f'href="{root}/actions/runs/{info["run"]}"'
+        source = f'href="{root}/commit/{info["source"]}"'
+        button = f'{run} data-artifact="{info["id"]}" data-expires="{info["expires"]}"'
+        require(html.count(run) == 4 and html.count(source) == 2 and html.count(button) == 1
+                and html.count(info["sha256"]) == 1, "Guide mismatch")
+
+
+def run(baseline, folder, pr="111"):
     pins = json.loads(Path(__file__).with_name("inputs.json").read_bytes())
-    pin = pins["111"]
+    pin = pins[pr]
     candidate = folder / "owner.zip"
     require(digest(baseline.read_bytes()) == pins["106"]["owner_sha256"], "Baseline pin")
-    require(digest(candidate.read_bytes()) == pin["owner_sha256"], "Candidate pin")
+    require(candidate.stat().st_size == pin["owner_bytes"]
+            and digest(candidate.read_bytes()) == pin["owner_sha256"], "Candidate pin")
     with ZipFile(baseline) as old, ZipFile(candidate) as owner:
         print("Owner ZIP bytes", baseline.stat().st_size, candidate.stat().st_size)
         sums = files(owner)
         sums.pop("SHA256SUMS")
         lines = owner.read("SHA256SUMS").decode().splitlines()
-        require(len(lines) == len(sums) and sums == {s[66:]: s[:64] for s in lines}, "Owner checksums")
+        require(len(lines) == len(sums) == pin["indexed_files"]
+                and sums == {s[66:]: s[:64] for s in lines}, "Owner checksums")
         print("Verified indexed files", len(sums))
         meta = json.loads(owner.read("SOURCES.json"))
+        if pr == "116":
+            require(meta["inputs"] == pin["inputs"] and digest(owner.read("SHA256SUMS")) == pin["index_sha256"],
+                    "Wrong assembly sources or index")
+            print("Assembly inputs", len(pin["inputs"]), "index", pin["index_sha256"])
         require(meta["source"] == pin["source"] and meta["packages"] == json.loads(owner.read("Guide/builds.json")),
                 "Owner metadata")
         for target in ("Windows", "Web"):
             key = target.lower()
             info = meta["packages"][key]
             path = folder / (key + ".zip")
-            require(info["run"] == pin["run"] and info["id"] == pin[key + "_id"]
+            require(info["source"] == pin["source"] and info["bytes"] == path.stat().st_size
+                    and info["run"] == pin["run"] and info["id"] == pin[key + "_id"]
                     and info["sha256"] == pin[key + "_sha256"] == digest(path.read_bytes()), "Wrong input")
             with ZipFile(path) as download:
                 if target == "Windows":
@@ -118,9 +139,9 @@ def run(baseline, folder):
             require(payload == {k.split("/", 1)[1]: h for k, h in sums.items() if k.startswith(target + "/")},
                     "Mixed payload")
             print(target, len(payload), "files match separate download")
-            for page in ("Guide/downloads.html", "Guide/en/downloads.html"):
-                html = owner.read(page).decode()
-                require(all(str(info[f]) in html for f in ("run", "id", "expires", "sha256")), "Guide mismatch")
+        for page in ("Guide/downloads.html", "Guide/en/downloads.html"):
+            check_guide(owner.read(page).decode(), meta["packages"])
+            print("Verified run, source, artifact, expiry and hashes", page)
         for key in ("Windows/VDCodePrompt.pck", "Web/index.pck"):
             scenes(old, owner, key)
         for name, info in sorted(pin["evidence"].items()):
@@ -135,5 +156,6 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("baseline", type=Path)
     cli.add_argument("folder", type=Path)
+    cli.add_argument("--pr", choices=("111", "116"), default="111")
     args = cli.parse_args()
-    run(args.baseline, args.folder)
+    run(args.baseline, args.folder, args.pr)

@@ -1,6 +1,15 @@
 # #105 Task B / #100 · 分发前证据与待办
 
-适用 [#106](https://github.com/114qq/VisualData/pull/106) 和 [#111](https://github.com/114qq/VisualData/pull/111) 的固定预览。状态为**待专业审查**。这里记录技术来源与建议负责人，未替任何上游、法律顾问或项目所有者签字。暂不公开分发、部署或承诺商业授权。
+适用 [#106](https://github.com/114qq/VisualData/pull/106)、[#111](https://github.com/114qq/VisualData/pull/111) 和 [#116](https://github.com/114qq/VisualData/pull/116) 的固定预览。状态为**待专业审查**。这里记录技术来源与建议负责人。暂不公开分发、部署或承诺商业授权。
+
+## 按文件核对
+
+1. 从 [binary-map.csv](binary-map.csv) 按相对路径查各版本 SHA-256。三份包的并集共 155 条，#111 和 #116 各有 154 条。唯一的 ABSENT 是独立视频插件。覆盖三份包中全部 EXE、DLL、PYD、WASM、LIB 及 [binary_map.py](binary_map.py) 定义的 JS、PCK、ZIP、图像与指定二进制数据类型。并集 155 条不能代替整包索引或内嵌依赖清单。
+2. reference 和 member 对应归档及成员。上游文件的摘要和版本来自 [#110 固定证据](https://github.com/114qq/VisualData/blob/edfa4b3986d5ba5b03fcb50e9ff5006309910b75/ci/preview-audit/evidence/runtime-evidence.json)。[复算日志](combined/map.txt)包括额外 21 个 NumPy .lib 的同路径、同字节 wheel 匹配。UCRT 仅能追溯到签名版本。没有独立成员的生成物需回查 [inputs.json](inputs.json) 中的源提交与构建。
+3. 按 group 联查 [component-register.csv](component-register.csv) 的 15 组。记录已知平台、版本、构建参数、适用条款线索、尚缺的对应源码或链接信息及拟请谁提供。notice_leads 的路径由 [notice-hashes.json](notice-hashes.json) 给出九份文件的实测摘要。三份发行样本中每条线索的文件字节均相同。路径只供查找，尤其不能用 Python 许可文本替代 Microsoft 的分发依据。
+4. 155 条状态均为 BLOCKED，含 #106 独有行。待核对内容包括生成启动器的构建与修改、实际静态链接组件、声明位置、可能的源码提供或重新链接要求。请供应方补证据后交专业审查。签名、同名源码、相同字节和通过功能测试均不能单独授予分发权限。
+
+[#116 原生文件复查](combined/runtime.txt)确认 100 项，其中引擎模板 2 项、上游归档匹配 53 项、签名 44 项，另有 1 个生成启动器待查。对 #106 的 99 个保留原生文件逐字节相同，只有生成的程序变化。与 #111 比，映射表中另有标准库 ZIP、两个 PCK、缓存脚本的原始摘要变化。[冻结清单复查](combined/frozen.txt)得到的名称与七份声明比对结果仍同 [frozen.json](frozen.json)。引导器例外、运行时 hook、导入的工具模块以及纯构建时工具必须分开复核。以下原始分析保留当时两份预览和隔离实验的边界。
 
 ## 最需要复核的发现
 
