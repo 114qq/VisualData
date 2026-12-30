@@ -87,6 +87,12 @@ def exercise(browser, origin, args):
                     page.screenshot(path=args.results / f"{lang}-{width}.png", full_page=True)
                 count += 1
             if slug == "index":
+                actions = page.locator(".hero .actions a").evaluate_all(
+                    "links => links.map(a => a.getAttribute('href'))")
+                require(actions == ["guide.html#web", "downloads.html#windows"], "Platform routes")
+                require("3,313" in page.locator(".hero").inner_text(), "Payload limit before trial")
+                require(not page.evaluate("""() => performance.getEntriesByType("resource")
+                    .some(entry => /\\.(wasm|pck)($|[?#])/.test(entry.name))"""), "App loaded by landing page")
                 page.keyboard.press("Tab")
                 require(page.locator(".skip:focus").count(), "keyboard skip")
                 page.keyboard.press("Tab")

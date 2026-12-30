@@ -20,6 +20,25 @@ self.addEventListener("activate", event => {
   })());
 });
 
+// A controller can survive storage eviction. Check this worker's version only,
+// without fetching files, caching user input or reading the WASM body again.
+self.addEventListener("message", event => {
+  const port = event.ports[0];
+  if (event.data !== "vdcode:offline-ready" || !port) return;
+  event.waitUntil((async () => {
+    let complete = false;
+    try {
+      if (await caches.has(version)) {
+        const cache = await caches.open(version);
+        const present = new Set((await cache.keys()).map(request => request.url));
+        complete = files.every(url => present.has(url));
+      }
+    } catch { /* Storage may be blocked. Keep the application usable online. */ }
+    port.postMessage(complete);
+    port.close();
+  })());
+});
+
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);

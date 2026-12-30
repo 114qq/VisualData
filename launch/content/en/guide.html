@@ -1,5 +1,5 @@
 <article class="wrap">
-  <p class="eyebrow">Guides · VisualData 0.1</p>
+  <p class="eyebrow">Guides · VDCode 0.1</p>
   <h1>Choose a platform</h1>
   <p class="lead">Start with the <a href="downloads.html">downloads page</a> and verify the ZIP SHA-256. Both previews use the same M001 rev-0 PNG format.</p>
   <div class="jump"><a href="#windows">Windows</a><a href="#web">Web / PWA</a><a href="#transfer">Transfer</a></div>
@@ -14,6 +14,7 @@
     </ol>
   </section>
   <section id="web">
+    <p>Start with the <a href="downloads.html#web">Web download</a> or an existing owner preview. This guide does not load the app. In the owner preview, run Start-Web.cmd with Python 3.10 or later.</p>
     <h2>Web / PWA</h2>
     <ol>
       <li>Extract the Web ZIP to its own folder and check SOURCE_COMMIT.txt. Open a terminal in the directory containing index.html. With Python 3.10 or newer, serve that directory on loopback only.</li>
@@ -21,7 +22,7 @@
     <pre><code>python -m http.server 8096 --bind 127.0.0.1</code></pre>
     <ol start="2">
       <li>Keep the terminal open. In a WebGL 2 browser open <code>http://127.0.0.1:8096/</code>. If that port is in use, change it in both the command and the URL. Opening the HTML file directly cannot set up offline caching.</li>
-      <li>Follow <a href="start.html">the illustrated tutorial</a> to create, download and read. The first launch loads app assets. Wait for Offline ready, stop the server with Ctrl+C, then reload the same address in the same browser.</li>
+      <li>Follow <a href="start.html">the illustrated tutorial</a> to create, download and read. The first launch loads app assets. Save your work before testing offline reload at the same address in the same browser. If the cache has been cleared or loading fails, restart the local server and reload.</li>
       <li>If you see Online only, keep the server running. Clearing site data, cache eviction or changing ports or browsers may require starting the server and loading again. Phone installation and sharing remain unverified.</li>
     </ol>
   </section>

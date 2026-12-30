@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "WORK/web\browser_test.py", line 279, in check_eviction
+    require(page.locator("#offline.ready").count() == 0, "False offline claim " + case)
+  File "WORK/web\browser_test.py", line 43, in require
+    raise AssertionError(label)
+AssertionError: False offline claim missing-pck

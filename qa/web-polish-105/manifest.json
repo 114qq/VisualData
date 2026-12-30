@@ -1,0 +1,205 @@
+{
+  "task": "#105 Web cache loss, online availability, input risk warning and bilingual product entry points following #122",
+  "base_commit": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2."
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "windows_codec": "ea6f2dd6f394a5871139a5bf8b141bc7ae5fa55b3931532542412f7e2270d20b",
+    "guide_metadata": "Original #116 Guide/builds.json",
+    "seed": "Fixed browser and native fixtures",
+    "revision": "c4fb2cd412564f5b5c355d6575a330c81f9000ca01fe3fa7c99138a676e6d2fa"
+  },
+  "commands": [
+    {
+      "command": "Python check_eviction on original #116 Web, Chrome desktop",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/build.py --godot GODOT --test --output SITE (missing parity manifests)",
+      "exit_code": 1
+    },
+    {
+      "command": "node --check web/static/app.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node --check web/worker.js",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/check.py GODOT NEW_SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE RESULTS chromium --codec EXE --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE RESULTS firefox --codec EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE RESULTS webkit --codec EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/test_manifest.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/build.py NEW_GUIDE --manifest OWNER/Guide/builds.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py NEW_GUIDE RESULTS chromium --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py NEW_GUIDE RESULTS firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py NEW_GUIDE RESULTS webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - ORIGINAL_WEB NEW_SITE NEW_LOG_DIR (stdin copy of upgrade.py)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Offline negative control before repair retained. The first build omitted parity variables and was superseded by web/check.py. No new product archive or site deployed.",
+    "Local viewport checks, no phone or WAN claim. Upgrade tested on Chrome only. Cache keys show presence only, no content verification, polling or repair."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/web-polish-105/.gitattributes",
+      "sha256": "bc8841996eebd13800d2c623b062d00cd786cee8187984c52ac9b1067f863372"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/after/cache-loss.png",
+      "sha256": "90b3a46d3c7dec08ab54f4bd88b70b608efe8c8d91496909609630782f1db660"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/after/en-390.png",
+      "sha256": "30e90a63755c4eeb4289d38880558e650d0c16aba9554362fb9dc6954ec625b7"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/after/web.png",
+      "sha256": "25a3c08d62928525271a6644dd40f571c11628c12573cf0f7c1a49ecb1e6ff06"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/after/zh-CN-1360.png",
+      "sha256": "ddb75b18240fc63bed2d9b64a85d9b22320f17572135b0fe108f89711604041b"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/before/en-390.png",
+      "sha256": "de5c748f8ee251bb3dc698c2bc22fbfc821bc6b7be29cbf7c8b1a25a5df416af"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/before/web.png",
+      "sha256": "b928f7e87e28929fca0e7762d7425ecd3681b2d7728a95cebb302c4614eaec83"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/before/zh-CN-1360.png",
+      "sha256": "b24fdab87ce8e7a3406bf3da0e5bde8b49d59ad23413831850ca2a842ef98707"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/build-01.txt",
+      "sha256": "f2ae1b824247ee97ecd688e59a01c0a94ab69a26d7a154520147961407d92717"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/build-02.txt",
+      "sha256": "a131a672d69d3afa5bf6eecaba001a2fdd95b76d7e51db6b13557bb3ede900be"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/chromium.txt",
+      "sha256": "a9c2e3d4e370c0706242aeced49e80bc97d538277ba9ad8849ef7687739ff490"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/eviction-before.txt",
+      "sha256": "b8b1b230513c1d277a688f7c5cc5f58b4a93bc425407b2eee64259612cdce96b"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/firefox.txt",
+      "sha256": "3de98b352a6de18c22e09434cb8586d9ddaa6db4ff1c5c0a3dd0333e3adf73ca"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/build.txt",
+      "sha256": "ed9d314a3a29936af631f20f934143a5926fdfa509d7d571391e05d4f9441e88"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/chromium.txt",
+      "sha256": "71d0da3e460bbfd122a1c5e71f10e112f4c7bb1be055face96e38650089c8547"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/firefox.txt",
+      "sha256": "f073333df8cac55a044303294b4b6eaf2f74da60e7671940daa5d40ba443ff84"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/manifest.txt",
+      "sha256": "b43175533fee20d0274d1ff0acbfbf15b0f9368a7d8ed2ae51183112ddc7133f"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/run.txt",
+      "sha256": "16e13b057eb9052822a5443cb356312d8251b6346a38dc20c69d652a6877a00c"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/guide/webkit.txt",
+      "sha256": "3b68249bcb56ab3929fa3d7ff0810d4cb47a148bf5cf79687e9aceff7a536d40"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/log-origin.json",
+      "sha256": "9770e6fe41a10dd9a11d715071365f86faeed0dca4ed531ec8ef8f6b607b7409"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/chromium-mobile.json",
+      "sha256": "281fef1b14bf626a4966a7bd962233eb0327774b054158ce509373e5851b19d8"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/chromium.json",
+      "sha256": "2bc934fa887d06555af6da208040e2ce2b4945b3b11430a40e147cef0f134f91"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/firefox-mobile.json",
+      "sha256": "54c68b420e215f67efe6872cd820011d708b103251fa6832596c825bf76399a7"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/firefox.json",
+      "sha256": "d5bcc1187afed1a2497b67b10ee91ff260e65dd248c54cedc172b7765ec63de7"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/webkit-mobile.json",
+      "sha256": "1ec20341f6216ac6f89294fc447c7a1a85b667f1f86909761ff1c7bbf81d8cca"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/results/webkit.json",
+      "sha256": "61d054b21531c05dd5999e778e05b92afbe92f843a2789c8357779bf0c038633"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/run-02.txt",
+      "sha256": "dca736f737152d84945799abf670fe57458bb864c0ba21b5f9c85af2668d2081"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/upgrade-01.txt",
+      "sha256": "ccc3e08825b8d03124339d23c8c22ba058ea5e9950bf6c302410c790dd5aa324"
+    },
+    {
+      "path": "qa/web-polish-105/evidence/webkit.txt",
+      "sha256": "2ba64f5eb14a92859267bb7054902a2378745df101592e53cb7995936dfc990e"
+    },
+    {
+      "path": "qa/web-polish-105/README.md",
+      "sha256": "0f8ac7fa381bfd51c56c272cd43576a97fdcac8c6472bbfcd5f251aa97308ecd"
+    },
+    {
+      "path": "qa/web-polish-105/upgrade.py",
+      "sha256": "e6dab06ff7a84ca5e05bc4d087eadb7f8d4b8818eb2fa1d7321d66381ec9b1d1"
+    }
+  ]
+}

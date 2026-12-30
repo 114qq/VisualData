@@ -1,0 +1,3 @@
+chromium exit=0
+firefox exit=0
+webkit exit=0

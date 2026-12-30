@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#142b3a">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>VisualData</title>
+  <title>VDCode · 0.1 Preview</title>
   $GODOT_HEAD_INCLUDE
   <link rel="icon" href="index.144x144.png">
   <link rel="apple-touch-icon" href="index.180x180.png">
@@ -23,7 +23,7 @@
     <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H5v18h14V8zM14 3v6h5M9 13h6m-6 4h4"/></symbol>
   </svg>
   <header><div class="bar">
-    <div class="brand"><img src="index.144x144.png" width="34" height="34" alt="">VisualData</div>
+    <div class="brand"><img src="index.144x144.png" width="34" height="34" alt="">VDCode</div>
     <nav>
       <button id="create" aria-pressed="true"><svg><use href="#file"/></svg><span data-i="create"></span></button>
       <button id="read" aria-pressed="false"><svg><use href="#scan"/></svg><span data-i="read"></span></button>
@@ -34,14 +34,18 @@
     </div>
   </div></header>
   <main>
-    <div class="intro"><h1 id="title"></h1><p id="lead"></p></div>
+    <div class="intro">
+      <h1 id="title">VDCode · Starting…</h1>
+      <p id="lead"></p>
+      <p id="warning" data-i="warning"></p>
+    </div>
     <div class="workspace">
       <section class="input">
         <div class="section-head"><h2 id="input-title"></h2>
-          <button id="pick" disabled><svg><use href="#folder"/></svg><span id="choose"></span></button>
+          <button id="pick" aria-describedby="warning" disabled><svg><use href="#folder"/></svg><span id="choose"></span></button>
         </div>
         <div id="source">
-          <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="input-title"></textarea>
+          <textarea id="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="input-title" aria-describedby="warning"></textarea>
           <div id="selected" hidden><svg><use href="#file"/></svg><strong id="filename"></strong><button id="new" data-i="new"></button></div>
           <div class="meter"><span id="usage"></span></div>
           <div id="amount"></div>

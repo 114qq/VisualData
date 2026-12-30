@@ -1,0 +1,14 @@
+chromium 159.0.8154.113 42 layouts 236 local references
+PASS switch, skip, FAQ, sample downloads, hashes, expiry, no external page requests
+External targets for separate verification
+https://github.com/114qq/VisualData
+https://github.com/114qq/VisualData/actions/runs/52667879194
+https://github.com/114qq/VisualData/actions/runs/52667879194/artifacts/18206855841
+https://github.com/114qq/VisualData/actions/runs/52667879194/artifacts/18206867052
+https://github.com/114qq/VisualData/commit/33f3fb9a4d0101f2967e216c4135500b46ddba51
+https://github.com/114qq/VisualData/issues
+https://github.com/114qq/VisualData/issues/new
+https://github.com/114qq/VisualData/pull/93
+https://github.com/114qq/VisualData/pull/95
+https://github.com/114qq/VisualData/pull/98
+https://github.com/114qq/VisualData/pull/99
