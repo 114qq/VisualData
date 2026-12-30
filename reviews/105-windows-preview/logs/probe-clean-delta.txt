@@ -1,0 +1,11 @@
+local 3.10.11 candidate and TEMPORARY probe-clean
+candidate 1280 169864654 bytes 969 PYZ names
+launcher sha256 403fa2b20e5ea1115299e7e4aafdec762bd9f9cf1a01ccdb7034d5694cb133f1
+probe-clean 1264 168586910 bytes 685 PYZ names
+launcher sha256 0575ae371fdad697cab817c3bfc147c86965ad331c27fd9a6e70d00e702333c2
+removed paths ['_internal/_uuid.pyd', '_internal/numpy/_pyinstaller/__init__.py', '_internal/numpy/_pyinstaller/__init__.pyi', '_internal/numpy/_pyinstaller/hook-numpy.py', '_internal/numpy/_pyinstaller/hook-numpy.pyi', '_internal/numpy/_pyinstaller/tests/__init__.py', '_internal/numpy/_pyinstaller/tests/pyinstaller-smoke.py', '_internal/numpy/_pyinstaller/tests/test_pyinstaller.py', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/INSTALLER', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/METADATA', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/RECORD', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/REQUESTED', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/WHEEL', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE', '_internal/setuptools/_vendor/importlib_metadata-8.7.1.dist-info/top_level.txt']
+added paths []
+size changes ['vdcode-codec.exe']
+removed PYZ groups [('PyInstaller', 23), ('_distutils_hack', 2), ('_osx_support', 1), ('_sitebuiltins', 1), ('altgraph', 4), ('cgi', 1), ('ctypes', 7), ('distutils', 28), ('importlib', 3), ('numpy', 2), ('ordlookup', 4), ('packaging', 16), ('pefile', 1), ('rlcompleter', 1), ('setuptools', 170), ('site', 1), ('uuid', 1), ('win32ctypes', 18)]
+added PYZ names []
+probe-clean packaging names []

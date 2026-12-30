@@ -1,0 +1,9 @@
+test_duplicate_windows_file_names (__main__.ReviewTests) ... ok
+test_no_unexpected_records (__main__.ReviewTests) ... ok
+test_only_two_install_script_hashes (__main__.ReviewTests) ... ok
+test_unknown_pack (__main__.ReviewTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

@@ -1,0 +1,133 @@
+{
+  "archive_list_sha256": "70314df5117c3329eca28c5b48a23dd84abb6a9a6db68611535555afbc22c0d9",
+  "groups": {
+    "altgraph": {
+      "module_names": [
+        "altgraph",
+        "altgraph.Graph",
+        "altgraph.GraphUtil",
+        "altgraph.ObjectGraph"
+      ],
+      "wheel_notices": {
+        "altgraph-0.17.5.dist-info/LICENSE": {
+          "exact_file_in_package": false,
+          "sha256": "6c194d6db0c64d45535d10c95142b9b0cda7b7dcc7f1ddee302b3d536f3dbe46"
+        }
+      }
+    },
+    "packaging": {
+      "module_names": [
+        "packaging",
+        "packaging._elffile",
+        "packaging._manylinux",
+        "packaging._musllinux",
+        "packaging._parser",
+        "packaging._ranges",
+        "packaging._tokenizer",
+        "packaging.markers",
+        "packaging.ranges",
+        "packaging.requirements",
+        "packaging.specifiers",
+        "packaging.tags",
+        "packaging.utils",
+        "packaging.version"
+      ],
+      "wheel_notices": {
+        "packaging-26.4.dist-info/licenses/LICENSE": {
+          "exact_file_in_package": false,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE": {
+          "exact_file_in_package": false,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD": {
+          "exact_file_in_package": false,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      }
+    },
+    "pefile": {
+      "module_names": [
+        "ordlookup",
+        "ordlookup.oleaut32",
+        "ordlookup.ws2_32",
+        "ordlookup.wsock32",
+        "pefile"
+      ],
+      "wheel_notices": {
+        "pefile-2024.8.26.dist-info/LICENSE": {
+          "exact_file_in_package": false,
+          "sha256": "b44409c067c6da52bfb54bb6624fb11a7b52157c3a13ae1400232f8196e86ad3"
+        }
+      }
+    },
+    "pyinstaller": {
+      "module_names": [
+        "PyInstaller",
+        "PyInstaller._shared_with_waf",
+        "PyInstaller.building",
+        "PyInstaller.building.utils",
+        "PyInstaller.compat",
+        "PyInstaller.config",
+        "PyInstaller.depend",
+        "PyInstaller.depend.imphookapi",
+        "PyInstaller.exceptions",
+        "PyInstaller.isolated",
+        "PyInstaller.isolated._parent",
+        "PyInstaller.lib",
+        "PyInstaller.lib.modulegraph",
+        "PyInstaller.lib.modulegraph.modulegraph",
+        "PyInstaller.lib.modulegraph.util",
+        "PyInstaller.log",
+        "PyInstaller.utils",
+        "PyInstaller.utils.hooks",
+        "PyInstaller.utils.hooks.conda",
+        "PyInstaller.utils.misc",
+        "PyInstaller.utils.osx",
+        "PyInstaller.utils.win32",
+        "PyInstaller.utils.win32.versioninfo"
+      ],
+      "reference_bootloader": {
+        "path": "PyInstaller/bootloader/Windows-64bit-intel/run.exe",
+        "sha256": "581ea23eb35cee8f9df8835c892e91416df95ca629b1a6050289aea19390e08d"
+      },
+      "wheel_notices": {
+        "pyinstaller-6.22.3.dist-info/licenses/COPYING.txt": {
+          "exact_file_in_package": false,
+          "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
+        }
+      }
+    },
+    "pywin32-ctypes": {
+      "module_names": [
+        "win32ctypes",
+        "win32ctypes.core",
+        "win32ctypes.core._winerrors",
+        "win32ctypes.core.compat",
+        "win32ctypes.core.ctypes",
+        "win32ctypes.core.ctypes._authentication",
+        "win32ctypes.core.ctypes._common",
+        "win32ctypes.core.ctypes._dll",
+        "win32ctypes.core.ctypes._nl_support",
+        "win32ctypes.core.ctypes._resource",
+        "win32ctypes.core.ctypes._system_information",
+        "win32ctypes.core.ctypes._time",
+        "win32ctypes.core.ctypes._util",
+        "win32ctypes.pywin32",
+        "win32ctypes.pywin32.pywintypes",
+        "win32ctypes.pywin32.win32api",
+        "win32ctypes.pywin32.win32cred",
+        "win32ctypes.version"
+      ],
+      "wheel_notices": {
+        "pywin32_ctypes-0.2.3.dist-info/LICENSE.txt": {
+          "exact_file_in_package": false,
+          "sha256": "dfa83b3e2709adfcdb838d9ad55823ca674abb780e60563d9dd9544ccbf785e9"
+        }
+      }
+    }
+  },
+  "observation": "Names only. No equality claim for compiled code or loader. Exact file hashes cannot detect notice excerpts or combined texts.",
+  "pyz_names": 767
+}

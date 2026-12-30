@@ -1,0 +1,7 @@
+Confirmed 1381 file SHA-256 values. Index SHA-256 cd6b8a0918041bd73d2454efbc1b2520f36e4a1c0aedcefe0ef1eaf13ed9b81e
+Windows verified files (excluding inventory itself) 1323
+Web verified files (excluding inventory itself) 19
+chromium 159.0.8154.59 Windows executable 0 requests 672 ms offline reload
+chromium-mobile 159.0.8154.59 Windows executable 0 requests 750 ms offline reload
+Windows codec 9a56f79d4cebf45036fca0d7086bf430509f3b256cd70cadc0c8032680bfe03b
+PASS accepted downloaded owner archive 572d440d0386bc757165c4d3333b7e8793007f3f

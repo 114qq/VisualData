@@ -1,0 +1,227 @@
+{
+  "task": "#105 Task A/B, #100 / Compare #106 and #111 Windows delivery and document unresolved provenance",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6, executor. Awaiting independent review.",
+  "environment": {
+    "local": "Windows 10 19045 x64, PowerShell 7, Python 3.10.11, PyInstaller 6.22.3, hooks 2026.11, NumPy 2.2.6, Pillow 12.3.0, opencv-python-headless 5.1.0.95, Godot 4.6.3, Chrome 159.0.8154.113",
+    "hosted": "See windows-comparison.json and Actions run 52642528945. Windows CPython 3.11.9, hosted browser results in logs/verify-delivery.txt.",
+    "paths": "Commands use descriptive local placeholders as documented in README. Do not execute downloads before source and checksum review."
+  },
+  "parameters": {
+    "baseline": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "candidate": "572d440d0386bc757165c4d3333b7e8793007f3f",
+    "audit_modules": "edfa4b3986d5ba5b03fcb50e9ff5006309910b75",
+    "seed": "Deterministic byte fixtures from candidate test files. No sampling.",
+    "run_ids": [
+      52642528916,
+      52642528870,
+      52642528913,
+      52642528977,
+      52642528945
+    ]
+  },
+  "commands": [
+    {
+      "command": "python -B compare.py old-windows.zip downloads/windows.zip comparison.json (first strict pass before RECORD review)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B compare.py old-windows.zip downloads/windows.zip windows-comparison.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B delivery.py old-owner.zip downloads",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B runtime.py downloads/owner.zip reference-inputs GODOT_CONSOLE_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B frozen.py old-list.txt new-list.txt upstream unpacked/Windows frozen.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_review.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m PyInstaller.utils.cliutils.archive_viewer -r -b unpacked/Windows/codec/vdcode-codec.exe (both owner archives)",
+      "exit_code": 0
+    },
+    {
+      "command": "unpacked/Windows/VDCodePrompt.console.exe --headless --quit-after 10",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe unpacked/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe unpacked/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py unpacked/Web browser-retest chromium --chrome --codec unpacked/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m PyInstaller --clean --noconfirm --workpath TEMP/build --distpath TEMP/dist TEMP/vdcode-codec.spec (probe, then probe-clean)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe TEMP/dist/vdcode-codec/vdcode-codec.exe (both scratch probes)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe TEMP/dist/vdcode-codec/vdcode-codec.exe (both scratch probes)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "The first comparison detected metadata drift. Two unhashed-in-package script targets were investigated and verifier scope narrowed to those exact rows. The original exception is described in README, not a retained raw traceback.",
+    "Interrupted TLS downloads resumed and complete digests checked. Temporary Actions inputs may expire.",
+    "The first optional probe included psutil from a browser dependency folder. The repeat used the reference search path. Neither probe is part of either owner bundle.",
+    "The pinned module names and wheel paths do not prove identical compiled code or grant any redistribution rights. Awaiting specialist review.",
+    "No field test, real phone, legal approval, production deployment or merge."
+  ],
+  "artifacts": [
+    {
+      "path": "reviews/105-windows-preview/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "reviews/105-windows-preview/compare.py",
+      "sha256": "a2d6ba6187ee7b15646b5cb43fa4fe3ac4fce82828b8ea5a0f5174f9bc282f8f"
+    },
+    {
+      "path": "reviews/105-windows-preview/delivery.py",
+      "sha256": "31fb3e7bbfae4113ade76029ae5c97b6e2da15d671e9cc5609bba5588d82d98e"
+    },
+    {
+      "path": "reviews/105-windows-preview/DISTRIBUTION.md",
+      "sha256": "fcb3d02066bd58cab6f648bc9cd097c0d82fa1ed3aa92b14597d7aaf99d37022"
+    },
+    {
+      "path": "reviews/105-windows-preview/frozen.json",
+      "sha256": "8c0c421f905d5316a8bbef8dc5a51f6e8d7076e408ecdda2278fb4a690d3d856"
+    },
+    {
+      "path": "reviews/105-windows-preview/frozen.py",
+      "sha256": "9fe0aa3799e470c24e298ef3a4736781e60a0e43aa1a1921ab83791fe9d698f1"
+    },
+    {
+      "path": "reviews/105-windows-preview/inputs.json",
+      "sha256": "61b278d0a7c8825e8c1b48cfc599d89148a8e918073e7e892df810535273a32c"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/baseline-packaged-extended.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/candidate-packaged-extended.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/compare-run.txt",
+      "sha256": "ffaa95306c7ceeb157cd08d572958b3c3205bd232e1e10202eb296cfd9a9ac4a"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/delta.json",
+      "sha256": "ac5e1c93dd1fff0fa80da9b523085ee26d345cce5fe632c8465327ed8ca7eb20"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/frozen-run.txt",
+      "sha256": "5a59cfe18660462a679d8ab60f2c160871815a87a2d652c73a284dce39b6e526"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/origin.json",
+      "sha256": "b07471d9882bc52d5242e03c6ac32e43ebc6376ff77a1bf9c9d9c002d96f951a"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-bridge.txt",
+      "sha256": "d6de6e07436308ae3f03e07908a550ccecab52cc02f503733e1eb6667f9462fa"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-change.txt",
+      "sha256": "8013c90861c5cbcea0098b2089c66b9f55a6e9f1be70366edadea9e4c9310442"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-clean-bridge.txt",
+      "sha256": "d6de6e07436308ae3f03e07908a550ccecab52cc02f503733e1eb6667f9462fa"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-clean-codec.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-clean-delta.txt",
+      "sha256": "15a742f9cf65a8889f7c973e843952d8cb13148056c678fec47c342c93358215"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-codec.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/probe-delta.txt",
+      "sha256": "c695d11279bb3c47bb8efaefcc1338a0edfd9b100d04b455ad018265d4cdb6a6"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/recheck-native.txt",
+      "sha256": "9b3e4901d61be0a41da42e6576f14b3cc84121f331ae96f58e40690ccf1b8dc2"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/review-tests.txt",
+      "sha256": "42d57c136871c12f033ac7b915202d0cf96d50db380030bc9baf1c922922f8af"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/trial-bridge.txt",
+      "sha256": "d6de6e07436308ae3f03e07908a550ccecab52cc02f503733e1eb6667f9462fa"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/trial-chrome.txt",
+      "sha256": "b3e45bac46cd44b392c255eed2190b14c35fa9e4bbbc00c637dbe61cbb0bf015"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/trial-codec.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/trial-start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/trial-unpack.txt",
+      "sha256": "a7796038f2019640ea22226bb5d8bb284322757868c3721ae0589a397a855cc2"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/ui01-logs-desktop.txt",
+      "sha256": "ff2eac40130ae81ef6e0cc01cd99f89606ec9ffd0873a0af3e9c78636bf119fa"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/unit.txt",
+      "sha256": "c5aa942b63f5bcdd32db47b00c9a2767686ceca1955847dee47cabf5f737892e"
+    },
+    {
+      "path": "reviews/105-windows-preview/logs/verify-delivery.txt",
+      "sha256": "e0de51e921ea3cc8609481bdf7c2c429bc4a1b2bda9e25bead29b1dd8b6ca940"
+    },
+    {
+      "path": "reviews/105-windows-preview/README.md",
+      "sha256": "72413cf24cbf1e1de839655499ae2a8e9dda3e4a3ead12602872b39d4ae0f2bf"
+    },
+    {
+      "path": "reviews/105-windows-preview/runtime.py",
+      "sha256": "d6f1c5a0d67cce51a4db5bdd340c3fe4deb3c18431b810c1143e8cb8873b2dd6"
+    },
+    {
+      "path": "reviews/105-windows-preview/test_review.py",
+      "sha256": "71d3da544ea4b7ba61daf8349980537b373660f82119786639d3667266c65d69"
+    },
+    {
+      "path": "reviews/105-windows-preview/windows-comparison.json",
+      "sha256": "44f4ce1149ad2051526209080b745a3d2b1304aca4c658cf17a63655c645fe5f"
+    }
+  ]
+}
