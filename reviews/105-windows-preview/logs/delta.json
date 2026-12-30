@@ -1,0 +1,14 @@
+{
+  "removed": "_internal/cv2/opencv_videoio_ffmpeg510_64.dll",
+  "plugin_sha256": "939bb62c07dd6884fef14d31bd423aee1be8f6a08cac599593b73540b8e3c326",
+  "plugin_bytes": 41171968,
+  "reference_bytes": 211036620,
+  "candidate_bytes": 169864654,
+  "saved_bytes": 41171966,
+  "identical_files": 1278,
+  "identical_stdlib_members": 151,
+  "launcher_sha256": [
+    "9847ae505f3679e0a21161637d17f45641b7cd0eaeec3240a36ffe8903d1d93d",
+    "403fa2b20e5ea1115299e7e4aafdec762bd9f9cf1a01ccdb7034d5694cb133f1"
+  ]
+}

@@ -1,0 +1,6 @@
+Owner source 572d440d0386bc757165c4d3333b7e8793007f3f checked files 1381
+Windows native 100 {'template': 2, 'archive match': 53, 'Microsoft signature': 44, 'generated launcher / unresolved': 1} matched dependency notices 27
+Removed ['Windows/codec/_internal/cv2/opencv_videoio_ffmpeg510_64.dll'] Regenerated ['Windows/codec/vdcode-codec.exe']
+Matched #110 template inputs 3 verified engine files 6
+Runtime {"Web": {"attributions": 99, "author_groups": 4, "engine": "4.6.3-stable (official)", "licenses": 19, "notice_bytes": 121717, "os": "Web", "release": true, "revision": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3", "sha256": "b917f33efb423ae5ffa2490b576f36bd9f95426ecb2b15d044b371c4ac7862ff", "template": true}, "Windows": {"attributions": 99, "author_groups": 4, "engine": "4.6.3-stable (official)", "licenses": 19, "notice_bytes": 121717, "os": "Windows", "release": true, "revision": "7d41c59c457bd5a245092b4e7eb2d833e3b3f8c3", "sha256": "b917f33efb423ae5ffa2490b576f36bd9f95426ecb2b15d044b371c4ac7862ff", "template": true}, "browser": "159.0.8154.113", "requests": ["index.audio.position.worklet.js", "index.audio.worklet.js", "index.js", "index.pck", "index.wasm", "probe.html"], "stderr": []}
+No distribution clearance.

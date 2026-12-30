@@ -1,0 +1,219 @@
+{
+  "added": {},
+  "baseline": {
+    "artifact": 18144319820,
+    "download_bytes": 121904667,
+    "download_sha256": "98ccbda2534114bd217c3e817938ca564f7c8425037e24016b565da1c5578372",
+    "environment": [
+      "3.11.9",
+      "altgraph==0.17.5",
+      "numpy==2.4.6",
+      "opencv-python-headless==5.1.0.95",
+      "packaging==26.4",
+      "pefile==2024.8.26",
+      "pillow==13.0.0",
+      "pip==26.3.1",
+      "pyinstaller-hooks-contrib==2026.11",
+      "pyinstaller==6.22.3",
+      "pywin32-ctypes==0.2.3",
+      "setuptools==65.5.0"
+    ],
+    "files": 1325,
+    "inventory_sha256": "89c54c800bac93e43c5c87be77901712bbf6d6408ec79ddaac3f5044f8064097",
+    "notice_files": [
+      "GODOT-NOTICES.txt",
+      "LICENSE.txt",
+      "PYTHON-LICENSE.txt",
+      "codec/_internal/cv2/LICENSE-3RD-PARTY.txt",
+      "codec/_internal/cv2/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "codec/_internal/numpy/_core/include/numpy/random/LICENSE.txt",
+      "codec/_internal/numpy/ma/LICENSE",
+      "codec/_internal/numpy/random/LICENSE.md",
+      "codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt",
+      "codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt",
+      "codec/_internal/pillow-13.0.0.dist-info/licenses/LICENSE",
+      "codec/_internal/setuptools-65.5.0.dist-info/LICENSE"
+    ],
+    "source": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "uncompressed_bytes": 320348542,
+    "video_compressed_bytes": 17260916,
+    "windows_zip_bytes": 121904078,
+    "windows_zip_sha256": "72e793a1009643dfa9277a18e28035a6c964c0634eabb03123477d6c2531abcb"
+  },
+  "byte_identical_files": 1317,
+  "candidate": {
+    "artifact": 18195158269,
+    "download_bytes": 104643538,
+    "download_sha256": "d1e2034751951f06f7eb0d28b87b30b8fbb11ca00f3b9fa9c8b4bb18c1b9396f",
+    "environment": [
+      "3.11.9",
+      "altgraph==0.17.5",
+      "numpy==2.4.6",
+      "opencv-python-headless==5.1.0.95",
+      "packaging==26.4",
+      "pefile==2024.8.26",
+      "pillow==13.0.0",
+      "pip==26.3.1",
+      "pyinstaller-hooks-contrib==2026.11",
+      "pyinstaller==6.22.3",
+      "pywin32-ctypes==0.2.3",
+      "setuptools==65.5.0"
+    ],
+    "files": 1324,
+    "inventory_sha256": "a81f42c07ea206ca3577b3d3a556118820fff626c85b7d99f1f2ca26715fc68d",
+    "notice_files": [
+      "GODOT-NOTICES.txt",
+      "LICENSE.txt",
+      "PYTHON-LICENSE.txt",
+      "codec/_internal/cv2/LICENSE-3RD-PARTY.txt",
+      "codec/_internal/cv2/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/ma/LICENSE",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+      "codec/_internal/numpy-2.4.6.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+      "codec/_internal/numpy/_core/include/numpy/random/LICENSE.txt",
+      "codec/_internal/numpy/ma/LICENSE",
+      "codec/_internal/numpy/random/LICENSE.md",
+      "codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE-3RD-PARTY.txt",
+      "codec/_internal/opencv_python_headless-5.1.0.95.dist-info/LICENSE.txt",
+      "codec/_internal/pillow-13.0.0.dist-info/licenses/LICENSE",
+      "codec/_internal/setuptools-65.5.0.dist-info/LICENSE"
+    ],
+    "source": "572d440d0386bc757165c4d3333b7e8793007f3f",
+    "uncompressed_bytes": 279176446,
+    "video_compressed_bytes": 0,
+    "windows_zip_bytes": 104642949,
+    "windows_zip_sha256": "23ded13cca76c7ba5ea3f14fc941f5147e7f949bd161896aec53ba65435efef5"
+  },
+  "changed": {
+    "DISTRIBUTION.txt": [
+      {
+        "bytes": 2881,
+        "sha256": "36a26c4b7ecf34442353ed7e4ce2e20a2ae9e949af959e9b2d317392c12fcec8"
+      },
+      {
+        "bytes": 2881,
+        "sha256": "094fc5445544de815fd644619b6c1ddc875f943e648b41784d1dccff8b909279"
+      }
+    ],
+    "INVENTORY.json": [
+      {
+        "bytes": 167707,
+        "sha256": "89c54c800bac93e43c5c87be77901712bbf6d6408ec79ddaac3f5044f8064097"
+      },
+      {
+        "bytes": 167579,
+        "sha256": "a81f42c07ea206ca3577b3d3a556118820fff626c85b7d99f1f2ca26715fc68d"
+      }
+    ],
+    "SOURCE_COMMIT.txt": [
+      {
+        "bytes": 41,
+        "sha256": "0447f2ca1349cc24190c24f2ad6a3dda7eb4bd8ca9f304818f95708238b1139f"
+      },
+      {
+        "bytes": 41,
+        "sha256": "3c5d1588489bba2d9e5b7cbe0aa041d4a0ef1eeb3a15ba708f89ed6a5ff028cd"
+      }
+    ],
+    "VDCodePrompt.pck": [
+      {
+        "bytes": 115672,
+        "sha256": "43cecab86f17adcb7d573ecb57dd330e88d104bb122497055698d092eee2c118"
+      },
+      {
+        "bytes": 115672,
+        "sha256": "b6e613603b7e138c8e35c0b11be4382b48e39ba7a2caf50e13b5a8f277adaf50"
+      }
+    ],
+    "codec/_internal/base_library.zip": [
+      {
+        "bytes": 1443565,
+        "sha256": "c4e74913e1a0359cb6e12554c237958806dc4fe0a1c8bb103c9944bdb66a8f96"
+      },
+      {
+        "bytes": 1443565,
+        "sha256": "b2a5a02b7538b0de497404148ce3d83f4ef50c192421d8372229dc7c8af3bc49"
+      }
+    ],
+    "codec/_internal/numpy-2.4.6.dist-info/RECORD": [
+      {
+        "bytes": 129345,
+        "sha256": "a0f4605dfeedfe7b67aa0b5208f3bab8ffa459f6b3108b65f88a789d483c4d8c"
+      },
+      {
+        "bytes": 129345,
+        "sha256": "1a7839a5b127aed2535e108327aeb5ff22e54d4ceff741af5054d12e8f8d49d0"
+      }
+    ],
+    "codec/vdcode-codec.exe": [
+      {
+        "bytes": 7594343,
+        "sha256": "b6666a0b3847f87c9fbf8ab94e7bcaeca111c4483904704ab77fca3ef425d963"
+      },
+      {
+        "bytes": 7594343,
+        "sha256": "9a56f79d4cebf45036fca0d7086bf430509f3b256cd70cadc0c8032680bfe03b"
+      }
+    ]
+  },
+  "identical_stdlib_members": 155,
+  "numpy_unshipped_script_records": {
+    "../../Scripts/f2py.exe": {
+      "bytes": 108355,
+      "digests": [
+        "sha256=QeF2NLcF-iQWnmCtbDo4zzFLJ3ktBnajc-TCMqAKpVk",
+        "sha256=lDI_RiGiLL7lJV4Ore7Gklrd8g_3TombmYrx2HqO1kw"
+      ]
+    },
+    "../../Scripts/numpy-config.exe": {
+      "bytes": 108355,
+      "digests": [
+        "sha256=-VLMQlnQlLbjVya-1IdTFyLC7BX9ergsQTDRPE6KzRs",
+        "sha256=AH1pNHtT_Go-x6akGg4xWYLxQYDdlYaz8WsI7d__a9c"
+      ]
+    }
+  },
+  "reduction": {
+    "download_bytes": 17261129,
+    "files": 1,
+    "uncompressed_bytes": 41172096,
+    "windows_zip_bytes": 17261129
+  },
+  "removed": {
+    "codec/_internal/cv2/opencv_videoio_ffmpeg510_64.dll": {
+      "bytes": 41171968,
+      "sha256": "939bb62c07dd6884fef14d31bd423aee1be8f6a08cac599593b73540b8e3c326"
+    }
+  }
+}

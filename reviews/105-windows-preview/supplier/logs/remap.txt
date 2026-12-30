@@ -1,0 +1,7 @@
+Indexed files by build {'106': 1382, '111': 1381, '116': 1383}
+Mapped rows 155 blocked 155
+By group {'CPython / OpenSSL': 4, 'CPython / libffi': 2, 'CPython 3.11.9': 15, 'FFmpeg plugin': 1, 'Frozen standard library': 1, 'Godot 4.6.3': 6, 'Godot export / project': 3, 'Guide / Web / samples': 13, 'Microsoft UCRT': 44, 'NumPy 2.4.6': 52, 'OpenBLAS / LAPACK / GCC': 1, 'OpenCV 5.1.0.95': 1, 'Pillow 13.0.0': 8, 'PyInstaller 6.22.3 / generated': 1, 'VC runtime': 3}
+NumPy .lib exact wheel members 21
+Notice leads 9 distribution clearance false
+Rechecked binary-map.csv 34bf21d950f64e790901906dc746e5d1ed39d229f5116f27c7961152584e1e4d
+Rechecked notice-hashes.json efdcbb098c72e5e09e9209d533b7041d08748d07d9356dec9640c6ac8fa2901e

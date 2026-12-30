@@ -1,0 +1,29 @@
+[
+  {
+    "file": "pillow-13.0.0.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+    "size": 47058631,
+    "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+    "metadata": "https://pypi.org/project/pillow/13.0.0/",
+    "local_bytes_incomplete": 8028160,
+    "source_status": "METADATA_ONLY"
+  },
+  {
+    "file": "numpy-2.4.6.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz",
+    "size": 20735807,
+    "sha256": "f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda",
+    "metadata": "https://pypi.org/project/numpy/2.4.6/",
+    "local_bytes_incomplete": 11829248,
+    "source_status": "METADATA_ONLY"
+  },
+  {
+    "file": "opencv_python_headless-5.1.0.95.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/6b/51/33b8c7255f3bdd920d6238aa478faf1e2136d5a51f17d826c13902ca7195/opencv_python_headless-5.1.0.95.tar.gz",
+    "size": 83423991,
+    "sha256": "9002add14b121b9a0d64dcaff48e5cac69a7987efcf2847f7db075c2d3b9633b",
+    "metadata": "https://pypi.org/project/opencv-python-headless/5.1.0.95/",
+    "local_bytes_incomplete": 6094848,
+    "source_status": "METADATA_ONLY"
+  }
+]

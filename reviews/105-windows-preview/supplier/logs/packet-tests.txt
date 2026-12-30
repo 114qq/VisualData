@@ -1,0 +1,11 @@
+test_no_dropped_path (__main__.Packets) ... ok
+test_no_duplicate_group (__main__.Packets) ... ok
+test_no_overwrite (__main__.Packets) ... ok
+test_no_status_upgrade (__main__.Packets) ... ok
+test_no_unassigned_question (__main__.Packets) ... ok
+test_plugin_present_only_in_106 (__main__.Packets) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.035s
+
+OK

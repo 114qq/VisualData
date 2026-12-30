@@ -1,0 +1,3 @@
+{'files': 1, 'uncompressed_bytes': 41172030, 'download_bytes': 17261095, 'windows_zip_bytes': 17261095}
+Changed paths ['DISTRIBUTION.txt', 'INVENTORY.json', 'SOURCE_COMMIT.txt', 'VDCodePrompt.pck', 'codec/_internal/base_library.zip', 'codec/_internal/numpy-2.4.6.dist-info/RECORD', 'codec/vdcode-codec.exe']
+Identical files 1317 stdlib members 155

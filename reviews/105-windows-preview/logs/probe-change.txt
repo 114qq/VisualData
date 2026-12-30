@@ -1,0 +1,37 @@
+--- packaging/vdcode-codec.spec
++++ scratch/vdcode-codec.spec
+@@ -3,7 +3,7 @@
+ import sys
+ from PyInstaller.utils.hooks import collect_all
+
+-ROOT = Path(SPECPATH).resolve().parent
++ROOT = Path.cwd().resolve()
+ datas = []
+ binaries = []
+ hiddenimports = ["experiment", "verify", "check"]
+@@ -12,6 +12,16 @@
+     datas += package_datas
+     binaries += package_binaries
+     hiddenimports += package_hidden
++
++# Scratch measurement only. Trim the NumPy build tools from collected data
++# and implicit hidden imports, without disabling PyInstaller's normal hook.
++def build_hook(name):
++    return name == "numpy._pyinstaller" or name.startswith("numpy._pyinstaller.")
++
++
++hiddenimports = [name for name in hiddenimports if not build_hook(name)]
++datas = [(source, dest) for source, dest in datas
++         if not build_hook(Path(dest).as_posix().replace("/", "."))]
+
+ a = Analysis(
+     [str(ROOT / "vdcode_codec_bridge.py")],
+@@ -39,7 +49,7 @@
+     console=True,
+ )
+ # Limit the change to this helper's output. Other specs retain their own tables.
+-sys.path.insert(0, SPECPATH)
++sys.path.insert(0, str(ROOT / "packaging"))
+ from vdcode_png_bundle import png_entries
+
+ coll = COLLECT(
