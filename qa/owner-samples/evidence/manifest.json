@@ -1,0 +1,120 @@
+{
+  "task": "#105 / Synthetic owner samples and offline byte verification",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex GPT-6, executor",
+  "environment": {
+    "platform": "Windows 10 19045, CPython 3.10.11, Playwright 1.66.1, Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2",
+    "baseline": "8eb563ed7c25863f60308fb816634cf9015d2405",
+    "candidate": "572d440d0386bc757165c4d3333b7e8793007f3f",
+    "bridge": "0f5c24ff0f3b246f5328030d14bc11475573c5f7"
+  },
+  "parameters": {
+    "samples": 7,
+    "negative_samples": 2,
+    "seed": "Fixed public byte patterns, no random input",
+    "source_of_cards": "Windows #111",
+    "windows_reader_sha256": "6b4ee98196eb5fbd24f3805cd099f27632059a4b9af94341dd99bb5212f7e5d5"
+  },
+  "commands": [
+    {
+      "command": "python -B prepare.py OWNER_106 OWNER_111 NEW_SAMPLES (initial default OpenCV child logs)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B check.py SAMPLES ENGINE (initial relative links, each engine)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B check.py SAMPLES ENGINE (embedded version, erroneous fixed image width, each engine)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B check.py SAMPLES webkit (direct input update timeout)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B prepare.py OWNER_106 OWNER_111 NEW_SAMPLES (pinned child logging, parent INFO)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES chromium",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py NEW_SAMPLES webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - SAMPLES WINDOWS_115 WEB_111 (offline browser_test helpers for all seven fixture pairs)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - SAMPLES WINDOWS_115 WEB_115 (offline browser_test helpers for all seven fixture pairs)",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "qa/owner-samples/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/owner-samples/check.py",
+      "sha256": "5909c9ed2bfc9863c6c09500fde6faba81dd2e9656cc303ee251ecfdcbbdd094"
+    },
+    {
+      "path": "qa/owner-samples/evidence/failures.txt",
+      "sha256": "72c6c236572197045353d52adc29c3eea489bd21e498fb95047a400b6f60102c"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-across.txt",
+      "sha256": "81f6b23cba2aa4b671001735ae625073fd9427598e834b2ed4a9f5c91d9bef8b"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-across115.txt",
+      "sha256": "e649f5a6c9fede94ddf59e32ba139760a55fdc910fd189cacc6df6dd82a314c6"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-chromium.txt",
+      "sha256": "83af3e1a3667bcf2a293929d05f13e74b260b757ee08ba02591746dadaf025db"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-firefox.txt",
+      "sha256": "2971cde3f7941b2d61b00f7185bf7457a10df8c20d999e04a5f71969948eddde"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-repeat.txt",
+      "sha256": "3221a8a2fc2bb6dc75262128e14309392f2e87e260fb887913d49ea2600602d9"
+    },
+    {
+      "path": "qa/owner-samples/evidence/kit-webkit.txt",
+      "sha256": "4e00ba1da4fbe6e340e3a3ed1360ef1619c10c753452277244238615e9c04837"
+    },
+    {
+      "path": "qa/owner-samples/evidence/sample-checksums.txt",
+      "sha256": "f1ae81bd6caf2e41f8066b0e5ff805cd563e17ae618f8858e7456048ac52aea4"
+    },
+    {
+      "path": "qa/owner-samples/prepare.py",
+      "sha256": "adbc6b9d53972f12bd4b44e2357a226b730a8cfcf780a2cfcc0ae1b8b7d16663"
+    },
+    {
+      "path": "qa/owner-samples/README.md",
+      "sha256": "269ebd643dc0d4ff7fb76236c7cf47c8296a480417d4c22096118b3bc498c09c"
+    },
+    {
+      "path": "qa/owner-samples/trial.html",
+      "sha256": "1876e8f16e1ed6d632a236f889053918801864a4569d12c2cb2c1c9c0e2525b5"
+    }
+  ],
+  "limitations": [
+    "Synthetic public data only. No owner, OS dialog, mobile hardware or physical channel result.",
+    "First failures retained as excerpts. Direct browser API cancellation and drag are simulated. No browser engine is evidence for a physical phone.",
+    "The generator configures only the pinned historical children to avoid the known OpenCV diagnostics issue. Original archives have not been modified."
+  ]
+}
