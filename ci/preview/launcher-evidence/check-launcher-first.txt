@@ -1,0 +1,32 @@
+test_asset_error_is_not_swallowed (__main__.LauncherTests) ... ok
+test_bind_race_retries_only_address_errors (__main__.LauncherTests) ... ok
+test_browser_opens_bound_port_after_conflict (__main__.LauncherTests) ... ok
+test_default_port_when_available (__main__.LauncherTests) ... FAIL
+test_different_builds_serve_their_own_bytes (__main__.LauncherTests) ... ok
+test_longer_inventory_does_not_match_by_prefix (__main__.LauncherTests) ... ok
+test_same_build_reuses_listener_and_background_does_not_browse (__main__.LauncherTests) ... ok
+test_unrecognized_response_or_timeout_keeps_its_port (__main__.LauncherTests) ... ok
+
+======================================================================
+FAIL: test_default_port_when_available (__main__.LauncherTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "ci/preview/check_launcher.py", line 88, in test_default_port_when_available
+    self.assertEqual(http.server_address, ("127.0.0.1", port))
+AssertionError: Tuples differ: ('127.0.0.1', 62258) != ('127.0.0.1', 62254)
+
+First differing element 1:
+62258
+62254
+
+- ('127.0.0.1', 62258)
+?                   ^
+
++ ('127.0.0.1', 62254)
+?                   ^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.361s
+
+FAILED (failures=1)
