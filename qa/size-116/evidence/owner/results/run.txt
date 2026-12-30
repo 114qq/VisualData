@@ -1,0 +1,3 @@
+browser owner chromium exit=0
+browser owner firefox exit=0
+browser owner webkit exit=0

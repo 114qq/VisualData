@@ -1,0 +1,6 @@
+startup owner exit=0
+launcher owner exit=0
+bridge owner exit=0
+cli owner exit=0
+guide owner exit=0
+sample owner exit=0

@@ -1,0 +1,9 @@
+COLD identity 38605901 38605901
+PASS identity four offline digests and binary round trip
+DIRECT identity Wasm CDP encoded bytes 37700865
+COLD gzip 9800131 38605901
+PASS gzip four offline digests and binary round trip
+DIRECT gzip Wasm CDP encoded bytes 9436851
+COLD br 8004931 38605901
+PASS br four offline digests and binary round trip
+DIRECT br Wasm CDP encoded bytes 7652762

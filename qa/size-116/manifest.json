@@ -1,0 +1,358 @@
+{
+  "task": "#105 size audit and split acceptance on the unchanged #116 owner input, plus launcher feasibility only",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Awaiting independent review.",
+  "environment": {
+    "local": "Windows 10 x64 build 19045, PowerShell 7.7.0, CPython 3.10.11",
+    "tools": "CPython zlib 1.2.13, Node 20.15.1 (Brotli 1.1.0), Playwright 1.66.1, Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2, Godot 4.6.3.stable.official.7d41c59c4"
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "run": 52667879194,
+    "artifact": 18205474466,
+    "bytes": 318342138,
+    "sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
+    "index": "d732b7cef5e9d8b408bb40d77f74682ba5bc441904bd2c3ea3ad329a87b07ab8",
+    "windows_artifact": 18206867052,
+    "web_artifact": 18206855841,
+    "seed": "Fixed driver fixtures and pinned input files. No sampling.",
+    "other_source_runs": [
+      52667879160,
+      52667879199,
+      52667879126,
+      52667879233
+    ],
+    "zip": "DEFLATE 6, Python 3.10.11",
+    "http": "identity, gzip 6, Brotli 6. Fresh local browser per mode."
+  },
+  "commands": [
+    {
+      "command": "python -B split.py all-owner.zip split",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B transfer.py split/web/Web SOURCE_116 network1 (initial capture without independent probe)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B transfer.py split/web/Web SOURCE_116 network2",
+      "exit_code": 0
+    },
+    {
+      "command": "split/windows/Windows/VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B ci/preview/check_launcher.py split/web",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe split/windows/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe split/windows/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py split/web/Guide core-paired/guide-check chromium --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/verify_preview.py --source . --windows INPUT/windows.zip --web INPUT/web.zip --codec split/windows/Windows/codec/vdcode-codec.exe --output core-paired/sample-check --manifest split/web/Guide/builds.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/web/Web results-paired/web chromium --codec split/windows/Windows/codec/vdcode-codec.exe --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/web/Web results-paired/web firefox --codec split/windows/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/web/Web results-paired/web webkit --codec split/windows/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "split/owner/Windows/VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B ci/preview/check_launcher.py split/owner",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe split/owner/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe split/owner/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py split/owner/Guide core-owner/guide-check chromium --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/verify_preview.py --source . --windows INPUT/windows.zip --web INPUT/web.zip --codec split/owner/Windows/codec/vdcode-codec.exe --output core-owner/sample-check --manifest split/owner/Guide/builds.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/owner/Web results-owner/web chromium --codec split/owner/Windows/codec/vdcode-codec.exe --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/owner/Web results-owner/web firefox --codec split/owner/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py split/owner/Web results-owner/web webkit --codec split/owner/Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B verify.py split web_nothreads_release.zip",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_evidence.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Local Windows and browser software checks. Driver at #116, test scripts here. Path labels in REPRODUCE.md. No replacement trial, signed release, public hosting or new Linux run.",
+    "Initial worker-served WASM showed zero CDP network bytes. Retained original capture and added worker and direct probes in a new run. Cold body totals include duplicate requests but exclude headers and the independent control.",
+    "Desktop uses the full driver, small viewports its mobile subset. Owner, DPI, real devices, distribution and specialist review pending. No custom template build or launcher change."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/size-116/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/size-116/brotli.cjs",
+      "sha256": "d9609d01b4228370e354dc3f51334dda5d8e447d59bd482a3fbbc203d54c1bbe"
+    },
+    {
+      "path": "qa/size-116/evidence/check-size.txt",
+      "sha256": "0ec7e908a12ba7f78a48a7a748c9c9d13ab2eb66834b3a2eb52dac617c35bba5"
+    },
+    {
+      "path": "qa/size-116/evidence/files.csv",
+      "sha256": "a805a59d4a7138806517f8f5393b37697a955e21688ccfe0204bafacfc7f29c8"
+    },
+    {
+      "path": "qa/size-116/evidence/network1/br.json",
+      "sha256": "f470d158484f63ab657a52f09aba7660cde2cbe0f44dccf3b1d6598f4933522a"
+    },
+    {
+      "path": "qa/size-116/evidence/network1/gzip.json",
+      "sha256": "52a1ed70e2c238eb7daa3060e5a627a5cc3686d3e3c16f223108d67d14acf799"
+    },
+    {
+      "path": "qa/size-116/evidence/network1/identity.json",
+      "sha256": "920308263352563cbe314b4b11279f52a7c6b369fd5a511d5b54b91f9ee6d2c6"
+    },
+    {
+      "path": "qa/size-116/evidence/network1/run.txt",
+      "sha256": "bd70ddc760b0489433a49975d67b9a4cdcaa6d8e85caa40d7838fd7a92e7157a"
+    },
+    {
+      "path": "qa/size-116/evidence/network2/br.json",
+      "sha256": "45013d211055407acc8aaaab8d9c5123873221799e52155b58206d265384b6cb"
+    },
+    {
+      "path": "qa/size-116/evidence/network2/gzip.json",
+      "sha256": "43c17f857c8593df5d6ef3db522f30f8b4f0fe95520833600344f755249e61f6"
+    },
+    {
+      "path": "qa/size-116/evidence/network2/identity.json",
+      "sha256": "db4ec009babe01221acd31543b83d3e9dcd2cc976199cf8599c6bb6989989133"
+    },
+    {
+      "path": "qa/size-116/evidence/network2/run.txt",
+      "sha256": "c7db5f69b5e592736df813bdfd563a583ea9d579257564a76c79ba8975bedfac"
+    },
+    {
+      "path": "qa/size-116/evidence/original-logs.json",
+      "sha256": "7a49db90c8ea5c21f1b6edcde8d52030884e56b8874baa2e0fccef68b0c24c7d"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/launcher.txt",
+      "sha256": "394ecd99797fc12adabeb9b0478e08f35637fd679aabe48a71827524c9a045bd"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/run.txt",
+      "sha256": "ff5c63c10e7169ddca6e80c1d4ec6860f74c51d7f1a34f5474594ab314587751"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/core/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/chromium-mobile.json",
+      "sha256": "0947104c6d98f383bf578e0e5587792e12cf3640916b2409edcf1991ee23c220"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/chromium.json",
+      "sha256": "7d401ac6f85829699707824d8253af2ac3fd7080f3b1e664a433f73838561c4c"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/chromium.txt",
+      "sha256": "85a7b44430c8669d4d683061391612de6433eedbfc40f861e838eff1cd15dcc2"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/firefox-mobile.json",
+      "sha256": "d8230965903e673c10979dad48599a92a2b73c787950deca98e9cbbec9fd5ada"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/firefox.json",
+      "sha256": "bcf51d115c8cb68f94bf0f6015b6dc0f612e1e7fd2e0152d05a554bed42ba0a4"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/firefox.txt",
+      "sha256": "9eb1e7895d96f4557bdefd3bcf067623a78e679d1db4f089763151d1cd355a8a"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/run.txt",
+      "sha256": "98b898bcacb069c38d8b88966021bcc34a5862f05864241105f195da45cd41ce"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/webkit-mobile.json",
+      "sha256": "b0baa203aa917d3099a11a2fcf0788dad534b59a51edb01e326ddb16b2312e68"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/webkit.json",
+      "sha256": "ea7104d0e1fbb53e05618436b38384944658713eb64f8e7c828200aeea400b36"
+    },
+    {
+      "path": "qa/size-116/evidence/owner/results/webkit.txt",
+      "sha256": "ebcb919e5969be7d76a3090a9468ae991cb35e6cdcf8034d00cae081fa081634"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/launcher.txt",
+      "sha256": "2e21563ef5153c81760ece3d3de96092e211af6834eee262bd3f93c5ecbbea3c"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/run.txt",
+      "sha256": "38c675fadbcc456482c2fe1b1d5859ca3f43f9dec7bb71dabe27c04a19a2dd90"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/core/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/chromium-mobile.json",
+      "sha256": "d652d724ea39fdc529a454e91a3251598ed54ff93cb737a1ae23b47bc0c62f16"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/chromium.json",
+      "sha256": "a2a5d43be7066fc1c48fa4ad91fe5fcff9cc6d0fc51c3ab47484303be1fd9314"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/chromium.txt",
+      "sha256": "15ffaa2146b4e519383848e69979ec1784c4b2248ba134a86afdb057942851d1"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/firefox-mobile.json",
+      "sha256": "0da875f35dd6302306ef6146a20e5ca2e8a8368e9b234b368274f9ea180525b0"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/firefox.json",
+      "sha256": "9d18bf5b85bee25fe54bc0e2147a42ae3d6eb442ee0642f50537fd80b9be805f"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/firefox.txt",
+      "sha256": "de32c7baaa93159a37466ea165c3b8b4cefa4aa9f7dfcc71aac8fa4f386295e7"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/run.txt",
+      "sha256": "4c7f8ec6ec6ed43a140c07b98a15545f913da19932bd5b543304906aeeace2e8"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/webkit-mobile.json",
+      "sha256": "cc8cfbc7c85d04741dff064f426a9ad58207d84d7aab1a2317adaeb35d01dc1d"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/webkit.json",
+      "sha256": "dd9b6c1da56fa54f4998b2bf8fa20cb535f11fbcd5f8eeaa5afc03fd3dc2b80f"
+    },
+    {
+      "path": "qa/size-116/evidence/paired/results/webkit.txt",
+      "sha256": "f356ea9c243c390868ccae144d880f13ce7ac8f8ca156cddebe057b11a13adf9"
+    },
+    {
+      "path": "qa/size-116/evidence/size-controls.txt",
+      "sha256": "87ef68dab5ad00af77df5b0f974c8e39e3e2c7abff90e913e342673d13380f22"
+    },
+    {
+      "path": "qa/size-116/evidence/split.txt",
+      "sha256": "7a7d3299d27a7d4ba6c14d7dcea3626e968a178156b685b30556dda7c647625f"
+    },
+    {
+      "path": "qa/size-116/evidence/summary.json",
+      "sha256": "55684654bd7adf85f3d813bf68f54f625a7b0d22ee565e13558c36efa09695f5"
+    },
+    {
+      "path": "qa/size-116/LAUNCHER-OPTIONS.md",
+      "sha256": "f49ca93dd5956283ddd1e44ca4e0de9a6058b905cde920da7024314f372dd9f3"
+    },
+    {
+      "path": "qa/size-116/README.md",
+      "sha256": "4d047d235699217544445969ab9fb65a5bb7049de775340f18ffdeef0f6fb06a"
+    },
+    {
+      "path": "qa/size-116/REPRODUCE.md",
+      "sha256": "39002d28bc1a3ec899964e973cac306f11447e94701e326235a7d88951dbb586"
+    },
+    {
+      "path": "qa/size-116/split.py",
+      "sha256": "b0372c05bf8d863592c6c981ffabf7b3c175957888fefc2da120b0de208d2294"
+    },
+    {
+      "path": "qa/size-116/test_evidence.py",
+      "sha256": "f755a02dbc80fa207885af443109adb802b2f84eab2ac99c9aa66ac519517bcf"
+    },
+    {
+      "path": "qa/size-116/transfer.py",
+      "sha256": "1304edf76d24fe7279d6c0e6d8decf3020dbabee86cd16d6d11eb359a4c552dd"
+    },
+    {
+      "path": "qa/size-116/verify.py",
+      "sha256": "2da517f77b3944fdb0facb25568b0f1e9174106cf721ba734fe29cd945137398"
+    }
+  ]
+}

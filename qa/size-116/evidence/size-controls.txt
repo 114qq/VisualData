@@ -1,0 +1,11 @@
+test_cached_wasm_bytes (__main__.Controls) ... ok
+test_different_same_length_source (__main__.Controls) ... ok
+test_incomplete_network_capture (__main__.Controls) ... ok
+test_wrong_recovered_file (__main__.Controls) ... ok
+test_wrong_source (__main__.Controls) ... ok
+test_wrong_windows_reference (__main__.Controls) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.634s
+
+OK

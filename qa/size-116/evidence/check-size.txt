@@ -1,0 +1,16 @@
+Guide index SHA-256 55aa8ba8f5d42cd4529d8e000a5b54217e64cecc24e0c8df1b98617c85be096c
+QA index SHA-256 29436be4031f67278e3ab78d9cb52f96ffb895adca5b8c7fe328e907f5053a6d
+Web index SHA-256 c98405224adc17d2627c6481db3498ace6e97d7ef03f202998d1f34321cadb07
+Windows index SHA-256 d3aea55f274d412fb379dfff735612f90e70bdfd594665c14b0984da1fb2212d
+root index SHA-256 37c0622d2c2de2eb6eca8e65a427411d69ed5f79a4fbf60590c7f85316cb4c43
+windows ZIP overhead 252044
+web ZIP overhead 5502
+owner ZIP overhead 258772
+paired 6 core exits, 3 browser exits, 6 viewport reports
+owner 6 core exits, 3 browser exits, 6 viewport reports
+identity 21 bodies 38605901 bytes. Offline and decoded hashes verified
+gzip 21 bodies 9800131 bytes. Offline and decoded hashes verified
+br 21 bodies 8004931 bytes. Offline and decoded hashes verified
+Verified 3 local ZIPs and their compressed member sizes
+Release template ZIP 9574223 1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9
+Identical godot.wasm and index.wasm 37700666 26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6

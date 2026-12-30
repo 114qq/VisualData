@@ -1,0 +1,59 @@
+{
+  "source_sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
+  "source_bytes": 318342138,
+  "groups": {
+    "Guide": {
+      "entries": 24,
+      "raw": 283642,
+      "stored": 283642,
+      "deflate6": 228645
+    },
+    "QA": {
+      "entries": 8,
+      "raw": 16655,
+      "stored": 16655,
+      "deflate6": 5691
+    },
+    "Web": {
+      "entries": 20,
+      "raw": 38392997,
+      "stored": 38392997,
+      "deflate6": 9740954
+    },
+    "Windows": {
+      "entries": 1324,
+      "raw": 279176512,
+      "stored": 279176512,
+      "deflate6": 101521634
+    },
+    "root": {
+      "entries": 8,
+      "raw": 191416,
+      "stored": 191416,
+      "deflate6": 74453
+    }
+  },
+  "candidates": {
+    "owner": {
+      "entries": 1384,
+      "raw": 318061222,
+      "zip_bytes": 111830149,
+      "sha256": "7969231ff6c3fb2f72cb0bd766652741e4b052ef912cd23e3db79933dc60022c"
+    },
+    "windows": {
+      "entries": 1324,
+      "raw": 279176512,
+      "zip_bytes": 101773678,
+      "sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c"
+    },
+    "web": {
+      "entries": 48,
+      "raw": 38692870,
+      "zip_bytes": 9981164,
+      "sha256": "94569d412e6fa6e10b26d078f6dc076dc3bfdf98e914b2c831a2614d88c43942"
+    }
+  },
+  "source_entries": {
+    "0": 1384
+  }
+}

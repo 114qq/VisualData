@@ -1,0 +1,3 @@
+browser paired chromium exit=0
+browser paired firefox exit=0
+browser paired webkit exit=0
