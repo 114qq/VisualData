@@ -1,0 +1,4 @@
+powershell.exe 5.1.19041.6456 Verified #116 ZIP
+pwsh.exe 7.7.0 Verified #116 ZIP
+Windows PowerShell via Python, reset module search = False Get-FileHash found = False
+Windows PowerShell via Python, reset module search = True Get-FileHash found = True

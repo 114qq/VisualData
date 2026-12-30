@@ -1,0 +1,86 @@
+{
+  "task": "#105 / Owner quickstart, verify the sole #116 ZIP, isolate two loopback listeners",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Awaiting independent review.",
+  "environment": {
+    "local": "Windows 10 x64 build 19045, PowerShell 7.7.0, CPython 3.10.11",
+    "other": "Windows PowerShell 5.1.19041.6456"
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "run": 52667879194,
+    "artifact": 18205474466,
+    "bytes": 318342138,
+    "sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
+    "index": "d732b7cef5e9d8b408bb40d77f74682ba5bc441904bd2c3ea3ad329a87b07ab8"
+  },
+  "commands": [
+    {
+      "command": "powershell.exe -NoProfile -File Verify-Owner.ps1 -Zip ZIP -ExtractTo NEW_A",
+      "exit_code": 0
+    },
+    {
+      "command": "pwsh.exe -NoProfile -File Verify-Owner.ps1 -Zip ZIP -ExtractTo NEW_B",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py ZIP NEW_A NEW_B (first harness, inherited module path)",
+      "exit_code": 1
+    },
+    {
+      "command": "powershell.exe and pwsh.exe -NoProfile -File snippet.ps1 (verbatim first code block, matching ZIP)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B check.py ZIP NEW_A NEW_B (child shell module defaults)",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No manual observations. HTTP listeners were stopped programmatically. No product, build, network exposure, policy or license changes.",
+    "Text logs normalized to UTF-8 LF, failure excerpt excludes local paths."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/owner-116/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/owner-116/check.py",
+      "sha256": "71f7f9235947e8893d33abc88776a508963757406d31cb2d22329eb746633810"
+    },
+    {
+      "path": "qa/owner-116/HANDOFF.md",
+      "sha256": "04e3d702347e74d720e3878a1d258f595703966074af079cedee337581ff4fcd"
+    },
+    {
+      "path": "qa/owner-116/logs/A.txt",
+      "sha256": "352e5b0eb413b202402527a11fb2142dde206d9d39940000917af0b9862050ef"
+    },
+    {
+      "path": "qa/owner-116/logs/B.txt",
+      "sha256": "352e5b0eb413b202402527a11fb2142dde206d9d39940000917af0b9862050ef"
+    },
+    {
+      "path": "qa/owner-116/logs/controls.txt",
+      "sha256": "e94c2fa3d4113e961581ee218d4046280b0a980e1fef82708dfc1a8814754b83"
+    },
+    {
+      "path": "qa/owner-116/logs/first-failure.txt",
+      "sha256": "5a4a764de08249de1ff91ffbe817871805d2bc318322b688286b69c0f058dde3"
+    },
+    {
+      "path": "qa/owner-116/logs/snippet.txt",
+      "sha256": "83396bb7567d97b75abd00287ab8ccd5da501ec52673539bc281cf0570cee7a5"
+    },
+    {
+      "path": "qa/owner-116/OWNER-QUICKSTART.md",
+      "sha256": "eacfa6db7125d651a2022f182b5b38b67a5f23a8e2b387dc5ac8700690a1f405"
+    },
+    {
+      "path": "qa/owner-116/Verify-Owner.ps1",
+      "sha256": "754b7d58fa4a4d2411b5b155cdb52e9f7d7c33f32d90ea7719628ad61cb14a24"
+    }
+  ]
+}
