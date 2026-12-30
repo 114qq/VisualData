@@ -1,0 +1,4 @@
+Verified #116 archive and source, SHA256SUMS and #112 mapping
+154 mapped files included, 1 absent, 155 BLOCKED
+CycloneDX 1.6 incomplete 7aaeac1822eb8c88c2432f54bd04c9b249d694bf00299f7822a6aeb80c9aa85d
+exit=0

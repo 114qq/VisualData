@@ -1,0 +1,6 @@
+CycloneDX 1.6 schema SHA-256 3e92dddbc30cf7f6a02b80f0942b1a4cfd4fb1c26f1dfc4310afa9d613cafb93
+JSON schema OK, 155 blocked rows, 154 exact path/hash/group matches, unique refs
+YAML and local content checks OK .github/ISSUE_TEMPLATE/bug_report.yml 1ca1493dea05fdcfb526080f77fff0857b70e53065d816428e23227a380106c2
+YAML and local content checks OK .github/ISSUE_TEMPLATE/feature_request.yml 0f22934f5d9d78d6350c6d6465855042c6781248a525aa8fcccb0c3f94c4db4b
+SECURITY.md SHA-256 8c1b0d342b5bc22ecfb34ea3f50636fd3631567b792bba3b2e945c63c5afd932
+exit=0

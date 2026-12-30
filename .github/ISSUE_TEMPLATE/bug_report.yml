@@ -1,0 +1,50 @@
+name: Bug report / 问题反馈
+description: Report a reproducible problem using invented data. 仅用虚构样例报告可复现的问题。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use invented examples only. Do not attach files, images,
+        prompts, credentials, logs, private screenshots or anything from your clipboard.
+        For a possible vulnerability, stop and follow [SECURITY.md](https://github.com/114qq/VisualData/security/policy).
+        这里是公开区，仅用虚构样例。请勿附上个人文件、图片、提示词、凭据、日志、私人截图或剪贴板内容。
+        如疑似安全问题，请停止填写，先看仓库的 SECURITY.md。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where / 所在界面
+      options:
+        - Windows
+        - Web
+        - Website or guide / 网站或指南
+        - Other / 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version or public commit and OS or browser version / 软件或公开提交号及系统或浏览器版本
+      description: Omit usernames, paths, device IDs and private addresses. 请省略用户名、路径、设备标识和私人地址。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps with a synthetic example / 虚构样例复现步骤
+      description: Include the UI language and whether the app was offline. 请说明界面语言和网络状态。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior / 预期行为与实际结果
+      description: Paraphrase errors in your own words. 请用自己的话概括错误。
+    validations:
+      required: true
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public report / 公开内容确认
+      options:
+        - label: I removed private data and used synthetic examples only. 我已移除隐私信息，仅使用虚构样例。
+          required: true

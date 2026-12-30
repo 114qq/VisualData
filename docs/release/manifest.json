@@ -1,0 +1,88 @@
+{
+  "task": "#105 workstream 5 / VDCode release plan and partial owner-116 inventory, coordinated with #112",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11",
+    "checks": "jsonschema 4.26.0 and PyYAML 6.0.3 for offline static review only"
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "zip_sha256": "319c86f7696de0c695c8e9de9f388e8793f0b0b135a76b5c2f608b785addae6d",
+    "mapping_commit": "556518ffd82f21d629372e6718c018cd820b8e4e",
+    "mapping_sha256": "34bf21d950f64e790901906dc746e5d1ed39d229f5116f27c7961152584e1e4d",
+    "schema_blob": "d52d4631b42c3c6370bc545e369611327ff6e1c8",
+    "clean_tree": "52cd30e3ae4632b1a0fe8bd39bee108d09aae51e",
+    "external_artifacts": "Hashes of SECURITY.md and issue forms are in evidence/check-01.txt"
+  },
+  "commands": [
+    {
+      "command": "python -B docs/release/inventory.py all-owner.zip binary-map.csv docs/release/evidence/owner-116.cdx.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B docs/release/test_inventory.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B docs/release/check_evidence.py bom-1.6.schema.json binary-map.csv",
+      "exit_code": 0
+    },
+    {
+      "command": "git checkout-index (scoped paths only) followed by the same 3 scripts writing a new SBOM to regenerated.cdx.json and comparing both SHA-256 values",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Executed locally. No live GitHub form rendering, private vulnerability channel verification, publisher identity check, signing, attestation, deployment or update.",
+    "Partial file inventory only. All 155 paths in #112 remain BLOCKED. A file mapped only for #106 is absent from #116.",
+    "The clean tree precedes addition of the rerun log and this enclosing manifest. Independent review is pending."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/release/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "docs/release/check_evidence.py",
+      "sha256": "76af1db5ee8f161573b2843b58ff271b51c78283389e326af633e9742037ffda"
+    },
+    {
+      "path": "docs/release/evidence/check-01.txt",
+      "sha256": "0fe3c886944d27a4727f891a730cf7af6719e6d15e6bb1afec6f1ebce6365481"
+    },
+    {
+      "path": "docs/release/evidence/clean-01.txt",
+      "sha256": "d800984b38f2610a897201c41296d7693453fd4d6ff300179ae8e21ff6c290a7"
+    },
+    {
+      "path": "docs/release/evidence/controls-01.txt",
+      "sha256": "f61415e9a90853bfc850160b84dac9c2c175049b834c44b6130906dd364502bf"
+    },
+    {
+      "path": "docs/release/evidence/inventory-01.txt",
+      "sha256": "6d25c2ade357da90d1a194a9d0c62111f83a172e5254acfc46d79096bb242ad0"
+    },
+    {
+      "path": "docs/release/evidence/owner-116.cdx.json",
+      "sha256": "7aaeac1822eb8c88c2432f54bd04c9b249d694bf00299f7822a6aeb80c9aa85d"
+    },
+    {
+      "path": "docs/release/inventory.py",
+      "sha256": "dc5a66e652a445a1eebb8cc7ec6353be76eb08b10afcabfa37dc3c2aaeda3def"
+    },
+    {
+      "path": "docs/release/PROCESS.md",
+      "sha256": "9e84feef82679a5b62ceb5d22fadb6f60a960ac134b730d3eae17319a725deca"
+    },
+    {
+      "path": "docs/release/README.md",
+      "sha256": "78430987762c52d5dd4054176a2486453e66cce83c453a713d998dc69f8e821d"
+    },
+    {
+      "path": "docs/release/test_inventory.py",
+      "sha256": "505140351e072e88b2151529e688c44f9869c39630daa4cff725e273a2152b9c"
+    }
+  ]
+}
