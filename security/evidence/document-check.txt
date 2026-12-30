@@ -1,0 +1,8 @@
+UTF-8 and topic check OK VDCode-THREAT-MODEL-v0.1.md
+UTF-8 and topic check OK VDCode-ENCRYPTION-ARCHITECTURE-v0.1.md
+UTF-8 and topic check OK KEY-MANAGEMENT-RECOVERY-v0.1.md
+UTF-8 and topic check OK CRYPTO-DECISION-RECORD-v0.1.md
+Illustrative capacity arithmetic A fixed bytes 104 remainder before variable header 3209
+Illustrative capacity arithmetic B fixed bytes 128 remainder before variable header 3185
+Unique cross-reference targets 6 unique HTTPS targets 28
+Document QA only. No cryptographic implementation, vector execution or device testing.
