@@ -1,0 +1,16 @@
+test_background_copy exit=0 errors=False
+test_background_create exit=0 errors=False
+test_background_decode exit=0 errors=False
+test_background_save exit=0 errors=False
+test_byte_tools exit=0 errors=False
+test_card_image_inspector exit=0 errors=False
+test_create_card_preview exit=0 errors=False
+test_decode_state exit=0 errors=False
+test_focus_text_edit exit=0 errors=False
+test_focus_traversal exit=0 errors=False
+test_interface_language exit=0 errors=False
+test_preview_help exit=0 errors=False
+test_product_workflow exit=0 errors=False
+test_read_image_intake exit=0 errors=False
+test_read_inspection exit=0 errors=False
+test_utf8_import exit=0 errors=False

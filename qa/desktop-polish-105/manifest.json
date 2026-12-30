@@ -1,0 +1,268 @@
+{
+  "task": "#105 Desktop preview identity, local help, first-use hint and keyboard checks after #122",
+  "base_commit": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "rendering": "OpenGL compatibility, NVIDIA RTX 2060. Headless Godot for automated suites."
+  },
+  "parameters": {
+    "base": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "code_tree": "43765f56a558d921b314fac83bc22af6f9256540",
+    "screens": "Temporary Godot driver on #116 pack and separate source branch",
+    "seed": "existing synthetic fixtures and separate preferences"
+  },
+  "commands": [
+    {
+      "command": "Godot test_preview_help.gd original type failure",
+      "exit_code": 1
+    },
+    {
+      "command": "Godot test_preview_help.gd English 640 px layout failure",
+      "exit_code": 1
+    },
+    {
+      "command": "Godot test_preview_help.gd after compact navigation fix",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot test_preview_help.gd after help height guard",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot --headless --path godot/VDCodePrompt --script res://tests/test_*.gd (16 individual runs, initial, see all-01/run.txt)",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot --headless --path godot/VDCodePrompt --editor --import --quit (staged source archive)",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot --headless --path godot/VDCodePrompt --quit-after 5 (staged source archive)",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot --headless --path godot/VDCodePrompt --script res://tests/test_*.gd (16 individual runs against staged source archive, see all-02/run.txt)",
+      "exit_code": 0
+    },
+    {
+      "command": "Godot --path godot/VDCodePrompt --single-window --script TEMP/report.gd",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No new owner ZIP or changes to #116. Staged source tree excludes QA evidence. Desktop source screenshots exclude system chrome. Manual DPI, OS picker, accessibility and exported-build metadata tests pending.",
+    "First two test failures and initial oversize help geometry retained."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/desktop-polish-105/.gitattributes",
+      "sha256": "bc8841996eebd13800d2c623b062d00cd786cee8187984c52ac9b1067f863372"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/after/compact-en.png",
+      "sha256": "fbce39ceb27d164cce0b0051671541a2b48492cc05358f2e00d7d9322a0ce5d3"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/after/create-zh.png",
+      "sha256": "70b31908cf1c8a45619a888fc212d3e13508808f92f1d81e7937a0ce1048a62a"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/after/help-zh.png",
+      "sha256": "755672ff73f6c27b1a5c2ff6146efa13c5d18c56960740b5d5244344e0c7bf6a"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/after/read-zh.png",
+      "sha256": "9e259a1ebbc05bb9a23b1b9fac71cb7a3aa02cb257f85b19e26f23b25215140b"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/run.txt",
+      "sha256": "821a8112b6b8dfdee53a8b0c526822c7c378765b349f57082343416a2382ab04"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_background_copy.txt",
+      "sha256": "86e10927a6a5522371e3571d42af1187a0c29d9ababc1d8c9ebd0a3aa8d125b3"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_background_create.txt",
+      "sha256": "d6bf3c0c05831cfcc336402520435be00d30fafad4b8168a9f8355e9332b3491"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_background_decode.txt",
+      "sha256": "99250e8877a0f44aac370a0ef08367ff396876752871377242b86366dbcded51"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_background_save.txt",
+      "sha256": "c9bef411a31b196710d6ed4f8f857b5912055a4ef245c4ce6648e12e0f6c38af"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_preview_help.txt",
+      "sha256": "c519a074155e2fed7b0bc9891937a3cd872ca7ed97ec7d0e006664e9ea769dab"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_product_workflow.txt",
+      "sha256": "7c923a7d09d057c6e0d23c8c13e40631a48f88748cd03ba8caa09edf2d4edeb5"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-01/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/run.txt",
+      "sha256": "821a8112b6b8dfdee53a8b0c526822c7c378765b349f57082343416a2382ab04"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_background_copy.txt",
+      "sha256": "0cbc51acbeadf83347bd4458665de5e9ce66104b61b7735f7eee3da90e6d2a84"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_background_create.txt",
+      "sha256": "f0a3cdbefaf15635a0168d78c8241e40b6a3027732717172f51e33f74e545cf9"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_background_decode.txt",
+      "sha256": "64040f68dd5b1d4e11a7481fc70cdb81025c4431f5ae48cdfd08c23172ec0ada"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_background_save.txt",
+      "sha256": "fe8903896502cbdd551af8390558c2d1e879091d8e0fd58ebf62ecbdee8e7241"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_preview_help.txt",
+      "sha256": "46aa8adcb7a62911bbb3454f01a7ceed65e348930bad756a9c95d98005343d22"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_product_workflow.txt",
+      "sha256": "199b2894faf986457957c99537146e493a22df19b8f823334cf963fe0a451171"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/all-02/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/before/create-zh.png",
+      "sha256": "fca73b25387f5ea27f83b17bf9c1e4788034c348d1e2e952f41103a01139cd2c"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/before/read-zh.png",
+      "sha256": "fa044c853fbc13c74638e29bb16a717b365fb62d5c54f818bf25428c71dc6ffe"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/captures.txt",
+      "sha256": "2d836c981e4bc50d2673f03eadfb442fb442ace3d7123f2b9c266488178325e6"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/clean-import.txt",
+      "sha256": "b5d0c48d40308e8e9d7933beb80d802b589b4bdf2e9bd15fc9c9af9b847f1a67"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/clean-start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/code-tree.txt",
+      "sha256": "099c3d36df9c9a7278e6939fcf5df97587619d79d3d15b5ec88de1f042a30ded"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/help-01.txt",
+      "sha256": "f46707f2ed41165f5eeb9fc31d060db0d2da5be1057280b02cb9b60783d7dd81"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/help-02.txt",
+      "sha256": "69874b43d69d2ba485f5ec1e9b9a28458772c13179710324ae73aeee42129a2c"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/help-04.txt",
+      "sha256": "46aa8adcb7a62911bbb3454f01a7ceed65e348930bad756a9c95d98005343d22"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/help-bounds-after.txt",
+      "sha256": "743b950bce902d753f1858629bf59c81a83152543f726537d42ecb0d5ec49141"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/help-bounds-before.txt",
+      "sha256": "d8739e71ab43dd0b9745811208298654269ffc9d1d97f5c0c02fe7ae555dd631"
+    },
+    {
+      "path": "qa/desktop-polish-105/evidence/log-origin.json",
+      "sha256": "b460cc643943f01e9e0bfeecd41fcc351cab4a7bcab43f84936fe69bed03a650"
+    },
+    {
+      "path": "qa/desktop-polish-105/README.md",
+      "sha256": "a3b846e2e2fa10f393261e4b55c3d119e02b9a26f09d435e328d4b3fd6cbe9ee"
+    }
+  ]
+}

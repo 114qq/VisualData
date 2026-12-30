@@ -132,6 +132,7 @@ jobs:
             test_background_copy = "Background copy failures: 0"
             test_background_create = "Background create failures: 0"
             test_product_workflow = "Product workflow failures: 0"
+            test_preview_help = "Preview help failures: 0"
             test_read_image_intake = "Read image intake failures: 0"
             test_utf8_import = "UTF-8 import failures: 0"
             test_focus_traversal = "Focus traversal regression: PASS (18 assertions)"
@@ -206,6 +207,7 @@ jobs:
             godot-launch.log
             focus-text-edit-test.log
             test_product_workflow.log
+            test_preview_help.log
             test_read_image_intake.log
             test_utf8_import.log
             test_focus_traversal.log
