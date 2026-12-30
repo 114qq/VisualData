@@ -1,0 +1,393 @@
+{
+  "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+  "inventory": "0dc8c0c29477972da77dd03303c0be5715647a0f769d18aa760bab090cb5367b",
+  "attempt": 1,
+  "mode": "mobile-emulation",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.10.11",
+  "psutil": "7.2.2",
+  "settle_ms": 750,
+  "samples": [
+    {
+      "stage": "blank",
+      "document_wasm_bytes": [],
+      "processes": [
+        {
+          "pid": 8724,
+          "role": "utility",
+          "rss": 20910080,
+          "private": 13041664,
+          "uss": 3125248
+        },
+        {
+          "pid": 13232,
+          "role": "driver",
+          "rss": 98021376,
+          "private": 109789184,
+          "uss": 67940352
+        },
+        {
+          "pid": 13756,
+          "role": "crashpad-handler",
+          "rss": 11059200,
+          "private": 7434240,
+          "uss": 1757184
+        },
+        {
+          "pid": 17324,
+          "role": "renderer",
+          "rss": 70774784,
+          "private": 38318080,
+          "uss": 21938176
+        },
+        {
+          "pid": 17912,
+          "role": "utility",
+          "rss": 33923072,
+          "private": 15626240,
+          "uss": 5443584
+        },
+        {
+          "pid": 19720,
+          "role": "gpu-process",
+          "rss": 76926976,
+          "private": 85532672,
+          "uss": 26243072
+        },
+        {
+          "pid": 20816,
+          "role": "renderer",
+          "rss": 55328768,
+          "private": 29929472,
+          "uss": 10297344
+        },
+        {
+          "pid": 22896,
+          "role": "renderer",
+          "rss": 32210944,
+          "private": 19955712,
+          "uss": 7012352
+        },
+        {
+          "pid": 23160,
+          "role": "browser",
+          "rss": 121131008,
+          "private": 43384832,
+          "uss": 30851072
+        }
+      ],
+      "skipped": [],
+      "sweep_ms": 31
+    },
+    {
+      "stage": "loaded",
+      "document_wasm_bytes": [
+        40304640
+      ],
+      "processes": [
+        {
+          "pid": 8724,
+          "role": "utility",
+          "rss": 21356544,
+          "private": 13119488,
+          "uss": 3203072
+        },
+        {
+          "pid": 13232,
+          "role": "driver",
+          "rss": 100352000,
+          "private": 111894528,
+          "uss": 70082560
+        },
+        {
+          "pid": 13756,
+          "role": "crashpad-handler",
+          "rss": 11059200,
+          "private": 7434240,
+          "uss": 1757184
+        },
+        {
+          "pid": 17324,
+          "role": "renderer",
+          "rss": 70811648,
+          "private": 38326272,
+          "uss": 21954560
+        },
+        {
+          "pid": 17912,
+          "role": "utility",
+          "rss": 36790272,
+          "private": 17272832,
+          "uss": 7004160
+        },
+        {
+          "pid": 19720,
+          "role": "gpu-process",
+          "rss": 98635776,
+          "private": 126091264,
+          "uss": 41754624
+        },
+        {
+          "pid": 20816,
+          "role": "renderer",
+          "rss": 279367680,
+          "private": 241057792,
+          "uss": 202506240
+        },
+        {
+          "pid": 22896,
+          "role": "renderer",
+          "rss": 32210944,
+          "private": 19955712,
+          "uss": 7012352
+        },
+        {
+          "pid": 23160,
+          "role": "browser",
+          "rss": 210735104,
+          "private": 132259840,
+          "uss": 113852416
+        }
+      ],
+      "skipped": [],
+      "sweep_ms": 110
+    },
+    {
+      "stage": "roundtrip",
+      "document_wasm_bytes": [
+        48365568
+      ],
+      "processes": [
+        {
+          "pid": 8724,
+          "role": "utility",
+          "rss": 21413888,
+          "private": 13123584,
+          "uss": 3207168
+        },
+        {
+          "pid": 13232,
+          "role": "driver",
+          "rss": 104820736,
+          "private": 117190656,
+          "uss": 74317824
+        },
+        {
+          "pid": 13756,
+          "role": "crashpad-handler",
+          "rss": 11059200,
+          "private": 7434240,
+          "uss": 1757184
+        },
+        {
+          "pid": 17324,
+          "role": "renderer",
+          "rss": 70885376,
+          "private": 38326272,
+          "uss": 21954560
+        },
+        {
+          "pid": 17912,
+          "role": "utility",
+          "rss": 36937728,
+          "private": 17281024,
+          "uss": 7012352
+        },
+        {
+          "pid": 19720,
+          "role": "gpu-process",
+          "rss": 116584448,
+          "private": 142966784,
+          "uss": 58310656
+        },
+        {
+          "pid": 20816,
+          "role": "renderer",
+          "rss": 260456448,
+          "private": 219447296,
+          "uss": 176267264
+        },
+        {
+          "pid": 22896,
+          "role": "renderer",
+          "rss": 32350208,
+          "private": 19959808,
+          "uss": 7016448
+        },
+        {
+          "pid": 23160,
+          "role": "browser",
+          "rss": 219516928,
+          "private": 134488064,
+          "uss": 115212288
+        }
+      ],
+      "skipped": [],
+      "sweep_ms": 109
+    },
+    {
+      "stage": "offline",
+      "document_wasm_bytes": [
+        40304640
+      ],
+      "processes": [
+        {
+          "pid": 8724,
+          "role": "utility",
+          "rss": 21450752,
+          "private": 13123584,
+          "uss": 3207168
+        },
+        {
+          "pid": 13232,
+          "role": "driver",
+          "rss": 107507712,
+          "private": 119144448,
+          "uss": 77004800
+        },
+        {
+          "pid": 13756,
+          "role": "crashpad-handler",
+          "rss": 11059200,
+          "private": 7434240,
+          "uss": 1757184
+        },
+        {
+          "pid": 17324,
+          "role": "renderer",
+          "rss": 70889472,
+          "private": 38326272,
+          "uss": 21958656
+        },
+        {
+          "pid": 17912,
+          "role": "utility",
+          "rss": 37064704,
+          "private": 17285120,
+          "uss": 7016448
+        },
+        {
+          "pid": 19720,
+          "role": "gpu-process",
+          "rss": 117215232,
+          "private": 143335424,
+          "uss": 59568128
+        },
+        {
+          "pid": 20816,
+          "role": "renderer",
+          "rss": 277114880,
+          "private": 229687296,
+          "uss": 191328256
+        },
+        {
+          "pid": 22896,
+          "role": "renderer",
+          "rss": 32350208,
+          "private": 19959808,
+          "uss": 7016448
+        },
+        {
+          "pid": 23160,
+          "role": "browser",
+          "rss": 221093888,
+          "private": 135073792,
+          "uss": 116129792
+        }
+      ],
+      "skipped": [],
+      "sweep_ms": 63
+    },
+    {
+      "stage": "offline_max",
+      "document_wasm_bytes": [
+        58064896
+      ],
+      "processes": [
+        {
+          "pid": 8724,
+          "role": "utility",
+          "rss": 21405696,
+          "private": 13029376,
+          "uss": 3162112
+        },
+        {
+          "pid": 13232,
+          "role": "driver",
+          "rss": 85188608,
+          "private": 95105024,
+          "uss": 54489088
+        },
+        {
+          "pid": 13756,
+          "role": "crashpad-handler",
+          "rss": 11014144,
+          "private": 7340032,
+          "uss": 1712128
+        },
+        {
+          "pid": 17324,
+          "role": "renderer",
+          "rss": 70311936,
+          "private": 33898496,
+          "uss": 19058688
+        },
+        {
+          "pid": 17912,
+          "role": "utility",
+          "rss": 37036032,
+          "private": 17252352,
+          "uss": 7000064
+        },
+        {
+          "pid": 19720,
+          "role": "gpu-process",
+          "rss": 170610688,
+          "private": 231235584,
+          "uss": 107900928
+        },
+        {
+          "pid": 20816,
+          "role": "renderer",
+          "rss": 295391232,
+          "private": 245583872,
+          "uss": 204464128
+        },
+        {
+          "pid": 22896,
+          "role": "renderer",
+          "rss": 32301056,
+          "private": 19861504,
+          "uss": 6967296
+        },
+        {
+          "pid": 23160,
+          "role": "browser",
+          "rss": 224907264,
+          "private": 137805824,
+          "uss": 118874112
+        }
+      ],
+      "skipped": [],
+      "sweep_ms": 94
+    }
+  ],
+  "checks": {
+    "roundtrip": {
+      "length": 44,
+      "sha256": "73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a",
+      "processing_requests": 0
+    },
+    "offline_max": {
+      "length": 3313,
+      "sha256": "a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+      "processing_requests": 0
+    }
+  },
+  "status": "passed",
+  "chrome": "159.0.8154.113"
+}
