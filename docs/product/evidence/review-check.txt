@@ -1,0 +1,6 @@
+320 {'width': 320, 'pins': 7, 'images': 3}
+390 {'width': 390, 'pins': 7, 'images': 3}
+820 {'width': 820, 'pins': 7, 'images': 3}
+821 {'width': 821, 'pins': 7, 'images': 3}
+1360 {'width': 1360, 'pins': 7, 'images': 3}
+159.0.8154.113 13 local screenshot links, 3 section links, no external fetch

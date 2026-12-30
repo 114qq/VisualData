@@ -1,0 +1,168 @@
+{
+  "task": "#105 Product readiness and design proposal. Review #102, #116 and #119, document desktop packaging and product boundaries.",
+  "base_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Windows Chrome 159.0.8154.113, Playwright 1.66.1. NVIDIA RTX 2060 OpenGL 3.3."
+  },
+  "parameters": {
+    "product": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "website": "c8a3604ddac28fe4b32bb7d7508370fab58277f1",
+    "quickstart": "1e7a091382797e8e4b34b7d6e25aaa0c6589070a",
+    "web_screenshot_run": "c3ea744eb6f99616c213ed7125eb90f8b8cb2062",
+    "run": 52667879194,
+    "artifact": 18205474466,
+    "seed": "Pinned QA fixtures, no random sampling"
+  },
+  "commands": [
+    {
+      "command": "godot --main-pack Windows/VDCodePrompt.pck --script TEMP/report.gd --resolution 1000x720 --rendering-method gl_compatibility",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/build.py TEMP/guide (#102)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B launch/check.py TEMP/guide TEMP/site chromium --chrome (#102)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py owner/Web results-owner/web chromium --codec owner/Windows/codec/vdcode-codec.exe --chrome (prior #121 local evidence)",
+      "exit_code": 0
+    },
+    {
+      "command": "Playwright loopback #116 fresh profile, three locales, five widths, CacheStorage removal and offline reload (caught ERR_FAILED, product failure)",
+      "exit_code": 0
+    },
+    {
+      "command": "Playwright first paint with 1700 ms delayed engine JS response",
+      "exit_code": 0
+    },
+    {
+      "command": "Local sRGB contrast calculations for current interface and proposed colors",
+      "exit_code": 0
+    },
+    {
+      "command": "Playwright local REVIEW.html at five widths. Verified all screenshot links and section navigation",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Desktop views use exact Windows export PCK rendered by the matching Godot engine via a temporary script. No native picker or DPI trial.",
+    "Offline readiness after cache loss is a reproduced software defect. Probe recorded the failed navigation and exited normally. No change to the product in this audit.",
+    "Simulated mobile viewport and network states only. No public deployment, conformance certification, release approval or installer evaluation on hardware."
+  ],
+  "artifacts": [
+    {
+      "path": "docs/product/.gitattributes",
+      "sha256": "bc8841996eebd13800d2c623b062d00cd786cee8187984c52ac9b1067f863372"
+    },
+    {
+      "path": "docs/product/DESIGN-SYSTEM.md",
+      "sha256": "44b58879bb4ac61719566508f66d5d4f8c64a5cce3ba391d530738785713471e"
+    },
+    {
+      "path": "docs/product/DISTRIBUTION-OPTIONS.md",
+      "sha256": "9eeb3a98f1e5141ad7a48f51c17fc175689349f6415c4bfa8e07d89bcd6a8c21"
+    },
+    {
+      "path": "docs/product/evidence/contrast.txt",
+      "sha256": "48ab579d8afb6169743d577e85bb4b3b26c5a48924ffb4f856bda36a7602cb40"
+    },
+    {
+      "path": "docs/product/evidence/engine.txt",
+      "sha256": "b962f51fc57696723f7afcc20a08796f86383a9e821a33c84d56cfa9a2748b4a"
+    },
+    {
+      "path": "docs/product/evidence/first-load.txt",
+      "sha256": "ec42d323f26f905e891d3f5685e0b28e83fb5e88ba43ee12520b67298ba48d7e"
+    },
+    {
+      "path": "docs/product/evidence/probe-01.txt",
+      "sha256": "a1ccf7974b4ddd0db67532fe7c989b61e3f6dd4e6783ad33970ab2b739d9554e"
+    },
+    {
+      "path": "docs/product/evidence/review-check.txt",
+      "sha256": "2c09df6d79cd87f9b8d3c1bcd7e5a3d68facb5c5596f915a404ac8c380f5e6c5"
+    },
+    {
+      "path": "docs/product/evidence/screens.json",
+      "sha256": "922725342600babc547ca586dd18be2d0fdc011467123542cb1509d23fce8009"
+    },
+    {
+      "path": "docs/product/evidence/site-build.txt",
+      "sha256": "ed9d314a3a29936af631f20f934143a5926fdfa509d7d571391e05d4f9441e88"
+    },
+    {
+      "path": "docs/product/evidence/site-check.txt",
+      "sha256": "3b08b08e3ca141c23dc7dc5cea4d69767a338c55f83ce511245e72daa1b7faa3"
+    },
+    {
+      "path": "docs/product/EVIDENCE.md",
+      "sha256": "9a53d8871bdf807c5b1d657febc424a20e1858f1956c72625cffa5415e4e12b7"
+    },
+    {
+      "path": "docs/product/PRODUCT-READINESS-AUDIT.md",
+      "sha256": "b0ee2bd99f0cd295e4c6618b69b836256e793e0f6d830701defdc936a3eca133"
+    },
+    {
+      "path": "docs/product/REVIEW.html",
+      "sha256": "24b5084a0c09846c2a30f6b394e7740649ef50f62aa94abf0177931e74a0c712"
+    },
+    {
+      "path": "docs/product/screens/desktop-create-en.png",
+      "sha256": "25ac32dbf0259684823bc5fad3854387838d23371eed83ce67f400abd2473aa9"
+    },
+    {
+      "path": "docs/product/screens/desktop-create-zh.png",
+      "sha256": "fca73b25387f5ea27f83b17bf9c1e4788034c348d1e2e952f41103a01139cd2c"
+    },
+    {
+      "path": "docs/product/screens/desktop-inspect-zh.png",
+      "sha256": "60b19538e6f1a17e4cf8ee4b75c3711649fd62b8d8ee032032004fc78363c724"
+    },
+    {
+      "path": "docs/product/screens/desktop-read-zh.png",
+      "sha256": "fa044c853fbc13c74638e29bb16a717b365fb62d5c54f818bf25428c71dc6ffe"
+    },
+    {
+      "path": "docs/product/screens/site-en-1360.png",
+      "sha256": "04da6be80a1e9efd8451c8cd61a66479c7dc135c47609805304d2e1ef97da9ec"
+    },
+    {
+      "path": "docs/product/screens/site-en-390.png",
+      "sha256": "de5c748f8ee251bb3dc698c2bc22fbfc821bc6b7be29cbf7c8b1a25a5df416af"
+    },
+    {
+      "path": "docs/product/screens/site-zh-CN-1360.png",
+      "sha256": "bac3f7f6d37443de14efbaead88ed3896d0a7ca30b3832cb8284ba33b94f1c04"
+    },
+    {
+      "path": "docs/product/screens/site-zh-CN-390.png",
+      "sha256": "6ab8f4e8cf10ef057bb13b0b0cd028e6c6479b35cf2ce54dfec98ccbe893ed84"
+    },
+    {
+      "path": "docs/product/screens/web-create.png",
+      "sha256": "0aa6e99ad93f68ef78ee04f94131908dacaa38f01bae3bd660e3f76ac12641fc"
+    },
+    {
+      "path": "docs/product/screens/web-early.png",
+      "sha256": "f13887cd75c91087d650cef6caba71ef2c4126522fa562aa26d002523a0fea01"
+    },
+    {
+      "path": "docs/product/screens/web-initial.png",
+      "sha256": "b928f7e87e28929fca0e7762d7425ecd3681b2d7728a95cebb302c4614eaec83"
+    },
+    {
+      "path": "docs/product/screens/web-missing-cache.png",
+      "sha256": "5d4b9858679a8bcdd1a21c819bae03cf05774b2fdb2bde6698dd2b06d1958c40"
+    },
+    {
+      "path": "docs/product/screens/web-read.png",
+      "sha256": "bcd2440ac2ca9a42def5722c2587840593eb0d0b49c8483ffe97687a7943a1a2"
+    }
+  ]
+}

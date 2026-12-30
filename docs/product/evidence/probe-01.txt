@@ -1,0 +1,25 @@
+Web #116 Chrome 159.0.8154.113
+Before capture None 正在启动…
+After capture true 可离线使用
+Ready 可离线使用
+LAYOUT zh_CN 320 {"doc":320,"warningY":1080,"inputY":312,"submitY":609,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT zh_CN 390 {"doc":390,"warningY":1126,"inputY":298,"submitY":595,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT zh_CN 820 {"doc":820,"warningY":1247,"inputY":301,"submitY":598,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT zh_CN 821 {"doc":821,"warningY":676,"inputY":277,"submitY":581,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT zh_CN 1220 {"doc":1220,"warningY":733,"inputY":287,"submitY":638,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT ja 320 {"doc":320,"warningY":1120,"inputY":333,"submitY":649,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT ja 390 {"doc":390,"warningY":1166,"inputY":319,"submitY":635,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT ja 820 {"doc":820,"warningY":1247,"inputY":301,"submitY":598,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT ja 821 {"doc":821,"warningY":695,"inputY":277,"submitY":600,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT ja 1220 {"doc":1220,"warningY":733,"inputY":287,"submitY":638,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT en 320 {"doc":320,"warningY":1080,"inputY":312,"submitY":609,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT en 390 {"doc":390,"warningY":1147,"inputY":319,"submitY":616,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT en 820 {"doc":820,"warningY":1247,"inputY":301,"submitY":598,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT en 821 {"doc":821,"warningY":676,"inputY":277,"submitY":581,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+LAYOUT en 1220 {"doc":1220,"warningY":733,"inputY":287,"submitY":638,"langName":"Language","placeholder":"rgb(113, 135, 148)","background":"rgb(251, 252, 253)"}
+CACHE names in disposable context ['visualdata:http://127.0.0.1:8105/:cce7e3ea8c756f0c5fa67b2b51d12f449140e0d69e1f49bf22ac39d211e3b606']
+Before eviction True
+Targets before eviction [14]
+Cleared only QA shell [True]
+After online reload 可离线使用 controlled True wasm cache False shell False
+Offline reload failed Page.reload: net::ERR_FAILED

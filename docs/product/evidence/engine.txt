@@ -1,0 +1,7 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 517.00 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 2060
+
+SHOT create-en (1000, 720) status 0 create 1 en
+SHOT create-zh (1000, 720) status 0 create 1 zh_CN
+SHOT read-zh (1000, 720) status 0 decode 1 zh_CN
+SHOT inspect-zh (1000, 720) status 0 decode 0 zh_CN
