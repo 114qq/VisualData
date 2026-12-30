@@ -204,7 +204,7 @@ jobs:
       github.event_name == 'pull_request' &&
       ((github.base_ref == 'main' && github.head_ref == 'ai/codex/105-owner-preview-20261229') ||
        (github.base_ref == 'ai/codex/105-owner-preview-20261229' &&
-        github.head_ref == 'ai/codex/105-windows-png-package-20261229')) &&
+        github.head_ref == 'ai/codex/105-combined-owner-20261230')) &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login == '114qq'
     uses: ./.github/workflows/visualdata-web.yml

@@ -61,18 +61,18 @@ jobs:
       - name: Build standalone codec folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
       - name: Check out the immutable full-codec reference from PR 106
-        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-windows-png-package-20261229'
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
         uses: actions/checkout@v4
         with:
           ref: 8eb563ed7c25863f60308fb816634cf9015d2405
           path: reference
           persist-credentials: false
       - name: Build the full reference with the same Python environment
-        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-windows-png-package-20261229'
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
         working-directory: reference
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
       - name: Verify the exact dependency delta against PR 106
-        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-windows-png-package-20261229'
+        if: github.base_ref == 'ai/codex/105-owner-preview-20261229' && github.head_ref == 'ai/codex/105-combined-owner-20261230'
         run: python -B packaging/compare_png_builds.py reference/dist/vdcode-codec dist/vdcode-codec dist/PNG-CODEC-DELTA.json
       - name: Build standalone Python desktop folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-prompt-python.spec

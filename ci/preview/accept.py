@@ -17,6 +17,8 @@ def accept(inbox, owner):
     codec = owner / "Windows/codec/vdcode-codec.exe"
     commands = []
     checks = [
+        ("launcher", ["ci/preview/check_launcher.py", owner]),
+        ("bridge", ["test_codec_bridge.py", "--codec-exe", codec]),
         ("sample", ["launch/verify_preview.py", "--source", ".", "--windows", inbox / "windows.zip",
                     "--web", inbox / "web.zip", "--codec", codec, "--output", "sample-check",
                     "--manifest", inbox / "builds.json"]),
