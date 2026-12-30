@@ -1,0 +1,6 @@
+COLD identity 38605901 38605901
+PASS identity four offline digests and binary round trip
+COLD gzip 9800131 38605901
+PASS gzip four offline digests and binary round trip
+COLD br 8004931 38605901
+PASS br four offline digests and binary round trip

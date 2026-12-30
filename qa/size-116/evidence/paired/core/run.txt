@@ -1,0 +1,6 @@
+startup paired exit=0
+launcher paired exit=0
+bridge paired exit=0
+cli paired exit=0
+guide paired exit=0
+sample paired exit=0

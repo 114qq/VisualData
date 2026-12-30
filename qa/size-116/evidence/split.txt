@@ -1,0 +1,3 @@
+Verified owner {'entries': 1384, 'raw': 318061222, 'zip_bytes': 111830149, 'sha256': '7969231ff6c3fb2f72cb0bd766652741e4b052ef912cd23e3db79933dc60022c'}
+Verified windows {'entries': 1324, 'raw': 279176512, 'zip_bytes': 101773678, 'sha256': '3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c'}
+Verified web {'entries': 48, 'raw': 38692870, 'zip_bytes': 9981164, 'sha256': '94569d412e6fa6e10b26d078f6dc076dc3bfdf98e914b2c831a2614d88c43942'}
