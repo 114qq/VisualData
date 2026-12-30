@@ -253,6 +253,38 @@ def negative_controls(page, folder):
     print("REJECT 3314-byte file and Unicode editor input", flush=True)
 
 
+def check_eviction(browser, url):
+    """Never clear the normal round-trip context or an existing user profile."""
+    probe = browser.new_context(locale="zh-CN")
+    try:
+        page = probe.new_page()
+        page.set_default_timeout(65000)
+        page.goto(url)
+        page.wait_for_selector("body[data-ready=true]")
+        require(page.locator("#offline.ready").count() == 1, "Fresh cache not recognized")
+        cache = page.evaluate("""async () => {
+            const names = (await caches.keys()).filter(k => k.startsWith("visualdata:" + location.href + ":"));
+            if (names.length !== 1) return null;
+            const current = await caches.open(names[0]);
+            if (!(await current.delete("index.pck"))) return null;
+            return names[0];
+        }""")
+        require(cache, "Cannot isolate a partial cache")
+        for case in ("missing-pck", "missing-all"):
+            if case == "missing-all":
+                require(page.evaluate("name => caches.delete(name)", cache), "Cache not removed")
+            page.reload()
+            page.wait_for_selector("body[data-ready=true]")
+            require(page.evaluate("() => !!navigator.serviceWorker.controller"), "Worker lost control")
+            require(page.locator("#offline.ready").count() == 0, "False offline claim " + case)
+            require(page.locator("#offline").inner_text() == "离线缓存不可用", "Wrong availability text")
+            page.locator("#text").fill("online")
+            require(page.locator("#submit").is_enabled(), "Online work blocked after cache loss")
+            print("PASS cache loss", case, flush=True)
+    finally:
+        probe.close()
+
+
 def exercise(playwright, args, mobile):
     tag = args.engine + ("-mobile" if mobile else "")
     folder = args.results / tag
@@ -308,6 +340,15 @@ def exercise(playwright, args, mobile):
         require(page.evaluate("() => !!navigator.serviceWorker.controller"), "No active service worker")
         require(not page.evaluate("() => window.crossOriginIsolated"), "Unneeded cross-origin isolation")
         require(page.locator("#offline.ready").count() == 1, "Offline marker missing")
+        for locale, name in (("en", "Language"), ("ja", "表示言語"), ("zh_CN", "界面语言")):
+            page.locator("#language").select_option(locale)
+            require(page.locator("#language").get_attribute("aria-label") == name, "Language label")
+            require("3,313" in page.locator("#warning").inner_text(), "Missing capacity warning")
+            require(page.evaluate("""() => {
+                const warning = document.querySelector("#warning").getBoundingClientRect();
+                return warning.height > 0 && warning.bottom <= innerHeight &&
+                    warning.bottom <= document.querySelector("#pick").getBoundingClientRect().top;
+            }"""), "Warning should precede import in the first viewport")
         record["network"] = {"http_body_bytes": sum(x[1] for x in http.deliveries),
                              "decoded_bytes": sum(x[2] for x in http.deliveries),
                              "wasm_requests": sum(x[0] == "/index.wasm" for x in http.deliveries)}
@@ -337,6 +378,8 @@ def exercise(playwright, args, mobile):
         require(len(requests) == mark and len(http.deliveries) == served,
                 "Unexpected request during local processing")
         record["requests_during_roundtrip"] = len(requests) - mark
+        if not mobile:
+            check_eviction(browser, url)
         # Stop the origin, then reload. The app must start and transfer files
         # without the loopback server, including in engines without offline emulation.
         http.shutdown()
@@ -344,6 +387,7 @@ def exercise(playwright, args, mobile):
         start = time.monotonic()
         page.reload()
         page.wait_for_selector("body[data-ready=true]")
+        require(page.locator("#offline.ready").count() == 1, "Complete offline cache not recognized")
         record["offline_reload_ms"] = round((time.monotonic() - start) * 1000)
         print("OFFLINE", tag, record["offline_reload_ms"], flush=True)
         for case, data in FIXTURES.items():

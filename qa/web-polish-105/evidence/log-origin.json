@@ -1,0 +1,82 @@
+{
+  "build-01.txt": {
+    "bytes": 7465,
+    "sha256": "a3694e4b516737de9fd1b0166b7f299db4423370867d98a8debf39aaf99adf22"
+  },
+  "build-02.txt": {
+    "bytes": 10162,
+    "sha256": "e3f924f12fe8a2ee22f1e235b665563a4efd3b66bf9b1ede55cab54ebbf837b5"
+  },
+  "eviction-before.txt": {
+    "bytes": 474,
+    "sha256": "933e01406a8706fc5f179766465c3c982bf8bb16fc05e5864eddf813faf433d1"
+  },
+  "run-02.txt": {
+    "bytes": 48,
+    "sha256": "818e53563d72af1d104267b48e8591acb19fe835f389903fce55a0549ac953b2"
+  },
+  "upgrade-01.txt": {
+    "bytes": 448,
+    "sha256": "d35c5d9f328aeca427943589020cff58a777ca11f3508bca09413fa1362729d0"
+  },
+  "chromium.txt": {
+    "bytes": 1470,
+    "sha256": "0dc371b3cacefd47060081621a5be23c6be0eab1669ac8e3d221959ba5a6f660"
+  },
+  "results/chromium.json": {
+    "bytes": 4285,
+    "sha256": "f06c3a2627792a2d937fdf958c501645506d0b5e80978fb3133cf2317545edd2"
+  },
+  "results/chromium-mobile.json": {
+    "bytes": 2974,
+    "sha256": "5bbbc6d6ac36b5f81ee384ee2554b6600c7216d631a99f5101ec7fc4ed9f888d"
+  },
+  "firefox.txt": {
+    "bytes": 2257,
+    "sha256": "01d063778b548abdefe4614650cc109956d831995b78a51b7e19b0f56efbfe0e"
+  },
+  "results/firefox.json": {
+    "bytes": 3904,
+    "sha256": "65177a0fe6782e6c932629573301dea29ea9057cc84565edb3618f098d78a619"
+  },
+  "results/firefox-mobile.json": {
+    "bytes": 2592,
+    "sha256": "5dffbf3d509c74bf83b806e4b2ee4d733603d07336e951688ef83a73ab2325f8"
+  },
+  "webkit.txt": {
+    "bytes": 1740,
+    "sha256": "90e90150aff2265954ec5f5b8f56341b186b9b7f921018f349dd19af644b74f2"
+  },
+  "results/webkit.json": {
+    "bytes": 3881,
+    "sha256": "264420e3c9d239456b86b426e04d56b9a01882b82cdc9616e19fc39426887ecd"
+  },
+  "results/webkit-mobile.json": {
+    "bytes": 2571,
+    "sha256": "3b3bd29af0cc9e67439eccc1e910115d8b59c4cc2fca5418460b904689502081"
+  },
+  "guide/build.txt": {
+    "bytes": 19,
+    "sha256": "936eb8041e6150d161802f9cac7c6baad44f468ba920c97c43e1a89222da6f84"
+  },
+  "guide/chromium.txt": {
+    "bytes": 810,
+    "sha256": "09756f5f49e2f41a505743d39729c61412573d56f05b4743cc60bdfec1cbf4fb"
+  },
+  "guide/firefox.txt": {
+    "bytes": 802,
+    "sha256": "a767da51cb94e158c7cfc83057314a965828fea3c1bb43489575591beecb1e34"
+  },
+  "guide/manifest.txt": {
+    "bytes": 294,
+    "sha256": "8ce26f94e3b92fe0afbbf4fa366bfa267fba567ff1a3c85aec358f1be7a51b91"
+  },
+  "guide/run.txt": {
+    "bytes": 79,
+    "sha256": "6810b59e58e7e6f491c0e5adcb7dc874505d43711c1d31fcf6750a88e1fa2540"
+  },
+  "guide/webkit.txt": {
+    "bytes": 798,
+    "sha256": "1c2d4bf0fa62b38f8bf5367ae6ca39b81926691a00d8b0fd38a1a1c0d297766e"
+  }
+}

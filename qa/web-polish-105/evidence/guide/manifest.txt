@@ -1,0 +1,8 @@
+test_complete_or_pending (__main__.ManifestTests) ... ok
+test_refuse_mixed_stale_or_unsafe_fields (__main__.ManifestTests) ... ok
+test_refuse_partial_guide (__main__.ManifestTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

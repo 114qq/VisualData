@@ -4,6 +4,8 @@ const translations = {
   "en": {
     "name": "English",
     "strings": {
+      "language": "Language",
+      "warning": "Unencrypted. Do not include secrets. Up to 3,313 bytes per image.",
       "create": "Create",
       "read": "Read",
       "title": "Create a VD code",
@@ -51,6 +53,8 @@ const translations = {
   "zh_CN": {
     "name": "简体中文",
     "strings": {
+      "language": "界面语言",
+      "warning": "明文未加密，请勿输入秘密信息。每张最多 3,313 字节。",
       "create": "生成",
       "read": "读取",
       "title": "生成 VD 码",
@@ -98,6 +102,8 @@ const translations = {
   "ja": {
     "name": "日本語",
     "strings": {
+      "language": "表示言語",
+      "warning": "暗号化されません。機密情報は入力しないでください。1 枚あたり最大 3,313 バイトです。",
       "create": "生成",
       "read": "読み取り",
       "title": "VD コードを作成",
@@ -196,6 +202,7 @@ function refresh() {
 function translate() {
   document.documentElement.lang = lang.replace("_", "-");
   for (const el of document.querySelectorAll("[data-i]")) el.textContent = t(el.dataset.i);
+  $("language").setAttribute("aria-label", t("language"));
   $("text").placeholder = t("placeholder");
   $("canvas").setAttribute("aria-label", t("preview"));
   $("in").setAttribute("aria-label", t("zoomIn"));
@@ -355,6 +362,34 @@ $("grid").onclick = () => {
 };
 translate();
 
+// Old controllers and blocked storage must never imply a complete cache.
+function offlineReady(worker) {
+  if (!worker) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const {port1, port2} = new MessageChannel();
+    const finish = ready => {
+      clearTimeout(timeout);
+      port1.close();
+      resolve(ready);
+    };
+    const timeout = setTimeout(() => finish(false), 1200);
+    port1.onmessage = event => finish(event.data === true && worker === navigator.serviceWorker.controller);
+    try { worker.postMessage("vdcode:offline-ready", [port2]); }
+    catch { finish(false); }
+  });
+}
+
+let checkId = 0;
+async function checkAvailability() {
+  const id = ++checkId;
+  let ready = false;
+  try { ready = await offlineReady(navigator.serviceWorker.controller); }
+  catch { /* Continue without persistent storage. */ }
+  if (id !== checkId || state === "unavailable") return;
+  state = ready ? "offline" : "online";
+  refresh();
+}
+
 async function boot() {
   // Install the scoped shell before starting the engine so the WASM is fetched once.
   const config = JSON.parse($("engine-config").textContent);
@@ -386,7 +421,14 @@ async function boot() {
         claimed();
       });
     }
-    state = "offline";
+    await checkAvailability();
+    const recheck = () => { if (call) checkAvailability(); };
+    sw.addEventListener("controllerchange", recheck);
+    window.addEventListener("offline", recheck);
+    window.addEventListener("online", recheck);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) recheck();
+    });
   } catch { state = "online"; }
   refresh();
   try {

@@ -1,0 +1,379 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org --editor --import --quit
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+
+
+Starting native M001 GDScript test suite
+
+PASS: GF(256) multiplication vector
+
+PASS: GF(256) primitive element order
+
+PASS: CRC-16/CCITT-FALSE check vector
+
+PASS: SHA-256 empty payload vector
+
+PASS: RS(255,223) generator vector
+
+PASS: RS clean codeword decode
+
+PASS: RS correct 16 unknown errors
+
+PASS: RS correct 8 errors plus 16 erasures
+
+PASS: RS correct 32 erasures
+
+PASS: RS rejects duplicate erasure positions
+
+PASS: RS rejects out-of-range erasure positions
+
+PASS: G64/P1 empty encode
+
+PASS: G64/P1 empty header
+
+PASS: G64/P1 empty matrix digest
+
+PASS: G64/P1 ASCII encode
+
+PASS: G64/P1 ASCII header
+
+PASS: G64/P1 ASCII matrix digest
+
+PASS: G64/P1 ASCII RS parity
+
+PASS: G96/P3 ASCII encode
+
+PASS: G96/P3 ASCII header
+
+PASS: G96/P3 ASCII matrix digest
+
+PASS: G64/P3 capacity
+
+PASS: G96/P3 capacity
+
+PASS: G128/P3 capacity
+
+PASS: G192/P3 capacity
+
+PASS: G64/P1 encode smoke
+
+PASS: G64/P1 matrix height
+
+PASS: G64/P1 header slot count
+
+PASS: G64/P1 data cell count
+
+PASS: G64/P1 matrix decode roundtrip
+
+PASS: G64/P3 encode smoke
+
+PASS: G64/P3 matrix height
+
+PASS: G64/P3 header slot count
+
+PASS: G64/P3 data cell count
+
+PASS: G64/P3 matrix decode roundtrip
+
+PASS: G96/P1 encode smoke
+
+PASS: G96/P1 matrix height
+
+PASS: G96/P1 header slot count
+
+PASS: G96/P1 data cell count
+
+PASS: G96/P1 matrix decode roundtrip
+
+PASS: G96/P3 encode smoke
+
+PASS: G96/P3 matrix height
+
+PASS: G96/P3 header slot count
+
+PASS: G96/P3 data cell count
+
+PASS: G96/P3 matrix decode roundtrip
+
+PASS: G128/P1 encode smoke
+
+PASS: G128/P1 matrix height
+
+PASS: G128/P1 header slot count
+
+PASS: G128/P1 data cell count
+
+PASS: G128/P1 matrix decode roundtrip
+
+PASS: G128/P3 encode smoke
+
+PASS: G128/P3 matrix height
+
+PASS: G128/P3 header slot count
+
+PASS: G128/P3 data cell count
+
+PASS: G128/P3 matrix decode roundtrip
+
+PASS: G192/P1 encode smoke
+
+PASS: G192/P1 matrix height
+
+PASS: G192/P1 header slot count
+
+PASS: G192/P1 data cell count
+
+PASS: G192/P1 matrix decode roundtrip
+
+PASS: G192/P3 encode smoke
+
+PASS: G192/P3 matrix height
+
+PASS: G192/P3 header slot count
+
+PASS: G192/P3 data cell count
+
+PASS: G192/P3 matrix decode roundtrip
+
+PASS: G96/P3 known-grid matrix decode
+
+PASS: matrix decode corrects 16 RS byte errors
+
+PASS: matrix decode corrects 8 errors plus 16 erasures
+
+PASS: matrix decode corrects 32 byte erasures
+
+PASS: matrix header majority tolerates one damaged copy
+
+PASS: matrix rejects a two-copy header majority corruption
+
+PASS: matrix rejects fixed-pattern corruption
+
+PASS: automatic grid selection
+
+PASS: 3313-byte maximum
+
+PASS: 3314-byte rejection
+
+M001 native GDScript encoder vectors: PASS
+
+ --script res://tests/test_m001_codec_native.gd
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+
+
+Reference medians 95.5 and 159.5, native decisions [0, 1]
+
+PASS: even-size medians keep the half step at the Python reference thresholds
+
+PASS: G96/P3 image fixture encode
+
+PASS: render square grayscale symbol image
+
+PASS: symbol image dimensions
+
+PASS: sample rendered image back to exact payload
+
+PASS: decode rendered symbol image
+
+PASS: decode minimum-size one-pixel modules
+
+PASS: decode rotated image 1
+
+PASS: report actual region and corrective rotation 1
+
+PASS: decode rotated image 2
+
+PASS: report actual region and corrective rotation 2
+
+PASS: decode rotated image 3
+
+PASS: report actual region and corrective rotation 3
+
+PASS: image sampling marks 32 uncertain bytes as erasures
+
+PASS: render self-describing portrait card
+
+PASS: decode card via reference crop geometry
+
+PASS: portrait geometry uses source coordinates and counts direct and crop trials
+
+PASS: rejected crop retains only current pixels and trials
+
+PASS: invalid file clears previous inspection
+
+PASS: save native PNG
+
+PASS: load PNG and decode exact payload
+
+PASS: save native portrait card PNG
+
+PASS: reject image too small for a matrix
+
+M001 native GDScript image adapter: PASS
+
+ --script res://tests/test_m001_image_native.gd
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+
+
+PASS: create isolated backend test directory
+
+PASS: write empty payload fixture
+
+PASS: native file backend encodes empty payload
+
+PASS: native file backend recovers exact empty payload
+
+PASS: write BOM/CRLF/UTF-8 fixture
+
+PASS: native file backend preserves BOM/CRLF/UTF-8 source digest
+
+PASS: native file backend round-trips exact UTF-8 bytes
+
+PASS: native file backend reports BOM-prefixed UTF-8 payload metadata
+
+PASS: native backend reports arbitrary binary payload as non-UTF-8
+
+PASS: strict UTF-8 validator rejects overlong, surrogate, out-of-range and truncated sequences
+
+PASS: native byte API encodes PNG entirely in memory
+
+PASS: native byte API recovers exact in-memory PNG payload
+
+PASS: native byte API preflights and decodes JPEG buffers
+
+PASS: native byte API rejects unknown image buffers
+
+PASS: native byte API rejects oversized PNG dimensions before raster decode
+
+PASS: native byte API rejects payloads above 3313 bytes
+
+PASS: native renderer rejects oversized output before raster allocation
+
+PASS: write 3313-byte fixture
+
+PASS: native file backend encodes 3313-byte maximum
+
+PASS: native file backend recovers 3313 exact bytes
+
+PASS: write 3314-byte fixture
+
+PASS: native backend rejects 3314 bytes without output
+
+PASS: native backend refuses to overwrite existing PNG
+
+PASS: native backend refuses to overwrite recovered bytes
+
+PASS: native backend refuses identical input/output paths
+
+PASS: native backend refuses an existing directory as output
+
+PASS: write atomic race fixture A
+
+PASS: write atomic race fixture B
+
+PASS: start concurrent no-overwrite writers
+
+PASS: concurrent atomic writers commit exactly one output without overwrite
+
+PASS: concurrent winner output remains byte-exact and decodable
+
+PASS: native backend rejects case-only Windows path aliases
+
+PASS: write valid non-VDCode PNG fixture
+
+PASS: native backend rejects non-VDCode PNG without stale output
+
+M001 native file backend: PASS (32 assertions)
+
+ --script res://tests/test_m001_native_backend.gd
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+
+
+PASS: Python -> GDScript G64/P1 reference (0 bytes)
+
+PASS: Python -> GDScript G64/P1 reference (37 bytes)
+
+PASS: Python -> GDScript G64/P1 reference (191 bytes)
+
+PASS: Python -> GDScript G64/P3 reference (0 bytes)
+
+PASS: Python -> GDScript G64/P3 reference (37 bytes)
+
+PASS: Python -> GDScript G64/P3 reference (191 bytes)
+
+PASS: Python -> GDScript G96/P1 reference (0 bytes)
+
+PASS: Python -> GDScript G96/P1 reference (37 bytes)
+
+PASS: Python -> GDScript G96/P1 reference (637 bytes)
+
+PASS: Python -> GDScript G96/P3 reference (0 bytes)
+
+PASS: Python -> GDScript G96/P3 reference (37 bytes)
+
+PASS: Python -> GDScript G96/P3 reference (637 bytes)
+
+PASS: Python -> GDScript G128/P1 reference (0 bytes)
+
+PASS: Python -> GDScript G128/P1 reference (37 bytes)
+
+PASS: Python -> GDScript G128/P1 reference (1306 bytes)
+
+PASS: Python -> GDScript G128/P3 reference (0 bytes)
+
+PASS: Python -> GDScript G128/P3 reference (37 bytes)
+
+PASS: Python -> GDScript G128/P3 reference (1306 bytes)
+
+PASS: Python -> GDScript G192/P1 reference (0 bytes)
+
+PASS: Python -> GDScript G192/P1 reference (37 bytes)
+
+PASS: Python -> GDScript G192/P1 reference (3313 bytes)
+
+PASS: Python -> GDScript G192/P3 reference (0 bytes)
+
+PASS: Python -> GDScript G192/P3 reference (37 bytes)
+
+PASS: Python -> GDScript G192/P3 reference (3313 bytes)
+
+PASS: GDScript save G64/P1 capacity PNG
+
+PASS: GDScript save G64/P3 capacity PNG
+
+PASS: GDScript save G96/P1 capacity PNG
+
+PASS: GDScript save G96/P3 capacity PNG
+
+PASS: GDScript save G128/P1 capacity PNG
+
+PASS: GDScript save G128/P3 capacity PNG
+
+PASS: GDScript save G192/P1 capacity PNG
+
+PASS: GDScript save G192/P3 capacity PNG
+
+M001 Python/GDScript image parity: PASS (24 Python fixtures, 8 native PNGs)
+
+ --script res://tests/test_m001_parity_native.gd
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org --export-release Web Release WORK/qa-116-20261230\product-audit\web\site-02\index.html
+app.js 17175 5984 8de2b7e183a94d749a337f39613dca4403089ea5b6d92c43f741184080683697
+index.144x144.png 3335 3218 e2354c92fed63581e7b42c8070cd70f1ecdb64bd7b92b3769159fabf242e8f62
+index.180x180.png 4469 4266 c00e3901b72451b36cfa8c41d7d2fd12f3ebe8c494157ed4ec7762f8441ec22b
+index.512x512.png 16222 14281 6fb1f1032c4e1d0d90ce4458d642c3e664098acebaf398de56d446f4d14a0066
+index.audio.position.worklet.js 2973 1167 be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8
+index.audio.worklet.js 7298 2204 5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3
+index.html 5468 2001 bbee5cf1a5629ebdc86cd7f41975e3e069cec14e467bf89724988b4d7dd93932
+index.js 315759 78637 e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981
+index.manifest.json 321 191 4e10e8c952e2333df368f77ffc389e06d95613ddeb6e545c6a8e8aa71fb9e2e2
+index.offline.html 971 581 b0a5d443e78f58717adac780bac91c1431bfa3b801c41f4707d507fb5ad2e47f
+index.pck 156060 130779 d2616be3f575b7e52754fd559fb04a89127770bf8146dff04278e2b2400c88fb
+index.png 21443 19338 3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e
+index.service.worker.js 2218 997 da3fc30e14e37374d0bb2d7ee65605aa2b870c95c9227d166f6c6228c522e128
+index.wasm 37700666 9436629 26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6
+style.css 5617 2111 5bf41a9dbcdef30843ca182365e6956ac780b1d103b2871dbb499c6bca514f10
+Static bytes 38259995 gzip-6 9702384 revision c4fb2cd412564f5b5c355d6575a330c81f9000ca01fe3fa7c99138a676e6d2fa
+PASS 24 Python to Godot and 8 Godot to Python PNG fixtures

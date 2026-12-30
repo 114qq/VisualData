@@ -1,0 +1,11 @@
+Chrome 159.0.8154.113
+Page VisualData Offline ready
+PASS old tab keeps synthetic text while new worker waits
+Page VDCode Offline ready
+PASS new cache active and old scoped cache removed
+Page VDCode Offline ready
+PASS offline after upgrade
+Expected cold offline failure Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:60652/
+Page VDCode Offline ready
+Page VDCode Online only
+PASS no false offline marker after cache removal
