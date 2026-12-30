@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - ai/codex/105-owner-preview-20261229
       - codex/p035-godot-export
       - ai/chatgpt/p03-application-theory
       - codex/p030-windows-candidate

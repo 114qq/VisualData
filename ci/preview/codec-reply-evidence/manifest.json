@@ -1,0 +1,100 @@
+{
+  "task": "#105 / Keep truncated raster failure replies parseable",
+  "base_commit": "8eb563ed7c25863f60308fb816634cf9015d2405",
+  "agent": "OpenAI Codex GPT-6 / executor",
+  "status": "executed-with-artifacts",
+  "environment": {
+    "platform": "Windows 10 19045 / CPython 3.10.11",
+    "packages": "PyInstaller 6.22.3, opencv-python-headless 5.1.0.95, numpy 2.2.6, Pillow 12.3.0",
+    "local_codec_sha256": "0aaab1c412b6b8846c79dfb2231ffc507b144eec2052cedc064a6caa2ed7cdfe"
+  },
+  "parameters": {
+    "fixture": "First 24 bytes of a valid PNG, cut inside IHDR. Plain decode and inspect.",
+    "inherited_log_level": "INFO",
+    "seed": "Deterministic"
+  },
+  "commands": [
+    {
+      "command": "python -B - (focused check_truncated_png on unmodified bridge with Guide/assets/hello.png)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B - (repeat focused regression after bridge fix)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m PyInstaller --clean --noconfirm --workpath TEMP/build --distpath TEMP/dist packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_decoder.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_m001_prompt.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_m001_capacity.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe TEMP/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe TEMP/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "ci/preview/codec-reply-evidence/before.txt",
+      "sha256": "84cd6996214493269561e7a18379c0706d640114856b654436a4a57ca8e70493"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/after.txt",
+      "sha256": "33e29db197b045ceb8c4f7ca97505e35c3136193f70f1e8660723527166036a2"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/test_codec_bridge.txt",
+      "sha256": "f5d2ce99058d7aaa7306e660b4ceaff9adab1357ddd80db8cab86d4e7838d524"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/test_decoder.txt",
+      "sha256": "c4a615b1ab9bd3f2795dd8ac2dea42ee7fff30988df10be3e85b66a8f0c9fdc9"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/test_m001_prompt.txt",
+      "sha256": "69bfac7313b6dd1458249bf464f32dac025d1373fde7e9100e1762dc1c41c66b"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/test_m001_capacity.txt",
+      "sha256": "df5b5325fb34cee0ae5e8f197cb5d1ac360ba5181556d784d90e8f034d04d05d"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/packaged-bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "ci/preview/codec-reply-evidence/packaged-cli.txt",
+      "sha256": "24d43e220e437cb1644313cf71054ee97305ed5fa4976385feddc5665047afea"
+    },
+    {
+      "path": "vdcode_codec_bridge.py",
+      "sha256": "90aa6f97330485159b3f3e2bde6e152e6ceea79fa2c7c10651aac33faf4d3237"
+    },
+    {
+      "path": "test_codec_bridge.py",
+      "sha256": "5d2a75fac6019ea4bb93670e0e30d77728b7a4c662bd3aaf53ef4a31d1e470ac"
+    }
+  ],
+  "limitations": [
+    "Initial failure log omits local path prefixes. CLI tests include the full response on both modes. No GUI or hardware claim.",
+    "The bridge subprocess intentionally silences OpenCV logging before import. Structured failure reasons and nonzero exits remain. No general guarantee for arbitrary native libraries."
+  ]
+}

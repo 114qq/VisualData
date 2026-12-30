@@ -2,7 +2,7 @@ name: VisualData desktop interchange
 
 on:
   pull_request:
-    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main]
+    branches: [codex/visualdata-012-create, codex/visualdata-012-interop, codex/visualdata-012-save, codex/visualdata-012-compare, main, ai/codex/105-owner-preview-20261229]
     paths:
       - "ci/desktop-interop/**"
       - "ci/preview/**"
@@ -201,8 +201,10 @@ jobs:
 
   web:
     if: >-
-      github.event_name == 'pull_request' && github.base_ref == 'main' &&
-      github.head_ref == 'ai/codex/105-owner-preview-20261229' &&
+      github.event_name == 'pull_request' &&
+      ((github.base_ref == 'main' && github.head_ref == 'ai/codex/105-owner-preview-20261229') ||
+       (github.base_ref == 'ai/codex/105-owner-preview-20261229' &&
+        github.head_ref == 'ai/codex/105-codec-json-reply-20261230')) &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login == '114qq'
     uses: ./.github/workflows/visualdata-web.yml
