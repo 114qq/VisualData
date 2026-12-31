@@ -1,0 +1,71 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "mobile_emulation": false,
+  "viewport": {
+    "width": 1220,
+    "height": 930
+  },
+  "wasm_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+  "pck_sha256": "7f2b69f02b389b353be32e329c1b85f3d1377dd84ca1652256fe1634628041e0",
+  "codec_sha256": "ea6f2dd6f394a5871139a5bf8b141bc7ae5fa55b3931532542412f7e2270d20b",
+  "network": {
+    "http_body_bytes": 9792504,
+    "decoded_bytes": 38602891,
+    "wasm_requests": 1
+  },
+  "runs": [
+    {
+      "case": "text",
+      "input_bytes": 44,
+      "input_sha256": "73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a",
+      "png_sha256": "278f385c0298d2ab39cc2042b4db1e9b39f3aaa29faeb034ea2c5b6f6ec1422e",
+      "generate_and_verify_ms": 1422
+    },
+    {
+      "case": "empty",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "png_sha256": "576e834363f98f96360053b5774b4b8e34d3e8f8b2f77c6ad4822c4764c178ba",
+      "generate_and_verify_ms": 1344,
+      "input": "reference-empty.png",
+      "output_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "binary",
+      "input_bytes": 7,
+      "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "png_sha256": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a",
+      "generate_and_verify_ms": 1266,
+      "input": "reference-binary.png",
+      "output_bytes": 7,
+      "sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e"
+    },
+    {
+      "case": "bom-mixed",
+      "input_bytes": 31,
+      "input_sha256": "3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f",
+      "png_sha256": "1678d0b10cb26fc42219941c693caf227b776543670f4ea9fb3267468084ecb1",
+      "generate_and_verify_ms": 1203,
+      "input": "reference-bom-mixed.png",
+      "output_bytes": 31,
+      "sha256": "3402276caa3ccb4a7413db0fb00a81cae039ab76c1b1dad7e792fed7c2b2399f"
+    },
+    {
+      "case": "max",
+      "input_bytes": 3313,
+      "input_sha256": "a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397",
+      "png_sha256": "c9bfb7e3867ce8888ef1ce92cc52a3a6bab80afea26f892543ea4b947bd5e703",
+      "generate_and_verify_ms": 3938,
+      "input": "reference-max.png",
+      "output_bytes": 3313,
+      "sha256": "a49f5fc3eaf7fa9e0a5c8c9e0a3501b71e6c1eae258f9fe76d90b4170430f397"
+    }
+  ],
+  "reference": "Windows executable",
+  "status": "passed",
+  "errors": [],
+  "requests_during_roundtrip": 0,
+  "offline_reload_ms": 1922
+}

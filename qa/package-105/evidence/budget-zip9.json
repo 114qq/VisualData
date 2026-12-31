@@ -1,0 +1,63 @@
+{
+  "files": 1324,
+  "download_bytes": 101268700,
+  "download_delta": -504978,
+  "unpacked_bytes": 279176512,
+  "unpacked_delta": 0,
+  "added": [],
+  "missing": [],
+  "largest_raw_increases": [],
+  "largest_compressed_increases": [
+    {
+      "path": "Windows/codec/_internal/python3.dll",
+      "raw_delta": 0,
+      "compressed_delta": 24
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/typing/tests/data/pass/ma.py",
+      "raw_delta": 0,
+      "compressed_delta": 17
+    },
+    {
+      "path": "Windows/codec/_internal/api-ms-win-crt-private-l1-1-0.dll",
+      "raw_delta": 0,
+      "compressed_delta": 12
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/typing/tests/data/pass/comparisons.py",
+      "raw_delta": 0,
+      "compressed_delta": 6
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/include/numpy/__ufunc_api.h",
+      "raw_delta": 0,
+      "compressed_delta": 3
+    },
+    {
+      "path": "Windows/LICENSE.txt",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/PIL/PcxImagePlugin.py",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/tests/test_scalarbuffer.py",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/typing/tests/data/reveal/rec.pyi",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/PIL/PcfFontFile.py",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    }
+  ],
+  "review": false
+}

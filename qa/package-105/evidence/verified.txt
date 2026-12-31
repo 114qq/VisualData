@@ -1,0 +1,2 @@
+zip9 9 command exits, 6 viewport checks, pinned codec and Web hashes verified
+seven 9 command exits, 6 viewport checks, pinned codec and Web hashes verified
