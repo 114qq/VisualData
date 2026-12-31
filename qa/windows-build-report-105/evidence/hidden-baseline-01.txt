@@ -1,0 +1,10 @@
+PowerShell 7.7.0
+1.2.7
+c179436d2e2780a3a51693b78fa0733dac9b7da4
+Python 3.10.11
+vdcode-codec 1 files 9
+VDCodePrompt-Python 1 files 9
+vdcode-codec-windows-x64.zip 167 d17b6a176ddc7eb2162e85bb85afbc04dd5c262d510b722079a553849852b518
+VDCodePrompt-Python-windows-x64.zip 195 395cb0614b849abc661b1e935b649803bd2656180e1986bd59c9867665c99afd
+VDCode-Windows-Combined.zip 340 11d909e111794024ec544b9587b38e14203c739df94f02c52d06143db734919c
+exit=0

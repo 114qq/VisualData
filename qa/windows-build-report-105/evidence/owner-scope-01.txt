@@ -1,0 +1,5 @@
+SOURCE_COMMIT 33f3fb9a4d0101f2967e216c4135500b46ddba51
+inventory sha256 3977249bf329603444c332bfb40578e977ce8170938f43d616fb0fec4d241602
+executables ['VDCodePrompt.console.exe', 'VDCodePrompt.exe', 'codec/vdcode-codec.exe']
+Python desktop files named VDCodePrompt-Python.exe 0
+exit=0

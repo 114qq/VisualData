@@ -1,0 +1,15 @@
+## Windows x64 packaging study
+
+Source c179436d2e2780a3a51693b78fa0733dac9b7da4
+
+| Archive | ZIP bytes | ZIP MiB | Unpacked bytes | Unpacked MiB | Files |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| vdcode-codec-windows-x64.zip | 63,778,698 | 60.82 | 168,971,669 | 161.14 | 1,273 |
+| VDCodePrompt-Python-windows-x64.zip | 84,221,914 | 80.32 | 218,176,121 | 208.07 | 2,199 |
+| VDCode-Windows-Combined.zip | 148,000,590 | 141.14 | 387,147,790 | 369.21 | 3,472 |
+
+All three ZIPs and their file contents matched BUILD-MANIFEST.json.
+The combined ZIP contains both standalone tools. The Actions artifact bundles all three ZIPs and build records. The Godot owner preview is separate.
+
+Both tools contain 1,271 identical files at matching relative paths (163,015,711 logical bytes per copy). ZIP savings would require a separate measurement.
+exit=0

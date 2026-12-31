@@ -1,0 +1,102 @@
+{
+  "archive-build-01.txt": {
+    "raw_bytes": 487,
+    "raw_sha256": "01d78668c53b9e63872976ee0ba2e4e2bf88400350d614676208a95356cad19f"
+  },
+  "archive-build-02.txt": {
+    "raw_bytes": 462,
+    "raw_sha256": "5ca4cdf1f9a771fa864e72526c4a12cadb831300e61473a147d62c43612287f2"
+  },
+  "bridge-01.txt": {
+    "raw_bytes": 1600,
+    "raw_sha256": "68dd5a5c1fecf5b9fac835299e7d48be958b8d7f2d6b37e408243081e9f17020"
+  },
+  "build-new-vdcode-codec-01.txt": {
+    "raw_bytes": 25496,
+    "raw_sha256": "236c706885829a5aa99d63bd45095fded5cdc93533fd8abc48f12d00e19f5a1c"
+  },
+  "build-new-vdcode-prompt-python-01.txt": {
+    "raw_bytes": 26402,
+    "raw_sha256": "4245de3f18400fbe5087a89321665636d069931f43b14a8a4284f1a078c878a2"
+  },
+  "bundle-01.txt": {
+    "raw_bytes": 710,
+    "raw_sha256": "2519cd113c8c1dd584ece8aee0e82191f8f72ea96b4741cd89a4119532470281"
+  },
+  "codec-01.txt": {
+    "raw_bytes": 904,
+    "raw_sha256": "9b30cc1a05bb55465c3f3937eab8382fbeb0fb46725636597d7efff3a628cdf4"
+  },
+  "hidden-baseline-01.txt": {
+    "raw_bytes": 449,
+    "raw_sha256": "2ad06176f661fa5040d9d69e76ebc95014597989dc841a2b50e5ab1ee4cf2881"
+  },
+  "hidden-inventory-02.txt": {
+    "raw_bytes": 425,
+    "raw_sha256": "c67a0ce7935a89f6da20ea0cc67ae4ded649486a977917d3319b65b9e6e10038"
+  },
+  "hidden-list-01.txt": {
+    "raw_bytes": 81,
+    "raw_sha256": "12763c5283889b7d0f03c06ff90887cb811999fad43cae587437fb1cb34e40dd"
+  },
+  "hidden-reject-02.txt": {
+    "raw_bytes": 1328,
+    "raw_sha256": "ba40cc776143e9720553bd78b77089e1be0d65492ecee2059177a3044077c929"
+  },
+  "hidden-reject-03.txt": {
+    "raw_bytes": 568,
+    "raw_sha256": "41a988203a92ebd60f0ef641a9d6707417730a24544538839e11d8fc5c082908"
+  },
+  "inventory-baseline-01.txt": {
+    "raw_bytes": 95,
+    "raw_sha256": "7835ff0defe3f31a4ecf4ecf2d47b5c9c68ceff77f43904171af5216cf56d774"
+  },
+  "owner-scope-01.txt": {
+    "raw_bytes": 289,
+    "raw_sha256": "707b117ce932a1daf545f048d7403b796812a58004cfb4c70fe41f1d6cc18070"
+  },
+  "recheck-01.txt": {
+    "raw_bytes": 585,
+    "raw_sha256": "a3868e0be16431eb8d0cc175b930cf3fe713c7d96e3eb6519d6270140ebbb8ba"
+  },
+  "recheck-02.txt": {
+    "raw_bytes": 585,
+    "raw_sha256": "a3868e0be16431eb8d0cc175b930cf3fe713c7d96e3eb6519d6270140ebbb8ba"
+  },
+  "report-01.txt": {
+    "raw_bytes": 858,
+    "raw_sha256": "56f157f9788daa9b0bdc85d020a6322854a67152412e322f63f884f261926581"
+  },
+  "report-02.txt": {
+    "raw_bytes": 858,
+    "raw_sha256": "56f157f9788daa9b0bdc85d020a6322854a67152412e322f63f884f261926581"
+  },
+  "report-03.txt": {
+    "raw_bytes": 858,
+    "raw_sha256": "56f157f9788daa9b0bdc85d020a6322854a67152412e322f63f884f261926581"
+  },
+  "unit-01.txt": {
+    "raw_bytes": 912,
+    "raw_sha256": "70bc899209bd3135eb9abff7c13d093857da4de90dae0b6c881d9d1cd144b62a"
+  },
+  "unit-02.txt": {
+    "raw_bytes": 912,
+    "raw_sha256": "6cfdb68d2ab6bafa4d2ae240d53e61410b297a3344dc023b03a94c39a30f6185"
+  },
+  "unit-03.txt": {
+    "raw_bytes": 753,
+    "raw_sha256": "45252636e23c4ffb7448ecf48c74826d36b7f6a2ef75260b5f2f4b23beefd61c"
+  },
+  "workflow-01.txt": {
+    "raw_bytes": 265,
+    "raw_sha256": "d766efaa01ab9c87c82df31ca57ba6eb9463013756ab1d1b5c0b66cd38a61bf9"
+  },
+  "workflow-02.txt": {
+    "raw_bytes": 128,
+    "raw_sha256": "b14280c3cfab68f3d02935729f0e058dab2f3d271275aa7c49797f52f2b7d06e"
+  },
+  "workflow-03.txt": {
+    "raw_bytes": 265,
+    "raw_sha256": "d766efaa01ab9c87c82df31ca57ba6eb9463013756ab1d1b5c0b66cd38a61bf9"
+  }
+}

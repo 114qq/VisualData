@@ -1,0 +1,8 @@
+c179436d2e2780a3a51693b78fa0733dac9b7da4
+Python 3.10.11
+vdcode-codec 1273 files 168971669
+VDCodePrompt-Python 2199 files 218176121
+vdcode-codec-windows-x64.zip 63778698 a22a875b0a873d4c7d149a69e368c2bd5bd10cb6f2bcac29dc8976bf4573d457
+VDCodePrompt-Python-windows-x64.zip 84221914 281ce1a361e9e16c25d1436ac707b04cd4839ead5792a8942460c54ff40b67a6
+VDCode-Windows-Combined.zip 148000590 54cd7dbd269d064bda9a80dd2da3d8cb3b23eb2e0045e4086cc7131465f20a19
+exit=0

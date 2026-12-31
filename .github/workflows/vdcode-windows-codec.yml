@@ -58,6 +58,8 @@ jobs:
           python -m pip freeze | Set-Content dist/BUILD-PIP-FREEZE.txt
       - name: Check exact video plugin selection and dependency comparison
         run: python -B packaging/test_png_bundle.py -v
+      - name: Test study ZIP validation and reporting
+        run: python -B packaging/test_windows_archives.py -v
       - name: Build standalone codec folder
         run: pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
       - name: Check out the immutable full-codec reference from PR 106
@@ -100,7 +102,7 @@ jobs:
           $variants = @()
           foreach ($folder in @("vdcode-codec", "VDCodePrompt-Python")) {
             $root = Resolve-Path ("dist/" + $folder)
-            $files = @(Get-ChildItem $root -Recurse -File | ForEach-Object {
+            $files = @(Get-ChildItem $root -Recurse -File -Force | ForEach-Object {
               [PSCustomObject]@{
                 path = $_.FullName.Substring($root.Path.Length + 1).Replace("\", "/")
                 bytes = $_.Length
@@ -133,6 +135,13 @@ jobs:
             archives = $archives
           }
           $manifest | ConvertTo-Json -Depth 8 | Set-Content "dist/BUILD-MANIFEST.json" -Encoding utf8
+      - name: Verify study ZIPs and report download and unpacked sizes
+        shell: pwsh
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          python -B packaging/verify_windows_archives.py dist/BUILD-MANIFEST.json --commit "$env:SOURCE_SHA" --summary "$env:GITHUB_STEP_SUMMARY"
+          if ($LASTEXITCODE -ne 0) { throw "Windows ZIP inventory verification failed" }
       - uses: actions/upload-artifact@v4
         with:
           name: vdcode-windows-packaging-size-study

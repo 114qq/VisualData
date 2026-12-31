@@ -1,0 +1,227 @@
+{
+  "task": "#105 Windows study ZIP validation and per-archive summary",
+  "base_commit": "c179436d2e2780a3a51693b78fa0733dac9b7da4",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 build 19045, PowerShell 7.7.0, Compress-Archive 1.2.7, Python 3.10.11",
+    "packager": "PyInstaller 6.22.3, contrib hooks 2026.11, NumPy 2.2.6, OpenCV 5.1.0, Pillow 12.3.0",
+    "audit": "PyYAML 6.0.3 in local audit interpreter only"
+  },
+  "parameters": {
+    "product_source": "c179436d2e2780a3a51693b78fa0733dac9b7da4",
+    "owner_read_only": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "seed": "deterministic fixture bytes, no random inputs",
+    "control": "Windows disposable hidden-01 and hidden-02, two 9-byte fixture executables and a 14-byte hidden file in the codec folder",
+    "baseline_workflow_sha256": "62781bca8c80fe3171a97832558090995800f857d421f5a16db96b11784fb37a"
+  },
+  "commands": [
+    {
+      "command": "python -B -m PyInstaller --noconfirm --clean --distpath LAB/dist --workpath LAB/build packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m PyInstaller --noconfirm --clean --distpath LAB/dist --workpath LAB/build packaging/vdcode-prompt-python.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B packaging/test_png_bundle.py -v",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe LAB/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe LAB/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "pwsh -NoProfile -NonInteractive -File LAB/archives.ps1 (pinned workflow archive step)",
+      "exit_code": 0
+    },
+    {
+      "command": "hidden-01 | pwsh -NoProfile -NonInteractive -File LAB/archives.ps1",
+      "exit_code": 0
+    },
+    {
+      "command": "hidden-01 | python -B -c <list manifest and ZIP members>",
+      "exit_code": 0
+    },
+    {
+      "command": "hidden-01 | python -B -c <compare inventory against disk>",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B packaging/verify_windows_archives.py LAB/dist/BUILD-MANIFEST.json --commit c179436d2e2780a3a51693b78fa0733dac9b7da4 --summary LAB/study-01.md",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B packaging/test_windows_archives.py -v (unit-01 and unit-02)",
+      "exit_code": 0
+    },
+    {
+      "command": "hidden-02 | pwsh -NoProfile -NonInteractive -File LAB/study.ps1 (candidate workflow archive step)",
+      "exit_code": 0
+    },
+    {
+      "command": "hidden-02 | pwsh -NoProfile -NonInteractive -File LAB/validate.ps1 (candidate validation, two runs)",
+      "exit_code": 1
+    },
+    {
+      "command": "new-01 | pwsh -NoProfile -NonInteractive -File LAB/study.ps1",
+      "exit_code": 0
+    },
+    {
+      "command": "new-01 | pwsh -NoProfile -NonInteractive -File LAB/validate.ps1 (two runs)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/windows-build-report-105/compare.py LAB/dist LAB/new-01/dist c179436d2e2780a3a51693b78fa0733dac9b7da4 (two runs)",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - <workflow order and summary audit with PyYAML>",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B - <audit from packaging environment with no PyYAML>",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B - <repeat audit with PyYAML and final report>",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -c <read extracted #116 source marker, inventory hash and executable names>",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -W error packaging/test_windows_archives.py -v",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Local builds use Python 3.10.11. Hosted workflow targets 3.11.",
+    "Study ZIP sizes are separate from the Godot owner package and the enclosing CI artifact. No runtime deduplication or compression change.",
+    "Intentional negative controls and audit failure retained. No signing, release, owner acceptance or physical experiment."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/windows-build-report-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/windows-build-report-105/compare.py",
+      "sha256": "f777e13c88bda66213b2fa7095ce51d4bb0dd54ed802ba1a43fdd0d7c61d4f5b"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/archive-build-01.txt",
+      "sha256": "c3dfe0a01302a43c98388baf271d81381e0c4e85e1d6ade95b4453faa0440b0e"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/archive-build-02.txt",
+      "sha256": "971a3b13b38ab88497224c941b7523af446e86ed697cfd9d047c07a620e232ed"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/bridge-01.txt",
+      "sha256": "a9313aeae67600ee92cf5487737f2d6150d1e1146319bc4e1797d5668fbe1f28"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/build-new-vdcode-codec-01.txt",
+      "sha256": "bfa8f2f43904f5931d30241212f50637560657a1416b1f4120c1ffec78fe8060"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/build-new-vdcode-prompt-python-01.txt",
+      "sha256": "15d33cf370246860058222c323e0769fa6e30efb4c1a6315c935e592a43a10c0"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/bundle-01.txt",
+      "sha256": "6f9c06690a626a363c130eab228f6280bbdd185f42a928cfb7cd2bbc6ef8625f"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/codec-01.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/hidden-baseline-01.txt",
+      "sha256": "ccae90a6210d295e35a45fe8fb5d664461f72a510661b4644cd5a060eddf082f"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/hidden-inventory-02.txt",
+      "sha256": "4e9f90aec113ca42339237ac620ebfa5e30ba373087b41efdd0bb527f33e057e"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/hidden-list-01.txt",
+      "sha256": "7dc030db2d65a9113be4337520a6de85ed9cc328ad333dc57f0ccae1f07c3cca"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/hidden-reject-02.txt",
+      "sha256": "c3a63d68d846381748c2cd7fd995ee6193612d884100486044032fd6ec00fa57"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/hidden-reject-03.txt",
+      "sha256": "ae0982ce16d88ad489e8f041566c85c2ab94c9600f7a2377162ebf43b2cf2acc"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/inventory-baseline-01.txt",
+      "sha256": "32960d3a8c75de046ec70908ad5d53c9478e7240d7b7b0465b988dd640b92c74"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/origin.json",
+      "sha256": "a6f41d9b02603b0211d5a921700fa73a11b4e241282207c73a15deaafeac4f92"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/owner-scope-01.txt",
+      "sha256": "13091252380ebdaa6465d044594655fe8a875c159f8afd9babc95ae0bb93a8be"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/recheck-01.txt",
+      "sha256": "cf453207b904614bb2dbc0101a69944a5fbe204fb76661278dce6d31774f880e"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/recheck-02.txt",
+      "sha256": "cf453207b904614bb2dbc0101a69944a5fbe204fb76661278dce6d31774f880e"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/report-01.txt",
+      "sha256": "1275f780b9712a0e1b0d841740d2e1c1337462737a65d664a6304a0583d193ef"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/report-02.txt",
+      "sha256": "1275f780b9712a0e1b0d841740d2e1c1337462737a65d664a6304a0583d193ef"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/report-03.txt",
+      "sha256": "1275f780b9712a0e1b0d841740d2e1c1337462737a65d664a6304a0583d193ef"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/unit-01.txt",
+      "sha256": "0d9e1b417e14cc96f1e89a3284af195b7f04dc7ecea961eb0b6b81696fa77a61"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/unit-02.txt",
+      "sha256": "09840120c367b76c4aea4344c301aa92ea6ea24484d9d8e8ed96ed6104daaa47"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/unit-03.txt",
+      "sha256": "0c4fa979f6f373996a5604cb1a8e392d050674d91c065d1c0ab5a4a2e9660f70"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/workflow-01.txt",
+      "sha256": "580b4a1757a7b793de256299416d15988c353d3ad1968cf96d5a3aa093728312"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/workflow-02.txt",
+      "sha256": "87061b794cd26e123866183fdd38d203f15ee6a5b55f11a0277c93dde0838a34"
+    },
+    {
+      "path": "qa/windows-build-report-105/evidence/workflow-03.txt",
+      "sha256": "580b4a1757a7b793de256299416d15988c353d3ad1968cf96d5a3aa093728312"
+    },
+    {
+      "path": "qa/windows-build-report-105/README.md",
+      "sha256": "60471d38d58f4e36eea241e518f67d5c75814e3fc2b2caacf8925963e30eedff"
+    }
+  ]
+}

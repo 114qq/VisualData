@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "LAB\hidden-02\packaging\verify_windows_archives.py", line 113, in <module>
+    main()
+  File "LAB\hidden-02\packaging\verify_windows_archives.py", line 105, in main
+    text = report(args.manifest, args.commit)
+  File "LAB\hidden-02\packaging\verify_windows_archives.py", line 79, in report
+    verify_zip(manifest.parent / filename, record, expected)
+  File "LAB\hidden-02\packaging\verify_windows_archives.py", line 58, in verify_zip
+    raise ValueError(f"{path.name} missing {len(pending)} files including {min(pending)!r}")
+ValueError: vdcode-codec-windows-x64.zip missing 1 files including 'vdcode-codec/extra.dat'
+Exception: LAB\validate.ps1:2
+Line |
+   2 |  … EXITCODE -ne 0) { throw "Windows ZIP inventory verification failed" }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Windows ZIP inventory verification failed
+exit=1

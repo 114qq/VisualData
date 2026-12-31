@@ -1,0 +1,9 @@
+manifest sha256 e302417be520fb2c45c5970bd0d62e23310a64f14436b82dcd339335920dda78
+manifest sha256 775ca454009ca9c01a7d317a2a474e5ed1dc6a5c21a2f5f1bb195a12b0d1fb6a
+PASS identical source inventories and size reports after checking all ZIPs
+vdcode-codec-windows-x64.zip directory timestamp differences 4
+VDCodePrompt-Python-windows-x64.zip directory timestamp differences 5
+VDCode-Windows-Combined.zip directory timestamp differences 9
+vdcode-codec 1271 shared members, compressed data bytes 58375494
+VDCodePrompt-Python 1271 shared members, compressed data bytes 58375494
+exit=0
