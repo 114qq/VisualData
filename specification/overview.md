@@ -1,18 +1,46 @@
 # VisualData protocol overview
 
-Status: research draft, pre-v0.1; no normative wire format yet. Language-neutral specification follows validated models and methods.
+**Status:** research draft. No public, normative wire standard has been frozen.
 
-## Abstract system
-For source bytes S, encoder E, physical channel T and decoder D, the goal is D(T(E(S))) = S or explicit failure. T includes printing, illumination, photography, screenshot, copying and compression. See [models](../models/README.md).
+## Current implemented baseline: M001 revision 0
 
-## Pipeline
-Payload → typed container → lossless compression → optional authenticated encryption → error correction → visual mapping. Decode in reverse. Never guess missing bytes.
+The current binary spatial matrix implementation has a source-derived compatibility draft: [M001 revision 0 compatibility specification](M001-REV0-COMPATIBILITY-SPEC-v0.1.md).
 
-## Candidate container
-Specify magic, version, flags, codec IDs, lengths, block indices, integrity fields, canonical serialization, byte order and limits. SHA-256 detects accidental corruption but does not authenticate origin. Optional AEAD requires unique nonce per key, authenticated headers and explicit parameters; password KDF such as Argon2id. Never publish keys.
+Its concrete byte path is:
 
-## Visual methods
-Compare tiled standard QR (quiet zones, block IDs, payload identifier, reassembly checks) against candidate monochrome/color layouts under identical conditions. Error correction is outside encryption. No visual method is yet selected as final.
+~~~text
+raw payload bytes
+  -> SHA-256 digest + zero padding
+  -> RS(255,223)
+  -> interleaving
+  -> ECC profile permutation
+  -> one-bit binary spatial matrix
+  -> raster / PNG representation
+~~~
 
-## Normative requirements for future versions
-Self-contained offline payload, exact recovery, explicit failure, bounded image/decompression/KDF resources, test vectors, backwards compatibility. Treat decoded prompts as untrusted data; no automatic execution. AI tool support must be verified. Specify algorithms and pseudocode independently of language; independent implementations must interoperate.
+The current M001 baseline is single-card, unencrypted and uncompressed. Its SHA-256 field detects accidental changes; it does not authenticate a sender. The specification is still DRAFT pending independent full interoperability review and owner approval.
+
+## Future composable layers (not part of M001 rev 0)
+
+Future application versions may add independently versioned layers for typed containers, compression, authenticated encryption, multi-card framing, block identifiers, file metadata or transport. These are not implicit features of M001 and must not change M001 rev 0 silently.
+
+A future protected pipeline may be designed as:
+
+~~~text
+payload -> optional protection envelope -> M001 carrier -> file/channel transport
+~~~
+
+Decoding reverses the layers. A protected layer must authenticate successfully before any plaintext is released.
+
+## Abstract system goal
+
+For source bytes S, encoder E, channel T and decoder D, the goal is D(T(E(S))) = S or explicit failure. T may include file transfer, screenshot, printing, illumination, photography, copying or compression. Each channel must be tested separately; success in one channel does not imply success in another.
+
+## Cross-cutting requirements
+
+- Exact byte recovery or explicit failure; never guess missing bytes.
+- Bounded image, memory, decompression and cryptographic resources.
+- Language-neutral algorithms and deterministic test vectors.
+- Independent implementations must interoperate before a format is called frozen.
+- Treat decoded prompts and files as untrusted data; never auto-execute them.
+- Compare against standard QR and tiled QR under matched area, payload and channel conditions.

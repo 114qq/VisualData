@@ -1,0 +1,34 @@
+{
+  "specification": "M001 revision 0 compatibility specification",
+  "revision": "0.1",
+  "status": "DRAFT FOR REVIEW",
+  "source_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "source_tree": "32fe51decf1c1f7113c60dc2f2cab6427138b134",
+  "source_files": {
+    "methods/M001-binary-spatial-matrix.md": "d4e003f847c4b0a6ebcdaa74b95919e1c96c7d42",
+    "research/A0/README.md": "91124afb03a0a7cf60408af7e7b36dafb761cd86",
+    "research/A0/verify.py": "86c58efef2c9ed7addc14bf4b82b759b33b890ae",
+    "research/A0/check.py": "cfb42d0dfff27b3e029b3a672798510c7e8a9fb2",
+    "research/A0/experiment.py": "e1c37c394256c5973c6d2adccbb4b9280fb19b6a",
+    "research/A0/vectors.json": "d5fe27b0d9e58d7a67d85a54443dd66722e19ba5",
+    "research/A0/full-vectors.json": "68d259ca2b2c3e7d31aab9f6b5f57fcfadf453b6",
+    "research/A0/A0.2.md": "98bb3c661435481dcc9926596d1d1f19a75c286b",
+    "research/A0/A1.1.md": "5fac6564ec6204f8e28ae6daf8562f314dc38faf",
+    "decoder.py": "75fc95f59b24900c0694351d8886291e93e9b611",
+    "make_vdcode.py": "b5c97742bfbee0d76a6844e52903682dc460ce8c",
+    "test_decoder.py": "78f994bdc79d62d7cf9ac27fa6690d362a513ea4"
+  },
+  "current_product_candidate": {
+    "pull_request": 116,
+    "head_commit": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "unchanged_core_blobs": {
+      "research/A0/verify.py": "86c58efef2c9ed7addc14bf4b82b759b33b890ae",
+      "research/A0/check.py": "cfb42d0dfff27b3e029b3a672798510c7e8a9fb2",
+      "research/A0/experiment.py": "e1c37c394256c5973c6d2adccbb4b9280fb19b6a",
+      "make_vdcode.py": "b5c97742bfbee0d76a6844e52903682dc460ce8c"
+    },
+    "note": "decoder.py image sampler differs in this candidate branch; it is an image I/O/sampling implementation change, not a new M001 matrix format."
+  },
+  "arithmetic_check": "specification/evidence/M001-ARITHMETIC-CHECK-20261231.json",
+  "disclaimer": "The arithmetic helper is not an independent full matrix implementation."
+}
