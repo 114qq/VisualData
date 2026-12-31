@@ -1,0 +1,88 @@
+{
+  "totals": {
+    "logical": 279176512,
+    "plain_allocated": 281307672,
+    "ntfs_allocated": 183646744,
+    "ntfs_reported": 181545786
+  },
+  "large": {
+    "Windows/codec/_internal/base_library.zip": {
+      "logical": 1443565,
+      "plain_allocated": 1445888,
+      "ntfs_allocated": 860160,
+      "ntfs_reported": 860160
+    },
+    "Windows/codec/_internal/cv2/cv2.pyd": {
+      "logical": 90035200,
+      "plain_allocated": 90038272,
+      "ntfs_allocated": 54910976,
+      "ntfs_reported": 54910976
+    },
+    "Windows/codec/_internal/libcrypto-3.dll": {
+      "logical": 5191960,
+      "plain_allocated": 5193728,
+      "ntfs_allocated": 2875392,
+      "ntfs_reported": 2875392
+    },
+    "Windows/codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd": {
+      "logical": 3703296,
+      "plain_allocated": 3706880,
+      "ntfs_allocated": 2203648,
+      "ntfs_reported": 2203648
+    },
+    "Windows/codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll": {
+      "logical": 20415488,
+      "plain_allocated": 20418560,
+      "ntfs_allocated": 12775424,
+      "ntfs_reported": 12775424
+    },
+    "Windows/codec/_internal/PIL/_avif.cp311-win_amd64.pyd": {
+      "logical": 7888896,
+      "plain_allocated": 7888896,
+      "ntfs_allocated": 6004736,
+      "ntfs_reported": 6004736
+    },
+    "Windows/codec/_internal/PIL/_imaging.cp311-win_amd64.pyd": {
+      "logical": 2662400,
+      "plain_allocated": 2662400,
+      "ntfs_allocated": 1728512,
+      "ntfs_reported": 1728512
+    },
+    "Windows/codec/_internal/PIL/_imagingft.cp311-win_amd64.pyd": {
+      "logical": 2250240,
+      "plain_allocated": 2252800,
+      "ntfs_allocated": 1679360,
+      "ntfs_reported": 1679360
+    },
+    "Windows/codec/_internal/python311.dll": {
+      "logical": 5800216,
+      "plain_allocated": 5804032,
+      "ntfs_allocated": 3526656,
+      "ntfs_reported": 3526656
+    },
+    "Windows/codec/_internal/ucrtbase.dll": {
+      "logical": 1361448,
+      "plain_allocated": 1363968,
+      "ntfs_allocated": 978944,
+      "ntfs_reported": 978944
+    },
+    "Windows/codec/_internal/unicodedata.pyd": {
+      "logical": 1140504,
+      "plain_allocated": 1142784,
+      "ntfs_allocated": 671744,
+      "ntfs_reported": 671744
+    },
+    "Windows/codec/vdcode-codec.exe": {
+      "logical": 7594409,
+      "plain_allocated": 7598080,
+      "ntfs_allocated": 7495680,
+      "ntfs_reported": 7495680
+    },
+    "Windows/VDCodePrompt.exe": {
+      "logical": 104659456,
+      "plain_allocated": 104660992,
+      "ntfs_allocated": 60805120,
+      "ntfs_reported": 60805120
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "task": "#105 Windows runtime mapping and NTFS footprint comparison / #127 follow-up",
+  "base_commit": "3ac58a679a1a93a878397a347c1915046b39e171",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "psutil": "7.2.2",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "filesystem": "NTFS, Windows per-file compression via compact /C on a previous disposable extraction only"
+  },
+  "parameters": {
+    "source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "zip_sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c",
+    "tree_sha256": "f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c",
+    "seed": "Fixed synthetic 00 ff 80 0d 0a 41 00 and 3314 repeated x bytes. Six AB/BA paired blocks after separate mapping runs.",
+    "openblas_threads": 1,
+    "threshold": 1048576,
+    "files_on_each_side": 1324,
+    "compressed_files": 13
+  },
+  "commands": [
+    {
+      "command": "python -B bench.py PLAIN NTFS NEW_OUTPUT",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B storage.py PLAIN NTFS NEW_COUNTERS.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B ../package-105/accept.py SOURCE_116 NTFS WEB GUIDE_INPUTS NEW_ACCEPTANCE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B verify.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Subprocess validation requires exit 1 for the intentionally oversized input. No package or algorithm changes.",
+    "Warm desktop timing only. Headless execution through exit, no graphical first-paint, cold boot, physical phone or real disk exhaustion.",
+    "Per-file allocation totals exclude filesystem metadata. Mapped modules do not prove function calls. Negative samples do not show a library can be removed.",
+    "Independent review pending. No Windows installer changes or automatic disk compression."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/footprint-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/footprint-105/bench.py",
+      "sha256": "9d9cc7014bb749ec3e3f343a08f53f5b75e76f6fb32a8863565be524c10320b6"
+    },
+    {
+      "path": "qa/footprint-105/evidence/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/footprint-105/evidence/chromium.txt",
+      "sha256": "9faf9e02fd18a4a9e3a500cc80efea173d4b4dcaf6b5dbf7c24c16e0e9c9594a"
+    },
+    {
+      "path": "qa/footprint-105/evidence/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/footprint-105/evidence/firefox.txt",
+      "sha256": "c248fe6295b0aa63acc4d295c72472760ffd4e6b044331467f620dbf664f8c02"
+    },
+    {
+      "path": "qa/footprint-105/evidence/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/footprint-105/evidence/launcher.txt",
+      "sha256": "96801cd2a4a89a23d0dae646e554b4b58d037a418f2ec4eb166184e9cbe8e31b"
+    },
+    {
+      "path": "qa/footprint-105/evidence/raw.json",
+      "sha256": "5f89eb34329dccd38919b1dc1a120d7506a46d0f93d6dcb1379848ccda7c6032"
+    },
+    {
+      "path": "qa/footprint-105/evidence/run.txt",
+      "sha256": "ad3364f3257068b5521880ada2301f5f782b80d74beab86fa4a4c4d7a1624cd7"
+    },
+    {
+      "path": "qa/footprint-105/evidence/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/footprint-105/evidence/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/footprint-105/evidence/storage.json",
+      "sha256": "1596a4edb3a4a2a2a2d96e8101e4bac0fcf107c8105d14ad03c761a9af95b82f"
+    },
+    {
+      "path": "qa/footprint-105/evidence/storage.txt",
+      "sha256": "de72757cff9da2f84081409f87bc178385fa2a642cea0fa2692eb771c5b0595e"
+    },
+    {
+      "path": "qa/footprint-105/evidence/timing.json",
+      "sha256": "0b6c940e16a3f08fbfa3726c99b40614c0b84619b826b1151e839d1e094b43cd"
+    },
+    {
+      "path": "qa/footprint-105/evidence/timing.txt",
+      "sha256": "1e6c78fe5a8ca7ea8bef89854d0a13183dbb0de2742b92ae6fa42d9ab8349eb4"
+    },
+    {
+      "path": "qa/footprint-105/evidence/verified.txt",
+      "sha256": "064d895b5bc2e755cd8973908b41e6c364826e8482ed1f5d13722396a1345d44"
+    },
+    {
+      "path": "qa/footprint-105/evidence/webkit.txt",
+      "sha256": "dd18a4ce3bdba949d4a20f24960a370d2d451bb37e208a317844187b941d18aa"
+    },
+    {
+      "path": "qa/footprint-105/README.md",
+      "sha256": "eefc658711b6e51ab4ea02639f4bf075d59eaf5c4bbaa6e0552605bde8c2c691"
+    },
+    {
+      "path": "qa/footprint-105/storage.py",
+      "sha256": "bfecfa778d5df31b94015f90a86b29911cb0ec81ddfb963758b3f51291369266"
+    },
+    {
+      "path": "qa/footprint-105/verify.py",
+      "sha256": "2fbbc7dcd4c9d4f637cab6ef1459a99c581dd1625a337f1f638b99ef7eda1670"
+    }
+  ]
+}

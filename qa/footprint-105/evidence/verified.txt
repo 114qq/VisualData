@@ -1,0 +1,14 @@
+13 files account for all 97660928 bytes of allocation difference
+plain start cv2 False OpenBLAS False
+plain encode cv2 True OpenBLAS True
+plain decode cv2 True OpenBLAS True
+plain save_png cv2 False OpenBLAS False
+plain save_bytes cv2 False OpenBLAS False
+plain reject cv2 True OpenBLAS True
+ntfs start cv2 False OpenBLAS False
+ntfs encode cv2 True OpenBLAS True
+ntfs decode cv2 True OpenBLAS True
+ntfs save_png cv2 False OpenBLAS False
+ntfs save_bytes cv2 False OpenBLAS False
+ntfs reject cv2 True OpenBLAS True
+PASS 12 timed trials, 2 profiles, 9 acceptance commands, 6 browser cases

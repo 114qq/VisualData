@@ -1,0 +1,692 @@
+{
+  "order": [
+    [
+      "plain",
+      "ntfs"
+    ],
+    [
+      "ntfs",
+      "plain"
+    ],
+    [
+      "plain",
+      "ntfs"
+    ],
+    [
+      "ntfs",
+      "plain"
+    ],
+    [
+      "plain",
+      "ntfs"
+    ],
+    [
+      "ntfs",
+      "plain"
+    ]
+  ],
+  "profiles": {
+    "plain": {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "samples": 12,
+          "mapped": [
+            "VDCodePrompt.exe"
+          ]
+        },
+        "encode": {
+          "exit": 0,
+          "samples": 16,
+          "mapped": [
+            "codec/_internal/PIL/_imaging.cp311-win_amd64.pyd",
+            "codec/_internal/PIL/_imagingft.cp311-win_amd64.pyd",
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_decimal.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "decode": {
+          "exit": 0,
+          "samples": 14,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "save_png": {
+          "exit": 0,
+          "samples": 4,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "save_bytes": {
+          "exit": 0,
+          "samples": 4,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "reject": {
+          "exit": 1,
+          "samples": 8,
+          "mapped": [
+            "codec/_internal/PIL/_imaging.cp311-win_amd64.pyd",
+            "codec/_internal/PIL/_imagingft.cp311-win_amd64.pyd",
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e"
+    },
+    "ntfs": {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "samples": 12,
+          "mapped": [
+            "VDCodePrompt.exe"
+          ]
+        },
+        "encode": {
+          "exit": 0,
+          "samples": 19,
+          "mapped": [
+            "codec/_internal/PIL/_imaging.cp311-win_amd64.pyd",
+            "codec/_internal/PIL/_imagingft.cp311-win_amd64.pyd",
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_decimal.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "decode": {
+          "exit": 0,
+          "samples": 15,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "save_png": {
+          "exit": 0,
+          "samples": 4,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "save_bytes": {
+          "exit": 0,
+          "samples": 4,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        },
+        "reject": {
+          "exit": 1,
+          "samples": 7,
+          "mapped": [
+            "codec/_internal/VCRUNTIME140.dll",
+            "codec/_internal/VCRUNTIME140_1.dll",
+            "codec/_internal/_bz2.pyd",
+            "codec/_internal/_ctypes.pyd",
+            "codec/_internal/_hashlib.pyd",
+            "codec/_internal/_lzma.pyd",
+            "codec/_internal/_socket.pyd",
+            "codec/_internal/cv2/cv2.pyd",
+            "codec/_internal/libcrypto-3.dll",
+            "codec/_internal/libffi-8.dll",
+            "codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+            "codec/_internal/numpy.libs/msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll",
+            "codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+            "codec/_internal/numpy/linalg/_umath_linalg.cp311-win_amd64.pyd",
+            "codec/_internal/python3.dll",
+            "codec/_internal/python311.dll",
+            "codec/_internal/select.pyd",
+            "codec/_internal/ucrtbase.dll",
+            "codec/vdcode-codec.exe"
+          ]
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e"
+    }
+  },
+  "trials": [
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 395.0
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 503.7
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 459.8
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 137.8
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 137.0
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 261.4
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 0,
+      "volume": "plain"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 385.9
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 508.4
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 467.1
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 138.4
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 139.9
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 248.3
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 0,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 384.4
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 519.9
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 464.1
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 141.4
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 136.6
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 250.9
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 1,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 390.6
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 513.4
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 462.0
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 137.6
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 137.2
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 251.1
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 1,
+      "volume": "plain"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 386.4
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 508.0
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 475.4
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 137.9
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 137.8
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 251.2
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 2,
+      "volume": "plain"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 382.3
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 503.8
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 457.9
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 138.2
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 137.5
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 256.3
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 2,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 384.2
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 507.5
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 467.3
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 138.6
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 136.5
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 250.7
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 3,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 373.4
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 526.1
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 469.4
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 147.6
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 146.5
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 267.1
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 3,
+      "volume": "plain"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 396.1
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 521.4
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 465.0
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 141.6
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 136.5
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 259.4
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 4,
+      "volume": "plain"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 394.7
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 526.9
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 475.6
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 137.5
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 138.8
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 251.5
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 4,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 377.7
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 511.5
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 471.5
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 136.7
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 135.3
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 253.5
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 5,
+      "volume": "ntfs"
+    },
+    {
+      "runs": {
+        "start": {
+          "exit": 0,
+          "ms": 382.9
+        },
+        "encode": {
+          "exit": 0,
+          "ms": 516.3
+        },
+        "decode": {
+          "exit": 0,
+          "ms": 494.7
+        },
+        "save_png": {
+          "exit": 0,
+          "ms": 139.1
+        },
+        "save_bytes": {
+          "exit": 0,
+          "ms": 136.7
+        },
+        "reject": {
+          "exit": 1,
+          "ms": 250.8
+        }
+      },
+      "png_sha256": "827e0442612adbd4c0a3069e5ebf2188f39d7c2f95aeaffa1d83d6f8f35b041f",
+      "payload_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "pair": 5,
+      "volume": "plain"
+    }
+  ],
+  "medians_ms": {
+    "plain": {
+      "start": 388.5,
+      "encode": 514.85,
+      "decode": 467.2,
+      "save_png": 138.5,
+      "save_bytes": 137.1,
+      "reject": 255.3
+    },
+    "ntfs": {
+      "start": 384.3,
+      "encode": 509.95,
+      "decode": 467.2,
+      "save_png": 138.3,
+      "save_bytes": 137.05,
+      "reject": 251.2
+    }
+  }
+}

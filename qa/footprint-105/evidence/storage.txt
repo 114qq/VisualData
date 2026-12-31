@@ -1,0 +1,3 @@
+{'logical': 279176512, 'plain_allocated': 281307672, 'ntfs_allocated': 183646744, 'ntfs_reported': 181545786}
+Checked both file-size counters and all 1,324 paths per directory
+exit=0
