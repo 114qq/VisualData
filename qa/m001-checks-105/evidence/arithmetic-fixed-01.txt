@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "runtime": "3.10.11",
+  "gf_example": "53*CA=8F",
+  "alpha_order": 255,
+  "generator32": "01744034ae367e10c2a221219db0c5e10c3b37fde4942fb3b9188afd148e37ac58",
+  "crc_check": "29B1",
+  "header_vectors_checked": 3,
+  "capacity_rows": [
+    {
+      "G": 64,
+      "N": 72,
+      "data_cells": 2304,
+      "RS_blocks": 1,
+      "encoded_bytes": 255,
+      "max_payload_bytes": 191,
+      "unused_data_cells": 264,
+      "header_slots": 1392,
+      "profile3_multiplier": 16
+    },
+    {
+      "G": 96,
+      "N": 104,
+      "data_cells": 6400,
+      "RS_blocks": 3,
+      "encoded_bytes": 765,
+      "max_payload_bytes": 637,
+      "unused_data_cells": 280,
+      "header_slots": 2320,
+      "profile3_multiplier": 28
+    },
+    {
+      "G": 128,
+      "N": 136,
+      "data_cells": 12544,
+      "RS_blocks": 6,
+      "encoded_bytes": 1530,
+      "max_payload_bytes": 1306,
+      "unused_data_cells": 304,
+      "header_slots": 3248,
+      "profile3_multiplier": 41
+    },
+    {
+      "G": 192,
+      "N": 200,
+      "data_cells": 30976,
+      "RS_blocks": 15,
+      "encoded_bytes": 3825,
+      "max_payload_bytes": 3313,
+      "unused_data_cells": 376,
+      "header_slots": 5104,
+      "profile3_multiplier": 62
+    }
+  ],
+  "scope_limit": "Arithmetic, generator, CRC, header and permutation checks only; not a full matrix encoder/decoder or image/physical-channel test."
+}
+exit=0

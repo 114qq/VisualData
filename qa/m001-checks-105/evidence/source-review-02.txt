@@ -1,0 +1,8 @@
+source tree 32fe51decf1c1f7113c60dc2f2cab6427138b134
+71940589dad9eb58b82ce35c24534aff9ed3f761 12 blobs matched
+33f3fb9a4d0101f2967e216c4135500b46ddba51 4 blobs matched
+8 columns 4 exact rows
+4 columns 4 exact rows
+9 columns 3 exact rows
+PASS provenance, capacity, profile 3 and compact examples
+exit=0

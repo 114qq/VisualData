@@ -62,6 +62,12 @@ def make_header(grid: int, profile: int, payload_length: int) -> bytes:
     return prefix + crc16_ccitt_false(prefix).to_bytes(2, "big")
 
 
+def require(condition: bool, check: str) -> None:
+    # A validation run must reject mismatches even with python -O.
+    if not condition:
+        raise ValueError(f"M001 check failed for {check}")
+
+
 def capacity_rows() -> list[dict[str, int]]:
     rows = []
     for grid in (64, 96, 128, 192):
@@ -71,10 +77,11 @@ def capacity_rows() -> list[dict[str, int]]:
         multiplier = math.isqrt(encoded_bytes - 1) + 1
         while math.gcd(multiplier, encoded_bytes) != 1:
             multiplier += 1
-        assert len({
+        positions = {
             (multiplier * index) % encoded_bytes
             for index in range(encoded_bytes)
-        }) == encoded_bytes
+        }
+        require(len(positions) == encoded_bytes, f"permutation at grid {grid}")
         rows.append({
             "G": grid,
             "N": grid + 8,
@@ -86,21 +93,32 @@ def capacity_rows() -> list[dict[str, int]]:
             "header_slots": 29 * grid - 464,
             "profile3_multiplier": multiplier,
         })
+    # Literal values from the draft capacity and profile 3 tables. A formula
+    # error must fail the run even when the resulting permutation is bijective.
+    columns = ("G", "N", "data_cells", "RS_blocks", "encoded_bytes",
+               "max_payload_bytes", "unused_data_cells", "header_slots", "profile3_multiplier")
+    expected = [
+        (64, 72, 2304, 1, 255, 191, 264, 1392, 16),
+        (96, 104, 6400, 3, 765, 637, 280, 2320, 28),
+        (128, 136, 12544, 6, 1530, 1306, 304, 3248, 41),
+        (192, 200, 30976, 15, 3825, 3313, 376, 5104, 62),
+    ]
+    require(rows == [dict(zip(columns, values)) for values in expected], "capacity table")
     return rows
 
 
 def main() -> int:
-    assert gf_mul(0x53, 0xCA) == 0x8F
+    require(gf_mul(0x53, 0xCA) == 0x8F, "GF multiplication")
     alpha_cycle = [gf_pow(2, index) for index in range(255)]
-    assert len(set(alpha_cycle)) == 255
-    assert gf_pow(2, 255) == 1
+    require(len(set(alpha_cycle)) == 255, "alpha cycle")
+    require(gf_pow(2, 255) == 1, "alpha order")
 
     expected_generator = bytes.fromhex(
         "01744034ae367e10c2a221219db0c5e10c3b37fde4942fb3b9188afd148e37ac58"
     )
     actual_generator = generator_32()
-    assert actual_generator == expected_generator
-    assert crc16_ccitt_false(b"123456789") == 0x29B1
+    require(actual_generator == expected_generator, "generator polynomial")
+    require(crc16_ccitt_false(b"123456789") == 0x29B1, "CRC")
 
     vectors = [
         (64, 1, 0, "564400010040010100000000a97b"),
@@ -108,7 +126,10 @@ def main() -> int:
         (96, 3, 10, "56440001006001030000000a2244"),
     ]
     for grid, profile, length, expected_hex in vectors:
-        assert make_header(grid, profile, length).hex() == expected_hex
+        require(
+            make_header(grid, profile, length).hex() == expected_hex,
+            f"header at grid {grid}, profile {profile}, length {length}",
+        )
 
     result = {
         "status": "PASS",

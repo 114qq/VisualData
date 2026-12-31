@@ -1,0 +1,34 @@
+{
+  "arithmetic-fixed-01.txt": {
+    "raw_bytes": 1461,
+    "raw_sha256": "7dd8ea35e4a87ca7da890b0b052191233860246cf07fde54c1e2a4d49a115208"
+  },
+  "arithmetic-fixed-O-01.txt": {
+    "raw_bytes": 1461,
+    "raw_sha256": "7dd8ea35e4a87ca7da890b0b052191233860246cf07fde54c1e2a4d49a115208"
+  },
+  "arithmetic-original-01.txt": {
+    "raw_bytes": 1461,
+    "raw_sha256": "7dd8ea35e4a87ca7da890b0b052191233860246cf07fde54c1e2a4d49a115208"
+  },
+  "arithmetic-original-O-01.txt": {
+    "raw_bytes": 1461,
+    "raw_sha256": "7dd8ea35e4a87ca7da890b0b052191233860246cf07fde54c1e2a4d49a115208"
+  },
+  "source-review-01.txt": {
+    "raw_bytes": 828,
+    "raw_sha256": "d654ebb75586f5a8b9562fe2ddd20a7e9dc3a16a1b50cce1f67968bc53c03843"
+  },
+  "source-review-02.txt": {
+    "raw_bytes": 310,
+    "raw_sha256": "4e6f0c7e00f7a4374982620525b7be370cd489a9448d02daeedfae5f1cf5b4a2"
+  },
+  "tests-fixed-01.txt": {
+    "raw_bytes": 234,
+    "raw_sha256": "13c69abebbc380c336b214e0d5750c8244ed275a1015f6fcae15438effe8d612"
+  },
+  "tests-original-01.txt": {
+    "raw_bytes": 12366,
+    "raw_sha256": "1517e92e55f6937a67b5e2527a0e37ff7ab70108554b9d45e196dded07a19fe4"
+  }
+}
