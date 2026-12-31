@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: GF(256), generator and CRC known answers
+ok 1 - GF(256), generator and CRC known answers
+  ---
+  duration_ms: 1.963593
+  type: 'test'
+  ...
+# Subtest: matches the three committed A0.1 compact fixtures
+ok 2 - matches the three committed A0.1 compact fixtures
+  ---
+  duration_ms: 26.073014
+  type: 'test'
+  ...
+# Subtest: matches all 32 pinned Python boundary vectors
+ok 3 - matches all 32 pinned Python boundary vectors
+  ---
+  duration_ms: 296.693071
+  type: 'test'
+  ...
+# Subtest: rejects unsupported parameters and malformed payloads
+ok 4 - rejects unsupported parameters and malformed payloads
+  ---
+  duration_ms: 1.283417
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 414.702599
