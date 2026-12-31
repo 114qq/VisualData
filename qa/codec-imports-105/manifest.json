@@ -1,0 +1,377 @@
+{
+  "task": "#105 / #129 Preserve structured image-library failures and localized desktop recovery",
+  "base_commit": "5f139d898122140140c54dea54b521fb030ae70c",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "codec": "Local CPython 3.10.11, PyInstaller 6.22.3, hooks 2026.11, numpy 2.2.6, opencv-python-headless 5.1.0.95, Pillow 12.3.0",
+    "measurement": "psutil 7.2.2 in test tools only. Separate scratch directories for builds and Godot profiles."
+  },
+  "parameters": {
+    "source_index_before_qa": "673db2e33081a988e31b01e1afd693377445cb57",
+    "base_codec_sha256": "d7f64cb49f5b6cee6273b3a2c5e8b82c9252804280a71e3da39baa6b261fb188",
+    "candidate_codec_sha256": "840993033f0e33c550dd9a04399be33d55562a2b56a141fe9f150271dc9d8803",
+    "bridge_sha256": "f856c6d166fb281f8fbe29b6881e24d1456419bdd4637722145e68c9d5e3e93f",
+    "seed": "PYTHONHASHSEED=20261231 during local build only. Repository synthetic fixtures.",
+    "OPENBLAS_NUM_THREADS": 1
+  },
+  "commands": [
+    {
+      "command": "pwsh -NoProfile -File qa/codec-imports-105/locked.ps1 -Folder BASE -Python PYTHON",
+      "exit_code": 1
+    },
+    {
+      "command": "[before] python -B -c \"from tempfile import TemporaryDirectory;from pathlib import Path;from test_codec_bridge import check_unavailable_codec;d=TemporaryDirectory();check_unavailable_codec(Path(d.name));d.cleanup()\"",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B -c \"from tempfile import TemporaryDirectory;from pathlib import Path;from test_codec_bridge import check_unavailable_codec;d=TemporaryDirectory();check_unavailable_codec(Path(d.name));d.cleanup()\"",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -m PyInstaller --distpath LAB/new/dist --workpath LAB/new/work packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "pwsh -NoProfile -File qa/codec-imports-105/locked.ps1 -Folder CANDIDATE -Python PYTHON",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/codec-early-105/test_early.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_decoder.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe CANDIDATE_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe CANDIDATE_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_copy.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_create.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_decode.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_save.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_byte_tools.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_card_image_inspector.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_create_card_preview.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_decode_state.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_traversal.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_interface_language.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_product_workflow.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_image_intake.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_inspection.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_utf8_import.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "[OpenBLAS read-only exclusive handle, QA_CODEC=BASE_EXE] godot --headless --path godot/VDCodePrompt --script ABSOLUTE/qa/codec-imports-105/dialogs.gd --quit-after 25000",
+      "exit_code": 1
+    },
+    {
+      "command": "[OpenBLAS read-only exclusive handle, QA_CODEC=CANDIDATE_EXE] godot --headless --path godot/VDCodePrompt --script ABSOLUTE/qa/codec-imports-105/dialogs.gd --quit-after 25000",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --export-release \"Windows x64 Release\" DESKTOP/VDCodePrompt.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "DESKTOP/VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/check.py GODOT SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE BROWSERS chromium --codec CANDIDATE_EXE --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE BROWSERS firefox --codec CANDIDATE_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE BROWSERS webkit --codec CANDIDATE_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/codec-imports-105/verify.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "The test builds use a different Python environment than #116. The trigger is a temporary local file sharing restriction, no dependency was changed.",
+    "Both dialog runs exercise the candidate UI, switching only the Windows codec. Native process crashes and direct file descriptor writes are out of scope.",
+    "Prior PyInstaller build warning retained. Browser probes include an interruption of the host clock, no performance inference. No manual, physical or Linux acceptance."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/codec-imports-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/codec-imports-105/check_cli.py",
+      "sha256": "1685f3d8db3490abf3fe00f8fcb745d1178fc4bc23874003105c571168f81919"
+    },
+    {
+      "path": "qa/codec-imports-105/dialogs.gd",
+      "sha256": "c1ebb6b0782fb4ebbde034a04dacbdcc169b90dbb501b9b7ba6735e39d96675b"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/boot-01.txt",
+      "sha256": "498807cdc35879c4b7ba172e7d8cf5a5038a405a76d20c62aeccf7415a319c8c"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/bridge-01.txt",
+      "sha256": "34c5b9195e9d6bfe865fdf674aacd424f7c60a5791a9c27d6f2ab5704ad56c93"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/browser-chromium-01.txt",
+      "sha256": "2833ca961b1fe3bfabe839db09271f957779145663983b1e9909a5ccd778bd39"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/browser-firefox-01.txt",
+      "sha256": "bcaf707e25791384c04f05abf92c573875a0f9d1b97317a95e7043b27a3ea6ee"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/browser-webkit-01.txt",
+      "sha256": "1dfffd9e59635e9c4dae69771d38132b14fc05a568dad4dd4a8e0351c3077cc0"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/build-new.txt",
+      "sha256": "c2ad3526d82a5ce04c5c5cafb9efc5a023767bca4c8b1fa5d2ecd871059cdace"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/decoder-01.txt",
+      "sha256": "fb6fb4c1f67e0aecf3142c6bacc5219371450047e2c7e5dc673f49c46b312758"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/dialog-after-01.txt",
+      "sha256": "0c8a9e8cffd7624a38fb1c3608019ddb9d3ad7494bebd471a12729a5a2c51bab"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/dialog-before-01.txt",
+      "sha256": "9febedc905d40d402e355054f10f3eb06ee423153327f8845c7f693b2c188cf2"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/early-01.txt",
+      "sha256": "ce4758b0592d5199ef1a103246ba2200b2791cf41798842f68a8601fbf73d495"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/export-01.txt",
+      "sha256": "a3f3d19e853d3bf220ccc849e4147aa13408f7f5b92a4e3a0c6985534f869ec4"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/import.txt",
+      "sha256": "d8c01ddc217d41c24f61527daa248b6673909362f9b3148bd808405199689237"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/run.txt",
+      "sha256": "e00d3737f8387856d3fab8a35b4099f33a79f47cc9ea083dc6881e8a9845caf6"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_background_copy.txt",
+      "sha256": "336f47a878f28d6482b2bc518e4a8162e8dfd855747743b7eb9de5befbfea7ac"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_background_create.txt",
+      "sha256": "51af9fc22957974962bbe7504cf5a8060ef483cc15832384bef8589b6eebdfc4"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_background_decode.txt",
+      "sha256": "72daf87a14e206e2627f742fb690134fd6ec1a288ae3bae895f8f87faa0ed3fe"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_background_save.txt",
+      "sha256": "a1e4f5d40333cc24078a57d7017433b82ef07751c227af193aa6ef41b885a512"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_product_workflow.txt",
+      "sha256": "4e28c8394e14662bc62272c7ba8e75c7d0d459eaa99dc8a7d063a380396844ae"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/godot/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/locked-after-01.txt",
+      "sha256": "3664ae106df2275f77a469d1aeeeeac8f40d883e5284082de25340ad67d91dad"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/locked-before-01.txt",
+      "sha256": "f6ca60c732496a85d35291fae0d0919493f1e0467594f2122c2750be742436ff"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/new-bridge-01.txt",
+      "sha256": "a9313aeae67600ee92cf5487737f2d6150d1e1146319bc4e1797d5668fbe1f28"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/new-cli-01.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/origin.json",
+      "sha256": "829aa42e0eb38705dea7a7a32afad3d2196f693fefac3391befc8d68a4bcf35f"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/size.json",
+      "sha256": "c24ea0ce1215afcebb22d050f189429f807cf654cfce2a551b5ada142f117711"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/source-after-01.txt",
+      "sha256": "a1c6a135b7d972ffa81065b5bff28307d12e0f58f30d7f88a4541d22a680ae10"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/source-before-01.txt",
+      "sha256": "b5c9a96791d64dc1fac79d3c6902e080cbe9c773f9c8601681486b2a9cd97599"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/summary-01.txt",
+      "sha256": "2990733e2bc2bd7ee62ec2be37a7c568b2404bdfb1c8c4399b2b2cd79e038fa8"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/chromium-mobile.json",
+      "sha256": "b946029f8f62cd8af1cfe7ae270127d1ef1e45827fd9408cd8aee20051e01184"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/chromium.json",
+      "sha256": "e20461f4e071e6d3de16c44fa3d830a55e8567256e18e673561e3a74b35053e5"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/firefox-mobile.json",
+      "sha256": "0aae7c6580aca63acf550ea86999d9fdf81f4e7b5f1c4736b2f867fc13a0ba17"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/firefox.json",
+      "sha256": "f83528a0503e0529d8a36a34f6de8bdfbf2a0f1fe43d5d020303c10d6f7192e0"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/webkit-mobile.json",
+      "sha256": "b92fb4e358d6179890758f5da10cd99e703c7aa94bf5b7923aeb024372aaeaf3"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web/webkit.json",
+      "sha256": "dc98731b31f04bd3f64260435ba77faec616c7e11dc04da6f6750221a03ed02d"
+    },
+    {
+      "path": "qa/codec-imports-105/evidence/web-build-01.txt",
+      "sha256": "a3acfe90e84c2219a378124ac3cb2cae5d35406a076dcab5832ac7eb99e7cc22"
+    },
+    {
+      "path": "qa/codec-imports-105/locked.ps1",
+      "sha256": "0199c6306eb060591e33dc5f79e9e396b1874d7567a2557861644cc7d677d9ee"
+    },
+    {
+      "path": "qa/codec-imports-105/README.md",
+      "sha256": "915e62dacc4ad2a5851cab3b51a65504111827805465425d11c5667962767949"
+    },
+    {
+      "path": "qa/codec-imports-105/verify.py",
+      "sha256": "51b56c34f951e15b4231a659b32e5a992a4b0358721a6544dd779a9f1a65c75f"
+    }
+  ]
+}

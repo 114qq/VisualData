@@ -1,0 +1,4 @@
+PASS old failures reproduced and 28 CLI / 6 localized dialog results checked
+PASS source, packaged codec, 17 Godot checks and local build sizes
+PASS six browser cases matched to the tested Windows executable
+exit=0

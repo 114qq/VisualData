@@ -1,19 +1,36 @@
 """Local file-based bridge between Godot UI and the reference M001 Python codec.
 
 The bridge never evaluates user text as code or shell syntax. All payloads move
-through files; stdout contains a small JSON status object.
+through files. Handled commands return one JSON on stdout (success) or stderr (failure).
 """
 import argparse
 import hashlib
 import json
 import os
 import sys
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 MAX_PAYLOAD_BYTES = 3313
 MAX_PREVIEW_PNG_BYTES = 16_000_000
+
+
+class _ImageLibraryUnavailable(Exception):
+    pass
+
+
+@contextmanager
+def _image_imports():
+    # This CLI runs one job per process. Some dependencies print installation
+    # advice on import failure, which would invalidate the JSON on either pipe.
+    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+        try:
+            yield
+        except (ImportError, OSError) as exc:
+            raise _ImageLibraryUnavailable from exc
 
 
 def emit(payload, stream=sys.stdout):
@@ -50,8 +67,9 @@ def encode(input_path: Path, output_path: Path):
 
     # Only a valid source needs the image stack. Keep the final no-overwrite
     # check in _publish_new_output for races after this early refusal.
-    from decoder import cv2, decode_image
-    from make_vdcode import make_card
+    with _image_imports():
+        from decoder import cv2, decode_image
+        from make_vdcode import make_card
 
     recovered = None
     png_digest = None
@@ -80,7 +98,8 @@ def encode(input_path: Path, output_path: Path):
 
 
 def decode(image_path: Path, output_path: Path, inspect_raster=None):
-    from decoder import decode_raster, load_raster
+    with _image_imports():
+        from decoder import decode_raster, load_raster
 
     image = load_raster(image_path)
     inspection = {}
@@ -153,15 +172,19 @@ def main():
         # object. Configure this CLI process before OpenCV initializes so
         # native image diagnostics cannot prefix the structured reply.
         os.environ["OPENCV_LOG_LEVEL"] = "SILENT"
-    if args.command == "decode":
-        from decoder import cv2
-        errors += (cv2.error,)
 
     try:
         if args.command == "decode":
+            with _image_imports():
+                from decoder import cv2
+            errors += (cv2.error,)
             return decode(args.source, args.output, args.inspect_raster) or 0
         args.handler(args.source, args.output)
         return 0
+    except _ImageLibraryUnavailable:
+        emit({"status": "failure", "code": "codec_unavailable",
+              "reason": "VDCode could not load its image libraries. Extract the full package again or reinstall VDCode."}, sys.stderr)
+        return 1
     except FileExistsError as exc:
         emit({"status": "failure", "code": "output_exists", "reason": str(exc)}, sys.stderr)
         return 1

@@ -38,6 +38,11 @@ def main():
         encode(args.input, args.output)
         return 0
 
+    if mode == "unavailable":
+        print(json.dumps({"status": "failure", "code": "codec_unavailable",
+                          "reason": "private diagnostic"}), file=sys.stderr)
+        return 1
+
     if mode == "failure":
         print(json.dumps({"status": "failure", "reason": "synthetic error"}), file=sys.stderr)
         return 5

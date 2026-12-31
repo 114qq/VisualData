@@ -609,6 +609,10 @@
       "zh_CN": "无法创建临时工作目录。",
       "ja": "一時作業フォルダーを作成できませんでした。"
     },
+    "VDCode could not load its image libraries. Extract the full package again or reinstall VDCode.": {
+      "zh_CN": "VDCode 无法加载图像组件。请重新完整解压软件包，或重新安装 VDCode。",
+      "ja": "画像処理ライブラリを読み込めません。パッケージ全体を展開し直すか、VDCode を再インストールしてください。"
+    },
     "Invalid codec response.": {
       "zh_CN": "编解码器返回了无效结果。",
       "ja": "コーデックの応答が無効です。"

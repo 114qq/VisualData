@@ -1,0 +1,30 @@
+{
+  "_internal/base_library.zip": {
+    "before": [
+      880569,
+      "4b75763dd6c7d79ab21e5643d34f68f8dc0b7c3c3eced6ae74218dfbd5478540"
+    ],
+    "after": [
+      880569,
+      "1d30affb21c1749bdb0b3051032e62e8a1192752a2bbc6f175b027232d0195bf"
+    ]
+  },
+  "vdcode-codec.exe": {
+    "before": [
+      5074926,
+      "d7f64cb49f5b6cee6273b3a2c5e8b82c9252804280a71e3da39baa6b261fb188"
+    ],
+    "after": [
+      5075401,
+      "840993033f0e33c550dd9a04399be33d55562a2b56a141fe9f150271dc9d8803"
+    ]
+  },
+  "library": {
+    "members_equal": 151,
+    "order_equal": false,
+    "timestamps_equal": true
+  },
+  "files": 1273,
+  "before_bytes": 168971206,
+  "after_bytes": 168971681
+}

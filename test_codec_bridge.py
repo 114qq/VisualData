@@ -168,6 +168,40 @@ def check_failed_card_verification(root):
         print(f"Failed card verification ({render.__name__}) leaves no output or temporary stage: PASS")
 
 
+def check_unavailable_codec(root):
+    # Exercise a fresh interpreter so the real libraries cannot be cached.
+    # The fake modules deliberately print diagnostics before failing.
+    fixture = root / "unavailable"
+    fixture.mkdir()
+    script = fixture / BRIDGE.name
+    script.write_bytes(BRIDGE.read_bytes())
+    source, target, raster = fixture / "raw", fixture / "out", fixture / "inspect"
+    source.write_bytes(b"valid input")
+    noisy = "import sys\nprint('setup hint')\nprint('private detail', file=sys.stderr)\n"
+    decoder = fixture / "decoder.py"
+    make_card = fixture / "make_vdcode.py"
+    for error, operations in (("ImportError", ["encode", "decode", "inspect"]),
+                              ("OSError", ["encode", "decode", "inspect"]),
+                              ("Pillow", ["encode"])):
+        if error == "Pillow":
+            decoder.write_text("cv2 = decode_image = None\n", encoding="utf-8")
+            make_card.write_text(noisy + "raise ImportError('PIL')\n", encoding="utf-8")
+        else:
+            decoder.write_text(noisy + f"raise {error}('private path')\n", encoding="utf-8")
+        for operation in operations:
+            args = ["encode", "--input"] if operation == "encode" else ["decode", "--image"]
+            extra = ["--inspect-raster", raster] if operation == "inspect" else []
+            job = subprocess.run([sys.executable, "-B", "-E", "-S", script, *args, source,
+                                  "--output", target, *extra], cwd=fixture, capture_output=True, timeout=15)
+            assert job.returncode == 1 and not job.stdout and len(job.stderr.splitlines()) == 1, (error, operation)
+            assert json.loads(job.stderr) == {
+                "status": "failure", "code": "codec_unavailable",
+                "reason": "VDCode could not load its image libraries. Extract the full package again or reinstall VDCode.",
+            }
+            assert not target.exists() and not raster.exists() and not list(fixture.glob(".vdcode-*"))
+            print("Image library unavailable:", error, operation, "PASS")
+
+
 def check_native_encode_errors(root):
     from io import StringIO
     from decoder import cv2
@@ -243,6 +277,7 @@ def main():
             check_incomplete_write_cleanup(root)
             check_failed_card_verification(root)
             check_native_encode_errors(root)
+            check_unavailable_codec(root)
     print("codec bridge byte-exact and refusal tests passed")
 
 

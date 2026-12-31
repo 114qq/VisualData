@@ -1,0 +1,9 @@
+test_existing_output_takes_precedence (__main__.EarlyChecks) ... ok
+test_missing (__main__.EarlyChecks) ... ok
+test_oversize (__main__.EarlyChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.278s
+
+OK
+exit=0
