@@ -1,0 +1,44 @@
+{
+  "windows": {
+    "files": 1324,
+    "raw_bytes": 279176512,
+    "tree_sha256": "f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c"
+  },
+  "web": {
+    "files": 48,
+    "raw_bytes": 38692870,
+    "tree_sha256": "bf1fbc7a27ac675160248b41f1c8f1e4c822ade3a1ad4870afa70d7efaac0a93"
+  },
+  "web_zip_sha256": "94569d412e6fa6e10b26d078f6dc076dc3bfdf98e914b2c831a2614d88c43942",
+  "seven_sha256": "4cd7d776c686427226a151789d2d61f0b2ed2c392148cc4e69c0238362fafecf",
+  "seven_options": [
+    "-t7z",
+    "-mx=7",
+    "-m0=LZMA2:d=32m",
+    "-ms=64m",
+    "-mmt=2",
+    "-mtm=off",
+    "-mtc=off",
+    "-mta=off"
+  ],
+  "archives": {
+    "zip6": {
+      "bytes": 101773678,
+      "sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c",
+      "compress_ms": null,
+      "extract_ms": 2193
+    },
+    "zip9": {
+      "bytes": 101268700,
+      "sha256": "e6b299ecbe74b3b181299884daa2ac5ee409c2c651e5349fe2d39ea931d9b455",
+      "compress_ms": 24537,
+      "extract_ms": 2180
+    },
+    "seven": {
+      "bytes": 68252314,
+      "sha256": "fce786486dc42dcf89d1174579a79b25ed3a5fb984debae86f087fbd134cae3e",
+      "compress_ms": 46810,
+      "extract_ms": 3186
+    }
+  }
+}

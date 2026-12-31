@@ -1,0 +1,13 @@
+Operating system 10.0.19045.0 PS 7.7.0
+bsdtar 3.5.2 - libarchive 3.5.2 zlib/1.2.5.f-ipp
+tar-zip9 extract_exit=0
+{'files': 1324, 'raw_bytes': 279176512, 'tree_sha256': 'f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c'}
+tar-zip9 compare_exit=0
+tar.exe: LZMA codec is unsupported
+tar.exe: Error exit delayed from previous errors.
+tar-seven extract_exit=1
+{'files': 0, 'raw_bytes': 0, 'tree_sha256': '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a'}
+tar-seven compare_exit=1
+expand-zip9 extract_exit=0
+{'files': 1324, 'raw_bytes': 279176512, 'tree_sha256': 'f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c'}
+expand-zip9 compare_exit=0

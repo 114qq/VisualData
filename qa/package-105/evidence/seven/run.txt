@@ -1,0 +1,12 @@
+Verified #116 sources, desktop, Web and original guide metadata inputs
+start exit=0
+launcher exit=0
+bridge exit=0
+cli exit=0
+guide exit=0
+sample exit=0
+chromium exit=0
+firefox exit=0
+webkit exit=0
+PASS all nine commands and post-run byte checks
+exit=0

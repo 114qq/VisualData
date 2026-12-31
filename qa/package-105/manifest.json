@@ -1,0 +1,291 @@
+{
+  "task": "#105 / #121 Windows container comparison, ZIP size regression checks and cross-platform acceptance",
+  "base_commit": "c3ea744eb6f99616c213ed7125eb90f8b8cb2062",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "archives": "7-Zip 25.01 x64, Python zipfile with zlib 1.2.13, Windows bsdtar 3.5.2, PowerShell 7.7.0 Expand-Archive"
+  },
+  "parameters": {
+    "owner_source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "input_run": "https://github.com/114qq/VisualData/actions/runs/52667879194",
+    "owner_artifact": 18205474466,
+    "windows_zip_sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c",
+    "web_zip_sha256": "94569d412e6fa6e10b26d078f6dc076dc3bfdf98e914b2c831a2614d88c43942",
+    "tool_sha256": "4cd7d776c686427226a151789d2d61f0b2ed2c392148cc4e69c0238362fafecf",
+    "seed": "Fixed #116 and #121 artifacts and browser fixtures, no random trials",
+    "conditions": "Single local wall-clock timings for extraction using 7-Zip, no file verification time included"
+  },
+  "commands": [
+    {
+      "command": "python -B containers.py SPLIT/windows.zip SPLIT/web.zip OUT PATH_TO_7Z_EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "tar.exe -xf OUT/windows-9.zip -C ZIP_DIR",
+      "exit_code": 0
+    },
+    {
+      "command": "snapshot(ZIP_DIR) vs WIN_TREE",
+      "exit_code": 0
+    },
+    {
+      "command": "tar.exe -xf OUT/windows.7z -C SEVEN_DIR",
+      "exit_code": 1
+    },
+    {
+      "command": "snapshot(SEVEN_DIR) vs WIN_TREE after unsupported LZMA",
+      "exit_code": 1
+    },
+    {
+      "command": "Expand-Archive -LiteralPath OUT/windows-9.zip -DestinationPath POWERSHELL_DIR",
+      "exit_code": 0
+    },
+    {
+      "command": "snapshot(POWERSHELL_DIR) vs WIN_TREE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B accept.py SOURCE_116 OUT/zip9 OUT/web GUIDE_INPUTS RESULTS_ZIP",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B accept.py SOURCE_116 OUT/seven OUT/web GUIDE_INPUTS RESULTS_7Z",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_budget.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B budget.py windows SPLIT/windows.zip --strict",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B budget.py windows OUT/windows-9.zip --strict",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B budget.py web SPLIT/web.zip --strict",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B budget.py web SYNTHETIC_COMMENT_ZIP",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B budget.py web SYNTHETIC_COMMENT_ZIP --strict (expected review)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B verify_results.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No changes to product, dependencies, CI or distribution status. Only local QA containers. Historical #121 cold transfer figures are not new measurements.",
+    "The Windows 10 inbox tar.exe could not extract this 7z. Explicit 7-Zip extraction worked. No Windows 11, Explorer, physical device or clean machine trial.",
+    "Logical unpacked file sizes exclude filesystem overhead. 7z omits timestamps. Only the ZIP checks compare original ZIP permissions and metadata. Per-file growth tool checks ZIP metadata only.",
+    "No license clearance. Independent review pending."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/package-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/package-105/accept.py",
+      "sha256": "6408860eb505c978161167b67cbfdfad3b9fe13c060d7b8f4d349d9ec610cb48"
+    },
+    {
+      "path": "qa/package-105/budget.py",
+      "sha256": "ae1b72e1fc2f1fea600a3aad5f770d28ec555535c5cbb6994226620eb5214c11"
+    },
+    {
+      "path": "qa/package-105/containers.py",
+      "sha256": "1a7ef5987f00676772c53400409e988a7e346cf3d7d616997ba190e8d62d3722"
+    },
+    {
+      "path": "qa/package-105/evidence/budget-web.json",
+      "sha256": "695b001208b7d44410ecb531150dcda7d5dd0b389617e8ce6eb51ebc13a38142"
+    },
+    {
+      "path": "qa/package-105/evidence/budget-zip6.json",
+      "sha256": "8b4c43b013fe796e0aaf0327081d7564c52044373bc56fa8db84eff57bc8ce0b"
+    },
+    {
+      "path": "qa/package-105/evidence/budget-zip9.json",
+      "sha256": "b68adeec65a806629713fb9901b26e95eb689cea9ca1376150fc53b188b64bee"
+    },
+    {
+      "path": "qa/package-105/evidence/compatibility.txt",
+      "sha256": "6b7d1c6296166c8cca91230d9c2dc1e6094eea9ee935b565854da3ff44e26a69"
+    },
+    {
+      "path": "qa/package-105/evidence/controls.txt",
+      "sha256": "5074ad28553ebdc3e0a7a5fcccd29e5c0b901f2d6e3c44de7acf2285fb1eda59"
+    },
+    {
+      "path": "qa/package-105/evidence/measure.json",
+      "sha256": "a7ef0a802887837d7d4a1e8ad8f1068f2885d7d8bf04b108e57892a7f050c310"
+    },
+    {
+      "path": "qa/package-105/evidence/packaging.txt",
+      "sha256": "cd91cbdae28d247aa5c0d2bfbf7a2e3c53f01238d506cd9d359f8b915666e40c"
+    },
+    {
+      "path": "qa/package-105/evidence/raw.json",
+      "sha256": "c63182af3c53507bd4e2004f2ae4f83296bebdd4a2294777a70976d9d3bff83d"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/chromium-mobile.json",
+      "sha256": "5521c8c22972d5a22432d747d71070bf69313bb0b9ea96e00563ccb9c26a30a1"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/chromium.json",
+      "sha256": "edd08315e55a3a796349d2f8e1dec81616e50e2a72a6c91ca9fa1a1fa726773e"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/chromium.txt",
+      "sha256": "c9bfd4d882fc447f7a1e354f49af04b7cc819d00ba35e98a4f35f9443987800a"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/firefox-mobile.json",
+      "sha256": "ac8328bff6c0ee3dfcd390ae0b8076b05065837fe0f77f8257cb6da69fb748e1"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/firefox.json",
+      "sha256": "3783be5315f45f8449c043c5670ce332206535a5070ddffd161adbf66945e8ee"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/firefox.txt",
+      "sha256": "5728e7fda65bffa48e3a80a626f1fc266012f9958b6520fb0dee40b2cd66cfb2"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/launcher.txt",
+      "sha256": "d9454cbc597ad88f701d219158f3314b39c416e8b45f79d398d8b9ea3842fe5e"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/run.txt",
+      "sha256": "ad3364f3257068b5521880ada2301f5f782b80d74beab86fa4a4c4d7a1624cd7"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/webkit-mobile.json",
+      "sha256": "62b9e48cad9b1292accbadbe640da20d72420965d629b564f1e4fdbf783bf52d"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/webkit.json",
+      "sha256": "1f50b0229c4b67cc5c735ca4f7d9a70bd66c20be00b13644a67ac22b2a09b217"
+    },
+    {
+      "path": "qa/package-105/evidence/seven/webkit.txt",
+      "sha256": "21aa52606b1460b7b54024aed096acfc156c94344f6859495d2e0368b50539c6"
+    },
+    {
+      "path": "qa/package-105/evidence/synthetic.txt",
+      "sha256": "9163a06bf87e904f0471adaa3e035401f0f0163ec27cf5a658600a306949da3a"
+    },
+    {
+      "path": "qa/package-105/evidence/verified.txt",
+      "sha256": "f0de3cfd0ec2d6ad9ff25e70209170af23e3f9c0d2a2597f62f80500e2906a55"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/chromium-mobile.json",
+      "sha256": "e2e3801ddf3fb2d449223c566834f8a78cebd98e78502c2eb29f494ca0296101"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/chromium.json",
+      "sha256": "e96553fdeca110ce80c27a2219e3be3add4070f827f7f64821703d64c78443d1"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/chromium.txt",
+      "sha256": "6fbfda9dcf28f53e66b5f6993732dadc2f8548a891c2eabbcec81014bbe6251a"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/firefox-mobile.json",
+      "sha256": "77670b187cebfb307dd81dcbc755fde2ae0318fb48e03622a4d43582489872eb"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/firefox.json",
+      "sha256": "cada9d18053d356fc544bb060be72b65c27d28ba38cc8ed9c9f8e58a8329ebea"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/firefox.txt",
+      "sha256": "6f54151e1a1f097cf0336c982b72a1968b3fdecf809031416d10c4bb295e98aa"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/launcher.txt",
+      "sha256": "08ad323c118db023b5b96b057bc7e3ba597e06821192983024dcba97f8895572"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/run.txt",
+      "sha256": "ad3364f3257068b5521880ada2301f5f782b80d74beab86fa4a4c4d7a1624cd7"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/webkit-mobile.json",
+      "sha256": "02ab2b6982197ff0b3ce9070d5ed7e1dc65d5d4923009d4526dc56fe78f3ad2d"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/webkit.json",
+      "sha256": "0d30e6f3a036db223fd5502a53cf65d2214287db0496273f265a77d6ee899b70"
+    },
+    {
+      "path": "qa/package-105/evidence/zip9/webkit.txt",
+      "sha256": "2775cc51341d1cc454a7ffe1aaf5a0aba39fcaf63c809f2d45c7e1eeea832beb"
+    },
+    {
+      "path": "qa/package-105/README.md",
+      "sha256": "fbcf042806c7b237b3f3402ebe5fe7600d01c4b5d407157ab4bb23466fd41624"
+    },
+    {
+      "path": "qa/package-105/test_budget.py",
+      "sha256": "5fbf485fed43074ab85c63038de24cb69f6e6ff50730f559b3a86a7145674f16"
+    },
+    {
+      "path": "qa/package-105/verify_results.py",
+      "sha256": "4c16c71004dc22b9e64fc02e9fa3c4e6eb685103ebe9188c4b4bcd697fa44ae4"
+    }
+  ]
+}

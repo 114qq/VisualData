@@ -1,0 +1,3 @@
+Synthetic ZIP comment only. strict False exit 0 download_delta 13 unpacked_delta 0 review True
+Synthetic ZIP comment only. strict True exit 1 download_delta 13 unpacked_delta 0 review True
+PASS CLI versions differ only in enforcement
