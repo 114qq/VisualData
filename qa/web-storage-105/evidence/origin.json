@@ -1,0 +1,128 @@
+{
+  "after-01.log": {
+    "bytes": 412,
+    "sha256": "587dbad1bc1c62c5a59fdc14c89a1fae49f9109eadb4b601c63b81724c61c851",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T00:24:05+00:00",
+    "last_write_utc": "2026-12-31T00:24:17+00:00"
+  },
+  "after-normal-01.log": {
+    "bytes": 418,
+    "sha256": "360848e352fdbb1177d06f6a1916a8200d75b61fb616679b5c97769501aad19f",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T00:24:22+00:00",
+    "last_write_utc": "2026-12-31T00:24:34+00:00"
+  },
+  "before-01.log": {
+    "bytes": 1140,
+    "sha256": "5f43f99288b7961e18c6d2f817195aeb19c1e1d66dd38d097f9f5a31949bb992",
+    "exit_code": 1,
+    "file_created_utc": "2026-12-31T00:19:15+00:00",
+    "last_write_utc": "2026-12-31T00:20:28+00:00"
+  },
+  "build-01.log": {
+    "bytes": 10763,
+    "sha256": "c9a2c0d3a070863677a2a9c1ad8698a0adc326e1941c275fdfa7d3e991c724d1",
+    "exit_code": 1,
+    "file_created_utc": "2026-12-31T00:20:26+00:00",
+    "last_write_utc": "2026-12-31T00:21:46+00:00"
+  },
+  "build-02.log": {
+    "bytes": 10172,
+    "sha256": "0fad35deb6ae9888e4de8e1de6534ad4253c87fa9a05719e791242e68d5a6f4e",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T00:22:37+00:00",
+    "last_write_utc": "2026-12-31T00:23:58+00:00"
+  },
+  "compare-01.log": {
+    "bytes": 833,
+    "sha256": "da5c3a622e4f2f16bfb060ca79db7556e05caf410a9fe21e56073203e9a99feb",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:03:00+00:00",
+    "last_write_utc": "2026-12-31T02:03:00+00:00"
+  },
+  "missing-01.log": {
+    "bytes": 4281,
+    "sha256": "0b8774daf8f22a6ff6d959e0abe3ec55fb8df7a36cfff203a5384d8d56b54463",
+    "exit_code": 1,
+    "file_created_utc": "2026-12-31T00:24:38+00:00",
+    "last_write_utc": "2026-12-31T01:08:46+00:00"
+  },
+  "missing-02.log": {
+    "bytes": 2756,
+    "sha256": "124779648f50953c93e52a6da28293d07b05f4f9e9f84635094204dbd019f5b6",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:02:02+00:00",
+    "last_write_utc": "2026-12-31T02:02:26+00:00"
+  },
+  "normal-01.log": {
+    "bytes": 418,
+    "sha256": "823b33d66ef81a6df6d9940930fc74aae66948fbc0abc7cf6d29314f32877b3c",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T00:19:41+00:00",
+    "last_write_utc": "2026-12-31T00:19:54+00:00"
+  },
+  "regression-chromium-01.log": {
+    "bytes": 2218,
+    "sha256": "a2a645ea81036f9ca89819b2da4b8877c653e5310eb5ba02b1caff6da7ccaac4",
+    "exit_code": 1,
+    "file_created_utc": "2026-12-31T01:08:43+00:00",
+    "last_write_utc": "2026-12-31T01:08:46+00:00"
+  },
+  "regression-chromium-02.log": {
+    "bytes": 1477,
+    "sha256": "d972f59ef90e213cc6e0ce530b8643d0a6dfc4617244652a6370ea904ccec176",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:02:32+00:00",
+    "last_write_utc": "2026-12-31T02:03:50+00:00"
+  },
+  "regression-firefox-01.log": {
+    "bytes": 2264,
+    "sha256": "34f14a199ca7ae1efa50e98a84e816b2e7fcf93199cfd1d5145072d25311380c",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T01:08:58+00:00",
+    "last_write_utc": "2026-12-31T01:10:37+00:00"
+  },
+  "regression-webkit-01.log": {
+    "bytes": 1747,
+    "sha256": "0c20868aa5845df3c68b7d806db1e51b58dce0bfa65221cd48b354d8232cf634",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T01:10:44+00:00",
+    "last_write_utc": "2026-12-31T01:12:18+00:00"
+  },
+  "single-01.log": {
+    "bytes": 410,
+    "sha256": "1599f626ed34c2f7bd60498881c5cf01b28e0991116eb2f861407a93cb587c76",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:03:54+00:00",
+    "last_write_utc": "2026-12-31T02:04:03+00:00"
+  },
+  "syntax.log": {
+    "bytes": 55,
+    "sha256": "82feef5adad9488358ce00e98f2f6251fb1a3f8fcfb8f0e00370fdd25966a20e",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T00:23:26+00:00",
+    "last_write_utc": "2026-12-31T00:23:26+00:00"
+  },
+  "upgrade-chromium-01.log": {
+    "bytes": 805,
+    "sha256": "c2adc7c4101539ff6906e64619a354320887bedc6702380168978f784f7abc64",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:02:41+00:00",
+    "last_write_utc": "2026-12-31T02:02:58+00:00"
+  },
+  "upgrade-firefox-01.log": {
+    "bytes": 767,
+    "sha256": "3a3c094a297c22b41c4e2f1b1a9f2262f8d1364f21702aa1276d3783d89ec8a2",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:03:00+00:00",
+    "last_write_utc": "2026-12-31T02:03:22+00:00"
+  },
+  "upgrade-webkit-01.log": {
+    "bytes": 763,
+    "sha256": "8377aa77055a1596e8b3c270a8620177525fce1be2bb7ad7a6f7eec5adfa1d03",
+    "exit_code": 0,
+    "file_created_utc": "2026-12-31T02:03:23+00:00",
+    "last_write_utc": "2026-12-31T02:03:45+00:00"
+  }
+}

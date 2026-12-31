@@ -1,0 +1,19 @@
+Chrome 159.0.8154.113 override True quota 2097152 used 0
+Worker new 94 ms
+Worker installing 125 ms
+Worker redundant 406 ms
+Ready 63906 ms Online only WASM requests 2
+Wait after rejection 63500 ms
+PASS PNG generation, Windows decode and Web readback 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a
+Origin quota reset
+Traceback (most recent call last):
+  File "WORKTREE\qa\web-storage-105\first_load.py", line 99, in <module>
+    main()
+  File "WORKTREE\qa\web-storage-105\first_load.py", line 91, in main
+    exercise(browser, args, http)
+  File "WORKTREE\qa\web-storage-105\first_load.py", line 68, in exercise
+    require(ready - transitions["redundant"] < 20000,
+  File "WORKTREE\web\browser_test.py", line 43, in require
+    raise AssertionError(label)
+AssertionError: Web boot stalled after offline cache installation failed
+exit=1

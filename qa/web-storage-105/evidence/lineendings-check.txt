@@ -1,0 +1,8 @@
+Snapshot c06d061c1951bb20f8c8e7316a89032dfd7b97f6
+git blob bytes 17339 SHA-256 03b7e9ecdfb559eda757a815d4db71c162fe5220e56243b5929700e024150a9d
+core.autocrlf true bytes 17786 CRLF 447 SHA-256 d6b080c85ae221830b562724dad998b071a246a9808728bb02a37ad5b31faddb
+Exact match to tested app.js: False
+Verified 23 hashes, 18 logs, 4 nonzero exits
+core.autocrlf false bytes 17339 CRLF 0 SHA-256 03b7e9ecdfb559eda757a815d4db71c162fe5220e56243b5929700e024150a9d
+Exact match to tested app.js: True
+Verified 23 hashes, 18 logs, 4 nonzero exits

@@ -1,0 +1,49 @@
+Omitted only index.offline.html from the local test server
+chromium 159.0.8154.113
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50978)
+Traceback (most recent call last):
+  File "PYTHON_HOME\lib\socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "PYTHON_HOME\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "PYTHON_HOME\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "PYTHON_HOME\lib\http\server.py", line 433, in handle
+    self.handle_one_request()
+  File "PYTHON_HOME\lib\http\server.py", line 421, in handle_one_request
+    method()
+  File "WORKTREE\web\serve.py", line 44, in do_GET
+    self.wfile.write(data)
+  File "PYTHON_HOME\lib\socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 50979)
+Traceback (most recent call last):
+  File "PYTHON_HOME\lib\socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "PYTHON_HOME\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "PYTHON_HOME\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "PYTHON_HOME\lib\http\server.py", line 433, in handle
+    self.handle_one_request()
+  File "PYTHON_HOME\lib\http\server.py", line 421, in handle_one_request
+    method()
+  File "WORKTREE\web\serve.py", line 44, in do_GET
+    self.wfile.write(data)
+  File "PYTHON_HOME\lib\socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+Ready 2344 ms Online only WASM requests 2
+PASS PNG generation, Windows decode and Web readback 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a
+firefox 162.0.1
+Ready 2094 ms Online only WASM requests 2
+PASS PNG generation, Windows decode and Web readback 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a
+webkit 27.2
+Ready 2454 ms Online only WASM requests 2
+PASS PNG generation, Windows decode and Web readback 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a
+exit=0

@@ -1,0 +1,9 @@
+Chrome 159.0.8154.113 override False quota 898921035 used 0
+Worker new 125 ms
+Worker installing 156 ms
+Worker installed 735 ms
+Worker activating 735 ms
+Worker activated 735 ms
+Ready 4500 ms Offline ready WASM requests 1
+PASS PNG generation, Windows decode and Web readback 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a 73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a
+exit=0

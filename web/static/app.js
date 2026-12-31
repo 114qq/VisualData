@@ -390,6 +390,28 @@ async function checkAvailability() {
   refresh();
 }
 
+// Wait for clients.claim() on a successful install to avoid downloading WASM
+// twice. An install rejected by Cache Storage will never claim this page.
+function waitForControl(sw, registration) {
+  const worker = registration.installing || registration.waiting || registration.active;
+  if (sw.controller || !worker) return;
+  return new Promise(resolve => {
+    const timeout = setTimeout(finish, 60000);
+    function finish() {
+      clearTimeout(timeout);
+      sw.removeEventListener("controllerchange", check);
+      worker.removeEventListener("statechange", check);
+      resolve();
+    }
+    function check() {
+      if (sw.controller || worker.state === "redundant") finish();
+    }
+    sw.addEventListener("controllerchange", check);
+    worker.addEventListener("statechange", check);
+    check();
+  });
+}
+
 async function boot() {
   // Install the scoped shell before starting the engine so the WASM is fetched once.
   const config = JSON.parse($("engine-config").textContent);
@@ -403,23 +425,7 @@ async function boot() {
     if (sw.controller) {
       registration.catch(() => {}); // An update can fail when offline.
     } else {
-      await registration;
-      // An active registration can precede clients.claim(). Starting at
-      // sw.ready races the cache and transfers a second copy of the WASM.
-      if (!sw.controller) await new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => {
-          sw.removeEventListener("controllerchange", claimed);
-          reject(new Error("Offline cache unavailable"));
-        }, 60000);
-        function claimed() {
-          if (!sw.controller) return;
-          clearTimeout(timeout);
-          sw.removeEventListener("controllerchange", claimed);
-          resolve();
-        }
-        sw.addEventListener("controllerchange", claimed);
-        claimed();
-      });
+      await waitForControl(sw, await registration);
     }
     await checkAvailability();
     const recheck = () => { if (call) checkAvailability(); };

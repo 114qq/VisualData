@@ -1,0 +1,72 @@
+Omitted only index.offline.html from the local test server
+chromium 159.0.8154.113
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62831)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 62832)
+Traceback (most recent call last):
+  File "PYTHON_HOME\lib\socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "PYTHON_HOME\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "PYTHON_HOME\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "PYTHON_HOME\lib\http\server.py", line 433, in handle
+    self.handle_one_request()
+  File "PYTHON_HOME\lib\http\server.py", line 421, in handle_one_request
+    method()
+  File "WORKTREE\web\serve.py", line 44, in do_GET
+    self.wfile.write(data)
+  File "PYTHON_HOME\lib\socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+Traceback (most recent call last):
+  File "PYTHON_HOME\lib\socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "PYTHON_HOME\lib\socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "PYTHON_HOME\lib\socketserver.py", line 747, in __init__
+    self.handle()
+  File "PYTHON_HOME\lib\http\server.py", line 433, in handle
+    self.handle_one_request()
+  File "PYTHON_HOME\lib\http\server.py", line 421, in handle_one_request
+    method()
+  File "WORKTREE\web\serve.py", line 44, in do_GET
+    self.wfile.write(data)
+  File "PYTHON_HOME\lib\socketserver.py", line 826, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+----------------------------------------
+Ready 4891 ms Online only WASM requests 2
+Traceback (most recent call last):
+  File "WORKTREE\qa\web-storage-105\missing_shell.py", line 80, in <module>
+    main()
+  File "WORKTREE\qa\web-storage-105\missing_shell.py", line 72, in main
+    exercise(pw, engine, http, args.output, args.codec)
+  File "WORKTREE\qa\web-storage-105\missing_shell.py", line 44, in exercise
+    generate(page, None, payload, image)
+  File "WORKTREE\web\browser_test.py", line 129, in generate
+    page.locator("#create").click()
+  File "TEST_PACKAGES\playwright\sync_api\_generated.py", line 11227, in click
+    self._sync(
+  File "TEST_PACKAGES\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+  File "TEST_PACKAGES\playwright\_impl\locator.py", line 224, in click
+    return await self._frame.click(
+  File "TEST_PACKAGES\playwright\_impl\frame.py", line 575, in click
+    return await self._channel.click(
+  File "TEST_PACKAGES\playwright\_impl\channel_owner.py", line 394, in finish
+    raise e from None
+  File "TEST_PACKAGES\playwright\_impl\channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+  File "TEST_PACKAGES\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#create")
+    - locator resolved to <button id="create" aria-pressed="true">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+exit=1
