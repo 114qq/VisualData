@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "date": "2026-12-31",
+  "baseline_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "baseline_python_verify_git_blob_sha1": "86c58efef2c9ed7addc14bf4b82b759b33b890ae",
+  "runtimes": {
+    "node": "v22.16.0",
+    "python": "3.13.5"
+  },
+  "commands": [
+    "python research/A0/interop/generate_python_boundary_vectors.py",
+    "node --test --test-reporter=tap research/A0/interop/javascript/test.mjs"
+  ],
+  "node_test_exit_code": 0,
+  "node_test_summary": {
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "coverage": {
+    "committed_A0_1_compact_fixtures_matched": 3,
+    "python_reference_boundary_vectors_matched": 32,
+    "grid_profile_pairs": 8,
+    "accepted_boundary_lengths_per_pair": [
+      0,
+      1,
+      "max-1",
+      "max"
+    ],
+    "oversize_rejections": 8,
+    "rs_codewords_covered_by_interleaved_stage_hash": 200,
+    "independent_zero_syndrome_checks": 205,
+    "matrix_stage_hashes_compared": 35,
+    "unsupported_or_malformed_input_rejections": 4
+  },
+  "compared_stages": [
+    "payload SHA-256",
+    "H0 header bytes",
+    "profile permutation multiplier",
+    "header slot count",
+    "frame SHA-256",
+    "complete interleaved RS codeword stream SHA-256",
+    "placed SHA-256",
+    "canonical matrix SHA-256"
+  ],
+  "independent_syndrome_check": "Test-only carryless polynomial multiplication and long division by 0x11D; does not call the encoder GF multiply function.",
+  "file_sha256": {
+    "encoder": "6db122f7d8fee69e6bdc3bb7b6853b918f4a7010826dae891357ebc064aa468b",
+    "tests": "1abd6e4f769d74d44c7572e173d02e6a3e0529abf0165e4305cf774fe90322e4",
+    "javascript_readme": "8357d74952b95a63a745254c0005dfabe4d489c9173030cc9b62ecc0b5e114c6",
+    "python_boundary_vectors": "573fd206c265d7775887d97b579460550717a182c75e5b111c19d27e997300fc",
+    "python_vector_generator": "092f48b1437dae9db1faa146794d9bf150276071978fb6aee67a8e38b4600b6a",
+    "raw_tap": "0f6291f065c2a2fd31b7de9b0f167d3a76fa593bde9688b877c5b790f871225b",
+    "handoff": "87a1001df3237b033dd0ef7bd60eae4403aa7e858759fedf1fe9242c76371b56",
+    "interop_readme": "a068fe14639c1c2594216ed36b100e637a39b3a4e5d8fda0253b95b70a3d01eb"
+  },
+  "limitations": [
+    "Encoder only; no independent matrix decoder or RS error correction.",
+    "Node.js execution only; browser runtime not executed in this run.",
+    "No image locator, sampler, PNG renderer, print/camera test or physical-channel claim.",
+    "No compression, encryption, multi-card framing or application integration.",
+    "Not independently reviewed by a second implementer; not a frozen public standard."
+  ]
+}
