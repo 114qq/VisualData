@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "source_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "cases": 32,
+  "compact_fixtures_cross_checked": 3,
+  "output": "LAB\\clean\\research\\A0\\interop\\javascript\\python-boundary-vectors.json"
+}
+exit=0

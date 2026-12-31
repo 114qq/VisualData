@@ -1,0 +1,70 @@
+{
+  "browser-fixed-01.txt": {
+    "raw_bytes": 496,
+    "raw_sha256": "38878666955946a62537feadc7f2cb1506d3a9e3eb2a9a875cee8c1e2967a98d"
+  },
+  "browser-original-01.txt": {
+    "raw_bytes": 496,
+    "raw_sha256": "5c870a5891179a69de5582c560b5f8dfb2481205b23f4a11a6497b5479b463ae"
+  },
+  "crlf-checkout-01.txt": {
+    "raw_bytes": 99,
+    "raw_sha256": "0ad3f4474a39a34a2c13bfeaf087b2fbda41afa939795e774141f7ae49c27587"
+  },
+  "frame-fixed-01.txt": {
+    "raw_bytes": 101,
+    "raw_sha256": "9a44127b011e901afb7d6151334d0215902c1c592ae5d9fc2d3433b1564e48d2"
+  },
+  "frame-original-01.txt": {
+    "raw_bytes": 102,
+    "raw_sha256": "272c84e126988653b3131c681cc7bef80ff96c690132ce241af22c7da4130f51"
+  },
+  "generator-fixed-01.txt": {
+    "raw_bytes": 455,
+    "raw_sha256": "d5a9ff347cb0164007592e70848fd9f153c3a97c65b93adb27902b54235c8eeb"
+  },
+  "generator-original-01.txt": {
+    "raw_bytes": 2677,
+    "raw_sha256": "9fec4e2082cdfe9d92f893d3c95173b207191fbb5c21e6e477e3f279f309f6d5"
+  },
+  "generator-original-02.txt": {
+    "raw_bytes": 2695,
+    "raw_sha256": "ed47bcd7aa03125452b539bcdfdf9a18169f578047d9c92a14d5c011dc436b4f"
+  },
+  "node-fixed-01.txt": {
+    "raw_bytes": 1090,
+    "raw_sha256": "ca74bf05482075b6c505628aa5dd12ab57a8578cdf1ca38e0bcf26d3f379710e"
+  },
+  "node-fixed-02.txt": {
+    "raw_bytes": 1087,
+    "raw_sha256": "b282ee5223268cb50e7f0de9ea9fc973114857d6b26d00a2fa73af0bd45e311b"
+  },
+  "node-old-01.txt": {
+    "raw_bytes": 747,
+    "raw_sha256": "4f0673759f8f69fd99653fcbf55ce5ccf20459db1397ee2ebc6b62b9d5d40aaf"
+  },
+  "node-old-02.txt": {
+    "raw_bytes": 748,
+    "raw_sha256": "71d16fc523678cc85bdb7130343d3248c8e31f0bd00180747953608a37be8844"
+  },
+  "node-red-01.txt": {
+    "raw_bytes": 3626,
+    "raw_sha256": "e42694bbe36a2b3190ace3087b30d431284941210161869361d06ca213d709b5"
+  },
+  "python-fixed-01.txt": {
+    "raw_bytes": 335,
+    "raw_sha256": "70d74b47549b32680c4fc42967f0a51bbccd63bcf42cc95e92e0631b97ce9808"
+  },
+  "python-fixed-O-01.txt": {
+    "raw_bytes": 335,
+    "raw_sha256": "70d74b47549b32680c4fc42967f0a51bbccd63bcf42cc95e92e0631b97ce9808"
+  },
+  "python-old-01.txt": {
+    "raw_bytes": 335,
+    "raw_sha256": "a4d74d4553bc15f8ed0ee7c12e6ddc8bd6531801df0be78eec26e5771fd2e1cc"
+  },
+  "source-review-01.txt": {
+    "raw_bytes": 1136,
+    "raw_sha256": "602d94353531c75c1dfe92971e489f9e7b8a344f7f0e0a7ec0d024fcbb600d34"
+  }
+}

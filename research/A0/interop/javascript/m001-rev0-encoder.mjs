@@ -32,10 +32,13 @@ export function fromHex(hex) {
   return result;
 }
 
-function asBytes(value) {
-  if (value instanceof Uint8Array) return value.slice();
-  if (value instanceof ArrayBuffer) return new Uint8Array(value.slice(0));
-  throw new TypeError("payload must be a Uint8Array or ArrayBuffer");
+function snapshotPayload(value, capacity) {
+  const view = value instanceof ArrayBuffer ? new Uint8Array(value) : value;
+  if (!(view instanceof Uint8Array)) throw new TypeError("payload must be a Uint8Array or ArrayBuffer");
+  if (view.byteLength > capacity) throw new RangeError("payload exceeds M001 capacity");
+  // Buffer.slice() aliases the caller's storage. Own just the selected bytes
+  // before digesting so the frame and its digest refer to the same input.
+  return new Uint8Array(view);
 }
 
 export function gfMultiply(left, right) {
@@ -270,11 +273,10 @@ function addQuietZone(matrix) {
  * @returns {Promise<object>} Matrix and intermediate deterministic stages.
  */
 export async function encodeM001(payload, options = {}) {
-  const bytes = asBytes(payload);
   const grid = options.grid ?? 192;
   const profile = options.profile ?? 3;
   const parameters = getM001Parameters(grid, profile);
-  if (bytes.length > parameters.maxPayloadBytes) throw new RangeError("payload exceeds M001 capacity");
+  const bytes = snapshotPayload(payload, parameters.maxPayloadBytes);
 
   const digest = await sha256(bytes);
   const frame = new Uint8Array(parameters.blockCount * RS_DATA_BYTES);

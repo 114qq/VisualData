@@ -1,0 +1,98 @@
+TAP version 13
+# Subtest: GF(256), generator and CRC known answers
+ok 1 - GF(256), generator and CRC known answers
+  ---
+  duration_ms: 2.467
+  ...
+# Subtest: matches the three committed A0.1 compact fixtures
+ok 2 - matches the three committed A0.1 compact fixtures
+  ---
+  duration_ms: 21.7421
+  ...
+# Subtest: matches all 32 pinned Python boundary vectors
+ok 3 - matches all 32 pinned Python boundary vectors
+  ---
+  duration_ms: 169.98
+  ...
+# Subtest: snapshot input before the first await, including Node Buffer views
+not ok 4 - snapshot input before the first await, including Node Buffer views
+  ---
+  duration_ms: 6.9586
+  location: 'WORKTREE\\research\\A0\\interop\\javascript\\test.mjs:74:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+    +   42,
+    +   42,
+    +   42
+    -   0,
+    -   255,
+    -   65
+      ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 0
+    1: 255
+    2: 65
+  actual:
+    0: 42
+    1: 42
+    2: 42
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///WORKTREE/research/A0/interop/javascript/test.mjs:87:12)
+    async Test.run (node:internal/test_runner/test:765:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:492:7)
+  ...
+# Subtest: reject oversize input before asking for a copy
+not ok 5 - reject oversize input before asking for a copy
+  ---
+  duration_ms: 1.3357
+  location: 'WORKTREE\\research\\A0\\interop\\javascript\\test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /capacity/. Input:
+
+    'Error: unexpected copy'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'unexpected copy'
+  stack: |-
+    TrackedView.slice (file:///WORKTREE/research/A0/interop/javascript/test.mjs:97:21)
+    asBytes (file:///WORKTREE/research/A0/interop/javascript/m001-rev0-encoder.mjs:36:49)
+    encodeM001 (file:///WORKTREE/research/A0/interop/javascript/m001-rev0-encoder.mjs:273:17)
+    TestContext.<anonymous> (file:///WORKTREE/research/A0/interop/javascript/test.mjs:103:26)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:764:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:492:18)
+    Test.postRun (node:internal/test_runner/test:860:19)
+    Test.run (node:internal/test_runner/test:806:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:492:7)
+  operator: 'rejects'
+  stack: |-
+    async TestContext.<anonymous> (file:///WORKTREE/research/A0/interop/javascript/test.mjs:103:5)
+    async Test.run (node:internal/test_runner/test:765:9)
+    async Test.processPendingSubtests (node:internal/test_runner/test:492:7)
+  ...
+# Subtest: rejects unsupported parameters and malformed payloads
+ok 6 - rejects unsupported parameters and malformed payloads
+  ---
+  duration_ms: 0.415
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 324.1733
+exit=1

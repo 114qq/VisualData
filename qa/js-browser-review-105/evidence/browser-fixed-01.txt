@@ -1,0 +1,9 @@
+python 3.10.11 playwright 1.66.1 numpy 2.2.6 cv2 5.1.0 seed 20261231
+module sha256 36230560dedc4d434ff19bcf79df9a1e62aab4f0a5e1b34ce39509e9becec7d7
+chrome 159.0.8154.113
+PASS 43 full comparisons + Python readbacks, 5368 rows, 255 codewords, 12 expected rejections
+firefox 162.0.1
+PASS 43 full comparisons + Python readbacks, 5368 rows, 255 codewords, 12 expected rejections
+webkit 27.2
+PASS 43 full comparisons + Python readbacks, 5368 rows, 255 codewords, 12 expected rejections
+exit=0
