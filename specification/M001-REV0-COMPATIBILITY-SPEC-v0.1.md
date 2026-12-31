@@ -356,11 +356,11 @@ stream[t] = placed[(a*t) mod S]
 
 | 文件/模块 | 当前职责 | 重要限制 |
 |---|---|---|
-| research/A0/verify.py | 确定性编码、矩阵构造、已知矩阵验证 | matrix verifier 不执行 RS 错误/擦除纠正；要求二进制矩阵 |
-| research/A0/check.py | GF(256) RS 编码/错误与擦除纠正参考程序 | 纠错算法单元，不是完整图像定位器 |
-| research/A0/experiment.py | 固定边界图像采样、结构检查、Header、擦除传播、RS 纠错、摘要与 padding 验证 | 仅支持已知完整裁切区域和四种直角方向；不做任意场景定位或透视矫正 |
-| decoder.py | PNG/光栅读取入口并调用 image reader | 文件/像素上限属于应用实现限制，不属于 M001 矩阵字段 |
-| make_vdcode.py | 选择 G、生成 profile 3 矩阵并绘制 PNG 卡片 | PNG 外围文字与版式不是 M001 |
+| [research/A0/verify.py](../research/A0/verify.py) | 确定性编码、矩阵构造、已知矩阵验证 | matrix verifier 不执行 RS 错误/擦除纠正；要求二进制矩阵 |
+| [research/A0/check.py](../research/A0/check.py) | GF(256) RS 编码/错误与擦除纠正参考程序 | 纠错算法单元，不是完整图像定位器 |
+| [research/A0/experiment.py](../research/A0/experiment.py) | 固定边界图像采样、结构检查、Header、擦除传播、RS 纠错、摘要与 padding 验证 | 仅支持已知完整裁切区域和四种直角方向；不做任意场景定位或透视矫正 |
+| [decoder.py](../decoder.py) | PNG/光栅读取入口并调用 image reader | 文件/像素上限属于应用实现限制，不属于 M001 矩阵字段 |
+| [make_vdcode.py](../make_vdcode.py) | 选择 G、生成 profile 3 矩阵并绘制 PNG 卡片 | PNG 外围文字与版式不是 M001 |
 
 ### 9.2 当前图像采样规则
 
@@ -388,8 +388,8 @@ A1.1 参考读取器当前行为：
 
 权威输入与摘要表位于：
 
-- research/A0/vectors.json
-- research/A0/full-vectors.json
+- [research/A0/vectors.json](../research/A0/vectors.json)
+- [research/A0/full-vectors.json](../research/A0/full-vectors.json)
 
 矩阵规范序列化为 ASCII 0/1，每行一行，行尾 LF，最后一行也有 LF，无 BOM。矩阵 SHA-256 对该规范化文本计算，不是 PNG 文件字节哈希。
 
@@ -464,18 +464,18 @@ python specification/check_m001_arithmetic.py
 
 | 路径 | Blob SHA-1 | 用途 |
 |---|---|---|
-| methods/M001-binary-spatial-matrix.md | d4e003f847c4b0a6ebcdaa74b95919e1c96c7d42 | 早期候选设计，非最终规范 |
-| research/A0/README.md | 91124afb03a0a7cf60408af7e7b36dafb761cd86 | A0.1 布局、字段、容量和边界说明 |
-| research/A0/verify.py | 86c58efef2c9ed7addc14bf4b82b759b33b890ae | 确定性编码和 matrix verifier |
-| research/A0/check.py | cfb42d0dfff27b3e029b3a672798510c7e8a9fb2 | RS 错误/擦除纠错 |
-| research/A0/experiment.py | e1c37c394256c5973c6d2adccbb4b9280fb19b6a | 已知边界图像读取 |
-| research/A0/vectors.json | d5fe27b0d9e58d7a67d85a54443dd66722e19ba5 | compact golden vectors |
-| research/A0/full-vectors.json | 68d259ca2b2c3e7d31aab9f6b5f57fcfadf453b6 | 重建的完整参考 fixtures |
+| [methods/M001-binary-spatial-matrix.md](../methods/M001-binary-spatial-matrix.md) | d4e003f847c4b0a6ebcdaa74b95919e1c96c7d42 | 早期候选设计，非最终规范 |
+| [research/A0/README.md](../research/A0/README.md) | 91124afb03a0a7cf60408af7e7b36dafb761cd86 | A0.1 布局、字段、容量和边界说明 |
+| [research/A0/verify.py](../research/A0/verify.py) | 86c58efef2c9ed7addc14bf4b82b759b33b890ae | 确定性编码和 matrix verifier |
+| [research/A0/check.py](../research/A0/check.py) | cfb42d0dfff27b3e029b3a672798510c7e8a9fb2 | RS 错误/擦除纠错 |
+| [research/A0/experiment.py](../research/A0/experiment.py) | e1c37c394256c5973c6d2adccbb4b9280fb19b6a | 已知边界图像读取 |
+| [research/A0/vectors.json](../research/A0/vectors.json) | d5fe27b0d9e58d7a67d85a54443dd66722e19ba5 | compact golden vectors |
+| [research/A0/full-vectors.json](../research/A0/full-vectors.json) | 68d259ca2b2c3e7d31aab9f6b5f57fcfadf453b6 | 重建的完整参考 fixtures |
 | decoder.py (main baseline) | 75fc95f59b24900c0694351d8886291e93e9b611 | 图像/PNG 读取入口 |
-| make_vdcode.py | b5c97742bfbee0d76a6844e52903682dc460ce8c | profile 3 PNG 卡片生成 |
-| test_decoder.py | 78f994bdc79d62d7cf9ac27fa6690d362a513ea4 | 图像往返测试 |
+| [make_vdcode.py](../make_vdcode.py) | b5c97742bfbee0d76a6844e52903682dc460ce8c | profile 3 PNG 卡片生成 |
+| [test_decoder.py](../test_decoder.py) | 78f994bdc79d62d7cf9ac27fa6690d362a513ea4 | 图像往返测试 |
 
-当前 P0 候选 PR #116 head 为 33f3fb9a4d0101f2967e216c4135500b46ddba51。该 head 中 research/A0/verify.py、check.py、experiment.py 和 make_vdcode.py 的 blob 与 main 基线相同；decoder.py 有图像采样实现调整，但其引用的 M001 matrix/ECC 算法文件保持相同。PR #116 的 bridge 仍属于未合并应用候选，不是新的 M001 格式定义。
+当前 P0 候选 [PR #116](https://github.com/114qq/VisualData/pull/116) head 为 33f3fb9a4d0101f2967e216c4135500b46ddba51。该 head 中 research/A0/verify.py、check.py、experiment.py 和 make_vdcode.py 的 blob 与 main 基线相同；decoder.py 有图像采样实现调整，但其引用的 M001 matrix/ECC 算法文件保持相同。PR #116 的 bridge 仍属于未合并应用候选，不是新的 M001 格式定义。
 
 仍未完成：
 
