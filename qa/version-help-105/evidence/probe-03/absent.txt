@@ -1,0 +1,5 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: 'res://scenes/main_redesign.tscn': In external resource #0, invalid UID: 'uid://dnwbdcjjoqdls' - using text path instead: 'res://scripts/main_redesign.gd'.
+   at: open (core/io/resource_format_binary.cpp:1092)
+PASS exported About label = VisualData   ·   Build unavailable

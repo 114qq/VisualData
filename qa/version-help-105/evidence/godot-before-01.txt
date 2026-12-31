@@ -1,0 +1,8 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/desktop_help.gd" does not exist.
+   at: GDScript::reload (res://scripts/main_redesign.gd:7)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "help" variable because the value doesn't have a set type.
+   at: GDScript::reload (res://scripts/main_redesign.gd:261)
+ERROR: Failed to load script "res://scripts/main_redesign.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

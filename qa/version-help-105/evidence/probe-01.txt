@@ -1,0 +1,15 @@
+VDCodePrompt.exe 104659456 91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6
+VDCodePrompt.pck 120952 068acfdea7ca48f39496639ea23e60ee47ba7d2861b717ef0d689dae11b565a0
+startup.log exit 0
+SCRIPT ERROR: Parse Error: Preload file "res://scripts/desktop_help.gd" does not exist.
+SCRIPT ERROR: Parse Error: Cannot infer the type of "help" variable because the value doesn't have a set type.
+ERROR: Failed to load script "res://scripts/main_redesign.gd" with error "Parse error".
+Traceback (most recent call last):
+  File "WORKTREE\qa\version-help-105\probe.py", line 82, in <module>
+    main()
+  File "WORKTREE\qa\version-help-105\probe.py", line 49, in main
+    invoke([exe, "--headless", "--quit-after", "8"], root / "startup.log", env)
+  File "WORKTREE\qa\version-help-105\probe.py", line 24, in invoke
+    raise RuntimeError(f"Invalid output in {log.name}")
+RuntimeError: Invalid output in startup.log
+exit=1

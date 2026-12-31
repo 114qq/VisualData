@@ -1,0 +1,35 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: English is the default with no saved preference
+PASS: Language menu lists the catalog's languages
+PASS: Simplified Chinese updates the editor and formatted byte count
+PASS: Language changes preserve the editor and original imported bytes
+PASS: generation finished before localized preview
+PASS: Card preview uses the selected language
+PASS: Preview recommends the original PNG attachment
+PASS: Actual codec created an image fixture
+PASS: Read page decoding finished
+PASS: Read page verifies in Simplified Chinese
+PASS: Simplified Chinese inspection uses the verified result
+PASS: Japanese Read distinguishes original PNG files from compressed photos
+PASS: Japanese re-renders the existing Read page and verification status
+PASS: Language change preserves verified text and exact bytes
+PASS: Japanese inspection preserves the verified grid
+PASS: Simple layout also reflects the selected language
+PASS: Decode failure is localized
+PASS: A new scene restores the saved language preference
+PASS: Can switch back to English
+Share preview en simple (105, 36) (332, 385)
+PASS: en simple sharing guidance fits the small viewport
+Share preview en advanced (26, 36) (332, 400)
+PASS: en advanced sharing guidance fits the small viewport
+Share preview zh_CN simple (105, 36) (322, 385)
+PASS: zh_CN simple sharing guidance fits the small viewport
+Share preview zh_CN advanced (26, 36) (322, 400)
+PASS: zh_CN advanced sharing guidance fits the small viewport
+Share preview ja simple (105, 36) (292, 410)
+PASS: ja simple sharing guidance fits the small viewport
+Share preview ja advanced (26, 36) (292, 425)
+PASS: ja advanced sharing guidance fits the small viewport
+PASS: Unknown saved locale falls back to English
+Interface language failures: 0

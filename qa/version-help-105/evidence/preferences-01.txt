@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+BEGIN expected ConfigFile parse diagnostic
+ERROR: ConfigFile parse error at LAB/prefs-01/broken.cfg:0: Unexpected EOF while parsing simple tag.
+   at: _parse (core/io/config_file.cpp:292)
+   GDScript backtrace (most recent call first):
+       [0] first_preview_launch (res://scripts/interface_languages.gd:46)
+       [1] _initialize (WORKTREE/qa/version-help-105/preferences.gd:20)
+END expected ConfigFile parse diagnostic
+PASS corrupt preferences preserved and tip suppressed
+BEGIN expected save warning
+WARNING: Could not save the welcome preference.
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] first_preview_launch (res://scripts/interface_languages.gd:53)
+       [1] _initialize (WORKTREE/qa/version-help-105/preferences.gd:29)
+WARNING: Could not save the welcome preference.
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] first_preview_launch (res://scripts/interface_languages.gd:53)
+       [1] _initialize (WORKTREE/qa/version-help-105/preferences.gd:30)
+END expected save warning
+PASS unsaved tip may recur without creating preference files
+exit=0

@@ -1,0 +1,178 @@
+{
+  "about-missing-01.txt": {
+    "raw_bytes": 96,
+    "raw_sha256": "6c7c83f7ac3b006ac11f952215f0e4b0d3186958dd7a784fba470a2119e3375b"
+  },
+  "about-untagged-01.txt": {
+    "raw_bytes": 7,
+    "raw_sha256": "af1166a3fc8ff54cee8d19ef00c024416d4d7ac20fc53aafb5b474cfa6842e32"
+  },
+  "boot-after-01.txt": {
+    "raw_bytes": 96,
+    "raw_sha256": "a8b2cad70495df983ebf9dd4263127f1ea94d8037df49a7e2103204144c1d5f4"
+  },
+  "boot-after-02.txt": {
+    "raw_bytes": 96,
+    "raw_sha256": "a8b2cad70495df983ebf9dd4263127f1ea94d8037df49a7e2103204144c1d5f4"
+  },
+  "boot-before-01.txt": {
+    "raw_bytes": 552,
+    "raw_sha256": "ecc67d9bdc520c028c6d45d44e771d0b0b17e0f8acdbdfd7d8fcb535b9dac88b"
+  },
+  "export-01.txt": {
+    "raw_bytes": 4218,
+    "raw_sha256": "adfc3e565d8d36cd283f0dce5ebf3f5849e0a808b8b43d7b0b50d4ceccb58495"
+  },
+  "export-02.txt": {
+    "raw_bytes": 4403,
+    "raw_sha256": "0a92a3ecef92f106b27bbe108b1424ccb31f6605eed7db0372596596b1617ed7"
+  },
+  "export-03.txt": {
+    "raw_bytes": 4403,
+    "raw_sha256": "0a92a3ecef92f106b27bbe108b1424ccb31f6605eed7db0372596596b1617ed7"
+  },
+  "godot-before-01.txt": {
+    "raw_bytes": 529,
+    "raw_sha256": "a4e32bb1ee42c2343d4834ccc086d2c2eda21dc3d40dc538c4a8e1ff93a92fbf"
+  },
+  "import-01.txt": {
+    "raw_bytes": 3205,
+    "raw_sha256": "ad3eae209163271702e4c5bfb2402a9065db2beac096d90e6b726c3af0da9dd7"
+  },
+  "import-02.txt": {
+    "raw_bytes": 3205,
+    "raw_sha256": "ad3eae209163271702e4c5bfb2402a9065db2beac096d90e6b726c3af0da9dd7"
+  },
+  "import-03.txt": {
+    "raw_bytes": 3205,
+    "raw_sha256": "ad3eae209163271702e4c5bfb2402a9065db2beac096d90e6b726c3af0da9dd7"
+  },
+  "owner-01.txt": {
+    "raw_bytes": 569,
+    "raw_sha256": "83de72577b982cc7ffb91e5324119945cc1baa39e8000a854c9124f9f753fb34"
+  },
+  "preferences-01.txt": {
+    "raw_bytes": 1536,
+    "raw_sha256": "6b45d3896b6f8de202db0faaaf18e0621095109188392a378ba8ed190d1ac6e1"
+  },
+  "preset-after-01.txt": {
+    "raw_bytes": 1659,
+    "raw_sha256": "b99caae9e4b80f83621846966023f32337ca92cae3d332bff1220c7bb0330473"
+  },
+  "preset-before-01.txt": {
+    "raw_bytes": 1659,
+    "raw_sha256": "0774d74a4bbf79561d6fcaeab529b0ad85a4a93e0a4910d7e4070f6dc52ae35d"
+  },
+  "probe-01.txt": {
+    "raw_bytes": 1092,
+    "raw_sha256": "5b08def1f556677f6104b5ddf5e54a485952499c462c5bd699b0c63a43b6180c"
+  },
+  "probe-02.txt": {
+    "raw_bytes": 1435,
+    "raw_sha256": "cf26a2824f32fbffdc45f12c1862415b551e66c2e1629bd7eae7ee502b14abaf"
+  },
+  "probe-03.txt": {
+    "raw_bytes": 1108,
+    "raw_sha256": "6069bc4060c29fb358b6da5577c74c86e00cdb7d44c585949645293d229209c1"
+  },
+  "ui-01/import.txt": {
+    "raw_bytes": 1087,
+    "raw_sha256": "8607ad3bf76b6d9c0e1eda1e1d07abfe330e46a302d86421f04accd7dd8a53dc"
+  },
+  "ui-01/run.txt": {
+    "raw_bytes": 659,
+    "raw_sha256": "a086a4b3b1e3ad94d36a932a9adaeabe07ba606963e5e0625be10530ed003719"
+  },
+  "ui-01/start.txt": {
+    "raw_bytes": 75,
+    "raw_sha256": "b16651cbedbab0a7b519f9e5b498eea40cb33bfb72252e264a7f4c2412765d58"
+  },
+  "ui-01/test_background_copy.txt": {
+    "raw_bytes": 2201,
+    "raw_sha256": "66c5e0d560d25931b650cdc9387e13ac6f31a731420e6d023c8280890bca8510"
+  },
+  "ui-01/test_background_create.txt": {
+    "raw_bytes": 3701,
+    "raw_sha256": "79e6feb3e9e9a12d09871e855eafb9a8ec1d0c51d213cbc4bf4c10c2d0a69163"
+  },
+  "ui-01/test_background_decode.txt": {
+    "raw_bytes": 1194,
+    "raw_sha256": "55a251503214d270fa4e2154eac2c16c53137cd0ad1800517b10c39f0f00b28e"
+  },
+  "ui-01/test_background_save.txt": {
+    "raw_bytes": 2101,
+    "raw_sha256": "7a78f56bdcc82a43db09576a17779054b9402373e99029aeab6f2f7ad67aa341"
+  },
+  "ui-01/test_byte_tools.txt": {
+    "raw_bytes": 1634,
+    "raw_sha256": "8e65de9d5445008ab6dca7506bac05eabc0a829c26b865b5d566f7e4eac672d3"
+  },
+  "ui-01/test_card_image_inspector.txt": {
+    "raw_bytes": 558,
+    "raw_sha256": "8c2eee66061320ba9d8978a14fd40858ed3333d5a54db35ad09f75dcd2125dc0"
+  },
+  "ui-01/test_create_card_preview.txt": {
+    "raw_bytes": 932,
+    "raw_sha256": "f088ea117a95177003cd93d920b3f46bd1c4a249c74d08f2aac57d341d7e50ce"
+  },
+  "ui-01/test_decode_state.txt": {
+    "raw_bytes": 1357,
+    "raw_sha256": "7758341720d10b7aed08f2b7ee68718a759e3d6a7d95fc1e97990082c515a1b9"
+  },
+  "ui-01/test_focus_text_edit.txt": {
+    "raw_bytes": 338,
+    "raw_sha256": "e9c27f3c57849fa64357f4ac9967a6f3e249f493e60caec298689808b184bc21"
+  },
+  "ui-01/test_focus_traversal.txt": {
+    "raw_bytes": 1055,
+    "raw_sha256": "63e532147da0401b05569aaa1bf2856822eaa43755c5f42f881fb13e8e767637"
+  },
+  "ui-01/test_interface_language.txt": {
+    "raw_bytes": 1846,
+    "raw_sha256": "646a47ff9c8a7494884cddcb77ca21ba63fe305e72f7bdb2aa5b39541f2de39c"
+  },
+  "ui-01/test_preview_help.txt": {
+    "raw_bytes": 1651,
+    "raw_sha256": "f213df012acffe3df5cf6767461268860c45eed2b750bcdb1115ccf255ab56ff"
+  },
+  "ui-01/test_product_workflow.txt": {
+    "raw_bytes": 6893,
+    "raw_sha256": "f1d1f8a92e01e81a406d6e4c2edb4eecbe4be604360a0baebb92fb10654d3ffa"
+  },
+  "ui-01/test_read_image_intake.txt": {
+    "raw_bytes": 1248,
+    "raw_sha256": "68efac6de59e4b5f9063d19e8ecdf268e930bee05fa9d14a6503bf3ad5c4d3ad"
+  },
+  "ui-01/test_read_inspection.txt": {
+    "raw_bytes": 1085,
+    "raw_sha256": "1c96c0a4bb4a0ff772d079aac7024a32c2154fd05adab032c4be9b4bfe09eb73"
+  },
+  "ui-01/test_utf8_import.txt": {
+    "raw_bytes": 1198,
+    "raw_sha256": "2afef4193651ceb0ce8f5d420db3b3300dd919d440d59431c30a14dd795c7dcc"
+  },
+  "probe-03/import.txt": {
+    "raw_bytes": 795,
+    "raw_sha256": "1e9664e288b4231fb0a1f3845e366f844c3ffd1de2349553dd9297046d09bdf8"
+  },
+  "probe-03/pack.txt": {
+    "raw_bytes": 1116,
+    "raw_sha256": "8c9054e2e158601e2e93714d001446d0e692a2d6abbdda368d50a3858fcec3aa"
+  },
+  "probe-03/startup.txt": {
+    "raw_bytes": 73,
+    "raw_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+  },
+  "probe-03/absent.txt": {
+    "raw_bytes": 356,
+    "raw_sha256": "7ffc3d84d3ac10fb9178f82354c3099ed67f38eb725194ecce56ada632d04c68"
+  },
+  "probe-03/valid.txt": {
+    "raw_bytes": 393,
+    "raw_sha256": "64683d2325d5a8998829b0347165233cf9be7d32ed3761fbf0230185c2ad2cdc"
+  },
+  "probe-03/invalid.txt": {
+    "raw_bytes": 356,
+    "raw_sha256": "7ffc3d84d3ac10fb9178f82354c3099ed67f38eb725194ecce56ada632d04c68"
+  }
+}
