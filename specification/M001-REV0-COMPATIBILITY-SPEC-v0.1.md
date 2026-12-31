@@ -3,7 +3,7 @@
 **English title:** M001 Revision 0 Compatibility Specification  
 **状态：DRAFT FOR REVIEW（待审草案）**  
 **规范对象：** M001 / method ID 1 / layout revision 0 / binary alphabet / ECC profiles 1 and 3  
-**源码基线：** main commit \`71940589dad9eb58b82ce35c24534aff9ed3f761\`  
+**源码基线：** main commit `71940589dad9eb58b82ce35c24534aff9ed3f761`  
 **本文件性质：** 从实际参考实现和已提交测试记录提取的兼容性规范草案，不是已经批准、冻结或发布的公共标准。
 
 > 本文件的目标是让不同开发者、AI 和编程语言能够实现相同的 M001 字节到矩阵映射。它不证明该格式已经过独立完整互操作验证，也不代表打印、相机、透视或任意环境下的可靠性保证。若发现文档与锁定源码不一致，应先记录差异并审查，不得自行改变现有格式。
