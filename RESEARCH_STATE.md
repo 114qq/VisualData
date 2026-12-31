@@ -97,3 +97,18 @@ Current-turn container execution: OPENBLAS_NUM_THREADS=1 python test_geometry_ab
 
 ## MarkerRank — executed local regression
 Current-turn container execution in /mnt/data/vd-repro: OPENBLAS_NUM_THREADS=1 python test_marker_rank.py > marker-rank.jsonl. Replace hard area/edge ratio filters with ascending sum of log ratios; retain convexity/min edge and candidate cap10. Default warp budget840; incomplete search suppresses output. Six reused holdout scenes: five exact single payloads, mixed-size dual code AMBIGUOUS; budget0/1/4 all SEARCH_INCOMPLETE with no output. Four same-size distractors require116 warps, first verified at5, 4.252s. Dual code ambiguity at5 warps. Local SHA256 marker_rank.py 580f6910055835d89512b142140b7e915e72769b79d2d818557b391284dbe87e; test_marker_rank.py 15a1475783a25672a7150ec1712d9c5a5adbe5a623802dc86b9ae39ad68ff96d; marker-rank.jsonl b37a1fbb6a3d1d0c5272c4f9cc44cce8155e3246c532956d58373b54e3eb4cb8. Repository source derived from equivalent edits, raw rows transcribed from actual stdout; readback checked, clean checkout not executed. No independent scenes, no strict time limit, no global detection guarantee. Next: projected header preflight with equivalence tests, then dependency audit. P02.6.5 remains active.
+
+
+## 2026-12-31 — M001 revision 0 source-derived compatibility specification
+
+- Opened Draft PR #133: https://github.com/114qq/VisualData/pull/133
+- Isolated branch: \`ai/chatgpt/m001-rev0-spec-20261231\`; documentation base is main commit \`71940589dad9eb58b82ce35c24534aff9ed3f761\`.
+- Added \`specification/M001-REV0-COMPATIBILITY-SPEC-v0.1.md\`, which transcribes the current M001 method-1 / layout-revision-0 / profile-1-and-3 behavior: grid layout, H0 header, CRC, SHA-256 frame, RS(255,223), interleaving, profile permutation, capacities, image-reader boundary, golden vectors and evidence limitations.
+- Updated \`specification/overview.md\` to distinguish the implemented M001 baseline from future typed-container, compression, encryption and multi-card layers.
+- Added \`specification/M001-REV0-SOURCE-MANIFEST.json\` with exact baseline/blob references.
+- Added \`specification/check_m001_arithmetic.py\` and captured its output in \`specification/evidence/M001-ARITHMETIC-CHECK-20261231.json\`.
+- The arithmetic helper was executed on Python 3.13.5: GF(256) sample multiplication, alpha order 255, the 32-root RS generator polynomial, CRC-16/CCITT-FALSE check, three H0 golden headers, all four capacity rows and all profile-3 permutation bijections passed. This is a bounded arithmetic check, not a full independent matrix encoder/decoder.
+- Confirmed current P0 candidate PR #116 head \`33f3fb9a4d0101f2967e216c4135500b46ddba51\` retains the same blobs for \`research/A0/verify.py\`, \`check.py\`, \`experiment.py\` and \`make_vdcode.py\` as the pinned main baseline. Its \`decoder.py\` sampler differs but does not define a new M001 matrix format.
+- Existing A0.1/A0.2/A1.1 results remain historical reported evidence; they were not rerun in this documentation PR. No physical-channel, arbitrary-scene or independent full interoperability claim is made.
+- No production code, M001 format, decoder default, dependency, release workflow or main branch was changed. PR #133 remains Draft and unmerged.
+- Next gates: independent full matrix encoder/decoder in another implementation; cross-language golden vectors for all G/profile/length boundaries; separate review of image-reader limitations; owner approval before calling the specification frozen.
