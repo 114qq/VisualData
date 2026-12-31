@@ -1,0 +1,27 @@
+FAILED chromium errors [] requests ['/', '/style.css', '/index.144x144.png', '/index.js', '/app.js', '/index.service.worker.js', '/app.js', '/index.144x144.png', '/index.180x180.png', '/index.512x512.png', '/index.audio.position.worklet.js', '/index.audio.worklet.js', '/index.html', '/index.js', '/index.manifest.json', '/index.offline.html', '/index.pck', '/index.png', '/index.wasm', '/style.css', '/index.144x144.png', '/index.wasm', '/index.pck']
+Traceback (most recent call last):
+  File "WORKTREE\web\browser_test.py", line 450, in <module>
+    exercise(playwright, args, False)
+  File "WORKTREE\web\browser_test.py", line 337, in exercise
+    page.wait_for_selector("body[data-ready=true]")
+  File "TEST_PACKAGES\playwright\sync_api\_generated.py", line 21637, in wait_for_selector
+    self._sync(
+  File "TEST_PACKAGES\playwright\_impl\_sync_base.py", line 125, in _sync
+    return task.result()
+  File "TEST_PACKAGES\playwright\_impl\page.py", line 464, in wait_for_selector
+    return await self._main_frame.wait_for_selector(
+  File "TEST_PACKAGES\playwright\_impl\frame.py", line 406, in wait_for_selector
+    result = await self._channel.waitForSelector(
+  File "TEST_PACKAGES\playwright\_impl\channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+  File "TEST_PACKAGES\playwright\_impl\channel_owner.py", line 394, in finish
+    raise e from None
+  File "TEST_PACKAGES\playwright\_impl\channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+  File "TEST_PACKAGES\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+playwright._impl._errors.TimeoutError: Page.wait_for_selector: Timeout 65000ms exceeded.
+Call log:
+  - waiting for locator("body[data-ready=true]") to be visible
+
+exit=1

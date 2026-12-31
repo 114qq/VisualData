@@ -1,0 +1,202 @@
+{
+  "task": "#105 workstreams 3 and 6 / avoid a one-minute stall after failed Web cache installation, follow-up to #124",
+  "base_commit": "88a29f58408028cf6d00018b79f81d2f1fa28894",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "node": "20.15.1",
+    "numpy": "2.2.6",
+    "psutil": "7.2.2"
+  },
+  "parameters": {
+    "reference": "88a29f58408028cf6d00018b79f81d2f1fa28894",
+    "owner_source": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "windows_codec_sha256": "ea6f2dd6f394a5871139a5bf8b141bc7ae5fa55b3931532542412f7e2270d20b",
+    "baseline_revision": "c4fb2cd412564f5b5c355d6575a330c81f9000ca01fe3fa7c99138a676e6d2fa",
+    "candidate_revision": "e63574f8dcbe55fcc8ab37173759ea5ac5c0a44cbe8f3cc717df91ee26e3dc8a",
+    "candidate_app_sha256": "03b7e9ecdfb559eda757a815d4db71c162fe5220e56243b5929700e024150a9d",
+    "template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+    "quota_bytes": 2097152,
+    "seed": "Fixed synthetic browser_test.TEXT fixture, one trial per listed condition, new browser contexts"
+  },
+  "commands": [
+    {
+      "command": "python -B qa/web-storage-105/first_load.py BASE before-01 CODEC --limit 2097152",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B qa/web-storage-105/first_load.py BASE normal-01 CODEC --limit 0",
+      "exit_code": 0
+    },
+    {
+      "command": "node --check web/static/app.js",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/check.py GODOT SITE_01 (missing Web export template)",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/check.py GODOT NEW_SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-storage-105/first_load.py NEW_SITE after-01 CODEC --limit 2097152",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-storage-105/first_load.py NEW_SITE after-normal-01 CODEC --limit 0",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-storage-105/missing_shell.py NEW_SITE missing-01 CODEC",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE results chromium --codec CODEC --chrome",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE results firefox --codec CODEC",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE results webkit --codec CODEC",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-storage-105/missing_shell.py NEW_SITE missing-02 CODEC",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B web/browser_test.py NEW_SITE results-02 chromium --codec CODEC --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py OWNER_WEB NEW_SITE upgrade-chromium-01 --engine chromium",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py OWNER_WEB NEW_SITE upgrade-firefox-01 --engine firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-polish-105/upgrade.py OWNER_WEB NEW_SITE upgrade-webkit-01 --engine webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "Python (stdin) compare SHA-256 of all 15 assets, recalculate both cache revisions, copy base with only app.js replaced",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/web-storage-105/first_load.py ONE_FILE_CONTROL single-01 CODEC --limit 2097152",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "The quota applies to an isolated Chrome origin. No physical device, real disk exhaustion, OS eviction or WAN experiment. Real browser timeouts are retained. A host time discontinuity was observed, causality unknown.",
+    "Incomplete offline installation can issue two WASM requests. Interrupted server writes appeared in the missing-asset control. Actual completed response bytes are unknown. No runtime downloads or cache policy were added.",
+    "Re-exported PCK differed at 20 byte positions. The app.js-only control retains the old worker identifier, for isolated testing only. Upgrade tests use the complete build.",
+    "Separate staged-tree verification first failed on the host's CRLF archive export. The tested app.js matches the LF Git blob. See evidence/lineendings-check.txt for both modes."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/web-storage-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/after-01.txt",
+      "sha256": "e83c07c0490d4d7f92ebad6ed76e3cd366384d4fab13d4a5a934a803d44decf6"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/after-normal-01.txt",
+      "sha256": "8529ddf8006dd5762e5bb2a5bd8e82fe906523b544ef7e8e60b38bd57540cd7d"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/before-01.txt",
+      "sha256": "afc3c0b6cc7d9c2682f1ab31ff8df73582dee920e650719f527b8d9d0fae8a82"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/build-01.txt",
+      "sha256": "9adf83d60fbf6ab4601a1370871038fcd28f5c6abbf2afb8793330d9619db012"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/build-02.txt",
+      "sha256": "b269381e4539ece5a48b49829c0484bbcd59ef075963b761a2a24db576e38f49"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/compare-01.txt",
+      "sha256": "fc2087c0b873692705fed29b69ece1378ced44a49630b5d83aaf402a86e54557"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/lineendings-check.txt",
+      "sha256": "8d90e781f687c805edf04ee48415dd14ac093d06ea2a0db1bae71c8df3949b2b"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/missing-01.txt",
+      "sha256": "a5c8bdc0570a614140e5c655a1d5e83e33f82d3934188752e24b27263787ee24"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/missing-02.txt",
+      "sha256": "77ab7eb155636390040b3d34ec70d0cb960b3a13102adfebd76155e5b5d44ac2"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/normal-01.txt",
+      "sha256": "e6b3af2372a6310d2acf383c9aa2f6216464a2a841bbd34bfa5eef0f894dbb15"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/origin.json",
+      "sha256": "2ba449dee0748f35dccdba146ec98d9c02d8c6dff77880c77d0a11ab5a724514"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/regression-chromium-01.txt",
+      "sha256": "252b8328d8cd7433d18455f16556a71edf01482e0c86af1e1730b3fbdd973a31"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/regression-chromium-02.txt",
+      "sha256": "1d5e03ccf1e34221d3a003706ff187444ce9ab7d7fef6ba3ed9466685b19a2d9"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/regression-firefox-01.txt",
+      "sha256": "aca1faa3ac76d4962baa3321697298ab01f3a27af79bf1e8aab1de6c0f78e48f"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/regression-webkit-01.txt",
+      "sha256": "32e5e25573ba9a278d761c73589c8e3a18745cdb6d7c2533287c5265cdbd1639"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/single-01.txt",
+      "sha256": "e584a79deaefbaa4d6b468e7eb4149f3df454a04d48e8965d222c526e990700a"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/syntax.txt",
+      "sha256": "8ec941839735d106c2ac220e99d86714b476110afb661496fda7526103c65431"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/upgrade-chromium-01.txt",
+      "sha256": "d399c3bf68c7caf26203490f8424b00fd4fd8fe457f520969fed292eed79ab7c"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/upgrade-firefox-01.txt",
+      "sha256": "4563922fd3762341748e81509b6a13b6dca80a1c8940091b6185fcdd27883984"
+    },
+    {
+      "path": "qa/web-storage-105/evidence/upgrade-webkit-01.txt",
+      "sha256": "ce12e1a89f99b4d0d56a71c9ba790bdfcf596c1d8d63ebc8dca56bfd185cc942"
+    },
+    {
+      "path": "qa/web-storage-105/first_load.py",
+      "sha256": "a8faebef168c887465985a29366f4e009c40efbf18d50ccef79ad880c7ebc7b4"
+    },
+    {
+      "path": "qa/web-storage-105/missing_shell.py",
+      "sha256": "cc349a19d8e650145ba79645a97ce41488281d5589f9985b50d1834065cda26b"
+    },
+    {
+      "path": "qa/web-storage-105/README.md",
+      "sha256": "8c463773591bf06aa43c2c3b56b31c413a369b6ec5375399e390e561c7c939d7"
+    }
+  ]
+}

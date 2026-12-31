@@ -1,0 +1,15 @@
+chromium 159.0.8154.113
+Page VisualData Offline ready
+Cache revision cce7e3ea8c756f0c5fa67b2b51d12f449140e0d69e1f49bf22ac39d211e3b606
+PASS old tab keeps synthetic text while new worker waits
+Page VDCode Offline ready
+Cache revision e63574f8dcbe55fcc8ab37173759ea5ac5c0a44cbe8f3cc717df91ee26e3dc8a
+PASS new cache active and old scoped cache removed
+Page VDCode Offline ready
+Cache revision e63574f8dcbe55fcc8ab37173759ea5ac5c0a44cbe8f3cc717df91ee26e3dc8a
+PASS offline after upgrade with loopback server stopped
+Expected cold offline failure Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:51307/
+Page VDCode Offline ready
+Cache revision e63574f8dcbe55fcc8ab37173759ea5ac5c0a44cbe8f3cc717df91ee26e3dc8a
+PASS online recovery and no false offline marker after cache removal
+exit=0
