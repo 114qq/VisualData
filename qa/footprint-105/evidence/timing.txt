@@ -1,0 +1,20 @@
+Verified plain {'files': 1324, 'raw_bytes': 279176512, 'tree_sha256': 'f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c'}
+plain samples {'start': 12, 'encode': 16, 'decode': 14, 'save_png': 4, 'save_bytes': 4, 'reject': 8}
+Verified ntfs {'files': 1324, 'raw_bytes': 279176512, 'tree_sha256': 'f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c'}
+ntfs samples {'start': 12, 'encode': 19, 'decode': 15, 'save_png': 4, 'save_bytes': 4, 'reject': 7}
+0 plain {'start': 395.0, 'encode': 503.7, 'decode': 459.8, 'save_png': 137.8, 'save_bytes': 137.0, 'reject': 261.4}
+0 ntfs {'start': 385.9, 'encode': 508.4, 'decode': 467.1, 'save_png': 138.4, 'save_bytes': 139.9, 'reject': 248.3}
+1 ntfs {'start': 384.4, 'encode': 519.9, 'decode': 464.1, 'save_png': 141.4, 'save_bytes': 136.6, 'reject': 250.9}
+1 plain {'start': 390.6, 'encode': 513.4, 'decode': 462.0, 'save_png': 137.6, 'save_bytes': 137.2, 'reject': 251.1}
+2 plain {'start': 386.4, 'encode': 508.0, 'decode': 475.4, 'save_png': 137.9, 'save_bytes': 137.8, 'reject': 251.2}
+2 ntfs {'start': 382.3, 'encode': 503.8, 'decode': 457.9, 'save_png': 138.2, 'save_bytes': 137.5, 'reject': 256.3}
+3 ntfs {'start': 384.2, 'encode': 507.5, 'decode': 467.3, 'save_png': 138.6, 'save_bytes': 136.5, 'reject': 250.7}
+3 plain {'start': 373.4, 'encode': 526.1, 'decode': 469.4, 'save_png': 147.6, 'save_bytes': 146.5, 'reject': 267.1}
+4 plain {'start': 396.1, 'encode': 521.4, 'decode': 465.0, 'save_png': 141.6, 'save_bytes': 136.5, 'reject': 259.4}
+4 ntfs {'start': 394.7, 'encode': 526.9, 'decode': 475.6, 'save_png': 137.5, 'save_bytes': 138.8, 'reject': 251.5}
+5 ntfs {'start': 377.7, 'encode': 511.5, 'decode': 471.5, 'save_png': 136.7, 'save_bytes': 135.3, 'reject': 253.5}
+5 plain {'start': 382.9, 'encode': 516.3, 'decode': 494.7, 'save_png': 139.1, 'save_bytes': 136.7, 'reject': 250.8}
+Median plain {'start': 388.5, 'encode': 514.85, 'decode': 467.2, 'save_png': 138.5, 'save_bytes': 137.1, 'reject': 255.3}
+Median ntfs {'start': 384.3, 'encode': 509.95, 'decode': 467.2, 'save_png': 138.3, 'save_bytes': 137.05, 'reject': 251.2}
+PASS verified output, refusals and unchanged inputs
+exit=0
