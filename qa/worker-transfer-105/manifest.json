@@ -1,0 +1,127 @@
+{
+  "task": "#105 D / #126 per-target transfer accounting and installation lifecycle tests",
+  "base_commit": "baba2e40db18746a7f627c8b3b698128b81fbe46",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Chrome 159.0.8154.113, Playwright 1.66.1. Only Chromium for this local CDP experiment."
+  },
+  "parameters": {
+    "source": "baba2e40db18746a7f627c8b3b698128b81fbe46",
+    "siteFrom": "qa/web-storage-105/evidence/build-02.txt",
+    "seed": "Deterministic lifecycle fixtures. Fresh origin per trace. No random dataset.",
+    "limit_bytes": 2097152,
+    "normal": "default",
+    "wasm_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "commands": [
+    {
+      "command": "python -u -B qa/worker-transfer-105/lifecycle.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE --limit 2097152",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE --limit 2097152",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE --limit 2097152",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/transfer.py SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/worker-transfer-105/failed_update.py SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/worker-transfer-105/verify.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No change to product, cache, timeout or installer. Timings not compared under debugger.",
+    "The controlled lifecycle tests use simulated workers, the failed update and transfer controls use real local Chrome registrations.",
+    "One browser version on Windows loopback. No physical device, storage exhaustion, WAN traffic or other engines inferred."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/worker-transfer-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/lifecycle-01.txt",
+      "sha256": "bbe450f8aa1725b7ac3f6c11023a3b37878f86cccc58f06ef141d1645c6ff1e9"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/normal-01.txt",
+      "sha256": "88b90bcb55aac039d93354a3154b0330031cb764d0e4758bf870efefacd8b09d"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/normal-02.txt",
+      "sha256": "0ffebb680ce23ff9a9cf26d3facc02bde40a25cd6cc9e857500c4592af9263b9"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/normal-03.txt",
+      "sha256": "32559fb45ee537f25ef689331d4935ea258bcbde64cc30ab2143141cd6d7de9a"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/origin.json",
+      "sha256": "1ec14d793094646a1b31f21409b002aceae15c8ab8f09b3fa127328e04236cc8"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/quota-01.txt",
+      "sha256": "10ecfa598e8e9b92b5e5209d5000c7c78fcf0665a75bc923ca0b0bbe7c246030"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/quota-02.txt",
+      "sha256": "4774cb999d218146f26998212c0e27bae354dd0c1350bf56874c44d321834fed"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/quota-03.txt",
+      "sha256": "e11548d3758b84af00fb8aae566f182872870e2bf0a24b180c66077f03b18232"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/update-01.txt",
+      "sha256": "b5e4b8d392c9cb7f707adb6128dbdc5f0a2e6541a6510df7da4e59c6d420570e"
+    },
+    {
+      "path": "qa/worker-transfer-105/evidence/verified.txt",
+      "sha256": "8339c9ef23cf957c16d3855d3d1e095ee9887ad8a3e7b6f0532a5920b8a81f66"
+    },
+    {
+      "path": "qa/worker-transfer-105/failed_update.py",
+      "sha256": "b57ae88a5feb551c096fbdfb08c187fe285fb5806dc329cf9c3bd06f478f9064"
+    },
+    {
+      "path": "qa/worker-transfer-105/lifecycle.py",
+      "sha256": "961e8b664aa90b3e3536a97edc5cab926fde9a392f5f499c8495fa8eb756c88e"
+    },
+    {
+      "path": "qa/worker-transfer-105/README.md",
+      "sha256": "a83c9b9e0bc2d88d9d3119ac1c149b3fb88cf7e7470f93df3029154c932f4d7b"
+    },
+    {
+      "path": "qa/worker-transfer-105/transfer.py",
+      "sha256": "137f27b997c1c5310d5965e73c2cf6bc03b44472f6fc40b1e9571f4e9d8d8162"
+    },
+    {
+      "path": "qa/worker-transfer-105/verify.py",
+      "sha256": "aca9299c385b4663ab771a35fed6ff2251d2221a7964a0e287b18044e2543287"
+    }
+  ]
+}

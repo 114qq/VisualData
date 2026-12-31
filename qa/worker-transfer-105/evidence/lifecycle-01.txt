@@ -1,0 +1,10 @@
+Chrome 159.0.8154.113
+absent 6.4 ms ['start'] Online only
+already failed 24.3 ms ['start'] Online only
+failed 36.4 ms ['redundant', 'start'] Online only
+claimed 43.7 ms ['activated', 'claim', 'new cache', 'start'] Offline ready
+update failed 35.2 ms ['redundant', 'start'] Online only
+controlled update 36.5 ms ['current cache', 'start'] Online only
+stuck 60031.4 ms ['start'] Online only
+PASS 7 controlled lifecycle cases with real timeout
+exit=0

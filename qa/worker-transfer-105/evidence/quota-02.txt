@@ -1,0 +1,47 @@
+{
+  "chrome": "159.0.8154.113",
+  "limit": 2097152,
+  "marker": "Online only",
+  "worker": [
+    "new",
+    "new",
+    "new",
+    "new",
+    "installing",
+    "installing",
+    "redundant"
+  ],
+  "serverBodyLengths": [
+    9436629,
+    9436629
+  ],
+  "observations": [
+    {
+      "target": "service_worker",
+      "requestId": "24176.19",
+      "type": "Fetch",
+      "initiator": "script",
+      "status": 200,
+      "fromServiceWorker": false,
+      "fromDiskCache": false,
+      "encoding": "gzip",
+      "contentLength": "9436629",
+      "encodedDataLength": 9436851
+    },
+    {
+      "target": "page",
+      "requestId": "24176.22",
+      "type": "Fetch",
+      "initiator": "script",
+      "status": 200,
+      "fromServiceWorker": false,
+      "fromDiskCache": false,
+      "encoding": "gzip",
+      "contentLength": "9436629",
+      "encodedDataLength": 9436851
+    }
+  ],
+  "errors": []
+}
+Origin quota reset
+exit=0
