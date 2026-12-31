@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS en create localized dialog and workspace cleanup
+PASS en retry available
+PASS en read localized dialog and workspace cleanup
+PASS en no stale save
+PASS zh_CN create localized dialog and workspace cleanup
+PASS zh_CN retry available
+PASS zh_CN read localized dialog and workspace cleanup
+PASS zh_CN no stale save
+PASS ja create localized dialog and workspace cleanup
+PASS ja retry available
+PASS ja read localized dialog and workspace cleanup
+PASS ja no stale save
+Dialog failures = 0
+exit=0

@@ -1,0 +1,24 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: card decode completed
+PASS: verified portrait region and rotation
+PASS: preview is the source sampler raster
+PASS: exact sample patch and no patch outside symbol
+PASS: verified CRLF payload still savable
+PASS: hiding the overlay preserves bytes
+PASS: inside 800x600 viewport: Control
+PASS: inside 800x600 viewport: Button
+PASS: inside 800x600 viewport: Button
+PASS: inside 800x600 viewport: Label
+PASS: input and output remain side by side in a small window
+PASS: new request clears prior pixels and disables saving immediately
+PASS: rotated symbol decode completed
+PASS: rotation is the correction applied by the decoder
+PASS: Simple view keeps the exact payload
+PASS: switching back restores the verified geometry
+PASS: cropped image decode completed
+PASS: rejection shows current pixels and trials without any verified geometry
+PASS: rejected input cannot expose the previous payload
+PASS: missing file handled
+PASS: unreadable file clears inspection
+Read inspection failures: 0

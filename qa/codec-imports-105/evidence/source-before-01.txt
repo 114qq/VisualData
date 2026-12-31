@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "WORKTREE\test_codec_bridge.py", line 196, in check_unavailable_codec
+    assert job.returncode == 1 and not job.stdout and len(job.stderr.splitlines()) == 1, (error, operation)
+AssertionError: ('ImportError', 'encode')
+exit=1

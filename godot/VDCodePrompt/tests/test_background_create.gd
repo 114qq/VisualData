@@ -268,6 +268,9 @@ func _reject(scenario: String) -> void:
 	var dialog := app.get_child(-1) as AcceptDialog
 	_check(app.previews.is_empty() and dialog != null and dialog.title == app.tr("Generation failed")
 		and _clean(job) and not app.generate_button.disabled, scenario + " blocked, cleaned, retry available")
+	if scenario == "unavailable":
+		_check(dialog != null and dialog.dialog_text == app.tr("VDCode could not load its image libraries. Extract the full package again or reinstall VDCode."),
+			"image library failure uses a local message instead of subprocess details")
 	if scenario in ["stdout", "stderr"]:
 		_check(job._overflow and job._stdout.size() <= Job.MAX_REPLY_BYTES and job._stderr.size() <= Job.MAX_REPLY_BYTES,
 			scenario + " oversize detected without accepting a truncated reply")
@@ -287,7 +290,7 @@ func _run() -> void:
 	await _late_result()
 	await _cancel_launcher_then_create()
 	await _read_during_create_drain()
-	for scenario in ["wrong", "failure", "nonzero", "signature", "dimensions", "truncated", "large", "bad_length", "stdout", "stderr"]:
+	for scenario in ["wrong", "failure", "unavailable", "nonzero", "signature", "dimensions", "truncated", "large", "bad_length", "stdout", "stderr"]:
 		await _reject(scenario)
 	var closing := _start("running", sample)
 	_check(await _until(func(): return FileAccess.file_exists(closing.workspace.path_join("started"))),

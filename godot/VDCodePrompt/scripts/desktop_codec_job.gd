@@ -122,6 +122,10 @@ func poll() -> Dictionary:
 	var reply := _stdout if exit_code == 0 else _stderr
 	if json.parse(reply.get_string_from_utf8()) != OK or not json.data is Dictionary:
 		return _finish(_failure("Invalid codec response."))
+	# Use a local message. Import diagnostics may contain installation paths.
+	if exit_code != 0 and str(json.data.get("status")) == "failure" \
+			and str(json.data.get("code")) == "codec_unavailable":
+		return _finish(_failure("VDCode could not load its image libraries. Extract the full package again or reinstall VDCode."))
 	return _handle_reply(json.data, exit_code)
 
 func _launch() -> Dictionary:

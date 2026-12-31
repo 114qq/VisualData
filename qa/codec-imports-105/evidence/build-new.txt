@@ -1,0 +1,8 @@
+234 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+234 INFO: Python: 3.10.11
+247 INFO: Platform: Windows-10-10.0.19045-SP0
+354 WARNING: Failed to collect submodules for 'numpy.f2py.tests' because importing 'numpy.f2py.tests' raised: ModuleNotFoundError: No module named 'pytest'
+22585 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+22615 INFO: Build complete! The results are available in: LAB\new\dist
+PNG codec: omit verified video plugin cv2\opencv_videoio_ffmpeg510_64.dll
+exit=0

@@ -1,0 +1,8 @@
+Image library unavailable: ImportError encode PASS
+Image library unavailable: ImportError decode PASS
+Image library unavailable: ImportError inspect PASS
+Image library unavailable: OSError encode PASS
+Image library unavailable: OSError decode PASS
+Image library unavailable: OSError inspect PASS
+Image library unavailable: Pillow encode PASS
+exit=0

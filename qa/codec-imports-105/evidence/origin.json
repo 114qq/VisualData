@@ -1,0 +1,178 @@
+{
+  "boot-01.txt": {
+    "raw_bytes": 83,
+    "raw_sha256": "0dfa0938b38cff03a037b0cd711878e22374a8949033c63b340a85e3b1baba4b"
+  },
+  "bridge-01.txt": {
+    "raw_bytes": 2885,
+    "raw_sha256": "42061b2e961ff0d931674fe485168402b417a61d434a18fd901110db73e6cda2"
+  },
+  "browser-chromium-01.txt": {
+    "raw_bytes": 1420,
+    "raw_sha256": "4c99671266ef30a90644ff5fe44cc217ab375513a782fa88466bc45342c611b5"
+  },
+  "browser-firefox-01.txt": {
+    "raw_bytes": 2207,
+    "raw_sha256": "e4d8e6cde13c88ccde870c869e0ad2cdaefb1d3b1d14510b7912320dd943a39c"
+  },
+  "browser-webkit-01.txt": {
+    "raw_bytes": 1690,
+    "raw_sha256": "2c0b2aa3eae521ade28382bf0eae55a6e977a5c80539e83dcc7beb09fc31d7ff"
+  },
+  "build-new.txt": {
+    "raw_bytes": 25277,
+    "raw_sha256": "0e97d7cb71129fcd4c22be38a6489994f8b77eacfa324df7a071d3016fe58ebb"
+  },
+  "decoder-01.txt": {
+    "raw_bytes": 49,
+    "raw_sha256": "818893734fc75d2279e3ff751aaecf5fb99d9317078123b4f9cca2c552c3ca46"
+  },
+  "dialog-after-01.txt": {
+    "raw_bytes": 584,
+    "raw_sha256": "ee16ddb1bc5f6c45c4de8d5fe81e6819f70099fe6ee24b9ef423da808c44a0db"
+  },
+  "dialog-before-01.txt": {
+    "raw_bytes": 29072,
+    "raw_sha256": "2e5c8ced8f5ffb483629fcd9e7c662088eb75ba237ab6156977c364727617e1a"
+  },
+  "early-01.txt": {
+    "raw_bytes": 269,
+    "raw_sha256": "ed3860ba408a01f85aa10b3dd56868cc02d2d76158953e545ff1b687b907bc96"
+  },
+  "export-01.txt": {
+    "raw_bytes": 4218,
+    "raw_sha256": "adfc3e565d8d36cd283f0dce5ebf3f5849e0a808b8b43d7b0b50d4ceccb58495"
+  },
+  "locked-after-01.txt": {
+    "raw_bytes": 1062,
+    "raw_sha256": "0b1db57304704ad620455cb5750805f5e6de8257d1672d48e377fde1a93f54f7"
+  },
+  "locked-before-01.txt": {
+    "raw_bytes": 1401,
+    "raw_sha256": "b18a99b3f6ffd3433f272010c4914b81d88b0c15bd49a746a18523ee83c90c0c"
+  },
+  "new-bridge-01.txt": {
+    "raw_bytes": 1600,
+    "raw_sha256": "68dd5a5c1fecf5b9fac835299e7d48be958b8d7f2d6b37e408243081e9f17020"
+  },
+  "new-cli-01.txt": {
+    "raw_bytes": 904,
+    "raw_sha256": "9b30cc1a05bb55465c3f3937eab8382fbeb0fb46725636597d7efff3a628cdf4"
+  },
+  "source-after-01.txt": {
+    "raw_bytes": 357,
+    "raw_sha256": "fbb8491a237227c6a1a319ec41cb6e43f5b55c09a16dc4b0f73601bf88f2c66c"
+  },
+  "source-before-01.txt": {
+    "raw_bytes": 373,
+    "raw_sha256": "534dda44ff0e6435c54af22ebfcce9c70189a30483d44d7f8d853133a6eadde6"
+  },
+  "summary-01.txt": {
+    "raw_bytes": 219,
+    "raw_sha256": "d2eed001c73ae67d108a67e76524814513a5935f682eab6bcd345b4c389d3bfb"
+  },
+  "web-build-01.txt": {
+    "raw_bytes": 10152,
+    "raw_sha256": "35870d628ae5977e329f0a0f447ff28b4d77cd8cb167c2bde2cb76c3d3a96a9b"
+  },
+  "size.json": {
+    "raw_bytes": 684,
+    "raw_sha256": "c24ea0ce1215afcebb22d050f189429f807cf654cfce2a551b5ada142f117711"
+  },
+  "godot/import.txt": {
+    "raw_bytes": 3079,
+    "raw_sha256": "75ce7bbf1333fcab06159a1037e6826f22c45b92f9415dd85771411cedb86e79"
+  },
+  "godot/run.txt": {
+    "raw_bytes": 624,
+    "raw_sha256": "31882232e18b75599f4cc0dae3f8640d93f8f3a7e98e1d05c4edc591c91ac820"
+  },
+  "godot/start.txt": {
+    "raw_bytes": 75,
+    "raw_sha256": "b16651cbedbab0a7b519f9e5b498eea40cb33bfb72252e264a7f4c2412765d58"
+  },
+  "godot/test_background_copy.txt": {
+    "raw_bytes": 2201,
+    "raw_sha256": "fc39cb98069a326a8eec9b4a44e9533e7239881a6f73c03670795861534ccb7f"
+  },
+  "godot/test_background_create.txt": {
+    "raw_bytes": 3863,
+    "raw_sha256": "16f317e20e3a31d98be4f297b46112720171597b3c19487557823926d13723b9"
+  },
+  "godot/test_background_decode.txt": {
+    "raw_bytes": 1194,
+    "raw_sha256": "e74f55220b8f43cb7fa43bc55e16719846d047632a7ef7ae720d6412c4be1416"
+  },
+  "godot/test_background_save.txt": {
+    "raw_bytes": 2101,
+    "raw_sha256": "c8843729848f6382e8eed2a787b57ce041fd477bea01496ce94c04a8dde7ca97"
+  },
+  "godot/test_byte_tools.txt": {
+    "raw_bytes": 1634,
+    "raw_sha256": "8e65de9d5445008ab6dca7506bac05eabc0a829c26b865b5d566f7e4eac672d3"
+  },
+  "godot/test_card_image_inspector.txt": {
+    "raw_bytes": 558,
+    "raw_sha256": "8c2eee66061320ba9d8978a14fd40858ed3333d5a54db35ad09f75dcd2125dc0"
+  },
+  "godot/test_create_card_preview.txt": {
+    "raw_bytes": 932,
+    "raw_sha256": "f088ea117a95177003cd93d920b3f46bd1c4a249c74d08f2aac57d341d7e50ce"
+  },
+  "godot/test_decode_state.txt": {
+    "raw_bytes": 1357,
+    "raw_sha256": "7758341720d10b7aed08f2b7ee68718a759e3d6a7d95fc1e97990082c515a1b9"
+  },
+  "godot/test_focus_text_edit.txt": {
+    "raw_bytes": 338,
+    "raw_sha256": "e9c27f3c57849fa64357f4ac9967a6f3e249f493e60caec298689808b184bc21"
+  },
+  "godot/test_focus_traversal.txt": {
+    "raw_bytes": 1055,
+    "raw_sha256": "63e532147da0401b05569aaa1bf2856822eaa43755c5f42f881fb13e8e767637"
+  },
+  "godot/test_interface_language.txt": {
+    "raw_bytes": 1846,
+    "raw_sha256": "646a47ff9c8a7494884cddcb77ca21ba63fe305e72f7bdb2aa5b39541f2de39c"
+  },
+  "godot/test_product_workflow.txt": {
+    "raw_bytes": 6890,
+    "raw_sha256": "f101baf3abf9048b423beaa87543a94198714b126a47a5e9e248a47b1e1bc25a"
+  },
+  "godot/test_read_image_intake.txt": {
+    "raw_bytes": 1248,
+    "raw_sha256": "68efac6de59e4b5f9063d19e8ecdf268e930bee05fa9d14a6503bf3ad5c4d3ad"
+  },
+  "godot/test_read_inspection.txt": {
+    "raw_bytes": 1085,
+    "raw_sha256": "1c96c0a4bb4a0ff772d079aac7024a32c2154fd05adab032c4be9b4bfe09eb73"
+  },
+  "godot/test_utf8_import.txt": {
+    "raw_bytes": 1198,
+    "raw_sha256": "2afef4193651ceb0ce8f5d420db3b3300dd919d440d59431c30a14dd795c7dcc"
+  },
+  "web/chromium.json": {
+    "raw_bytes": 4284,
+    "raw_sha256": "f0376c106d6c00aef72b05567ed5237426b082a240134bdd19080007b2091860"
+  },
+  "web/chromium-mobile.json": {
+    "raw_bytes": 2974,
+    "raw_sha256": "457179357fcf0a584cc37ae11dde19650ac38a82cdf212c71b770c12c0ef446f"
+  },
+  "web/firefox.json": {
+    "raw_bytes": 3903,
+    "raw_sha256": "aae7f7c41b64af036e49584fb5d22583ad85f2715db1ba0ed6f055313034811e"
+  },
+  "web/firefox-mobile.json": {
+    "raw_bytes": 2595,
+    "raw_sha256": "1dba76fc5814474e10bf793321ebe7d0b3cb3137e1ac56756c27298917661ec3"
+  },
+  "web/webkit.json": {
+    "raw_bytes": 3881,
+    "raw_sha256": "e30d2657be2a7a111bb25b5c8ee9b0916c87eb16bdeffca8c7e0dfc2377d2c2b"
+  },
+  "web/webkit-mobile.json": {
+    "raw_bytes": 2571,
+    "raw_sha256": "7dcf4793ed918a515143afbb27c0c6c01f395417c6893bb51717f7dbdf38a773"
+  }
+}
