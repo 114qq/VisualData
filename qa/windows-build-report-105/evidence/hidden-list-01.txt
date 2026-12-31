@@ -1,0 +1,3 @@
+manifest ['vdcode-codec.exe']
+actual ['vdcode-codec/vdcode-codec.exe']
+exit=0

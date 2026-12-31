@@ -1,0 +1,3 @@
+files present ['extra.dat', 'vdcode-codec.exe']
+missing from inventory ['extra.dat']
+exit=1

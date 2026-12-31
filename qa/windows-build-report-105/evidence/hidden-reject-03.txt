@@ -1,0 +1,9 @@
+usage: verify_windows_archives.py [-h] --commit COMMIT [--summary SUMMARY]
+                                  manifest
+verify_windows_archives.py: error: vdcode-codec-windows-x64.zip missing 'vdcode-codec/extra.dat' (1 missing)
+Exception: LAB\validate.ps1:2
+Line |
+   2 |  … EXITCODE -ne 0) { throw "Windows ZIP inventory verification failed" }
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Windows ZIP inventory verification failed
+exit=1

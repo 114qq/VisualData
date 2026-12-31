@@ -1,0 +1,4 @@
+PyYAML 6.0.3 study workflow sha256 3312951dbf8b620c560d37052375d2e7218ba96d135a63edf2f3f765b9af18f0
+PASS workflow parses, hidden files inventoried and verification before upload
+PASS no success summary in missing-file case, both real summaries identical
+exit=0

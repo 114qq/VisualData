@@ -10,22 +10,24 @@ On Windows with Python 3.11:
 python -m pip install -r requirements-decoder.txt
 python -m pip install "pyinstaller>=6,<7"
 pyinstaller --noconfirm --clean packaging/vdcode-codec.spec
-.`dist\vdcode-codec\vdcode-codec.exe` --help
+.\dist\vdcode-codec\vdcode-codec.exe --help
 ```
 
 The spec uses PyInstaller one-folder mode and bundles OpenCV, NumPy, Pillow, and the repository's M001 modules. The end-user does not need a system Python installation.
 
 ## CI
 
-Workflow `.github/workflows/vdcode-windows-codec.yml` builds on a Windows x64 runner and uploads a 14-day artifact with per-file sizes and SHA-256 hashes. This is a packaging smoke test, not a signed installer or clean-machine acceptance test.
+The [Windows x64 study](../.github/workflows/vdcode-windows-codec.yml) builds both tools. The job summary lists the compressed size, unpacked file bytes and file count for each standalone ZIP and the combined ZIP. The 14-day Actions artifact includes all three ZIPs and build records. The Godot owner preview has a separate build.
+
+Before upload, [the checker](verify_windows_archives.py) compares the source commit, ZIP sizes and SHA-256 values, and every archived file against the build inventory. The inventory includes hidden files so that an omitted file fails the study. The overlap row counts files shared by both tools at the same relative path, size and SHA-256. It measures uncompressed bytes per copy. Actual disk allocation and savings from packaging changes require separate measurements.
+
+To recheck an extracted Actions artifact, keep all three ZIPs beside `BUILD-MANIFEST.json`. Run the commands below from a checkout of the exact PR head, with the artifact contents in `dist`.
+
+```powershell
+python -B packaging/test_windows_archives.py -v
+python -B packaging/verify_windows_archives.py dist/BUILD-MANIFEST.json --commit (git rev-parse HEAD)
+```
 
 ## Limitations
 
-- Dependency versions are currently resolved during the build; exact lockfile and reproducible-build work remains.
-- The workflow builds only the codec helper, not the Godot EXE/PCK or combined installer.
-- No code signing, antivirus reputation validation, Windows clean-VM install/uninstall test, or measured end-user startup/memory test is claimed.
-- Build artifact size is measured by CI output manifest; no size estimate should be described as an actual measurement.
-
-## Size study
-
-The Windows workflow builds both `vdcode-codec` and `VDCodePrompt-Python` in one run. It writes `dist/BUILD-MANIFEST.json` with per-file byte sizes and SHA-256 values, plus total unpacked directory size. This is not a Godot build and does not yet measure a combined Godot installer.
+The study resolves dependencies during the build. It covers packaging and codec smoke tests. Signing, clean-machine acceptance, antivirus reputation, startup time and memory use require separate validation.

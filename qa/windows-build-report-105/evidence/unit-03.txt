@@ -1,0 +1,16 @@
+test_ambiguous_windows_inventory (__main__.ArchiveTests) ... ok
+test_append_only_after_all_three_pass (__main__.ArchiveTests) ... ok
+test_combined_missing_desktop (__main__.ArchiveTests) ... ok
+test_extra_or_duplicate_path (__main__.ArchiveTests) ... ok
+test_hidden_file_in_inventory_only (__main__.ArchiveTests) ... ok
+test_same_size_different_bytes (__main__.ArchiveTests) ... ok
+test_source_mismatch (__main__.ArchiveTests) ... ok
+test_summary_counts_combined_files_once_per_tool (__main__.ArchiveTests) ... ok
+test_unexpected_archive_name (__main__.ArchiveTests) ... ok
+test_wrong_unpacked_total (__main__.ArchiveTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.246s
+
+OK
+exit=0
