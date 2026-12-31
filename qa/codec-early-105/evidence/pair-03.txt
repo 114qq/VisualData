@@ -1,0 +1,13 @@
+Build files 1273 changes ['vdcode-codec.exe'] library members match
+base oversize True True
+base exists True True
+base missing True True
+base valid True True
+candidate oversize False False
+candidate exists False False
+candidate missing False False
+candidate valid True True
+base median ms {'oversize': 244.45, 'exists': 247.95, 'missing': 253.4, 'valid': 821.4}
+candidate median ms {'oversize': 126.35, 'exists': 123.45, 'missing': 122.0, 'valid': 825.25}
+PASS identical JSON replies, boundary image digests, refusal and cleanup checks
+exit=0

@@ -1,0 +1,4 @@
+Entry counts 151 151 same members True
+Differing files 1
+_collections_abc.pyc 32821 32821 20 header equal True
+base_library.zip SHA-256 70d35b4a497f98bf4c8a990556e4945ac4355b349ab6b8a6c413b8952f595d15 8658db007923a096f5546399b677d14b0f1d750fac926cab04404ffdba9359b8

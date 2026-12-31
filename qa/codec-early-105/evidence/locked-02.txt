@@ -1,0 +1,13 @@
+base cv2.pyd 3314 child_exit 1 expected ImportError
+base cv2.pyd 3313 child_exit 1 expected ImportError
+base *openblas*.dll 3314 child_exit 1 expected ImportError with numpy hint
+base *openblas*.dll 3313 child_exit 1 expected ImportError with numpy hint
+base none 3314 child_exit 1 one stderr capacity JSON
+base none 3313 child_exit 0 verified stdout JSON
+candidate cv2.pyd 3314 child_exit 1 one stderr capacity JSON
+candidate cv2.pyd 3313 child_exit 1 expected ImportError
+candidate *openblas*.dll 3314 child_exit 1 one stderr capacity JSON
+candidate *openblas*.dll 3313 child_exit 1 expected ImportError with numpy hint
+candidate none 3314 child_exit 1 one stderr capacity JSON
+candidate none 3313 child_exit 0 verified stdout JSON
+exit=0

@@ -1,0 +1,39 @@
+test_existing_output_takes_precedence (__main__.EarlyChecks) ... FAIL
+test_missing (__main__.EarlyChecks) ... FAIL
+test_oversize (__main__.EarlyChecks) ... FAIL
+
+======================================================================
+FAIL: test_existing_output_takes_precedence (__main__.EarlyChecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 48, in test_existing_output_takes_precedence
+    self.assertEqual(self.refuse()["code"], "output_exists")
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 29, in refuse
+    self.assertEqual(len(res.stderr.splitlines()), 1, "Expected one JSON line")
+AssertionError: 6 != 1 : Expected one JSON line
+
+======================================================================
+FAIL: test_missing (__main__.EarlyChecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 42, in test_missing
+    self.assertTrue(self.refuse()["reason"])
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 29, in refuse
+    self.assertEqual(len(res.stderr.splitlines()), 1, "Expected one JSON line")
+AssertionError: 6 != 1 : Expected one JSON line
+
+======================================================================
+FAIL: test_oversize (__main__.EarlyChecks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 37, in test_oversize
+    self.assertEqual(self.refuse()["reason"],
+  File "WORKTREE\qa\codec-early-105\test_early.py", line 29, in refuse
+    self.assertEqual(len(res.stderr.splitlines()), 1, "Expected one JSON line")
+AssertionError: 6 != 1 : Expected one JSON line
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.269s
+
+FAILED (failures=3)
+exit=1

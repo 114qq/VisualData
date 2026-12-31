@@ -1,0 +1,3 @@
+PASS both inventories, eight medians and observed module sets
+PASS expected prior failures and 17 Godot exits including import and launch
+PASS 6 reciprocal browser cases using the benchmarked candidate

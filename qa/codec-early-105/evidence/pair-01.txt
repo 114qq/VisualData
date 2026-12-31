@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "WORKTREE\qa\codec-early-105\paired.py", line 12, in <module>
+    import psutil
+ModuleNotFoundError: No module named 'psutil'
+exit=1
