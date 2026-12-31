@@ -1,0 +1,192 @@
+{
+  "task": "#105 / #134 independent JS encoder reproduction and input ownership fix",
+  "base_commit": "97a3e85fdc371092f105a7286f944f47bd62d419",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 19045 x64, PowerShell 7.7.0, CPython 3.10.11, Node.js 20.15.1",
+    "browser": "Playwright 1.66.1, Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2, headless loopback",
+    "reader": "NumPy 2.2.6, OpenCV 5.1.0"
+  },
+  "parameters": {
+    "baseline": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+    "verify_blob": "86c58efef2c9ed7addc14bf4b82b759b33b890ae",
+    "seed": 20261231,
+    "positive_per_engine": 43,
+    "negative_per_engine": 12,
+    "engines": 3,
+    "checkouts": "Clean pinned index snapshot, original Git archive and isolated candidate index snapshot. Git core.autocrlf=false unless specified."
+  },
+  "commands": [
+    {
+      "command": "original | node --test --test-reporter=tap research/A0/interop/javascript/test.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "original | python -B research/A0/interop/generate_python_boundary_vectors.py",
+      "exit_code": 0
+    },
+    {
+      "command": "original after regeneration | node --test --test-reporter=tap research/A0/interop/javascript/test.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "original + new tests | node --test --test-reporter=tap research/A0/interop/javascript/test.mjs",
+      "exit_code": 1
+    },
+    {
+      "command": "candidate | node --test --test-reporter=tap research/A0/interop/javascript/test.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "candidate | python -B research/A0/interop/generate_python_boundary_vectors.py",
+      "exit_code": 0
+    },
+    {
+      "command": "candidate | python -B -O research/A0/interop/generate_python_boundary_vectors.py",
+      "exit_code": 0
+    },
+    {
+      "command": "candidate after regeneration | node --test --test-reporter=tap research/A0/interop/javascript/test.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "regenerated original + pristine expected | python -B -u qa/js-browser-review-105/test_generator.py",
+      "exit_code": 1
+    },
+    {
+      "command": "original archive + unmodified test | python -B -u qa/js-browser-review-105/test_generator.py",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B -u qa/js-browser-review-105/test_generator.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/js-browser-review-105/source_review.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git -c core.autocrlf=true checkout-index --prefix=<temp>/ -- research/A0/interop/javascript/python-boundary-vectors.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -c <compare checkout bytes against pinned LF fixture>",
+      "exit_code": 0
+    },
+    {
+      "command": "original | node --input-type=module - < README probe",
+      "exit_code": 1
+    },
+    {
+      "command": "candidate | node --input-type=module - < README probe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/js-browser-review-105/browser.py --module <original>/research/A0/interop/javascript/m001-rev0-encoder.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/js-browser-review-105/browser.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Software tests on logical matrices only. Existing Python decoder, no independent JS decoder, no new RS correction, PNG, print, camera or mobile results.",
+    "Original reports remain scoped to their pinned commit. This candidate still needs review."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/js-browser-review-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/js-browser-review-105/browser.py",
+      "sha256": "ad774ea0448f711dc47343f4b0aad6c02c15402707dfd660fa418c2f17ae3040"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/browser-fixed-01.txt",
+      "sha256": "51dab6047dcd0b6f6e4244cb3ba9a06b9328b37e5d2f46923bfb0bd65cb2a0e0"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/browser-original-01.txt",
+      "sha256": "ec98e181b21bfe9960d3b15c1e3c98f7235c959edff73e2181dbf224885c76ec"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/crlf-checkout-01.txt",
+      "sha256": "e091e729950728d9748b3101d42afb3f5acb10d05f01574895534a0b4ee4dd00"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/frame-fixed-01.txt",
+      "sha256": "4bf1f3310df6ca267fcae62a2f21b355ae5de1a2b8f7fab963e3cea6a9caec13"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/frame-original-01.txt",
+      "sha256": "4bce22bb909c8161ecdc391490dc4d4115475e2f16892f13de6f93e6d87d8e11"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/generator-fixed-01.txt",
+      "sha256": "1029a677074c01906315b9bce4b574c8cb28f274e2b5c6b463030afdaad7a188"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/generator-original-01.txt",
+      "sha256": "cf57d130b7efc332d1ff6553cf227d915f7081f0c033479fa135165422d78100"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/generator-original-02.txt",
+      "sha256": "b8872d65272f62321485efb2d345d24e9ea68fe796a6b369a2304dfde2bc79ba"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/node-fixed-01.txt",
+      "sha256": "690459da6f9dbbba9458b229d3a9acf957ec1076906d41cf54958614c07ec319"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/node-fixed-02.txt",
+      "sha256": "a3dc106deb052af9eb285a470622ed111e06c681f2f8843dd3022bc99e44fd26"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/node-old-01.txt",
+      "sha256": "63082b9803406dbd04077fbdd23a6260845cb9b722a66054aa28a3d693bc968a"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/node-old-02.txt",
+      "sha256": "ece088efbcd2c2463b2674db77731c6cf2bfcb712572f23d58e512f7269b5405"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/node-red-01.txt",
+      "sha256": "a5ad2a7336139376c8ec4932e5aa452288cb0b4ec6ee01bef467fb7cb1aae4d7"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/origin.json",
+      "sha256": "0e4405430e6ea2c8d1936f29f0abceb4b485fb4b38177aaa11972208f3eca190"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/python-fixed-01.txt",
+      "sha256": "aab5f59dae150d75111da60b877b1de759c70c1b7ad89499aaa82a247af24391"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/python-fixed-O-01.txt",
+      "sha256": "aab5f59dae150d75111da60b877b1de759c70c1b7ad89499aaa82a247af24391"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/python-old-01.txt",
+      "sha256": "3906b7d5f74c37e579f2f107abbaff2083e621d8d40135f1a2302f55f3322e8a"
+    },
+    {
+      "path": "qa/js-browser-review-105/evidence/source-review-01.txt",
+      "sha256": "44f964635f6c5f483b612e29e845784f41333c3dbe2c2643e098cd9b75df5060"
+    },
+    {
+      "path": "qa/js-browser-review-105/README.md",
+      "sha256": "37ef6beb90d1130fdcece92eae89993b1e877470d1100806025bbb06aa484d77"
+    },
+    {
+      "path": "qa/js-browser-review-105/source_review.py",
+      "sha256": "d19d654f95d7aa02f391e33397c5aff12b335ec3e4f5883bafd4608e2cfbb653"
+    },
+    {
+      "path": "qa/js-browser-review-105/test_generator.py",
+      "sha256": "e89217ed6dd428a0f775a933d391370975ec0ba446e8e76f5f2f84b1e7e25ea1"
+    }
+  ]
+}

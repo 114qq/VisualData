@@ -33,16 +33,16 @@ for grid in (64, 96, 128, 192):
                 encoded["matrix_sha256"],
             ])
 
-compact = json.loads((A0_DIR / "vectors.json").read_text())
+compact = json.loads((A0_DIR / "vectors.json").read_bytes())
 for fixture in compact["cases"]:
     encoded = verify.encode(
         fixture["g"], fixture["profile"], bytes.fromhex(fixture["payload"])
     )
-    assert encoded["header"] == fixture["header"]
-    assert encoded["a"] == fixture["a"]
-    assert encoded["header_slots"] == fixture["header_slots"]
-    assert hashlib.sha256(bytes.fromhex(encoded["frame"])).hexdigest() == fixture["frame_sha256"]
-    assert encoded["matrix_sha256"] == fixture["matrix_sha256"]
+    for key in ("header", "a", "header_slots", "matrix_sha256"):
+        if encoded[key] != fixture[key]:
+            raise ValueError(f"Compact fixture mismatch in {key}")
+    if hashlib.sha256(bytes.fromhex(encoded["frame"])).hexdigest() != fixture["frame_sha256"]:
+        raise ValueError("Compact fixture mismatch in frame_sha256")
 
 output = {
     "source": f"research/A0/verify.py at main {SOURCE_COMMIT}",
@@ -54,7 +54,7 @@ output = {
     "vectors": records,
 }
 output_path = Path(__file__).resolve().parent / "javascript" / "python-boundary-vectors.json"
-output_path.write_text(json.dumps(output, separators=(",", ":")) + "\n")
+output_path.write_bytes((json.dumps(output, separators=(",", ":")) + "\n").encode("utf-8"))
 print(json.dumps({
     "status": "PASS",
     "source_commit": SOURCE_COMMIT,

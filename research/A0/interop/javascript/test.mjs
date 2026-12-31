@@ -71,6 +71,39 @@ test("matches all 32 pinned Python boundary vectors", async () => {
   }
 });
 
+test("snapshot input before the first await, including Node Buffer views", async () => {
+  const expected = Uint8Array.of(0, 255, 65);
+  const reference = await encodeM001(expected, { grid: 64, profile: 1 });
+  const inputs = [
+    Buffer.from([9, 0, 255, 65, 9]).subarray(1, 4),
+    Uint8Array.of(9, 0, 255, 65, 9).subarray(1, 4),
+    expected.slice().buffer,
+  ];
+  for (const input of inputs) {
+    const pending = encodeM001(input, { grid: 64, profile: 1 });
+    const view = input instanceof ArrayBuffer ? new Uint8Array(input) : input;
+    view.fill(42);
+    const result = await pending;
+    assert.deepEqual(Array.from(result.payload), Array.from(expected));
+    assert.deepEqual(result.frame, reference.frame);
+    assert.deepEqual(result.matrix, reference.matrix);
+    result.payload.fill(99);
+    assert.deepEqual(Array.from(view), [42, 42, 42]);
+  }
+});
+
+test("reject oversize input before asking for a copy", async () => {
+  class TrackedView extends Uint8Array {
+    slice() { throw new Error("unexpected copy"); }
+  }
+  class TrackedBuffer extends ArrayBuffer {
+    slice() { throw new Error("unexpected copy"); }
+  }
+  for (const input of [new TrackedView(3314), new TrackedBuffer(3314)]) {
+    await assert.rejects(encodeM001(input), /capacity/);
+  }
+});
+
 test("rejects unsupported parameters and malformed payloads", async () => {
   await assert.rejects(encodeM001(new Uint8Array(), { grid: 65, profile: 1 }), /grid/);
   await assert.rejects(encodeM001(new Uint8Array(), { grid: 64, profile: 4 }), /profile/);

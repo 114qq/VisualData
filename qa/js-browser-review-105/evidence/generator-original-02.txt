@@ -1,0 +1,39 @@
+optimized=False bytes=12714 sha256=f074a94ec36852c664521b660802ed8a337543bb6307288e246a4bead02c9095
+optimized=True bytes=12714 sha256=f074a94ec36852c664521b660802ed8a337543bb6307288e246a4bead02c9095
+test_exact_output (__main__.GeneratorTests) ... test_rejects_changed_reference_without_replacing_output (__main__.GeneratorTests) ...
+======================================================================
+FAIL: test_exact_output (__main__.GeneratorTests) (optimized=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "LAB\original-02\qa\js-browser-review-105\test_generator.py", line 40, in test_exact_output
+    self.assertEqual(actual, wanted)
+AssertionError: b'{"s[12651 chars]86a5fe9ca1de469ca801756003fa1cd3bf9e7de89b331534bfa3fa"]]}\r\n' != b'{"s[12651 chars]86a5fe9ca1de469ca801756003fa1cd3bf9e7de89b331534bfa3fa"]]}\n'
+
+======================================================================
+FAIL: test_exact_output (__main__.GeneratorTests) (optimized=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "LAB\original-02\qa\js-browser-review-105\test_generator.py", line 40, in test_exact_output
+    self.assertEqual(actual, wanted)
+AssertionError: b'{"s[12651 chars]86a5fe9ca1de469ca801756003fa1cd3bf9e7de89b331534bfa3fa"]]}\r\n' != b'{"s[12651 chars]86a5fe9ca1de469ca801756003fa1cd3bf9e7de89b331534bfa3fa"]]}\n'
+
+======================================================================
+FAIL: test_rejects_changed_reference_without_replacing_output (__main__.GeneratorTests) (optimized=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "LAB\original-02\qa\js-browser-review-105\test_generator.py", line 52, in test_rejects_changed_reference_without_replacing_output
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : {
+  "status": "PASS",
+  "source_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+  "cases": 32,
+  "compact_fixtures_cross_checked": 3,
+  "output": "TEMP\\tmpqcp3q2n4\\interop\\javascript\\python-boundary-vectors.json"
+}
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.019s
+
+FAILED (failures=3)
+exit=1
