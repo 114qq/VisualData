@@ -29,7 +29,8 @@
       <button id="read" aria-pressed="false"><svg><use href="#scan"/></svg><span data-i="read"></span></button>
     </nav>
     <div class="tools">
-      <span id="offline" role="status"></span>
+      <span id="offline" role="status" aria-describedby="cache-info"></span>
+      <span id="cache-info" data-i="cacheInfo" hidden></span>
       <label><svg><use href="#lang"/></svg><select id="language" aria-label="Language"></select></label>
     </div>
   </div></header>

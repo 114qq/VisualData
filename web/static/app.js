@@ -31,7 +31,8 @@ const translations = {
       "hint": "For exact file bytes, use Import file.",
       "privacy": "Processed on this device. No uploads. Cards are unencrypted.",
       "loading": "Starting…",
-      "offline": "Offline ready",
+      "offline": "Offline cache present",
+      "cacheInfo": "Only cache entries are checked. File contents are not verified. The first visit requires a connection.",
       "online": "Online only",
       "unavailable": "Could not start Godot. Check WebGL 2 and reload.",
       "large": "Maximum 3313 bytes. Choose a smaller file or shorten your text.",
@@ -80,7 +81,8 @@ const translations = {
       "hint": "如需保留原始字节，请用“导入文件”。",
       "privacy": "仅在本机处理，不上传文件。卡片内容未加密。",
       "loading": "正在启动…",
-      "offline": "可离线使用",
+      "offline": "离线缓存条目齐全",
+      "cacheInfo": "仅检查缓存条目是否存在，不验证文件内容的完整性。首次访问需要联网。",
       "online": "离线缓存不可用",
       "unavailable": "启动失败。请确认已启用 WebGL 2 后刷新。",
       "large": "最多 3313 字节，请换小文件或缩短文字。",
@@ -129,7 +131,8 @@ const translations = {
       "hint": "ファイルのバイトを保つには「ファイルを選択」を使ってください。",
       "privacy": "端末内で処理します。アップロードなし。カードは暗号化されません。",
       "loading": "起動中…",
-      "offline": "オフライン対応",
+      "offline": "オフライン用キャッシュあり",
+      "cacheInfo": "キャッシュ項目の有無のみを確認します。ファイルの内容の完全性は検証しません。初回は接続が必要です。",
       "online": "オンラインのみ",
       "unavailable": "起動できません。WebGL 2 を確認して再読み込みしてください。",
       "large": "上限は 3313 バイトです。内容を短くしてください。",
@@ -181,9 +184,10 @@ function refresh() {
   $("usage").style.width = Math.min(n / limit * 100, 100) + "%";
   $("usage").classList.toggle("full", over);
   $("amount").textContent = n + " / " + limit + " " + t("unit");
-  $("offline").textContent = t(!call && state === "offline" ? "loading" : state);
-  $("offline").title = t(state);
-  $("offline").classList.toggle("ready", !!call && state === "offline");
+  const status = !call && state === "offline" ? "loading" : state;
+  $("offline").textContent = t(status);
+  $("offline").title = status === "offline" || status === "online" ? t("cacheInfo") : t(status);
+  $("offline").classList.toggle("ready", status === "offline");
   $("submit").disabled = !call || over || busy || source === "failed";
   $("pick").disabled = $("open").disabled = !call || busy;
   $("png").disabled = reading || !verified;
@@ -421,14 +425,15 @@ async function boot() {
         claimed();
       });
     }
-    await checkAvailability();
-    const recheck = () => { if (call) checkAvailability(); };
-    sw.addEventListener("controllerchange", recheck);
-    window.addEventListener("offline", recheck);
-    window.addEventListener("online", recheck);
+    // The controller can change while the first reply is in flight, even
+    // before Godot supplies the callback. checkId discards older replies.
+    sw.addEventListener("controllerchange", checkAvailability);
+    window.addEventListener("offline", checkAvailability);
+    window.addEventListener("online", checkAvailability);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) recheck();
+      if (!document.hidden) checkAvailability();
     });
+    await checkAvailability();
   } catch { state = "online"; }
   refresh();
   try {

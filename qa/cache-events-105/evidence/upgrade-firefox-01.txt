@@ -1,0 +1,15 @@
+firefox 162.0.1
+Page VisualData Offline ready
+Cache revision cce7e3ea8c756f0c5fa67b2b51d12f449140e0d69e1f49bf22ac39d211e3b606
+PASS old tab keeps synthetic text while new worker waits
+Page VDCode Offline cache present
+Cache revision 8bf9c8191ae2d27b86ed6f16199885186e9f579c0b5aadccbbb04cf5c348c720
+PASS new cache active and old scoped cache removed
+Page VDCode Offline cache present
+Cache revision 8bf9c8191ae2d27b86ed6f16199885186e9f579c0b5aadccbbb04cf5c348c720
+PASS offline after upgrade with loopback server stopped
+Expected cold offline failure Page.goto: NS_ERROR_CONNECTION_REFUSED
+Page VDCode Offline cache present
+Cache revision 8bf9c8191ae2d27b86ed6f16199885186e9f579c0b5aadccbbb04cf5c348c720
+PASS online recovery and no false offline marker after cache removal
+exit=0

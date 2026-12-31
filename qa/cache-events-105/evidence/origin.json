@@ -1,0 +1,70 @@
+{
+  "after-chromium-01.txt": {
+    "raw_bytes": 341,
+    "sha256": "7f9b319f588c2646a0f7fb3dee33ebfbcb5ad4d81229418a0b199b7f6380f859"
+  },
+  "after-firefox-01.txt": {
+    "raw_bytes": 333,
+    "sha256": "2a28da8c57931b0768882e33305ab5121a73f69df188f31a6d3bb7057acd6e69"
+  },
+  "after-webkit-01.txt": {
+    "raw_bytes": 329,
+    "sha256": "d580f38bdb5609266d3ad62ae51467f9fc9130bd19f60e3ca1fabc8ee1d3385a"
+  },
+  "before-01.txt": {
+    "raw_bytes": 747,
+    "sha256": "01d7e6bc2995ca2359c1539e83c4013d24531b84e8309041a755bcc7111c772e"
+  },
+  "browser-chromium-01.txt": {
+    "raw_bytes": 1478,
+    "sha256": "47f3ea8d23f3b078599dfd3b1f8134667c4c6694938f0d064a8a6982cb7fc39d"
+  },
+  "browser-firefox-01.txt": {
+    "raw_bytes": 2265,
+    "sha256": "0f68a8c81e315d1e363cbf75d47dc2112b7c80cbe8833452c1f09948c6fd32f1"
+  },
+  "browser-webkit-01.txt": {
+    "raw_bytes": 1748,
+    "sha256": "9fcd5bbd98cf2be975c5e3c6be3dc1823531a78b4d1105f2114e63ed2e071dbb"
+  },
+  "build-01.txt": {
+    "raw_bytes": 10154,
+    "sha256": "a1fb0e2f3767366a93369d9e8c193853545c951c4800cb64a5c3dceb62b83f9b"
+  },
+  "upgrade-chromium-01.txt": {
+    "raw_bytes": 830,
+    "sha256": "d03b3ca22d67ad11eec090083913214786285bb833937d14bee24425b0e8458f"
+  },
+  "upgrade-firefox-01.txt": {
+    "raw_bytes": 792,
+    "sha256": "80aa943c519c1c849da724761f47646083417744e3b839a1ab80d3a87414a491"
+  },
+  "upgrade-webkit-01.txt": {
+    "raw_bytes": 788,
+    "sha256": "801c36d14ff95445735c3338bfe044d0c1ce07a4a37c11d5bfccda9338ee4118"
+  },
+  "chromium.json": {
+    "raw_bytes": 4284,
+    "sha256": "9f3a4d186c521a2a46c4130b6e314830b2881a9936328782880fb459d0f7fe25"
+  },
+  "chromium-mobile.json": {
+    "raw_bytes": 2974,
+    "sha256": "bfaa5d0f6daef0dc744f690318be485c52d392ed0e7590fb06ae1e881d2393c4"
+  },
+  "firefox.json": {
+    "raw_bytes": 3904,
+    "sha256": "30f0181b4652febed73174a5bf8a6f61676c042acacac26fa91bdfc1cd111420"
+  },
+  "firefox-mobile.json": {
+    "raw_bytes": 2592,
+    "sha256": "62393fe327e11a072cdfb3c30d16486326879a2f1cbe44051cdb57404ebb31c2"
+  },
+  "webkit.json": {
+    "raw_bytes": 3881,
+    "sha256": "7939615911ddff93d6aa317dca938e3dd60de1fb65b47a23f0c7f94fec15869e"
+  },
+  "webkit-mobile.json": {
+    "raw_bytes": 2571,
+    "sha256": "69036266ca0e937d36aae62a98bacbefbd2669eb44bdd1356bc7481a242d7666"
+  }
+}
