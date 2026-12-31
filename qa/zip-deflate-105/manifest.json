@@ -1,0 +1,399 @@
+{
+  "task": "#105 / #127 Measure conventional Windows ZIP Deflate and catch broken Godot startup",
+  "base_commit": "3ac58a679a1a93a878397a347c1915046b39e171",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "cpu": "Intel Core i5-10200H, four compression threads",
+    "builder": "7-Zip 25.01 Windows x64",
+    "extractors": [
+      "bsdtar 3.5.2 (Windows 10 inbox)",
+      "Windows PowerShell 5.1.19041.6456 Microsoft.PowerShell.Archive 1.0.1.0",
+      "PowerShell 7.7.0 Microsoft.PowerShell.Archive 1.2.7"
+    ],
+    "browsers": "Playwright 1.66.1, Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2"
+  },
+  "parameters": {
+    "owner": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "source_sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c",
+    "level9_sha256": "205cef10ada4fc4a3afaafa942895038d6fdbcfc2e0d13001301f7a855858423",
+    "web_sha256": "94569d412e6fa6e10b26d078f6dc076dc3bfdf98e914b2c831a2614d88c43942",
+    "levels": [
+      9,
+      9,
+      5,
+      7
+    ],
+    "seed": "No random data. Fixed #121 archives, retained startup controls from #132 and synthetic test-only ZIPs."
+  },
+  "commands": [
+    {
+      "command": "7z x -y -bsp0 -oLAB/probe/source SPLIT/windows.zip",
+      "exit_code": 0
+    },
+    {
+      "command": "7z a -bsp0 -tzip -mm=Deflate -mx=9 -mmt=4 -mtp=2 -scsUTF-8 LAB/probe/deflate.zip @LAB/probe/input.txt (sorted names from pinned source)",
+      "exit_code": 0
+    },
+    {
+      "command": "pre-extraction digest check with incorrectly copied 63-character value",
+      "exit_code": 1
+    },
+    {
+      "command": "recheck against full recorded candidate hash",
+      "exit_code": 0
+    },
+    {
+      "command": "tar.exe -xf LAB/probe/deflate.zip -C LAB/extract-01/tar",
+      "exit_code": 0
+    },
+    {
+      "command": "powershell.exe -NoProfile -NonInteractive -Command Expand-Archive -LiteralPath LAB/probe/deflate.zip -DestinationPath LAB/extract-01/winps",
+      "exit_code": 0
+    },
+    {
+      "command": "pwsh -NoProfile -NonInteractive -Command Expand-Archive -LiteralPath LAB/probe/deflate.zip -DestinationPath LAB/extract-01/pwsh",
+      "exit_code": 0
+    },
+    {
+      "command": "containers.snapshot against WIN_TREE after each of the three extractions",
+      "exit_code": 0
+    },
+    {
+      "command": "old #123 control | VDCodePrompt.console.exe --headless --quit-after 8 (script errors logged despite exit 0)",
+      "exit_code": 0
+    },
+    {
+      "command": "fixed #123 control | VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "original check + regression controls | python -B qa/package-105/test_accept.py",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B qa/package-105/test_accept.py",
+      "exit_code": 0
+    },
+    {
+      "command": "startup_log_ok against both real control captures",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/package-105/verify_results.py",
+      "exit_code": 0
+    },
+    {
+      "command": "7z x -bsp0 -y -oLAB/site SPLIT/web.zip",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/package-105/accept.py SOURCE_116 LAB/extract-01/winps LAB/site GUIDE_INPUTS LAB/accept-01/results",
+      "exit_code": 0
+    },
+    {
+      "command": "compare_files against first ZIP including all file hashes",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/package-105/budget.py windows LAB/probe/deflate.zip --strict",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/package-105/test_budget.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B -W error qa/zip-deflate-105/test_repack.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/zip-deflate-105/repack.py SPLIT/windows.zip LAB/second PATH_TO_7Z_EXE --level 9",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/zip-deflate-105/repack.py SPLIT/windows.zip LAB/level-5 PATH_TO_7Z_EXE --level 5",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/zip-deflate-105/repack.py SPLIT/windows.zip LAB/level-7 PATH_TO_7Z_EXE --level 7",
+      "exit_code": 0
+    },
+    {
+      "command": "powershell.exe -NoProfile -NonInteractive -Command Expand-Archive -LiteralPath LAB/level-5/deflate.zip -DestinationPath LAB/extract-level5-01",
+      "exit_code": 0
+    },
+    {
+      "command": "level 5 | VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "level 5 | python -B SOURCE_116/test_packaged_codec.py --exe Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "level 5 | containers.snapshot against WIN_TREE before and after execution",
+      "exit_code": 0
+    },
+    {
+      "command": "powershell.exe -NoProfile -NonInteractive -Command Expand-Archive -LiteralPath LAB/level-7/deflate.zip -DestinationPath LAB/extract-level7-01",
+      "exit_code": 0
+    },
+    {
+      "command": "level 7 | VDCodePrompt.console.exe --headless --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "level 7 | python -B SOURCE_116/test_packaged_codec.py --exe Windows/codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "level 7 | containers.snapshot against WIN_TREE before and after execution",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/zip-deflate-105/check_results.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "No changes to any owner files or release flow. Windows extraction, release startup and CLI smoke checks at 5, 7 and 9. Full paired Web suite only at level 9.",
+    "Timing samples include concurrent workload and are not a controlled benchmark. ZIP metadata order and producer fields differ. No Unix mode preservation, Windows 11 Explorer, physical mobile device or human acceptance claims.",
+    "Browser warnings, rejected malformed pin and failed unit controls retained. Only test fixtures simulate errors."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/zip-deflate-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/zip-deflate-105/check_results.py",
+      "sha256": "fa3817ab4d96156f2fd616dd0c7f311ffc1cbd050e042f6e31584a066eba8533"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/bridge.txt",
+      "sha256": "d8048bec13dc81e118835c1d52e23c872dc5dee8125cf37bc96ae2ff467f45e5"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/chromium-mobile.json",
+      "sha256": "271b0adf3746da57fe476829012ac7ff4f93e7bac03f25ed0c3c36b2db98774c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/chromium.json",
+      "sha256": "3970e80b106e5e4c22537be1a6d9c261522044e1aac84f7cd67082ed7f82ceda"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/chromium.txt",
+      "sha256": "493bdc809395c02a84b08cd20474d6ca4fbdf8e42b5e7902838355e0bba2b51f"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/cli.txt",
+      "sha256": "577cda4224287c88d172ae9b85430c3977c9986a4264362a5cb498104a7d272e"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/firefox-mobile.json",
+      "sha256": "94c58781fd9902863c5c47b1cc97d8a1c6b895af90846141a602bd7dcaccb9e6"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/firefox.json",
+      "sha256": "4070d130e0d4a047c3935d6a7b4ffa1dc80f2cac910868e35cbb629c8adefd71"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/firefox.txt",
+      "sha256": "b8b2a8c2399abe4ffd8c20a301466d4833edab873e86a99ae8f07e0f6240846c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/guide.txt",
+      "sha256": "6d3b40dc4f05027d6219e85275192ae5c90df3fedfb8bb408b9cd8c7add6c654"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/launcher.txt",
+      "sha256": "1f31d448350e038d84394e8800b5c68ca3f19d3cdeebaa47a07837fc595324ba"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/run.txt",
+      "sha256": "ad3364f3257068b5521880ada2301f5f782b80d74beab86fa4a4c4d7a1624cd7"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/sample.txt",
+      "sha256": "32dd2e86b5b23e7be8174b148947474c58b0f741bcfe4b7b05ebe47dd8ab2d14"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/webkit-mobile.json",
+      "sha256": "e4ab5fb10bb757ddc932dfed292344a41ee8388d5e377d7caeac47f8f78d24bc"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/webkit.json",
+      "sha256": "d6e956ba3e03eea1383dc91a17977ecde762c14dd40e776c71637836c36794eb"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/accept/webkit.txt",
+      "sha256": "0bf9ed8f15d5daecffa9f781fd266c162d3351b329bc60c67e1f27e24a55c2e9"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/boot-fingerprints-01.txt",
+      "sha256": "e8cb1b6edcf9dcf2dc1ad00f48b4b95862350d66b1f6952e2734a812c46f5df2"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/boot-fixed-01.txt",
+      "sha256": "498807cdc35879c4b7ba172e7d8cf5a5038a405a76d20c62aeccf7415a319c8c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/boot-old-01.txt",
+      "sha256": "5eb503e1a09c91f775221a44f1bbeecada173a607b6facb6eec04b176d5722bf"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/budget-01.txt",
+      "sha256": "3d128002009bd1f3b268676787bd7b3344a13567bf64c4e266d86da9ab8fccca"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/budget-tests-01.txt",
+      "sha256": "332582502939173f2b58996b3e297cc04c5632662462eecf090a907b22a55e7e"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/cli-level5-01.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/cli-level7-01.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/compare-01.txt",
+      "sha256": "e13b9d495e0ad69697989a9f84318c69764619c7c4edd9bc8dae584cdf606529"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/compress-01.txt",
+      "sha256": "973bc17cda411744aa773c6e2be0882c92b3d2fd5db4fc63e3544a8dc7474f7c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/compress-02.txt",
+      "sha256": "db1d96b845420286bf29ecadbd887c5d5486491ea7356e70aac7527f3da7a736"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/compress-level5-01.txt",
+      "sha256": "dd4cd0239828c0678e53f5ba88c1a1ccee09cef6a3370ae4e99f8e56af35a17b"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/compress-level7-01.txt",
+      "sha256": "ad09a067f2165f0f74f059920754232f2ebcac4be55dc4d2e74a9aab55cab6cb"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/controls-01.txt",
+      "sha256": "28cb5be3e547904a0e0c43dbdece69b98eace51609673b70aba95f0a77e4bd49"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/extract-pwsh-01.txt",
+      "sha256": "9bb9dc14a8ace015af444099ef482b28fe45b0970af94b2b8da0f6735bcb03c5"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/extract-tar-01.txt",
+      "sha256": "ffd088630b9c90f23df8b3e9c86a40d8308a0f897022cb746f14a4ceae512658"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/extract-winps-01.txt",
+      "sha256": "c2cd1c97557e3ba25fc9fad8f5db37f0b66c4fbe73b612e99d06b922f99c0d46"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/files-level5-01.txt",
+      "sha256": "fb58e53361e48c9f4c149c58834da5c595ee4ef7bb20764a8ddaa3a1d6537593"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/files-level7-01.txt",
+      "sha256": "fb58e53361e48c9f4c149c58834da5c595ee4ef7bb20764a8ddaa3a1d6537593"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/level-5.json",
+      "sha256": "9409eb1199136a2e705797dd6c9a74bc2f51dae1e5af30fff31db48b388498c9"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/level-7.json",
+      "sha256": "7d0f9524c7aaf66ee85f53b2231f08375597784c3580bbed1636e9a584ae4c4f"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/level-9.json",
+      "sha256": "602778b19be2dd51bdc974ca604c771244e375856d10009fe14db44780183d91"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/native-level5-01.txt",
+      "sha256": "9eb40f36cd28d7826dc94f9e58ccd30e3366594ae636641c5d683cf24c94475f"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/native-level7-01.txt",
+      "sha256": "9eb40f36cd28d7826dc94f9e58ccd30e3366594ae636641c5d683cf24c94475f"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/old-evidence-01.txt",
+      "sha256": "edb147f17a3ad6f380dd2c3330ee1d539f0bddcdc625e4f04bcc55f053fcd67b"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/origin.json",
+      "sha256": "772cab38d45722547ec1e2c7b368d1cae6e376ecc69daeb074e64aa3932362e7"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/pin-check-01.txt",
+      "sha256": "3bf00884790f67a6174165a5f72faacff132f2a829fb0807a519e57761e69c33"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/post-level5-01.txt",
+      "sha256": "fb58e53361e48c9f4c149c58834da5c595ee4ef7bb20764a8ddaa3a1d6537593"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/post-level7-01.txt",
+      "sha256": "fb58e53361e48c9f4c149c58834da5c595ee4ef7bb20764a8ddaa3a1d6537593"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/smoke-level5-01.txt",
+      "sha256": "498807cdc35879c4b7ba172e7d8cf5a5038a405a76d20c62aeccf7415a319c8c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/smoke-level7-01.txt",
+      "sha256": "498807cdc35879c4b7ba172e7d8cf5a5038a405a76d20c62aeccf7415a319c8c"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/source-01.txt",
+      "sha256": "19b46f58d049bcd9eb0f4523639331ff0bb0f920c23596a2446c1b2eb8cd7865"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/start-actual-01.txt",
+      "sha256": "c6ccfc59a972f3983a008593c37c17a71dd1129c8d2ed7af6ab51db876c1bd3e"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/start-fixed-01.txt",
+      "sha256": "364c7bfe2d45d5ab477fddd382aaab583686a9679aabe16d45ca3fe55ed5a342"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/start-red-01.txt",
+      "sha256": "d0c32874a065dcc9ebc1d1b83273aab2bddcabfc9b34ae4020a152e0f343eef4"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/verify-01.txt",
+      "sha256": "728eb6f467d6e6b3d45c6d0143af6a8538cf78e5fc769655aeb86a5b122211cb"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/versions-01.txt",
+      "sha256": "77f1db9f379e7d1dff483c5848d857467947880f43e807338fa6931a70a9a649"
+    },
+    {
+      "path": "qa/zip-deflate-105/evidence/web-01.txt",
+      "sha256": "2b5668df86f1f92ec0732f2c347ba1e05a3d68ef1a58bfe4dec8e4f054c3aad7"
+    },
+    {
+      "path": "qa/zip-deflate-105/README.md",
+      "sha256": "882d49e173917122c190a7b8c56822e5c56fb219a97d07b6897949e76b310d64"
+    },
+    {
+      "path": "qa/zip-deflate-105/repack.py",
+      "sha256": "cb634eeb7b273ef763ee179e421f863f02527a244e5de30bf3b6aa1c70d78d7b"
+    },
+    {
+      "path": "qa/zip-deflate-105/test_repack.py",
+      "sha256": "414e74d695058c9afc4717e4e08746dcbf90d67fcae3a61ae05730cdc18a8e43"
+    }
+  ]
+}

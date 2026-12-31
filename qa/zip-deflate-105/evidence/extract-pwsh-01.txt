@@ -1,0 +1,4 @@
+7.7.0
+elapsed_ms=4314 exit=0
+{'files': 1324, 'raw_bytes': 279176512, 'tree_sha256': 'f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c'}
+compare_exit=0

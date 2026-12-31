@@ -1,0 +1,5 @@
+5 99081827 bytes, saving 2691851 bytes
+7 98319873 bytes, saving 3453805 bytes
+9 98099190 bytes, saving 3674488 bytes
+PASS repeat, five extractions, two boot controls, nine commands and six browser reports
+exit=0

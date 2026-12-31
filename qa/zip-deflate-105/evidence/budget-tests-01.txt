@@ -1,0 +1,12 @@
+test_compressed_totals_include_zip_overhead (__main__.BudgetChecks) ... ok
+test_measured_split (__main__.BudgetChecks) ... ok
+test_missing_file_cannot_look_like_a_win (__main__.BudgetChecks) ... ok
+test_offsetting_increases_reported (__main__.BudgetChecks) ... ok
+test_raw_growth_despite_smaller_download (__main__.BudgetChecks) ... ok
+test_wrong_or_ambiguous_packages (__main__.BudgetChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.030s
+
+OK
+exit=0

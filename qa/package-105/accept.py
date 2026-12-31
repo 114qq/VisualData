@@ -16,6 +16,11 @@ GUIDE_INPUTS = {
 }
 
 
+def startup_log_ok(data):
+    # An exported Godot game can exit 0 even if its main script cannot load.
+    return b"Godot Engine v" in data and b"ERROR:" not in data and b"FAIL:" not in data
+
+
 def run(args):
     def git(*params):
         return subprocess.check_output(["git", "--no-optional-locks", *params],
@@ -54,14 +59,18 @@ def run(args):
     failed = []
     print("Verified #116 sources, desktop, Web and original guide metadata inputs", flush=True)
     for name, cmd in jobs.items():
-        with (output / (name + ".log")).open("xb") as log:
+        path = output / (name + ".log")
+        with path.open("xb") as log:
             code = subprocess.run(cmd, cwd=args.source, stdout=log, stderr=subprocess.STDOUT).returncode
         print(name, "exit=" + str(code), flush=True)
         if code:
             failed.append(name)
+        elif name == "start" and not startup_log_ok(path.read_bytes()):
+            print("Godot startup log missing engine banner or reporting errors", flush=True)
+            failed.append("start.log")
     check(snapshot(args.desktop)["tree_sha256"] == WIN_TREE, "Windows files changed")
     check(snapshot(args.site)["tree_sha256"] == WEB_TREE, "Web files changed")
-    check(not failed, "Nonzero checks: " + ", ".join(failed))
+    check(not failed, "Failed checks: " + ", ".join(failed))
     print("PASS all nine commands and post-run byte checks")
 
 

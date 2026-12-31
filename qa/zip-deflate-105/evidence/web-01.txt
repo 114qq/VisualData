@@ -1,0 +1,17 @@
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+
+Scanning the drive for archives:
+1 file, 9981164 bytes (9748 KiB)
+
+Extracting archive: WORKTREES\windows-png-build-105-20261229\qa-116-20261230\split\web.zip
+--
+Path = WORKTREES\windows-png-build-105-20261229\qa-116-20261230\split\web.zip
+Type = zip
+Physical Size = 9981164
+
+Everything is Ok
+
+Files: 48
+Size:       38692870
+Compressed: 9981164
+exit=0

@@ -1,0 +1,83 @@
+{
+  "files": 1324,
+  "methods": {
+    "store": 52,
+    "deflate": 1272
+  },
+  "largest_original_members": [
+    {
+      "path": "Windows/VDCodePrompt.exe",
+      "baseline": 36092183,
+      "candidate": 34854512,
+      "saved": 1237671
+    },
+    {
+      "path": "Windows/codec/_internal/cv2/cv2.pyd",
+      "baseline": 30816486,
+      "candidate": 29696913,
+      "saved": 1119573
+    },
+    {
+      "path": "Windows/codec/vdcode-codec.exe",
+      "baseline": 7410988,
+      "candidate": 7403096,
+      "saved": 7892
+    },
+    {
+      "path": "Windows/codec/_internal/numpy.libs/libscipy_openblas64_-63c857e738469261263c764a36be9436.dll",
+      "baseline": 6506158,
+      "candidate": 6183741,
+      "saved": 322417
+    },
+    {
+      "path": "Windows/codec/_internal/PIL/_avif.cp311-win_amd64.pyd",
+      "baseline": 4328967,
+      "candidate": 4238425,
+      "saved": 90542
+    },
+    {
+      "path": "Windows/codec/_internal/python311.dll",
+      "baseline": 2310714,
+      "candidate": 2215814,
+      "saved": 94900
+    },
+    {
+      "path": "Windows/codec/_internal/libcrypto-3.dll",
+      "baseline": 1868192,
+      "candidate": 1801982,
+      "saved": 66210
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/_multiarray_umath.cp311-win_amd64.pyd",
+      "baseline": 1218865,
+      "candidate": 1175497,
+      "saved": 43368
+    }
+  ],
+  "compressed_data_saved": 3453805,
+  "member_order_preserved": false,
+  "producer_changes": 1324,
+  "attribute_changes": 1324,
+  "source_sha256": "3c3cf746f3c5be35d9da205bcfcdcdc7875b183c52ee658fb9a6ec400c85015c",
+  "source_bytes": 101773678,
+  "candidate_sha256": "ca7f1baacab4454f99a722125d5082acaa4fc84ee1cfae71b8688f0dbe7a8e61",
+  "candidate_bytes": 98319873,
+  "saved": 3453805,
+  "structure_bytes_saved": 0,
+  "input_tree": {
+    "files": 1324,
+    "raw_bytes": 279176512,
+    "tree_sha256": "f10111b2d14b278afbc99e2f00fcab54673164ab1d8ac0d2e99f65ca05a5505c"
+  },
+  "command_ms": 32711,
+  "options": [
+    "-tzip",
+    "-mm=Deflate",
+    "-mx=7",
+    "-mmt=4",
+    "-mtp=2",
+    "-scsUTF-8"
+  ],
+  "seven_exe": "4cd7d776c686427226a151789d2d61f0b2ed2c392148cc4e69c0238362fafecf",
+  "seven_dll": "5bd20fb38499d95c39594f41d4781b6181b3304b7f1f4d06b0182f514e7eaa74"
+}

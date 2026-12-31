@@ -1,0 +1,11 @@
+test_equal_size_changed_bytes (__main__.ZipControls) ... ok
+test_incompatible_compression (__main__.ZipControls) ... ok
+test_replaced_and_duplicated_entries (__main__.ZipControls) ... ok
+test_store_and_deflate_preserve_content (__main__.ZipControls) ... ok
+test_windows_flags_and_time (__main__.ZipControls) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.011s
+
+OK
+exit=0

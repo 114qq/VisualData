@@ -1,0 +1,210 @@
+{
+  "boot-fingerprints-01.txt": {
+    "raw_bytes": 552,
+    "raw_sha256": "4dca97c7429875e7a59782dd5c5c9f86eb15af7eaacc18d5d01164670ae8c8f0"
+  },
+  "boot-fixed-01.txt": {
+    "raw_bytes": 83,
+    "raw_sha256": "0dfa0938b38cff03a037b0cd711878e22374a8949033c63b340a85e3b1baba4b"
+  },
+  "boot-old-01.txt": {
+    "raw_bytes": 545,
+    "raw_sha256": "f8129a9ff3512b0ba3ef795055a78690b96ff3d44b7244662b10ac58c9560aa5"
+  },
+  "budget-01.txt": {
+    "raw_bytes": 1775,
+    "raw_sha256": "5f0eb9cea4f4c9c94ad2cd27f4159ce167b12f78904c0969c428ceb2325207df"
+  },
+  "budget-tests-01.txt": {
+    "raw_bytes": 517,
+    "raw_sha256": "e7a8186e61f876ef7891ecb677a5cb7dc999b09f4d74d43f5392d307a1ef0988"
+  },
+  "cli-level5-01.txt": {
+    "raw_bytes": 904,
+    "raw_sha256": "9b30cc1a05bb55465c3f3937eab8382fbeb0fb46725636597d7efff3a628cdf4"
+  },
+  "cli-level7-01.txt": {
+    "raw_bytes": 904,
+    "raw_sha256": "9b30cc1a05bb55465c3f3937eab8382fbeb0fb46725636597d7efff3a628cdf4"
+  },
+  "compare-01.txt": {
+    "raw_bytes": 1658,
+    "raw_sha256": "838a0b10d5fe4852bd356030a5c6037f46d9d8ca43fbb37d22a6314f83512fbf"
+  },
+  "compress-01.txt": {
+    "raw_bytes": 437,
+    "raw_sha256": "a2e8da50b84187008ca70f81d7b539005ccc6ef0f17b9b32e7a5f44f1640ad5a"
+  },
+  "compress-02.txt": {
+    "raw_bytes": 128,
+    "raw_sha256": "a5c8f60e6dac7aea7efe486ca7d3f1c18469e7648b63cb2d0d0410e69e468ece"
+  },
+  "compress-level5-01.txt": {
+    "raw_bytes": 128,
+    "raw_sha256": "8452fe9ac9a28fe8e3c6fdef9104a4bfb21599adce164de0e009c68ffa01260d"
+  },
+  "compress-level7-01.txt": {
+    "raw_bytes": 128,
+    "raw_sha256": "75cd76e00176b2799e3d429c564f686de7d18d51f37f7980ea69f1fd7f7c7f41"
+  },
+  "controls-01.txt": {
+    "raw_bytes": 431,
+    "raw_sha256": "57fd93831d0ed00c74f33845e7f3f98fc2d025d96e27ee7f64aa554c6e42d7c5"
+  },
+  "extract-pwsh-01.txt": {
+    "raw_bytes": 171,
+    "raw_sha256": "a83fcb547766e914fa8a03a8c51f09dcdf6cf8f3526d00d9ea21fa37450dda71"
+  },
+  "extract-tar-01.txt": {
+    "raw_bytes": 164,
+    "raw_sha256": "be21b5c80c1e8421a3d5bc8dd8261bb792ab2e2779be6e283fefa6396446a0c3"
+  },
+  "extract-winps-01.txt": {
+    "raw_bytes": 180,
+    "raw_sha256": "a5c26234ad5bce3cc7e7a52ec8a1f0aa2dc6851f2a66abad2e4be3a99e626a9a"
+  },
+  "files-level5-01.txt": {
+    "raw_bytes": 132,
+    "raw_sha256": "71ec3960caf6c74c30bdd041570d8e16d3c51ec70ee29490f5bc832cbbfbb74c"
+  },
+  "files-level7-01.txt": {
+    "raw_bytes": 132,
+    "raw_sha256": "71ec3960caf6c74c30bdd041570d8e16d3c51ec70ee29490f5bc832cbbfbb74c"
+  },
+  "native-level5-01.txt": {
+    "raw_bytes": 24,
+    "raw_sha256": "aa6099824dc820d9dd43de8993618d521a889f9782f8f5ac0eb3e1e9a518891f"
+  },
+  "native-level7-01.txt": {
+    "raw_bytes": 24,
+    "raw_sha256": "aa6099824dc820d9dd43de8993618d521a889f9782f8f5ac0eb3e1e9a518891f"
+  },
+  "old-evidence-01.txt": {
+    "raw_bytes": 167,
+    "raw_sha256": "c79a07aa6ab5f8dc3a8149dcbaa6ecc115ba76b857f0ade4d3cba511ab747077"
+  },
+  "pin-check-01.txt": {
+    "raw_bytes": 163,
+    "raw_sha256": "e376753daf665717e06e23144057e15dbc62e23ae84dfa77dc6765bef6a498fd"
+  },
+  "post-level5-01.txt": {
+    "raw_bytes": 132,
+    "raw_sha256": "71ec3960caf6c74c30bdd041570d8e16d3c51ec70ee29490f5bc832cbbfbb74c"
+  },
+  "post-level7-01.txt": {
+    "raw_bytes": 132,
+    "raw_sha256": "71ec3960caf6c74c30bdd041570d8e16d3c51ec70ee29490f5bc832cbbfbb74c"
+  },
+  "smoke-level5-01.txt": {
+    "raw_bytes": 83,
+    "raw_sha256": "0dfa0938b38cff03a037b0cd711878e22374a8949033c63b340a85e3b1baba4b"
+  },
+  "smoke-level7-01.txt": {
+    "raw_bytes": 83,
+    "raw_sha256": "0dfa0938b38cff03a037b0cd711878e22374a8949033c63b340a85e3b1baba4b"
+  },
+  "source-01.txt": {
+    "raw_bytes": 505,
+    "raw_sha256": "3d07018b3304825ee8053a2652e64da2191ae9c0d54964308b67c50a57ed1f84"
+  },
+  "start-actual-01.txt": {
+    "raw_bytes": 99,
+    "raw_sha256": "a173017ff60080c5234463444b4fbc879ab8213d6c02c06eb325276bf92420b7"
+  },
+  "start-fixed-01.txt": {
+    "raw_bytes": 272,
+    "raw_sha256": "d3d8b33a3a72b264c2f10ed2c1eb97260d88e130d2cf4379a5352cded51e4c78"
+  },
+  "start-red-01.txt": {
+    "raw_bytes": 3292,
+    "raw_sha256": "6bec7ec8983218eed0cf216bef9b53b1a3f3d7446ce38230687883f5f10d8006"
+  },
+  "verify-01.txt": {
+    "raw_bytes": 217,
+    "raw_sha256": "bd9343b721b6c1ec0dc3f5c4bd1db7aaecdda9cb330d4e00333e763774ba07eb"
+  },
+  "versions-01.txt": {
+    "raw_bytes": 310,
+    "raw_sha256": "45df9a299121e797591195415d913f0ce5d28c7033a4837f81655289dc7596b3"
+  },
+  "web-01.txt": {
+    "raw_bytes": 490,
+    "raw_sha256": "d949cbb90e0082565954ca30f0e984b4c8e2183855c536b62b2ec90c3445dae9"
+  },
+  "level-5.json": {
+    "raw_bytes": 2228,
+    "raw_sha256": "9409eb1199136a2e705797dd6c9a74bc2f51dae1e5af30fff31db48b388498c9"
+  },
+  "level-7.json": {
+    "raw_bytes": 2229,
+    "raw_sha256": "7d0f9524c7aaf66ee85f53b2231f08375597784c3580bbed1636e9a584ae4c4f"
+  },
+  "level-9.json": {
+    "raw_bytes": 2231,
+    "raw_sha256": "602778b19be2dd51bdc974ca604c771244e375856d10009fe14db44780183d91"
+  },
+  "accept/run.txt": {
+    "raw_bytes": 264,
+    "raw_sha256": "d77e88880bc24e94bf332837c7f01628d65de40e2ed132b44a15dc14eb1731d0"
+  },
+  "accept/bridge.txt": {
+    "raw_bytes": 1592,
+    "raw_sha256": "9ae0c8fc95080c311536212d6c5a8a0adaaee8fbc3ed9f27b82779dd1dd9ecfc"
+  },
+  "accept/chromium.txt": {
+    "raw_bytes": 1412,
+    "raw_sha256": "4742b6271a9bbda5b41cbd2efa9ccfdfe53eac6d96d777f5e0359a4a0aa64c62"
+  },
+  "accept/cli.txt": {
+    "raw_bytes": 896,
+    "raw_sha256": "fd06c1e8cf06546d6b46729cfe8b4af906a9f63caaec8df47e209472424be24f"
+  },
+  "accept/firefox.txt": {
+    "raw_bytes": 2199,
+    "raw_sha256": "b01ad3746a5bb57921db53e60ca67a5bda74c487574542de53255990d0d73a2d"
+  },
+  "accept/guide.txt": {
+    "raw_bytes": 810,
+    "raw_sha256": "7251cce6ee0b386659c434e3cd05a13e4921d5ce798ea9db5d85a0c930410a24"
+  },
+  "accept/launcher.txt": {
+    "raw_bytes": 805,
+    "raw_sha256": "799ff6005149e6f6ab377559fe41e90c130c78dcb4059defce5f4c2652330324"
+  },
+  "accept/sample.txt": {
+    "raw_bytes": 893,
+    "raw_sha256": "4f8d6bd065f0eecd9f4e3f3acf6b251e9bb9716f932d809b2b4cdbe7d344741f"
+  },
+  "accept/start.txt": {
+    "raw_bytes": 75,
+    "raw_sha256": "b16651cbedbab0a7b519f9e5b498eea40cb33bfb72252e264a7f4c2412765d58"
+  },
+  "accept/webkit.txt": {
+    "raw_bytes": 1682,
+    "raw_sha256": "b8407b59bbbb954358316cf321fa6def0d31b7d2c3bd79ed934a07fff1bcced4"
+  },
+  "accept/chromium.json": {
+    "raw_bytes": 4284,
+    "raw_sha256": "97455ab2ac3cba4f2c96aeb95795788a53216976d77a7b6c843c134b3271c8c0"
+  },
+  "accept/chromium-mobile.json": {
+    "raw_bytes": 2974,
+    "raw_sha256": "117dd7ae6aa891ed466d672d1f36a6cdfeaf6203313ec378cbd9f2a2403f34f7"
+  },
+  "accept/firefox.json": {
+    "raw_bytes": 3905,
+    "raw_sha256": "c522e4c2271c235dd3ff0f5dec2ca23f0c28540bc2e648ca6d80bb82bcfaade4"
+  },
+  "accept/firefox-mobile.json": {
+    "raw_bytes": 2593,
+    "raw_sha256": "f64ebe28f9572a9fa503728e9cd4d509dffc0980f7af4088e707e59d7fec5dc3"
+  },
+  "accept/webkit.json": {
+    "raw_bytes": 3881,
+    "raw_sha256": "81daee40867590663aa38168022f9eafbfab2397fe834c32a0a59be3b3bdc1ab"
+  },
+  "accept/webkit-mobile.json": {
+    "raw_bytes": 2571,
+    "raw_sha256": "c785d226abaffd70ff43f5b1b612dcdb5d2ce2ea64352340c523b2871ef59e17"
+  }
+}
