@@ -1,0 +1,376 @@
+{
+  "task": "#105 E / #123 desktop release startup fix, About verification and version/help integration proposal",
+  "base_commit": "6ce6b033a391ab967b6a20c9bbd66dc5980b6983",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "templates": "Godot 4.6.3 stable Windows release x86_64, headless; classic Windows release PCK alongside console and GUI executable"
+  },
+  "parameters": {
+    "before": "6ce6b033a391ab967b6a20c9bbd66dc5980b6983",
+    "intermediate_tree": "690db5c6a3c6c2e1d526fe2f19df2f6783a1682d",
+    "source_commit": "5b325b7d3f19f355171e0fab5bc956501a4761c6",
+    "owner": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "seed": "Fixed release metadata, preferences and UI fixtures",
+    "profiles": "Temporary APPDATA, LOCALAPPDATA, TEMP, explicit test preference files."
+  },
+  "commands": [
+    {
+      "command": "[6ce6b033a391ab967b6a20c9bbd66dc5980b6983] godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "[6ce6b033a391ab967b6a20c9bbd66dc5980b6983] godot --headless --path godot/VDCodePrompt --export-release \"Windows x64 Release\" BEFORE/VDCodePrompt.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "BEFORE/VDCodePrompt.exe --headless --quit-after 90 --log-file LOG [validated log, player exited 0]",
+      "exit_code": 1
+    },
+    {
+      "command": "[preset-only tree] godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "[preset-only tree] godot --headless --path godot/VDCodePrompt --export-release \"Windows x64 Release\" FIXED/VDCodePrompt.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "FIXED/VDCodePrompt.exe --headless --quit-after 90 --log-file LOG",
+      "exit_code": 0
+    },
+    {
+      "command": "FIXED/VDCodePrompt.exe --headless --quit-after 90 --log-file LOG --script TEMP/initial_read_about.gd [missing marker, player exited 0]",
+      "exit_code": 1
+    },
+    {
+      "command": "[new regression on #123 base] godot --headless --path godot/VDCodePrompt --script res://tests/test_preview_help.gd",
+      "exit_code": 1
+    },
+    {
+      "command": "[new regression on fixed presets] godot --headless --path godot/VDCodePrompt --script res://tests/test_preview_help.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "[5b325b7d3f19f355171e0fab5bc956501a4761c6] godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "[5b325b7d3f19f355171e0fab5bc956501a4761c6] godot --headless --path godot/VDCodePrompt --export-release \"Windows x64 Release\" RELEASE/VDCodePrompt.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "RELEASE/VDCodePrompt.exe --headless --quit-after 90 --log-file LOG",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_copy.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_create.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_decode.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_save.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_byte_tools.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_card_image_inspector.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_create_card_preview.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_decode_state.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_traversal.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_interface_language.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_preview_help.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_product_workflow.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_image_intake.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_inspection.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_utf8_import.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/version-help-105/probe.py GODOT BEFORE LAB/probe-01 6ce6b033a391ab967b6a20c9bbd66dc5980b6983",
+      "exit_code": 1
+    },
+    {
+      "command": "python -u -B qa/version-help-105/probe.py GODOT RELEASE LAB/probe-02 5b325b7d3f19f355171e0fab5bc956501a4761c6 [initial QA preset missing mandatory fields]",
+      "exit_code": 1
+    },
+    {
+      "command": "python -u -B qa/version-help-105/probe.py GODOT RELEASE LAB/probe-03 5b325b7d3f19f355171e0fab5bc956501a4761c6",
+      "exit_code": 0
+    },
+    {
+      "command": "[QA_FRESH_PREFS=NEW_DIR] godot --headless --path godot/VDCodePrompt --script ABSOLUTE/qa/version-help-105/preferences.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/version-help-105/check_owner.py OWNER_ZIP",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Initial asynchronous GUI launch returned no exit code. Retained as inconclusive in about-untagged-01.txt and godot-before-01.txt. Synchronized launches follow. Wrapper checks logs even when player exits 0.",
+    "First metadata check needed a dedicated entry point. Only the in-memory test scene loaded from the original release pack uses the auxiliary entry point. UID fallback warnings retained.",
+    "Negative preference checks intentionally exercise one corrupt settings parse and two failed writes. Linux presets tested statically only. No native UI, manual DPI, screen reader or Windows 11 acceptance.",
+    "Integration document is a proposal only. No release, telemetry, version generator or security intake enabled."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/version-help-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/version-help-105/check_owner.py",
+      "sha256": "311f3afd3e780e3a2d4d766ba54281f0517bdd1bde317e61bc0b653df7e58cd3"
+    },
+    {
+      "path": "qa/version-help-105/evidence/about-missing-01.txt",
+      "sha256": "43f384806d5e2706bc09f0a12a3274351a30952e944bf39793803ab86efc55e9"
+    },
+    {
+      "path": "qa/version-help-105/evidence/about-untagged-01.txt",
+      "sha256": "45698cb16e9bad85fd67e2d7d9e8ad30cf8bc3097c530d29c95e6874734eeb8c"
+    },
+    {
+      "path": "qa/version-help-105/evidence/boot-after-01.txt",
+      "sha256": "5b58e8ac028b460a07a810d84d81f7e5ed2cf8fefa9787c5ec62cbd51ca92ea3"
+    },
+    {
+      "path": "qa/version-help-105/evidence/boot-after-02.txt",
+      "sha256": "5b58e8ac028b460a07a810d84d81f7e5ed2cf8fefa9787c5ec62cbd51ca92ea3"
+    },
+    {
+      "path": "qa/version-help-105/evidence/boot-before-01.txt",
+      "sha256": "58ea658402c01fca209dba2201f9cf93fdd382678eee8cc250bcb4e80542c99f"
+    },
+    {
+      "path": "qa/version-help-105/evidence/export-01.txt",
+      "sha256": "a3f3d19e853d3bf220ccc849e4147aa13408f7f5b92a4e3a0c6985534f869ec4"
+    },
+    {
+      "path": "qa/version-help-105/evidence/export-02.txt",
+      "sha256": "a1332d0a8dbfbf4e7307c02bf3f62cf41537882e984f616f5e2894fc14a8e875"
+    },
+    {
+      "path": "qa/version-help-105/evidence/export-03.txt",
+      "sha256": "a1332d0a8dbfbf4e7307c02bf3f62cf41537882e984f616f5e2894fc14a8e875"
+    },
+    {
+      "path": "qa/version-help-105/evidence/godot-before-01.txt",
+      "sha256": "a4e32bb1ee42c2343d4834ccc086d2c2eda21dc3d40dc538c4a8e1ff93a92fbf"
+    },
+    {
+      "path": "qa/version-help-105/evidence/import-01.txt",
+      "sha256": "d266cd52d30075e41bda1f37c314ea10eb7933105659e21c3a494338b572219c"
+    },
+    {
+      "path": "qa/version-help-105/evidence/import-02.txt",
+      "sha256": "d266cd52d30075e41bda1f37c314ea10eb7933105659e21c3a494338b572219c"
+    },
+    {
+      "path": "qa/version-help-105/evidence/import-03.txt",
+      "sha256": "d266cd52d30075e41bda1f37c314ea10eb7933105659e21c3a494338b572219c"
+    },
+    {
+      "path": "qa/version-help-105/evidence/origin.json",
+      "sha256": "a1cacb7d4e94e19d2a29a02c9732dc6a58d293d307ff941a96b02826a3c693d7"
+    },
+    {
+      "path": "qa/version-help-105/evidence/owner-01.txt",
+      "sha256": "9c11d11bdeed8607447cc7c452587f43f088ee065477f0ac6136b7facc6f38bb"
+    },
+    {
+      "path": "qa/version-help-105/evidence/preferences-01.txt",
+      "sha256": "c36e86d388b56dc401151c4bcfad6f80740e6fe2f0107ce20fbb20d4f484cb2b"
+    },
+    {
+      "path": "qa/version-help-105/evidence/preset-after-01.txt",
+      "sha256": "e74d512b095cdc622484738af00fcc2252c4e057bb416764aae2c2b5706a0725"
+    },
+    {
+      "path": "qa/version-help-105/evidence/preset-before-01.txt",
+      "sha256": "f04b7b4b55a0a28af158d492ce1eb1dfe5281e644f45e9ed38b5bc2747cf4ee6"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-01.txt",
+      "sha256": "f576fc8f8ac33a199f47cec43308c7c0047ec1c26df891041a555978012edd8a"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-02.txt",
+      "sha256": "55ccc03b57d4dccb924dc0bb22fe1227af7b33d5e7d2a3e632e0372984a5874b"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/absent.txt",
+      "sha256": "7ffc3d84d3ac10fb9178f82354c3099ed67f38eb725194ecce56ada632d04c68"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/import.txt",
+      "sha256": "3202a718169fc8f13d36dd324709dd7b2f0dda1b0991f8d817cd66631caa3bee"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/invalid.txt",
+      "sha256": "7ffc3d84d3ac10fb9178f82354c3099ed67f38eb725194ecce56ada632d04c68"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/pack.txt",
+      "sha256": "2629e0a066a12be989b3b16aa7f25a3718587e236d0eb4e7f05e9574109840ee"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/startup.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03/valid.txt",
+      "sha256": "64683d2325d5a8998829b0347165233cf9be7d32ed3761fbf0230185c2ad2cdc"
+    },
+    {
+      "path": "qa/version-help-105/evidence/probe-03.txt",
+      "sha256": "82dd03e3456c62a705c1dfe95e92e398fc2f9f18718d4be3ace053411c6b07fb"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/import.txt",
+      "sha256": "3202a718169fc8f13d36dd324709dd7b2f0dda1b0991f8d817cd66631caa3bee"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/run.txt",
+      "sha256": "6b20aa1762c6fee9045405e0fdc5e5bcd6518da5c43fc2638a1aea41ed4d4be6"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_background_copy.txt",
+      "sha256": "22badcb0c32b14e6ecbba2988d812ea98efd5ecdffe616d6a05e69a114b8d835"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_background_create.txt",
+      "sha256": "4da6e0444ce6490c2a7297c9f20b67d22f0844adbd27cd6aad0ba149e96dd9fa"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_background_decode.txt",
+      "sha256": "53abf462823b11b5980da2612b7d26b99cf3b88613c7807ec15705b602fea4c5"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_background_save.txt",
+      "sha256": "e0519eced2b875951004914c0c77784a368a9d717788c87f00680ccc7e3d93d0"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_preview_help.txt",
+      "sha256": "426e971d03878390ebffc060340d041cba8f1279a2404d2d77a649f5b8b57cae"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_product_workflow.txt",
+      "sha256": "0eb14ee6986bdcc41cb79b8801f0d863d14867a868515e7cb34c9e190ba8200b"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "qa/version-help-105/evidence/ui-01/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "qa/version-help-105/INTEGRATION.md",
+      "sha256": "5f66e717886e5dc68ba3d264e7b74b19f8e619c62fd5d04b7bb0a2dfa47a8edf"
+    },
+    {
+      "path": "qa/version-help-105/preferences.gd",
+      "sha256": "cec3086af87859ea51dab4f47e0520037c201266c7fdd0cd394332d1866c5cc1"
+    },
+    {
+      "path": "qa/version-help-105/probe.py",
+      "sha256": "8901e357f603faf19b26b39f4805ebd6ac5a7b8c81b57e2b85b431d6660a5a8c"
+    },
+    {
+      "path": "qa/version-help-105/read_about.gd",
+      "sha256": "87d23db5492be99e659bb9aa035a39f1559b79e6da973df2eb5ebf97cc8829cd"
+    },
+    {
+      "path": "qa/version-help-105/README.md",
+      "sha256": "56fc042185e82cba0b24c5f98b7aebceb219abe441e4ab8e1cf6457ef003706c"
+    }
+  ]
+}

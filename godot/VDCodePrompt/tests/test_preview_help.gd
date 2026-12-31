@@ -17,6 +17,12 @@ func settle() -> void:
 		await process_frame
 
 func _run() -> void:
+	# Exporting selected scenes alone does not include this nested preload.
+	var presets := ConfigFile.new()
+	check(presets.load("res://export_presets.cfg") == OK, "Desktop export presets are readable")
+	for section in ["preset.0", "preset.1"]:
+		var files := str(presets.get_value(section, "include_filter", "")).split(",")
+		check("scripts/desktop_help.gd" in files, section + " includes the help script")
 	var prefix := "user://preview-help-%d" % Time.get_ticks_usec()
 	var revision := prefix + ".txt"
 	var commit := "0123456789abcdef0123456789abcdef01234567"

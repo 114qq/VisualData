@@ -1,0 +1,16 @@
+VDCodePrompt.exe 104659456 91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6
+VDCodePrompt.pck 124432 637fa0135e3340676424aaa030e52b9b8f885901b6d717de08f8b046f29ca5ba
+startup.log exit 0
+import.log exit 0
+pack.log exit 0
+absent.log exit 0
+WARNING: 'res://scenes/main_redesign.tscn': In external resource #0, invalid UID: 'uid://dnwbdcjjoqdls' - using text path instead: 'res://scripts/main_redesign.gd'.
+PASS exported About label = VisualData   ·   Build unavailable
+valid.log exit 0
+WARNING: 'res://scenes/main_redesign.tscn': In external resource #0, invalid UID: 'uid://dnwbdcjjoqdls' - using text path instead: 'res://scripts/main_redesign.gd'.
+PASS exported About label = VisualData   ·   Source commit 5b325b7d3f19f355171e0fab5bc956501a4761c6
+invalid.log exit 0
+WARNING: 'res://scenes/main_redesign.tscn': In external resource #0, invalid UID: 'uid://dnwbdcjjoqdls' - using text path instead: 'res://scripts/main_redesign.gd'.
+PASS exported About label = VisualData   ·   Build unavailable
+PASS three metadata cases using the unmodified application resource pack
+exit=0

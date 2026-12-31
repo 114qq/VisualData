@@ -1,0 +1,50 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Desktop export presets are readable
+PASS: preset.0 includes the help script
+PASS: preset.1 includes the help script
+PASS: Absent metadata stays unknown
+PASS: Source metadata guard
+PASS: Source metadata guard
+PASS: Source metadata guard
+PASS: Source metadata guard
+PASS: en non-blocking first run
+PASS: en compact layout
+PASS: en product identity
+PASS: en dismiss returns to input
+PASS: en local help
+PASS: en help fits compact window
+PASS: en translated topic 0
+PASS: en translated topic 1
+PASS: en translated topic 2
+PASS: en translated topic 3
+PASS: en close preserves text and focus
+PASS: en stays dismissed after rebuild
+PASS: en returning user keeps locale
+PASS: zh_CN non-blocking first run
+PASS: zh_CN compact layout
+PASS: zh_CN product identity
+PASS: zh_CN dismiss returns to input
+PASS: zh_CN local help
+PASS: zh_CN help fits compact window
+PASS: zh_CN translated topic 0
+PASS: zh_CN translated topic 1
+PASS: zh_CN translated topic 2
+PASS: zh_CN translated topic 3
+PASS: zh_CN close preserves text and focus
+PASS: zh_CN stays dismissed after rebuild
+PASS: zh_CN returning user keeps locale
+PASS: ja non-blocking first run
+PASS: ja compact layout
+PASS: ja product identity
+PASS: ja dismiss returns to input
+PASS: ja local help
+PASS: ja help fits compact window
+PASS: ja translated topic 0
+PASS: ja translated topic 1
+PASS: ja translated topic 2
+PASS: ja translated topic 3
+PASS: ja close preserves text and focus
+PASS: ja stays dismissed after rebuild
+PASS: ja returning user keeps locale
+Preview help failures: 0

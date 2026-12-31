@@ -1,0 +1,19 @@
+VDCodePrompt.exe 104659456 91724f15024a3a545e28ccd83134403d31ce2323a38e51c95e4dfa282f732ab6
+VDCodePrompt.pck 124432 637fa0135e3340676424aaa030e52b9b8f885901b6d717de08f8b046f29ca5ba
+startup.log exit 0
+import.log exit 0
+ERROR: Couldn't find the given section "preset.0" and key "runnable", and no default was given.
+ERROR: Couldn't find the given section "preset.0" and key "include_filter", and no default was given.
+ERROR: Couldn't find the given section "preset.0" and key "exclude_filter", and no default was given.
+ERROR: Couldn't find the given section "preset.0" and key "runnable", and no default was given.
+ERROR: Couldn't find the given section "preset.0" and key "include_filter", and no default was given.
+ERROR: Couldn't find the given section "preset.0" and key "exclude_filter", and no default was given.
+Traceback (most recent call last):
+  File "WORKTREE\qa\version-help-105\probe.py", line 82, in <module>
+    main()
+  File "WORKTREE\qa\version-help-105\probe.py", line 62, in main
+    invoke([*editor, "--editor", "--import", "--quit"], root / "import.log", os.environ)
+  File "WORKTREE\qa\version-help-105\probe.py", line 24, in invoke
+    raise RuntimeError(f"Invalid output in {log.name}")
+RuntimeError: Invalid output in import.log
+exit=1

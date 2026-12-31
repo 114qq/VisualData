@@ -1,0 +1,41 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: localized busy state
+PASS: one publisher per preview
+Slow copy handler_usec=1891 total_usec=1331689 frames=194 max_gap_usec=7479
+PASS: no synchronous helper wait
+PASS: acknowledged, released and cleaned
+PASS: wrong cannot claim success, retry available
+PASS: quiet cannot claim success, retry available
+PASS: error cannot claim success, retry available
+PASS: overflow cannot claim success, retry available
+PASS: unavailable cannot claim success, retry available
+PASS: successful retry
+PASS: stage held before the main thread receives any PID
+PASS: stage repeated close requests cancel once without joining
+Close stage expire=false handler_usec=70 held_frames=8
+PASS: stage workspace retained while frames advance
+PASS: stage a second publisher cannot take over the pending close
+PASS: stage joins finished worker and reaps any late child before restoring quit
+PASS: stage no late success or surprise quit after grace expires
+PASS: launch held before the main thread receives any PID
+PASS: launch repeated close requests cancel once without joining
+Close launch expire=false handler_usec=82 held_frames=8
+PASS: launch workspace retained while frames advance
+PASS: launch a second publisher cannot take over the pending close
+PASS: launch joins finished worker and reaps any late child before restoring quit
+PASS: launch no late success or surprise quit after grace expires
+PASS: launch held before the main thread receives any PID
+PASS: launch repeated close requests cancel once without joining
+Close launch expire=true handler_usec=71 held_frames=8
+PASS: launch workspace retained while frames advance
+PASS: launch a second publisher cannot take over the pending close
+PASS: launch joins finished worker and reaps any late child before restoring quit
+PASS: launch no late success or surprise quit after grace expires
+PASS: late result cannot overwrite new preview
+PASS: copy restores an embedding host's disabled auto-quit
+PASS: late result cannot overwrite new preview
+PASS: timeout is unconfirmed
+PASS: rebuild reaps child
+PASS: shutdown reaps child
+Background copy failures: 0
