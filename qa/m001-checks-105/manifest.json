@@ -1,0 +1,116 @@
+{
+  "task": "#105 / #133 M001 specification arithmetic review and negative controls",
+  "base_commit": "6df83edf8d4eea23760611f8de9f1f2640e47898",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 19045 x64, PowerShell 7.7.0, CPython 3.10.11, Git, Python standard library"
+  },
+  "parameters": {
+    "source_commit": "71940589dad9eb58b82ce35c24534aff9ed3f761",
+    "pr116": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "modes": [
+      "-I -B",
+      "-I -B -O"
+    ],
+    "negative_controls": [
+      "wrong expected header",
+      "wrong reference CRC",
+      "one-byte reduction in capacity",
+      "all positions zero"
+    ],
+    "seed": "deterministic, no PRNG"
+  },
+  "commands": [
+    {
+      "command": "original | python -B specification/check_m001_arithmetic.py",
+      "exit_code": 0
+    },
+    {
+      "command": "original | python -B -O specification/check_m001_arithmetic.py",
+      "exit_code": 0
+    },
+    {
+      "command": "original + negative tests | python -B qa/m001-checks-105/test_checker.py",
+      "exit_code": 1
+    },
+    {
+      "command": "candidate | python -B specification/check_m001_arithmetic.py",
+      "exit_code": 0
+    },
+    {
+      "command": "candidate | python -B -O specification/check_m001_arithmetic.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/m001-checks-105/test_checker.py",
+      "exit_code": 0
+    },
+    {
+      "command": "first draft of review parser | python -B qa/m001-checks-105/source_review.py",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B qa/m001-checks-105/source_review.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Original records untouched. Results compared except CPython runtime field.",
+    "Table parser targets the pinned draft layout. No decoder, damaged matrices, application, camera or physical tests."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/m001-checks-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/arithmetic-fixed-01.txt",
+      "sha256": "48bfd2a22c2a4a818552414a0fc14346f94afc702de28c9c629c80a2399b5b5a"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/arithmetic-fixed-O-01.txt",
+      "sha256": "48bfd2a22c2a4a818552414a0fc14346f94afc702de28c9c629c80a2399b5b5a"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/arithmetic-original-01.txt",
+      "sha256": "48bfd2a22c2a4a818552414a0fc14346f94afc702de28c9c629c80a2399b5b5a"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/arithmetic-original-O-01.txt",
+      "sha256": "48bfd2a22c2a4a818552414a0fc14346f94afc702de28c9c629c80a2399b5b5a"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/origin.json",
+      "sha256": "894aa4c9f0e63fa84ad434a019f91e034f9a3b59b72a2e42bcee6786e9361dda"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/source-review-01.txt",
+      "sha256": "7419eac4a632ced1866460b0a09d14113e5013fe8712fdcd27b1846047066de9"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/source-review-02.txt",
+      "sha256": "ef584a545ab428c7e6875e2adce0a1d57b84bbc157c82b6190b180469f8f8142"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/tests-fixed-01.txt",
+      "sha256": "b1da0caf3fb9186cd5006e1e6dde2de180b20cf3b3b527327835b25cc50ece85"
+    },
+    {
+      "path": "qa/m001-checks-105/evidence/tests-original-01.txt",
+      "sha256": "a670e01aff9caf17f94ac8a6396e7e58a68746788aad3bdfcb402f5cfbe333a2"
+    },
+    {
+      "path": "qa/m001-checks-105/README.md",
+      "sha256": "2ad630718223fdf1368e7d44b5ad6b45851ebc5b47915505fe41e1a5d1c635fd"
+    },
+    {
+      "path": "qa/m001-checks-105/source_review.py",
+      "sha256": "b29e959dbadf092f5dcd096ea8d8958bbc7eb80c54e093085eab9996338d9164"
+    },
+    {
+      "path": "qa/m001-checks-105/test_checker.py",
+      "sha256": "586d4a5cf6b06b492ce280b9c77abdf6d46a168f0722d1f2747cc1c4de8dce34"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+source tree 32fe51decf1c1f7113c60dc2f2cab6427138b134
+71940589dad9eb58b82ce35c24534aff9ed3f761 12 blobs matched
+33f3fb9a4d0101f2967e216c4135500b46ddba51 4 blobs matched
+8 columns 4 exact rows
+Traceback (most recent call last):
+  File "WORKTREE\qa\m001-checks-105\source_review.py", line 61, in <module>
+    main()
+  File "WORKTREE\qa\m001-checks-105\source_review.py", line 46, in main
+    check_table(4, [[str(r[k]) for k in ("G", "RS_blocks", "encoded_bytes", "profile3_multiplier")]
+  File "WORKTREE\qa\m001-checks-105\source_review.py", line 39, in check_table
+    raise ValueError(f"{width}-column table mismatch")
+ValueError: 4-column table mismatch
+exit=1
