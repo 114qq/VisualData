@@ -38,9 +38,6 @@ def _publish_new_output(output_path: Path, write_staged):
 
 
 def encode(input_path: Path, output_path: Path):
-    from decoder import decode_image
-    from make_vdcode import make_card
-
     if output_path.exists():
         raise FileExistsError("output already exists; refusing to overwrite")
     with input_path.open("rb") as source:
@@ -51,13 +48,21 @@ def encode(input_path: Path, output_path: Path):
     if len(raw) != size:
         raise ValueError("source file size changed while reading")
 
+    # Only a valid source needs the image stack. Keep the final no-overwrite
+    # check in _publish_new_output for races after this early refusal.
+    from decoder import cv2, decode_image
+    from make_vdcode import make_card
+
     recovered = None
     png_digest = None
 
     def write_verified_card(staged):
         nonlocal recovered, png_digest
-        make_card(raw, staged)
-        recovered = decode_image(staged)
+        try:
+            make_card(raw, staged)
+            recovered = decode_image(staged)
+        except cv2.error as exc:
+            raise ValueError(str(exc)) from exc
         if recovered != raw:
             raise ValueError("generated card failed byte-exact verification")
         png_digest = hashlib.sha256(staged.read_bytes()).hexdigest()
@@ -148,8 +153,8 @@ def main():
         # object. Configure this CLI process before OpenCV initializes so
         # native image diagnostics cannot prefix the structured reply.
         os.environ["OPENCV_LOG_LEVEL"] = "SILENT"
+    if args.command == "decode":
         from decoder import cv2
-
         errors += (cv2.error,)
 
     try:

@@ -1,0 +1,421 @@
+{
+  "task": "#105 Windows codec early encode checks, follow-up to #128",
+  "base_commit": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "codec": "Local CPython 3.10.11, PyInstaller 6.22.3, hooks 2026.11, numpy 2.2.6, opencv-python-headless 5.1.0.95, Pillow 12.3.0",
+    "measurement": "psutil 7.2.2 in test tools only. Separate scratch directories for builds and Godot profiles."
+  },
+  "parameters": {
+    "baseline": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "pre_evidence_git_tree": "60840564b32dd5e17c27508ada2e6058d1aca58e",
+    "candidate_bridge_sha256": "21c367701806ca0bd8a2c01e31c968592269def22b6db86c81f14632afa8267a",
+    "build_seed": "default in pair 01, PYTHONHASHSEED=20261231 in both 02 builds only",
+    "OPENBLAS_NUM_THREADS": 1,
+    "pairs": "AB BA AB BA AB BA with separate warm-up and module observations",
+    "capacities": [
+      3313,
+      3314
+    ],
+    "site": "Existing #116 Web test copy",
+    "cwd": "Commands normalized with LAB for scratch paths, base/new from the respective source trees. Godot uses clean code-only tree."
+  },
+  "commands": [
+    {
+      "command": "[before change] python -B qa/codec-early-105/test_early.py",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B qa/codec-early-105/test_early.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py",
+      "exit_code": 0
+    },
+    {
+      "command": "[base tree, default seed] python -m PyInstaller --distpath LAB/base-01/dist --workpath LAB/base-01/work packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "[new tree, default seed] python -m PyInstaller --distpath LAB/new-01/dist --workpath LAB/new-01/work packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe LAB/new-01/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe LAB/new-01/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "[without psutil path] python -B qa/codec-early-105/paired.py LAB/base-01/dist/vdcode-codec LAB/new-01/dist/vdcode-codec LAB/pair-01",
+      "exit_code": 1
+    },
+    {
+      "command": "python -B qa/codec-early-105/paired.py LAB/base-01/dist/vdcode-codec LAB/new-01/dist/vdcode-codec LAB/pair-02",
+      "exit_code": 1
+    },
+    {
+      "command": "[01] inline zipfile comparison of both _internal/base_library.zip archives and member bytes",
+      "exit_code": 0
+    },
+    {
+      "command": "[base tree, PYTHONHASHSEED=20261231] python -m PyInstaller --distpath LAB/base-02/dist --workpath LAB/base-02/work packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "[new tree, PYTHONHASHSEED=20261231] python -m PyInstaller --distpath LAB/new-02/dist --workpath LAB/new-02/work packaging/vdcode-codec.spec",
+      "exit_code": 0
+    },
+    {
+      "command": "[02] inline zipfile comparison of both _internal/base_library.zip archives and member bytes",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/codec-early-105/paired.py LAB/base-02/dist/vdcode-codec LAB/new-02/dist/vdcode-codec LAB/pair-03",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_codec_bridge.py --codec-exe LAB/new-02/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_packaged_codec.py --exe LAB/new-02/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B test_decoder.py",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --editor --import --quit",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --quit-after 8",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_copy.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_create.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_decode.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_background_save.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_byte_tools.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_card_image_inspector.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_create_card_preview.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_decode_state.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_text_edit.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_focus_traversal.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_interface_language.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_product_workflow.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_image_intake.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_read_inspection.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "godot --headless --path godot/VDCodePrompt --script res://tests/test_utf8_import.gd",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE LAB/paired-web chromium --codec LAB/new-02/dist/vdcode-codec/vdcode-codec.exe --chrome CHROME",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE LAB/paired-web firefox --codec LAB/new-02/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE LAB/paired-web webkit --codec LAB/new-02/dist/vdcode-codec/vdcode-codec.exe",
+      "exit_code": 0
+    },
+    {
+      "command": "[first control expected empty stdout even on broken OpenBLAS import] pwsh -NoProfile -File qa/codec-early-105/locked.ps1 -Base LAB/base-02/dist/vdcode-codec -Candidate LAB/new-02/dist/vdcode-codec -Python PYTHON",
+      "exit_code": 1
+    },
+    {
+      "command": "pwsh -NoProfile -File qa/codec-early-105/locked.ps1 -Base LAB/base-02/dist/vdcode-codec -Candidate LAB/new-02/dist/vdcode-codec -Python PYTHON",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/codec-early-105/verify.py",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Different toolchain from the owner trial. No replacement, release, dependency or format change.",
+    "Six paired warm measurements only. The 71-byte growth refers to the local helper tree. No valid encode speedup claimed.",
+    "Mapped file sampling may miss transient mappings. Headless and emulated browsers only, no physical experiment.",
+    "Raw digests in evidence/origin.json, paths normalized. PyInstaller logs excerpted and browser summaries selected. See README for warnings, failure analysis and rerun instructions.",
+    "In the deliberate DLL failure control, valid inputs still fail import outside JSON in both builds. No installed files or dependencies altered."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/codec-early-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/after-01.txt",
+      "sha256": "1c504827be5969019f3940770df508b2b906a399b9c4b51368289872dff01863"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/base-build-01.txt",
+      "sha256": "8f71a8a54bc0a6ea5b2a29816ba789319c7e637a51f51377f800304450cbd645"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/base-build-02.txt",
+      "sha256": "9c6e8872c8b40ec0275ca9b2be64607fbfb210da90890eaa37161015e16a8409"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/before-01.txt",
+      "sha256": "4d8205aff3407e5cce42ae63998189cd2a4351747a2b115443e6f617dfe4b708"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/browser-chromium-01.txt",
+      "sha256": "7cd3003d7f820cdcaaa6131cf6dec4c70302944f9cad6f26fa19057fd9a859a9"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/browser-firefox-01.txt",
+      "sha256": "cac75d5654a2670f86c7f710ee1c79a9b79a96b2295321449cbbf3d343581d1f"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/browser-webkit-01.txt",
+      "sha256": "e80dde3d1b98b840a391d507523801db21616298e7673a2f8af19d4ca31ce28c"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/code-tree.txt",
+      "sha256": "79f71d3f1df32a08a97393f6aa2340614ffa8a4e37a8e1f1c503aa4dacb9edb6"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/decoder-01.txt",
+      "sha256": "fb6fb4c1f67e0aecf3142c6bacc5219371450047e2c7e5dc673f49c46b312758"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/import.txt",
+      "sha256": "d8c01ddc217d41c24f61527daa248b6673909362f9b3148bd808405199689237"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/run.txt",
+      "sha256": "e00d3737f8387856d3fab8a35b4099f33a79f47cc9ea083dc6881e8a9845caf6"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/start.txt",
+      "sha256": "009ed72e980ecd07bc3a4b42e5eb23b5ee474b10069d19b1c4d2708244b401a2"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_background_copy.txt",
+      "sha256": "dd2420aeeb34b048a1686dc161e8b5c6f19d14335fcb9e2b21b9ae245f9759f5"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_background_create.txt",
+      "sha256": "5d98d593c93148639b75e656dac9f3afad6a03fe76c229bb6cd7b760e88386d4"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_background_decode.txt",
+      "sha256": "bc798c8509a16a6297dfd6755f67969492de22e74c1f6b1f4a350d1bd71aedc1"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_background_save.txt",
+      "sha256": "d054593452a571552d3ed8955798bf069505810a90f2b14e2f0c4401d13b3ca2"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_byte_tools.txt",
+      "sha256": "cb1f8ca87bd53680796fe3a0957885b86f255077d21fce73cf62c46c16fb4aef"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_card_image_inspector.txt",
+      "sha256": "16c467c4da987f509777e76e58d8748a273bdd0eb7d59d11d530bceadb4540a3"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_create_card_preview.txt",
+      "sha256": "348dec274af8d95947b4194bdbf735bb0b6b90c0412c6cf28f48eb6eae827cd6"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_decode_state.txt",
+      "sha256": "15a9eb3d0ea781891d1448e42856352a2920612de73ea13959ff9f2fe882f412"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_focus_text_edit.txt",
+      "sha256": "85739f5411abe903770b07e2cbb0a51496c88b48f666d3c8aed0d9cf5df9b402"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_focus_traversal.txt",
+      "sha256": "74d86f63f07727528e29fb8a5a049033e2d1db2b64f7e54afa4d4d89adc8e047"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_interface_language.txt",
+      "sha256": "12b41bc92ca9a04bb571709c2f5708f92b4411e17863182adfd082b263b223cd"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_product_workflow.txt",
+      "sha256": "c9a2c498665f2e580546f14d0dd2c57883a72d44596e2808fbd7bf368336ce5a"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_read_image_intake.txt",
+      "sha256": "8cb1791d7f8ed61313bd93c4c6428ab8098103dae994ad69eebfb3035b073c4b"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_read_inspection.txt",
+      "sha256": "8eaa4c640dba42501784064385bd31964bfead5cd9faf52eb786acdcd97b444d"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/godot/test_utf8_import.txt",
+      "sha256": "5ca96ed75240fc2810a70b1b2542b3c013d17f4585e3ac59389d894c5c992e96"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/locked-01.txt",
+      "sha256": "5e668a25102e8a6c154321685e696cd8d2118c711c12c93334aa79f2f4c0e883"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/locked-02.txt",
+      "sha256": "8db1cb12042f34708b37d14db83559ce30cbdc89cbb5d67f0cf631bf26974d0c"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-bridge-01.txt",
+      "sha256": "a9313aeae67600ee92cf5487737f2d6150d1e1146319bc4e1797d5668fbe1f28"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-bridge-02.txt",
+      "sha256": "a9313aeae67600ee92cf5487737f2d6150d1e1146319bc4e1797d5668fbe1f28"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-build-01.txt",
+      "sha256": "d67accc5e80cf61e632571d8163bb793be9a28664ec32c71cd94487bbb221573"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-build-02.txt",
+      "sha256": "e72e3fc738145b19e9c29120011f611e587a51917626d1f33e35eb0052f95abd"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-cli-01.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/new-cli-02.txt",
+      "sha256": "5476a8565d24382c5c65a5b312cac7042cb79c7be9b56e8aa5db4dedc82498dd"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/origin.json",
+      "sha256": "593aac799980f84d012f299072c47833ad584c04a334fc1e43ace042b362ed09"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/pair-01.txt",
+      "sha256": "3f06d9d45d537ecf89985cde06e8b32488f585c52ab0b08ff004dc85cc5f3e92"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/pair-02.txt",
+      "sha256": "733c6f987a9fc58a4fa5d4d6389289b833c4985799ed7926c5cd8fe4dea9f676"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/pair-03.txt",
+      "sha256": "323bc211eb1f7a63f20dea30f569c6c3e440f36d46c081882516594cea313ee8"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/paired.json",
+      "sha256": "033bd01fcdf8b35328bdf264383b1112709701f047adb176338c61126723ec1b"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/source-01.txt",
+      "sha256": "374248f5696376fd0060c860b7282f6564eb393e26f7e78ce9a7e5d1ff28f3ba"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/verified.txt",
+      "sha256": "0867745269d6e4eb97f0766d36395f68ec08819cdfb1915b7fd1fe1e28b4f9d7"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/chromium-mobile.json",
+      "sha256": "441f792df797ece6afc4daa0fcbbaa394e51b9bb50c84f3a8cb34da9cd1795ad"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/chromium.json",
+      "sha256": "6bd5968a78cf47904b1e8c0c9a307d3c0a3bd1155114e6f160df5bac1f063580"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/firefox-mobile.json",
+      "sha256": "5ef80a1718a4dbac9655a31ddb16d6f57bb01e61f3fb2e551c8bbcc000fcb27f"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/firefox.json",
+      "sha256": "fcfbfae80028d70769366679b24e7bc0e40f114d3781021513289da440eeb549"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/webkit-mobile.json",
+      "sha256": "c727b30b053d14dec584c6007cb52d0b3c725d6fc81f0486120549ac5c49e9bb"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/web/webkit.json",
+      "sha256": "2b78a266fa00bedbf9549f76e6b4eb0d995b5b8e89590b96aca7dd3a08ab998c"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/zip-diff-01.txt",
+      "sha256": "79064e325670e8727a656429093932d49aea7914ca786b2f8b91ed0a5cca58bf"
+    },
+    {
+      "path": "qa/codec-early-105/evidence/zip-diff-02.txt",
+      "sha256": "7f26569faf2e6fb465a527f7baf0755cbda894a6c7c3e27f40c4c4339c536080"
+    },
+    {
+      "path": "qa/codec-early-105/locked.ps1",
+      "sha256": "b05ad1c08d1f39786a2d7912dbf7a1e56f408dc3c92473d1754a165c4cb7f47d"
+    },
+    {
+      "path": "qa/codec-early-105/paired.py",
+      "sha256": "14be4bb9438b51ad57de728ebb87741da3ba14e6ae3269fb53c7b80b87408f2c"
+    },
+    {
+      "path": "qa/codec-early-105/README.md",
+      "sha256": "609a72951889af947fe88fa6fc60a68d66b403519bba4edb70f89db2eaf5dca5"
+    },
+    {
+      "path": "qa/codec-early-105/test_early.py",
+      "sha256": "b86e9038fecbb7aa1c66c7cc8ed1696324f71e4c1bec463ab0831551ffd21048"
+    },
+    {
+      "path": "qa/codec-early-105/verify.py",
+      "sha256": "8e346c9d9ce4c5116d0c00283856a3e992bb5a0a9c236660b116d1464854565a"
+    }
+  ]
+}

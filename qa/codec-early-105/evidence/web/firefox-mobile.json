@@ -1,0 +1,41 @@
+{
+  "engine": "firefox",
+  "version": "162.0.1",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "mobile_emulation": true,
+  "status": "passed",
+  "errors": [],
+  "requests_during_roundtrip": 0,
+  "offline_reload_ms": 1796,
+  "runs": [
+    {
+      "case": "text",
+      "input_bytes": 44,
+      "input_sha256": "73c2a65fba40328cedf8f3634deee82eff38b7ed5813af4a76cc044eeec44c6a",
+      "png_sha256": "278f385c0298d2ab39cc2042b4db1e9b39f3aaa29faeb034ea2c5b6f6ec1422e",
+      "generate_and_verify_ms": 1297
+    },
+    {
+      "case": "binary",
+      "input_bytes": 7,
+      "input_sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e",
+      "png_sha256": "702ff49d58227a0838df0208b6acc5f9bafc811b5f0d68bd219473daf2904e7a",
+      "generate_and_verify_ms": 1328,
+      "input": "reference-binary.png",
+      "output_bytes": 7,
+      "sha256": "ba09cf45aa551fad969c68a21ca6586ced61e2e35bfa1d06970b83ae9e6a6c2e"
+    }
+  ],
+  "codec_sha256": "d7f64cb49f5b6cee6273b3a2c5e8b82c9252804280a71e3da39baa6b261fb188",
+  "reference": "Windows executable",
+  "network": {
+    "http_body_bytes": 9796579,
+    "decoded_bytes": 38607035,
+    "wasm_requests": 1
+  },
+  "wasm_sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6",
+  "pck_sha256": "7f2b69f02b389b353be32e329c1b85f3d1377dd84ca1652256fe1634628041e0"
+}

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "WORKTREE\qa\codec-early-105\paired.py", line 127, in <module>
+    main()
+  File "WORKTREE\qa\codec-early-105\paired.py", line 96, in main
+    check(contents(args.base / LIB) == contents(args.candidate / LIB), "Library contents differ")
+  File "WORKTREE\qa\codec-early-105\paired.py", line 22, in check
+    raise AssertionError(message)
+AssertionError: Library contents differ
+exit=1

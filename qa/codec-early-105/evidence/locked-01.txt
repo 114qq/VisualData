@@ -1,0 +1,11 @@
+base cv2.pyd 3314 child_exit 1 expected ImportError
+base cv2.pyd 3313 child_exit 1 expected ImportError
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+RuntimeError: Expected blocked native import, exit=1, stderr length=2587
+Exception: WORKTREE\qa\codec-early-105\locked.ps1:55
+Line |
+  55 |  … ODE -ne 0) { throw "Failure control failed for $label and $pattern" }
+     |                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Failure control failed for base and *openblas*.dll
+exit=1

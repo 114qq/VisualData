@@ -168,6 +168,24 @@ def check_failed_card_verification(root):
         print(f"Failed card verification ({render.__name__}) leaves no output or temporary stage: PASS")
 
 
+def check_native_encode_errors(root):
+    from io import StringIO
+    from decoder import cv2
+    import vdcode_codec_bridge as bridge
+
+    source, target = root / "native.bin", root / "native.png"
+    source.write_bytes(b"sample")
+    args = [str(BRIDGE), "encode", "--input", str(source), "--output", str(target)]
+    for operation in ("make_vdcode.make_card", "decoder.decode_image"):
+        diagnostic = StringIO()
+        with patch.object(sys, "argv", args), patch.object(sys, "stderr", diagnostic), \
+             patch.dict(os.environ), patch(operation, side_effect=cv2.error("synthetic native error")):
+            assert bridge.main() == 1
+        assert json.loads(diagnostic.getvalue()) == {"status": "failure", "reason": "synthetic native error"}
+        assert not target.exists() and not list(root.glob(".vdcode-*"))
+        print(f"Native failure in {operation} returns one JSON error without staged files: PASS")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--codec-exe", type=Path, help="test the built standalone codec instead of source")
@@ -224,6 +242,7 @@ def main():
             check_png_transport(command, cwd, root)
             check_incomplete_write_cleanup(root)
             check_failed_card_verification(root)
+            check_native_encode_errors(root)
     print("codec bridge byte-exact and refusal tests passed")
 
 

@@ -1,0 +1,264 @@
+{
+  "base": {
+    "files": 1273,
+    "bytes": 168971135,
+    "changed": {
+      "vdcode-codec.exe": [
+        5074855,
+        "4007f819234564d86632f92706211d679511f184a97a580e144d25fd4a2a5d68"
+      ]
+    },
+    "observed": {
+      "oversize": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_hashlib.pyd",
+        "_imaging.cp310-win_amd64.pyd",
+        "_imagingft.cp310-win_amd64.pyd",
+        "_lzma.pyd",
+        "_multiarray_umath.cp310-win_amd64.pyd",
+        "_socket.pyd",
+        "_umath_linalg.cp310-win_amd64.pyd",
+        "cv2.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "msvcp140-263139962577ecda4cd9469ca360a746.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "exists": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_hashlib.pyd",
+        "_imaging.cp310-win_amd64.pyd",
+        "_imagingft.cp310-win_amd64.pyd",
+        "_lzma.pyd",
+        "_multiarray_umath.cp310-win_amd64.pyd",
+        "_socket.pyd",
+        "_umath_linalg.cp310-win_amd64.pyd",
+        "cv2.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "msvcp140-263139962577ecda4cd9469ca360a746.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "missing": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_hashlib.pyd",
+        "_lzma.pyd",
+        "_multiarray_umath.cp310-win_amd64.pyd",
+        "_socket.pyd",
+        "_umath_linalg.cp310-win_amd64.pyd",
+        "cv2.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "msvcp140-263139962577ecda4cd9469ca360a746.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "valid": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_decimal.pyd",
+        "_hashlib.pyd",
+        "_imaging.cp310-win_amd64.pyd",
+        "_imagingft.cp310-win_amd64.pyd",
+        "_lzma.pyd",
+        "_multiarray_umath.cp310-win_amd64.pyd",
+        "_socket.pyd",
+        "_umath_linalg.cp310-win_amd64.pyd",
+        "cv2.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "msvcp140-263139962577ecda4cd9469ca360a746.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ]
+    },
+    "ms": {
+      "oversize": [
+        241.6,
+        252.4,
+        247.3,
+        238.5,
+        239.2,
+        270.4
+      ],
+      "exists": [
+        256.0,
+        246.8,
+        249.1,
+        240.2,
+        237.7,
+        265.4
+      ],
+      "missing": [
+        323.0,
+        259.3,
+        247.5,
+        237.0,
+        237.2,
+        264.5
+      ],
+      "valid": [
+        828.4,
+        812.3,
+        814.4,
+        801.0,
+        983.7,
+        898.5
+      ]
+    },
+    "median_ms": {
+      "oversize": 244.45,
+      "exists": 247.95,
+      "missing": 253.4,
+      "valid": 821.4
+    }
+  },
+  "candidate": {
+    "files": 1273,
+    "bytes": 168971206,
+    "changed": {
+      "vdcode-codec.exe": [
+        5074926,
+        "d7f64cb49f5b6cee6273b3a2c5e8b82c9252804280a71e3da39baa6b261fb188"
+      ]
+    },
+    "observed": {
+      "oversize": [
+        "VCRUNTIME140.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_hashlib.pyd",
+        "_lzma.pyd",
+        "_socket.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "exists": [
+        "VCRUNTIME140.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_lzma.pyd",
+        "_socket.pyd",
+        "libffi-7.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "missing": [
+        "VCRUNTIME140.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_hashlib.pyd",
+        "_lzma.pyd",
+        "_socket.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ],
+      "valid": [
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "_bz2.pyd",
+        "_ctypes.pyd",
+        "_decimal.pyd",
+        "_hashlib.pyd",
+        "_imaging.cp310-win_amd64.pyd",
+        "_imagingft.cp310-win_amd64.pyd",
+        "_lzma.pyd",
+        "_multiarray_umath.cp310-win_amd64.pyd",
+        "_socket.pyd",
+        "_umath_linalg.cp310-win_amd64.pyd",
+        "cv2.pyd",
+        "libcrypto-1_1.dll",
+        "libffi-7.dll",
+        "libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "msvcp140-263139962577ecda4cd9469ca360a746.dll",
+        "python3.dll",
+        "python310.dll",
+        "select.pyd",
+        "ucrtbase.dll",
+        "vdcode-codec.exe"
+      ]
+    },
+    "ms": {
+      "oversize": [
+        118.6,
+        130.2,
+        122.9,
+        122.8,
+        140.8,
+        129.8
+      ],
+      "exists": [
+        118.0,
+        123.6,
+        123.9,
+        120.3,
+        136.7,
+        123.3
+      ],
+      "missing": [
+        117.4,
+        125.0,
+        120.9,
+        118.6,
+        132.7,
+        123.1
+      ],
+      "valid": [
+        811.4,
+        825.1,
+        825.4,
+        885.8,
+        867.4,
+        818.2
+      ]
+    },
+    "median_ms": {
+      "oversize": 126.35,
+      "exists": 123.45,
+      "missing": 122.0,
+      "valid": 825.25
+    }
+  }
+}
