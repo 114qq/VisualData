@@ -1,0 +1,163 @@
+{
+  "task": "#105 A / #124 Service worker cache state during engine startup",
+  "base_commit": "88a29f58408028cf6d00018b79f81d2f1fa28894",
+  "status": "executed-with-artifacts",
+  "agent": "OpenAI Codex / GPT-6. Independent review pending.",
+  "environment": {
+    "host": "Windows 10 x64 19045, PowerShell 7.7.0, CPython 3.10.11, Godot 4.6.3.stable.official.7d41c59c4",
+    "browser": "Playwright 1.66.1. Chrome 159.0.8154.113, Firefox 162.0.1, WebKit 27.2.",
+    "syntax": "Node.js 20.15.1"
+  },
+  "parameters": {
+    "source": "88a29f58408028cf6d00018b79f81d2f1fa28894",
+    "windows_and_previous_web": "33f3fb9a4d0101f2967e216c4135500b46ddba51",
+    "windows_codec_sha256": "ea6f2dd6f394a5871139a5bf8b141bc7ae5fa55b3931532542412f7e2270d20b",
+    "seed": "Deterministic event order and repository fixtures",
+    "revision": "8bf9c8191ae2d27b86ed6f16199885186e9f579c0b5aadccbbb04cf5c348c720"
+  },
+  "commands": [
+    {
+      "command": "[before] python -B qa/cache-events-105/test_events.py chromium",
+      "exit_code": 1
+    },
+    {
+      "command": "node --check web/static/app.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node --check web/worker.js",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/cache-events-105/test_events.py chromium",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/cache-events-105/test_events.py firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -B qa/cache-events-105/test_events.py webkit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/check.py GODOT SITE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE RESULTS chromium --codec EXE --chrome",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE RESULTS firefox --codec EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B web/browser_test.py SITE RESULTS webkit --codec EXE",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/web-polish-105/upgrade.py ORIGINAL_WEB SITE NEW_chromium --engine chromium",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/web-polish-105/upgrade.py ORIGINAL_WEB SITE NEW_firefox --engine firefox",
+      "exit_code": 0
+    },
+    {
+      "command": "python -u -B qa/web-polish-105/upgrade.py ORIGINAL_WEB SITE NEW_webkit --engine webkit",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Browser events and worker replies are controlled only in test_events.py. Other tests use local exports on loopback.",
+    "Offline markers only indicate cache entry presence. No immediate silent eviction detection, repair, physical device or screen reader coverage.",
+    "The separately stacked #126 first-load change has not been integrated. Its old status label test will need alignment."
+  ],
+  "artifacts": [
+    {
+      "path": "qa/cache-events-105/.gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/after-chromium-01.txt",
+      "sha256": "13a1bd728c068689a18fbbeb978907d942cd66329cbc00b9f3a783102a47e9a2"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/after-firefox-01.txt",
+      "sha256": "9449583c710e540482c33ce424602362aef0d9ff1c9b10a6dcd6c85c4f848f04"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/after-webkit-01.txt",
+      "sha256": "b9d9576343fbcd05ee4308d1098dd84e861d7198b1331ae24bfb91889e26c9d0"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/before-01.txt",
+      "sha256": "6772221481fd5b7db6d7af168f845f241bc0e36fb302d3835c671077fea34c88"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/browser-chromium-01.txt",
+      "sha256": "995bd1efe80d65820a62c15a9b94aefe7640dd8703d1673f250932224662190f"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/browser-firefox-01.txt",
+      "sha256": "7a178c78d5c081bbcc84cdeb33ba80dff85336b0dbbfd01f1bfcd362f9a7d514"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/browser-webkit-01.txt",
+      "sha256": "fb720280fee0eb8f1dde4a6896f0ed8cfb46d70e48047f2b35840d29bf97d20c"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/build-01.txt",
+      "sha256": "8440ecc4c7ae78e4f9fd8dfd524e9e084ece097c956fd91f0a0daca526966bcf"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/chromium-mobile.json",
+      "sha256": "a011e036608b1122d73805941ceba234fc0e39176e209c047bae08ad54ebeecc"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/chromium.json",
+      "sha256": "4f35846e09717f248cd01b6f30a81bfb7889a0047abc6871779d4bb9c3217757"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/firefox-mobile.json",
+      "sha256": "c6eaae18f6ff6c9bd8164ad513ebbc14e814b038f37cc286d1d84b83baa70b37"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/firefox.json",
+      "sha256": "33fc50d9deb39687c565342a688636b403669a6e16c3b61e3a0c8721c5eec3a3"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/origin.json",
+      "sha256": "24bb490922ce15dd0409542e75e7987853b0ec0350047b7c8cd262046ac09d5d"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/upgrade-chromium-01.txt",
+      "sha256": "432ec8b878039439613e1e0eea2ca28d7006ebdf6a22040668d2c981907c57f0"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/upgrade-firefox-01.txt",
+      "sha256": "1f961ed4de575285bf967dfe0850098ea6b5654f2941db892fe338b204cdfe09"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/upgrade-webkit-01.txt",
+      "sha256": "42e503ac26d848b4768bda64b9fb3100013f54c756a6ffb0adea500b6c932623"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/webkit-mobile.json",
+      "sha256": "d974343bee755d24eb210f5143210147f79249c24aac8388e017ef91d335d15c"
+    },
+    {
+      "path": "qa/cache-events-105/evidence/webkit.json",
+      "sha256": "8eee221f0c8726fdc352f322d60f3bf66b8034fc28672c4e61e49725e687e49a"
+    },
+    {
+      "path": "qa/cache-events-105/README.md",
+      "sha256": "d60e0a0db615b2a99ea974d1472e559efbba0294662a231041ac874130ba1a9a"
+    },
+    {
+      "path": "qa/cache-events-105/test_events.py",
+      "sha256": "ab9ea731869d9356ee46918ebafb68af2039e9c1ea55d8b882cb21f6117cf068"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+chromium 159.0.8154.113
+controllerchange ['old', 'start'] ready False expected True
+online ['old', 'start'] ready True expected False
+offline ['old', 'start'] ready False expected True
+visibilitychange ['old', 'start'] ready True expected False
+Traceback (most recent call last):
+  File "WORKTREE\qa\cache-events-105\test_events.py", line 93, in <module>
+    exercise(browser)
+  File "WORKTREE\qa\cache-events-105\test_events.py", line 81, in exercise
+    raise AssertionError(f"Missed event or stale state: {failures}")
+AssertionError: Missed event or stale state: ['controllerchange', 'online', 'offline', 'visibilitychange']
+exit=1

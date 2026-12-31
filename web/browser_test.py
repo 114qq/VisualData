@@ -340,9 +340,19 @@ def exercise(playwright, args, mobile):
         require(page.evaluate("() => !!navigator.serviceWorker.controller"), "No active service worker")
         require(not page.evaluate("() => window.crossOriginIsolated"), "Unneeded cross-origin isolation")
         require(page.locator("#offline.ready").count() == 1, "Offline marker missing")
-        for locale, name in (("en", "Language"), ("ja", "表示言語"), ("zh_CN", "界面语言")):
+        for locale, name, label, detail in (
+            ("en", "Language", "Offline cache present", "contents are not verified"),
+            ("ja", "表示言語", "オフライン用キャッシュあり", "完全性は検証しません"),
+            ("zh_CN", "界面语言", "离线缓存条目齐全", "不验证文件内容的完整性"),
+        ):
             page.locator("#language").select_option(locale)
             require(page.locator("#language").get_attribute("aria-label") == name, "Language label")
+            status = page.locator("#offline")
+            require(status.inner_text() == label, "Cache label " + locale)
+            require(status.get_attribute("aria-describedby") == "cache-info", "Cache description link")
+            hint = page.locator("#cache-info").text_content()
+            require(detail in hint and status.get_attribute("title") == hint, "Cache explanation " + locale)
+            require(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Overflow " + locale)
             require("3,313" in page.locator("#warning").inner_text(), "Missing capacity warning")
             require(page.evaluate("""() => {
                 const warning = document.querySelector("#warning").getBoundingClientRect();

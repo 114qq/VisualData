@@ -1,0 +1,7 @@
+firefox 162.0.1
+controllerchange ['old', 'new', 'start'] ready True expected True
+online ['old', 'old', 'start'] ready False expected False
+offline ['old', 'old', 'start'] ready True expected True
+visibilitychange ['old', 'old', 'start'] ready False expected False
+PASS four cache state transitions before engine ready
+exit=0
