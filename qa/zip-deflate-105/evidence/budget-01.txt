@@ -1,0 +1,64 @@
+{
+  "files": 1324,
+  "download_bytes": 98099190,
+  "download_delta": -3674488,
+  "unpacked_bytes": 279176512,
+  "unpacked_delta": 0,
+  "added": [],
+  "missing": [],
+  "largest_raw_increases": [],
+  "largest_compressed_increases": [
+    {
+      "path": "Windows/codec/_internal/numpy/_core/tests/examples/limited_api/limited_api2.pyx",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/f2py/tests/src/common/gh19161.f90",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/typing/tests/data/fail/arrayprint.pyi",
+      "raw_delta": 0,
+      "compressed_delta": 2
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/_add_newdocs.pyi",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/lib/npy-pkg-config/mlib.ini",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/lib/npy-pkg-config/npymath.ini",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/lib/pkgconfig/numpy.pc",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/_core/tests/data/astype_copy.pkl",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/f2py/_backends/__init__.py",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    },
+    {
+      "path": "Windows/codec/_internal/numpy/f2py/tests/src/regression/f77fixedform.f95",
+      "raw_delta": 0,
+      "compressed_delta": 1
+    }
+  ],
+  "review": false
+}
+exit=0

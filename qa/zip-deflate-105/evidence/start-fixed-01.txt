@@ -1,0 +1,8 @@
+test_accepts_clean_engine_start (__main__.AcceptanceChecks) ... ok
+test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.047s
+
+OK
+exit=0

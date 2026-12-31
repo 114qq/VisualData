@@ -1,0 +1,15 @@
+7-Zip 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+
+Scanning the drive:
+1324 files, 279176512 bytes (267 MiB)
+
+Creating archive: LAB/probe/deflate.zip
+
+Add new data to archive: 1324 files, 279176512 bytes (267 MiB)
+
+
+Files read from disk: 1324
+Archive size: 98099190 bytes (94 MiB)
+Everything is Ok
+exit=0
+elapsed_ms=80654

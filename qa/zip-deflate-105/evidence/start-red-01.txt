@@ -1,0 +1,47 @@
+test_accepts_clean_engine_start (__main__.AcceptanceChecks) ... ok
+test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) ...
+======================================================================
+FAIL: test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) (status=0, log=b'Godot Engine v4.6.3\nSCRIPT ERROR: Parse Error: Preload file "res://scripts/desktop_help.gd" does not exist.\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\package-105\test_accept.py", line 50, in test_rejects_failed_or_unconfirmed_start_and_retains_log
+    with self.assertRaisesRegex(ValueError, "start"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) (status=0, log=b'Godot Engine v4.6.3\nERROR: Failed to load script\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\package-105\test_accept.py", line 50, in test_rejects_failed_or_unconfirmed_start_and_retains_log
+    with self.assertRaisesRegex(ValueError, "start"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) (status=0, log=b'Godot Engine v4.6.3\nFAIL: startup\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\package-105\test_accept.py", line 50, in test_rejects_failed_or_unconfirmed_start_and_retains_log
+    with self.assertRaisesRegex(ValueError, "start"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) (status=0, log=b'')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\package-105\test_accept.py", line 50, in test_rejects_failed_or_unconfirmed_start_and_retains_log
+    with self.assertRaisesRegex(ValueError, "start"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejects_failed_or_unconfirmed_start_and_retains_log (__main__.AcceptanceChecks) (status=0, log=b'unrelated launcher\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKTREE\qa\package-105\test_accept.py", line 50, in test_rejects_failed_or_unconfirmed_start_and_retains_log
+    with self.assertRaisesRegex(ValueError, "start"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.053s
+
+FAILED (failures=5)
+exit=1
