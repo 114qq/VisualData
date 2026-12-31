@@ -1,0 +1,48 @@
+{
+  "chrome": "159.0.8154.113",
+  "limit": 0,
+  "marker": "Offline ready",
+  "worker": [
+    "new",
+    "new",
+    "new",
+    "new",
+    "installing",
+    "installing",
+    "installed",
+    "activating",
+    "activating",
+    "activated"
+  ],
+  "serverBodyLengths": [
+    9436629
+  ],
+  "observations": [
+    {
+      "target": "service_worker",
+      "requestId": "1052.20",
+      "type": "Fetch",
+      "initiator": "script",
+      "status": 200,
+      "fromServiceWorker": false,
+      "fromDiskCache": false,
+      "encoding": "gzip",
+      "contentLength": "9436629",
+      "encodedDataLength": 9436851
+    },
+    {
+      "target": "page",
+      "requestId": "1052.22",
+      "type": "Fetch",
+      "initiator": "script",
+      "status": 200,
+      "fromServiceWorker": true,
+      "fromDiskCache": true,
+      "encoding": "gzip",
+      "contentLength": "9436629",
+      "encodedDataLength": 0
+    }
+  ],
+  "errors": []
+}
+exit=0

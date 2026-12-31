@@ -1,0 +1,7 @@
+quota-01 server body sum 18873258 CDP encoded sum 18873702
+normal-01 server body sum 9436629 CDP encoded sum 9436851
+quota-02 server body sum 18873258 CDP encoded sum 18873702
+normal-02 server body sum 9436629 CDP encoded sum 9436851
+quota-03 server body sum 18873258 CDP encoded sum 18873702
+normal-03 server body sum 9436629 CDP encoded sum 9436851
+PASS six local traces, seven lifecycle cases and failed update control
